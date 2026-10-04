@@ -9666,6 +9666,14 @@ Are you sure you want to make these changes?</source>
         <source>This may not be a good idea</source>
         <translation>Скорей всего это плохая идея</translation>
     </message>
+    <message>
+        <source>Search settings...</source>
+        <translation>Поиск настройки…</translation>
+    </message>
+    <message>
+        <source>Nothing found</source>
+        <translation>Ничего не найдено</translation>
+    </message>
 </context>
 <context>
     <name>ProfileImporter</name>
