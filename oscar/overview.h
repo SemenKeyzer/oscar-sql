@@ -125,6 +125,7 @@ class Overview : public QWidget
 
     //! Saves the graph layout with the user's own choice of graphs, not what a preset shows.
     void SaveGraphSettings();
+    void moveComputedGraphsLastOnce();
     //! Shows the graphs of \a preset and remembers it for the next start.
     void showPreset(OverviewPresets::Preset preset);
     OverviewPresets::Preset currentPreset() const { return m_presets.preset(); }

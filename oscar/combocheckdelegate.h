@@ -7,8 +7,11 @@
 
 #pragma once
 
+#include <QAbstractItemView>
+#include <QComboBox>
 #include <QPainter>
 #include <QPixmap>
+#include <QScrollBar>
 #include <QStyledItemDelegate>
 
 class ComboCheckDelegate : public QStyledItemDelegate
@@ -78,3 +81,13 @@ public:
         return s;
     }
 };
+
+//! Opens a tick list again after a click on a line, where the user left it: not at the top.
+inline void reopenComboPopup(QComboBox *combo)
+{
+    QScrollBar *bar = combo->view()->verticalScrollBar();
+    const int place = bar->value();
+    combo->showPopup();
+    combo->setCurrentIndex(0);
+    bar->setValue(place);
+}

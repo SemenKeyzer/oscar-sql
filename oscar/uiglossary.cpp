@@ -880,7 +880,7 @@ const UiGlossaryRaw kUiEntries[] = {
       QT_TRANSLATE_NOOP("Glossary", "Shows the main therapy graphs: usage, AHI, pressure and leak."),
       QT_TRANSLATE_NOOP("Glossary", "Start here to see whether therapy works."),
       "", "ahi,usage" },
-    { "ui.overview.presetButton_2", QT_TRANSLATE_NOOP("Glossary", "Mask & Leaks"),
+    { "ui.overview.presetButton_2", QT_TRANSLATE_NOOP("Glossary", "Leaks"),
       QT_TRANSLATE_NOOP("Glossary", "Overview → top bar"),
       QT_TRANSLATE_NOOP("Glossary", "Shows the graphs that tell how well the mask fits: leaks and large leaks."),
       "",

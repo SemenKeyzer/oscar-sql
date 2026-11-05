@@ -2096,48 +2096,48 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Показать доступные графики.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="458"/>
+        <location filename="../oscar/daily.cpp" line="460"/>
         <source>Breakdown</source>
         <translation>Разбор</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="458"/>
+        <location filename="../oscar/daily.cpp" line="460"/>
         <source>events</source>
         <translation>события</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="472"/>
+        <location filename="../oscar/daily.cpp" line="474"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="473"/>
+        <location filename="../oscar/daily.cpp" line="475"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="545"/>
-        <location filename="../oscar/daily.cpp" line="545"/>
+        <location filename="../oscar/daily.cpp" line="547"/>
+        <location filename="../oscar/daily.cpp" line="547"/>
         <source>Time at Pressure</source>
         <translation>Время терапии</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="778"/>
+        <location filename="../oscar/daily.cpp" line="788"/>
         <source>Align</source>
         <translation>Выровнять</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="781"/>
+        <location filename="../oscar/daily.cpp" line="791"/>
         <source>Line up an oximeter or other device with the CPAP data for this night</source>
         <translation>Совместить оксиметр или другое устройство с данными CPAP за эту ночь</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="800"/>
+        <location filename="../oscar/daily.cpp" line="810"/>
         <source>Scoring</source>
         <translation>Разметка</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="803"/>
+        <location filename="../oscar/daily.cpp" line="813"/>
         <source>Correct the device&apos;s apneas and hypopneas by hand</source>
         <translation>Исправить апноэ и гипопноэ аппарата вручную</translation>
     </message>
@@ -2146,40 +2146,40 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">Режим разметки: протяните мышью по графику потока, чтобы отметить участок, или щёлкните событие правой кнопкой · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1029"/>
+        <location filename="../oscar/daily.cpp" line="1039"/>
         <source>Clinical Mode</source>
         <translation>Стандартный режим</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1029"/>
+        <location filename="../oscar/daily.cpp" line="1039"/>
         <source> Disabling Sessions requires Permissive Mode be set in OSCAR Preferences in the Clinical tab.</source>
         <translation> Для отключения сеансов необходимо установить расширенный режим в настройках OSCAR на вкладке «Клинический».</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="947"/>
-        <location filename="../oscar/daily.cpp" line="1060"/>
-        <location filename="../oscar/daily.cpp" line="1452"/>
-        <location filename="../oscar/daily.cpp" line="4873"/>
-        <location filename="../oscar/daily.cpp" line="5058"/>
+        <location filename="../oscar/daily.cpp" line="957"/>
+        <location filename="../oscar/daily.cpp" line="1070"/>
+        <location filename="../oscar/daily.cpp" line="1462"/>
+        <location filename="../oscar/daily.cpp" line="4898"/>
+        <location filename="../oscar/daily.cpp" line="5083"/>
         <source>Manual scoring</source>
         <translation>Ручная разметка</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="279"/>
-        <location filename="../oscar/daily.cpp" line="789"/>
-        <location filename="../oscar/daily.cpp" line="1443"/>
-        <location filename="../oscar/daily.cpp" line="2684"/>
+        <location filename="../oscar/daily.cpp" line="281"/>
+        <location filename="../oscar/daily.cpp" line="799"/>
+        <location filename="../oscar/daily.cpp" line="1453"/>
+        <location filename="../oscar/daily.cpp" line="2694"/>
         <source>OSCAR analysis</source>
         <translation>Анализ OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="285"/>
-        <location filename="../oscar/daily.cpp" line="2683"/>
+        <location filename="../oscar/daily.cpp" line="287"/>
+        <location filename="../oscar/daily.cpp" line="2693"/>
         <source>Manual analysis</source>
         <translation>Ручной анализ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="364"/>
+        <location filename="../oscar/daily.cpp" line="366"/>
         <source>Flags</source>
         <translation>Флаги</translation>
     </message>
@@ -2188,169 +2188,169 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">Режим разметки: протяните мышью по графику потока, чтобы отметить участок, потяните за край, чтобы его изменить, или щёлкните событие правой кнопкой · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="829"/>
+        <location filename="../oscar/daily.cpp" line="839"/>
         <source>Previous event of this type</source>
         <translation>Предыдущее событие этого типа</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="834"/>
+        <location filename="../oscar/daily.cpp" line="844"/>
         <source>Next event of this type</source>
         <translation>Следующее событие этого типа</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="839"/>
+        <location filename="../oscar/daily.cpp" line="849"/>
         <source>%1 min</source>
         <translation>%1 мин</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="848"/>
+        <location filename="../oscar/daily.cpp" line="858"/>
         <source>Stop repeating</source>
         <translation>Не повторять</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="864"/>
+        <location filename="../oscar/daily.cpp" line="874"/>
         <source>Event window, min:</source>
         <translation>Окно события, мин:</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="873"/>
+        <location filename="../oscar/daily.cpp" line="883"/>
         <source>One minute less</source>
         <translation>На минуту меньше</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="877"/>
+        <location filename="../oscar/daily.cpp" line="887"/>
         <source>One minute more</source>
         <translation>На минуту больше</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="885"/>
+        <location filename="../oscar/daily.cpp" line="895"/>
         <source>Type the minutes</source>
         <translation>Введите минуты</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="894"/>
+        <location filename="../oscar/daily.cpp" line="904"/>
         <source>Whole night</source>
         <translation>Вся ночь</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="895"/>
+        <location filename="../oscar/daily.cpp" line="905"/>
         <source>Show the whole night: undo all zooming</source>
         <translation>Показать всю ночь: сбросить масштаб</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="947"/>
-        <location filename="../oscar/daily.cpp" line="1060"/>
+        <location filename="../oscar/daily.cpp" line="957"/>
+        <location filename="../oscar/daily.cpp" line="1070"/>
         <source>Undo all manual scoring of this night?</source>
         <translation>Отменить всю ручную разметку этой ночи?</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1150"/>
+        <location filename="../oscar/daily.cpp" line="1160"/>
         <source>No %1 events are recorded this day</source>
         <translation>В этот день не было зарегистрировано событий &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1320"/>
+        <location filename="../oscar/daily.cpp" line="1330"/>
         <source>%1 event</source>
         <translation>%1 cобытие</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1321"/>
+        <location filename="../oscar/daily.cpp" line="1331"/>
         <source>%1 events</source>
         <translation>%1 cобытий</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1390"/>
+        <location filename="../oscar/daily.cpp" line="1400"/>
         <source>Session Start Times</source>
         <translation>Начало сеанса</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1391"/>
+        <location filename="../oscar/daily.cpp" line="1401"/>
         <source>Session End Times</source>
         <translation>Конец сеанса</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1422"/>
+        <location filename="../oscar/daily.cpp" line="1432"/>
         <source>All</source>
         <translation>Все</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1729"/>
+        <location filename="../oscar/daily.cpp" line="1739"/>
         <source>Session Information</source>
         <translation>Информация о сеансе</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1754"/>
+        <location filename="../oscar/daily.cpp" line="1764"/>
         <source>Oximetry Sessions</source>
         <translation>Сеансы оксиметрии</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1774"/>
+        <location filename="../oscar/daily.cpp" line="1784"/>
         <source>Duration</source>
         <translation>Длительность</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1844"/>
+        <location filename="../oscar/daily.cpp" line="1854"/>
         <source>DEVICE SETTINGS ERROR</source>
         <translation>ОШИБКА НАСТРОЕК АППАРАТА</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1962"/>
+        <location filename="../oscar/daily.cpp" line="1972"/>
         <source>Not known for this night: the device reports it only for nights since its settings were last changed.</source>
         <translation>Для этой ночи неизвестно: аппарат сообщает это значение только для ночей после последнего изменения его настроек.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2004"/>
+        <location filename="../oscar/daily.cpp" line="2014"/>
         <source>SpO2 spot checks</source>
         <translation>Точечные измерения SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2005"/>
+        <location filename="../oscar/daily.cpp" line="2015"/>
         <source>Pulse readings</source>
         <translation>Показания пульса</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2006"/>
+        <location filename="../oscar/daily.cpp" line="2016"/>
         <source>Spot-check data; desaturation detection is not applicable</source>
         <translation>Данные точечных измерений; обнаружение десатурации неприменимо</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2011"/>
+        <location filename="../oscar/daily.cpp" line="2021"/>
         <source>SpO2 drops (classic, %1% for %2 s)</source>
         <translation>Падения SpO2 (классич., на %1% от %2 с)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2048"/>
+        <location filename="../oscar/daily.cpp" line="2058"/>
         <source>(Mode and Pressure settings missing; yesterday&apos;s shown.)</source>
         <translation>(Нет настроек режима и давления; показаны вчерашние)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2244"/>
+        <location filename="../oscar/daily.cpp" line="2254"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2301"/>
-        <location filename="../oscar/daily.cpp" line="2376"/>
+        <location filename="../oscar/daily.cpp" line="2311"/>
+        <location filename="../oscar/daily.cpp" line="2386"/>
         <source>REI</source>
         <translation>REI</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2302"/>
+        <location filename="../oscar/daily.cpp" line="2312"/>
         <source>Apneas and hypopneas per hour of the analysed recording, by OSCAR&apos;s analysis of the screener&apos;s nasal flow.</source>
         <translation>Апноэ и гипопноэ в час проанализированной записи, по анализу OSCAR носового потока скринера.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2303"/>
+        <location filename="../oscar/daily.cpp" line="2313"/>
         <source>apneas %1, hypopneas %2</source>
         <translation>апноэ %1, гипопноэ %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2323"/>
+        <location filename="../oscar/daily.cpp" line="2333"/>
         <source>%1 after manual scoring: %2 (analysis %3)</source>
         <translation>%1 после ручной разметки: %2 (анализ %3)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5245"/>
+        <location filename="../oscar/daily.cpp" line="5270"/>
         <source>Flow limitation (manual scoring): %1% of the night, %2 min</source>
         <translation>Ограничение потока (ручная разметка): %1 % ночи, %2 мин</translation>
     </message>
@@ -2359,7 +2359,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">по аппарату %1 · исправлено вручную</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2427"/>
+        <location filename="../oscar/daily.cpp" line="2437"/>
         <source>Obstructive and Central shares of the %1</source>
         <translation>Доли обструктивных и центральных событий в %1</translation>
     </message>
@@ -2368,52 +2368,52 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">анализ OSCAR: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2567"/>
+        <location filename="../oscar/daily.cpp" line="2577"/>
         <source>Breathing Disturbances (Apple)</source>
         <translation>Нарушения дыхания (Apple)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2579"/>
+        <location filename="../oscar/daily.cpp" line="2589"/>
         <source>Wrist Temperature</source>
         <translation>Температура запястья</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2660"/>
+        <location filename="../oscar/daily.cpp" line="2670"/>
         <source>Time within the watch&apos;s sleep session spent without the CPAP mask on, and its share of that session</source>
         <translation>Время сеанса сна по данным часов, проведённое без маски CPAP, и его доля в этом сеансе</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2665"/>
+        <location filename="../oscar/daily.cpp" line="2675"/>
         <source>Unmasked Sleep</source>
         <translation>Сон без маски</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2914"/>
+        <location filename="../oscar/daily.cpp" line="2924"/>
         <source>Channel %1</source>
         <translation>Канал %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3085"/>
+        <location filename="../oscar/daily.cpp" line="3095"/>
         <source>no data :(</source>
         <translation>Нет данных</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3086"/>
+        <location filename="../oscar/daily.cpp" line="3096"/>
         <source>Sorry, this device only provides compliance data.</source>
         <translation>К сожалению, этот аппарат предоставляет только общие данные.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3109"/>
+        <location filename="../oscar/daily.cpp" line="3119"/>
         <source>No CPAP data is available for this day</source>
         <translation>Данные CPAP за этот день отсутствуют</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3871"/>
+        <location filename="../oscar/daily.cpp" line="3881"/>
         <source>This bookmark is in a currently disabled area..</source>
         <translation>Закладка в недоступной сейчас области.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5060"/>
+        <location filename="../oscar/daily.cpp" line="5085"/>
         <source>added %1, removed %2, type changed %3, bounds changed %4, %5 (%6 stretches)</source>
         <translation>добавлено %1, убрано %2, сменён тип %3, границы изменены %4, %5 (участков: %6)</translation>
     </message>
@@ -2422,7 +2422,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">добавлено %1, убрано %2, сменён тип %3, %4 (участков: %5)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5156"/>
+        <location filename="../oscar/daily.cpp" line="5181"/>
         <source>All events [%1]</source>
         <translation>Все события [%1]</translation>
     </message>
@@ -2435,7 +2435,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">убрано: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2338"/>
+        <location filename="../oscar/daily.cpp" line="2348"/>
         <source>%1 → %2</source>
         <translation>%1 → %2</translation>
     </message>
@@ -2444,18 +2444,18 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">исключено %1 мин</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="944"/>
-        <location filename="../oscar/daily.cpp" line="5054"/>
+        <location filename="../oscar/daily.cpp" line="954"/>
+        <location filename="../oscar/daily.cpp" line="5079"/>
         <source>Undo this change</source>
         <translation>Отменить эту правку</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4871"/>
+        <location filename="../oscar/daily.cpp" line="4896"/>
         <source>Change all %1 events of type &quot;%2&quot; to &quot;%3&quot;?</source>
         <translation>Сменить тип всех событий «%2» (%1) на «%3»?</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4872"/>
+        <location filename="../oscar/daily.cpp" line="4897"/>
         <source>Remove all %1 events of type &quot;%2&quot;? They will no longer count.</source>
         <translation>Убрать все события «%2» (%1)? Они перестанут учитываться.</translation>
     </message>
@@ -2464,7 +2464,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">добавлено %1, убрано %2, сменён тип %3, исключено %4 мин (участков: %5)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/daily.cpp" line="5065"/>
+        <location filename="../oscar/daily.cpp" line="5090"/>
         <source>%n change(s) refer to an event that is no longer there</source>
         <translation>
             <numerusform>%n правка ссылается на событие, которого больше нет</numerusform>
@@ -2473,164 +2473,164 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         </translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="944"/>
-        <location filename="../oscar/daily.cpp" line="5068"/>
+        <location filename="../oscar/daily.cpp" line="954"/>
+        <location filename="../oscar/daily.cpp" line="5093"/>
         <source>Undo all scoring of this night</source>
         <translation>Отменить всю разметку ночи</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1751"/>
+        <location filename="../oscar/daily.cpp" line="1761"/>
         <source>CPAP Sessions</source>
         <translation>Сеансы CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="274"/>
+        <location filename="../oscar/daily.cpp" line="276"/>
         <source>Details</source>
         <translation>Подробности</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="817"/>
+        <location filename="../oscar/daily.cpp" line="827"/>
         <source>Scoring mode</source>
         <translation>Режим разметки</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="819"/>
+        <location filename="../oscar/daily.cpp" line="829"/>
         <source>drag across the flow graph to mark a stretch, drag an edge to change it, or right-click an event · Esc to leave</source>
         <translation>протяните мышью по графику потока, чтобы отметить участок, потяните за край, чтобы его изменить, или щёлкните событие правой кнопкой · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1757"/>
+        <location filename="../oscar/daily.cpp" line="1767"/>
         <source>Sleep Stage Sessions</source>
         <translation>Сеансы стадий сна</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1760"/>
+        <location filename="../oscar/daily.cpp" line="1770"/>
         <source>Position Sensor Sessions</source>
         <translation>Сеансы датчика положения</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1765"/>
+        <location filename="../oscar/daily.cpp" line="1775"/>
         <source>Unknown Session</source>
         <translation>Неизвестный сеанс</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2039"/>
+        <location filename="../oscar/daily.cpp" line="2049"/>
         <source>Model %1 - %2</source>
         <translation>Модель %1 - %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2044"/>
+        <location filename="../oscar/daily.cpp" line="2054"/>
         <source>PAP Mode: %1</source>
         <translation>Режим PAP: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2173"/>
+        <location filename="../oscar/daily.cpp" line="2183"/>
         <source>This day just contains summary data, only limited information is available.</source>
         <translation>Этот день содержит только общие данные, информация ограничена.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2199"/>
+        <location filename="../oscar/daily.cpp" line="2209"/>
         <source>Total ramp time</source>
         <translation>Время разгона</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2203"/>
+        <location filename="../oscar/daily.cpp" line="2213"/>
         <source>Time outside of ramp</source>
         <translation>Время вне разгона</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2253"/>
+        <location filename="../oscar/daily.cpp" line="2263"/>
         <source>Start</source>
         <translation>Начало</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2253"/>
+        <location filename="../oscar/daily.cpp" line="2263"/>
         <source>End</source>
         <translation>Конец</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2283"/>
+        <location filename="../oscar/daily.cpp" line="2293"/>
         <source>OSCAR analysis — %1</source>
         <translation>анализ OSCAR — %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2286"/>
-        <location filename="../oscar/daily.cpp" line="2306"/>
+        <location filename="../oscar/daily.cpp" line="2296"/>
+        <location filename="../oscar/daily.cpp" line="2316"/>
         <source>manual scoring — %1</source>
         <translation>ручная разметка — %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2318"/>
+        <location filename="../oscar/daily.cpp" line="2328"/>
         <source>No CPAP data this night.</source>
         <translation>В эту ночь нет данных CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2320"/>
+        <location filename="../oscar/daily.cpp" line="2330"/>
         <source>No manual scoring this night: switch Scoring on below to correct the events.</source>
         <translation>Ручной разметки этой ночи нет — включите «Разметку» внизу, чтобы исправить события.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2323"/>
+        <location filename="../oscar/daily.cpp" line="2333"/>
         <source>%1 after manual scoring: %2 (device %3)</source>
         <translation>%1 после ручной разметки: %2 (по аппарату %3)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2342"/>
+        <location filename="../oscar/daily.cpp" line="2352"/>
         <source>Events per hour: device → after manual scoring</source>
         <translation>Событий в час: по аппарату → после ручной разметки</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2768"/>
+        <location filename="../oscar/daily.cpp" line="2778"/>
         <source>Unable to display Pie Chart on this system</source>
         <translation>В этой системе невозможно отобразить круговую диаграмму</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3132"/>
+        <location filename="../oscar/daily.cpp" line="3142"/>
         <source>&quot;Nothing&apos;s here!&quot;</source>
         <translation>&quot;Здесь ничего нет!&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3135"/>
+        <location filename="../oscar/daily.cpp" line="3145"/>
         <source>No data is available for this day.</source>
         <translation>Данных за этот день нет.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1988"/>
+        <location filename="../oscar/daily.cpp" line="1998"/>
         <source>Oximeter Information</source>
         <translation>Информация об оксиметре</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1794"/>
+        <location filename="../oscar/daily.cpp" line="1804"/>
         <source>Click to %1 this session.</source>
         <translation>Нажмите, чтобы %1 этот сеанс.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1794"/>
+        <location filename="../oscar/daily.cpp" line="1804"/>
         <source>disable</source>
         <translation>отключить</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1794"/>
+        <location filename="../oscar/daily.cpp" line="1804"/>
         <source>enable</source>
         <translation>включить</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1810"/>
+        <location filename="../oscar/daily.cpp" line="1820"/>
         <source>%1 Session #%2</source>
         <translation>%1: сеанс #%2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1811"/>
+        <location filename="../oscar/daily.cpp" line="1821"/>
         <source>%1h %2m %3s</source>
         <translation>%1ч %2м %3с</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1847"/>
+        <location filename="../oscar/daily.cpp" line="1857"/>
         <source>Device Settings</source>
         <translation>Настройки аппарата</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1853"/>
+        <location filename="../oscar/daily.cpp" line="1863"/>
         <source>&lt;b&gt;Please Note:&lt;/b&gt; All settings shown below are based on assumptions that nothing has changed since previous days.</source>
         <translation>&lt;b&gt;Обратите внимание:&lt;/b&gt; Все настройки ниже основаны на предположении, что в предыдущие дни не произошло изменений.</translation>
     </message>
@@ -2639,72 +2639,72 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">Десатурации SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2014"/>
+        <location filename="../oscar/daily.cpp" line="2024"/>
         <source>Pulse Change events</source>
         <translation>Изменения пульса</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2015"/>
+        <location filename="../oscar/daily.cpp" line="2025"/>
         <source>SpO2 Baseline Used</source>
         <translation>Базовое значение SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2084"/>
+        <location filename="../oscar/daily.cpp" line="2094"/>
         <source>Statistics</source>
         <translation>Статистика</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2183"/>
+        <location filename="../oscar/daily.cpp" line="2193"/>
         <source>Total time in apnea</source>
         <translation>Общее время апноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2193"/>
+        <location filename="../oscar/daily.cpp" line="2203"/>
         <source>Time over leak redline</source>
         <translation>Время избыточных утечек</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2738"/>
+        <location filename="../oscar/daily.cpp" line="2748"/>
         <source>Event Breakdown</source>
         <translation>Разбор событий</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2411"/>
+        <location filename="../oscar/daily.cpp" line="2421"/>
         <source>This CPAP device does NOT record detailed data</source>
         <translation>Этот аппарат не записывает подробные данные</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3076"/>
+        <location filename="../oscar/daily.cpp" line="3086"/>
         <source>Sessions all off!</source>
         <translation>Все сеансы отключены!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3078"/>
+        <location filename="../oscar/daily.cpp" line="3088"/>
         <source>Sessions exist for this day but are switched off.</source>
         <translation>В этот день есть сеансы, но они отключены.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3081"/>
+        <location filename="../oscar/daily.cpp" line="3091"/>
         <source>Impossibly short session</source>
         <translation>Недопустимо короткий сеанс</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3082"/>
+        <location filename="../oscar/daily.cpp" line="3092"/>
         <source>Zero hours??</source>
         <translation>Ноль часов??</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3087"/>
+        <location filename="../oscar/daily.cpp" line="3097"/>
         <source>Complain to your Equipment Provider!</source>
         <translation>Обратитесь к поставщику вашего аппарата!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3511"/>
+        <location filename="../oscar/daily.cpp" line="3521"/>
         <source>Pick a Colour</source>
         <translation>Выберите цвет</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3822"/>
+        <location filename="../oscar/daily.cpp" line="3832"/>
         <source>Bookmark at %1</source>
         <translation>Закладка на %1</translation>
     </message>
@@ -2737,62 +2737,62 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">Флаги анализа</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="365"/>
+        <location filename="../oscar/daily.cpp" line="367"/>
         <source>Events found by OSCAR&apos;s own analysis (experimental)</source>
         <translation>События, найденные собственным анализом OSCAR (экспериментально)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4462"/>
-        <location filename="../oscar/daily.cpp" line="4517"/>
-        <location filename="../oscar/daily.cpp" line="4528"/>
-        <location filename="../oscar/daily.cpp" line="4655"/>
+        <location filename="../oscar/daily.cpp" line="4487"/>
+        <location filename="../oscar/daily.cpp" line="4542"/>
+        <location filename="../oscar/daily.cpp" line="4553"/>
+        <location filename="../oscar/daily.cpp" line="4680"/>
         <source>Align Device Time</source>
         <translation>Выравнивание времени устройства</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4463"/>
+        <location filename="../oscar/daily.cpp" line="4488"/>
         <source>Save or cancel the change in the Time Corrections window first.</source>
         <translation>Сначала сохраните или отмените изменение в окне «Коррекция времени».</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4518"/>
+        <location filename="../oscar/daily.cpp" line="4543"/>
         <source>Save the time shift of %1 for %2?</source>
         <translation>Сохранить сдвиг времени %1 для %2?</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4528"/>
-        <location filename="../oscar/daily.cpp" line="4655"/>
+        <location filename="../oscar/daily.cpp" line="4553"/>
+        <location filename="../oscar/daily.cpp" line="4680"/>
         <source>Couldn&apos;t save the time correction.</source>
         <translation>Не удалось сохранить коррекцию времени.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4544"/>
+        <location filename="../oscar/daily.cpp" line="4569"/>
         <source>No CPAP data this night to align against.</source>
         <translation>За эту ночь нет данных CPAP для выравнивания.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4548"/>
+        <location filename="../oscar/daily.cpp" line="4573"/>
         <source>Other corrections also apply: %1</source>
         <translation>Также действуют другие коррекции: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4551"/>
+        <location filename="../oscar/daily.cpp" line="4576"/>
         <source>Large offset - check the device clock or use a date-range correction.</source>
         <translation>Большой сдвиг — проверьте часы устройства или используйте коррекцию для диапазона дат.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4555"/>
+        <location filename="../oscar/daily.cpp" line="4580"/>
         <source>Drag the framed graphs or use the buttons. Arrow keys: 10 s, Shift+arrow: 1 min.</source>
         <translation>Перетаскивайте графики в рамке или используйте кнопки. Стрелки: 10 с, Shift+стрелка: 1 мин.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4626"/>
+        <location filename="../oscar/daily.cpp" line="4651"/>
         <source>%1  (Δ %2)</source>
         <translation>%1  (Δ %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4704"/>
-        <location filename="../oscar/daily.cpp" line="4709"/>
+        <location filename="../oscar/daily.cpp" line="4729"/>
+        <location filename="../oscar/daily.cpp" line="4734"/>
         <source>Analysis (second opinion)</source>
         <translation>Анализ (второе мнение)</translation>
     </message>
@@ -3547,36 +3547,36 @@ Recommended actions:
 <context>
     <name>DateErrorDisplay</name>
     <message>
-        <location filename="../oscar/overview.cpp" line="981"/>
+        <location filename="../oscar/overview.cpp" line="997"/>
         <source>ERROR
 The start date MUST be before the end date</source>
         <translation>ОШИБКА
 Дата начала должна быть раньше конечной даты</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="984"/>
+        <location filename="../oscar/overview.cpp" line="1000"/>
         <source>The entered start date %1 is after the end date %2</source>
         <translation>Выбранная дата начала %1 позже конечной даты %2</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="985"/>
+        <location filename="../oscar/overview.cpp" line="1001"/>
         <source>
 Hint: Change the end date first</source>
         <translation>
 Совет: сначала выберите конечную дату</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="987"/>
+        <location filename="../oscar/overview.cpp" line="1003"/>
         <source>The entered end date %1 </source>
         <translation>Выбранная конечная дата %1 </translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="988"/>
+        <location filename="../oscar/overview.cpp" line="1004"/>
         <source>is before the start date %1</source>
         <translation>раньше даты начала %1</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="989"/>
+        <location filename="../oscar/overview.cpp" line="1005"/>
         <source>
 Hint: Change the start date first</source>
         <translation>
@@ -9018,9 +9018,8 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
         <translation>Начните отсюда, чтобы понять, работает ли терапия.</translation>
     </message>
     <message>
-        <location filename="../oscar/uiglossary.cpp" line="883"/>
         <source>Mask &amp; Leaks</source>
-        <translation>Маска и утечки</translation>
+        <translation type="vanished">Маска и утечки</translation>
     </message>
     <message>
         <location filename="../oscar/uiglossary.cpp" line="885"/>
@@ -9094,6 +9093,11 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
         <location filename="../oscar/uiglossary.cpp" line="635"/>
         <source>To change a single event, right-click it or press T.</source>
         <translation>Чтобы сменить тип одного события, щёлкните его правой кнопкой или нажмите T.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="883"/>
+        <source>Leaks</source>
+        <translation>Утечка</translation>
     </message>
     <message>
         <location filename="../oscar/uiglossary.cpp" line="888"/>
@@ -13985,42 +13989,42 @@ Outdated days need it after an update or a change of settings. All days runs eve
 <context>
     <name>MinMaxWidget</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2327"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2338"/>
         <source>Auto-Fit</source>
         <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2328"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2339"/>
         <source>Defaults</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2329"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2340"/>
         <source>Override</source>
         <translation>Переопределить</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2330"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2341"/>
         <source>The Y-Axis scaling mode, &apos;Auto-Fit&apos; for automatic scaling, &apos;Defaults&apos; for settings according to manufacturer, and &apos;Override&apos; to choose your own.</source>
         <translation>Режим масштабирования оси Y: &apos;Авто&apos; для автоматического масштабирования, По умолчанию&apos; для параметров производителя, &apos;Переопределить&apos; для самостоятельного выбора.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2336"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2347"/>
         <source>The Minimum Y-Axis value.. Note this can be a negative number if you wish.</source>
         <translation>Минимальное значение оси Y. Примечание: может быть отрицательным.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2337"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2348"/>
         <source>The Maximum Y-Axis value.. Must be greater than Minimum to work.</source>
         <translation>Максимальное значение оси Y. Должно быть больше, чем минимальное.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2372"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2383"/>
         <source>Scaling Mode</source>
         <translation>Масштабирование</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2394"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2405"/>
         <source>This button resets the Min and Max to match the Auto-Fit</source>
         <translation>Эта кнопка сбрасывает значения минимума и максимума, чтобы соответствовать автонастройке</translation>
     </message>
@@ -15299,7 +15303,7 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
         <translation>[Виджет даты]</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="320"/>
+        <location filename="../oscar/overview.cpp" line="321"/>
         <source>Respiratory
 Disturbance
 Index</source>
@@ -15308,7 +15312,7 @@ Index</source>
 дыхания (RDI)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="322"/>
+        <location filename="../oscar/overview.cpp" line="323"/>
         <source>Apnea
 Hypopnea
 Index</source>
@@ -15317,37 +15321,37 @@ Index</source>
 гипоапноэ (AHI)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="329"/>
+        <location filename="../oscar/overview.cpp" line="330"/>
         <source>Usage</source>
         <translation>Использование</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="329"/>
+        <location filename="../oscar/overview.cpp" line="330"/>
         <source>Usage
 (hours)</source>
         <translation>Использование
 (часы)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="334"/>
-        <location filename="../oscar/overview.cpp" line="334"/>
+        <location filename="../oscar/overview.cpp" line="335"/>
+        <location filename="../oscar/overview.cpp" line="335"/>
         <source>Session Times</source>
         <translation>Время сеанса</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="343"/>
+        <location filename="../oscar/overview.cpp" line="344"/>
         <source>Total Time in Apnea</source>
         <translation>Время в апноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="343"/>
+        <location filename="../oscar/overview.cpp" line="344"/>
         <source>Total Time in Apnea
 (Minutes)</source>
         <translation>Время в апноэ
 (минуты)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="418"/>
+        <location filename="../oscar/overview.cpp" line="423"/>
         <source>Body
 Mass
 Index</source>
@@ -15356,24 +15360,24 @@ Index</source>
 тела (BMI)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="424"/>
+        <location filename="../oscar/overview.cpp" line="429"/>
         <source>How you felt
 (1-10)</source>
         <translation>Самочувствие
 (1-10)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="228"/>
+        <location filename="../oscar/overview.h" line="229"/>
         <source>Hide All Graphs</source>
         <translation>Скрыть все графики</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="229"/>
+        <location filename="../oscar/overview.h" line="230"/>
         <source>Show All Graphs</source>
         <translation>Показать все графики</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/overview.cpp" line="579"/>
+        <location filename="../oscar/overview.cpp" line="595"/>
         <source>Analysis is outdated for %n day(s).</source>
         <translation>
             <numerusform>Анализ устарел для %n дня.</numerusform>
@@ -15382,7 +15386,7 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="580"/>
+        <location filename="../oscar/overview.cpp" line="596"/>
         <source>Recalculate</source>
         <translation>Пересчитать</translation>
     </message>
@@ -15390,22 +15394,26 @@ Index</source>
 <context>
     <name>OverviewPresets</name>
     <message>
-        <location filename="../oscar/overviewpresets.cpp" line="39"/>
+        <location filename="../oscar/overviewpresets.cpp" line="42"/>
         <source>All</source>
         <translation>Все</translation>
     </message>
     <message>
-        <location filename="../oscar/overviewpresets.cpp" line="40"/>
+        <location filename="../oscar/overviewpresets.cpp" line="43"/>
         <source>Therapy</source>
         <translation>Терапия</translation>
     </message>
     <message>
-        <location filename="../oscar/overviewpresets.cpp" line="41"/>
-        <source>Mask &amp; Leaks</source>
-        <translation>Маска и утечки</translation>
+        <location filename="../oscar/overviewpresets.cpp" line="44"/>
+        <source>Leaks</source>
+        <translation>Утечка</translation>
     </message>
     <message>
-        <location filename="../oscar/overviewpresets.cpp" line="42"/>
+        <source>Mask &amp; Leaks</source>
+        <translation type="vanished">Маска и утечки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/overviewpresets.cpp" line="45"/>
         <source>Pulse oximetry</source>
         <translation>Пульсоксиметрия</translation>
     </message>
@@ -15414,7 +15422,7 @@ Index</source>
         <translation type="vanished">Кислород</translation>
     </message>
     <message>
-        <location filename="../oscar/overviewpresets.cpp" line="45"/>
+        <location filename="../oscar/overviewpresets.cpp" line="48"/>
         <source>Analysis</source>
         <translation>Анализ</translation>
     </message>
@@ -19151,7 +19159,7 @@ TTIA: %1</translation>
         <translation>VS2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="108"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="110"/>
         <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
         <source>RERA</source>
         <translatorcomment>волнение (пробуждение?) связанное с дыханием</translatorcomment>
@@ -19313,8 +19321,8 @@ TTIA: %1</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gAnalysisCharts.cpp" line="97"/>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="111"/>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="120"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="113"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="122"/>
         <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="312"/>
         <source>Flow Limitation</source>
@@ -23628,55 +23636,55 @@ Please Rebuild CPAP Data</source>
         <translation> (%3 сек)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="569"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="571"/>
         <source>Pop out Graph</source>
         <translation>График</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="685"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="696"/>
         <source>The popout window is full. You should capture the existing
 popout window, delete it, then pop out this graph again.</source>
         <translation>Окно переполнено. Выберите существующее окно,
  удалите его, и отобразите этот график снова.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1713"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1724"/>
         <source>Your machine doesn&apos;t record data to graph in Daily View</source>
         <translation>Ваш аппарат не сохраняет нужные для отображения данные</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1716"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1727"/>
         <source>There is no data to graph</source>
         <translation>Нет данных для отображения</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1863"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1874"/>
         <source>d MMM yyyy [ %1 - %2 ]</source>
         <translation>d MMM yyyy [ %1 - %2 ]</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2677"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2718"/>
         <source>Hide All Events</source>
         <translation>Скрыть все события</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2678"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2719"/>
         <source>Show All Events</source>
         <translation>Показать все события</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="3086"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="3152"/>
         <source>Unpin %1 Graph</source>
         <translation>Открепить график %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="3088"/>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="3171"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="3154"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="3237"/>
         <source>Popout %1 Graph</source>
         <translation>Подвесить график %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="3173"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="3239"/>
         <source>Pin %1 Graph</source>
         <translation>Прикрепить график %1</translation>
     </message>
@@ -24407,7 +24415,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Доступно не для всех аппаратов за этот период</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="920"/>
+        <location filename="../oscar/overview.cpp" line="936"/>
         <source>Loading summaries</source>
         <translation>Загрузка статистики</translation>
     </message>
@@ -24556,24 +24564,24 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Эта страница на других языках:</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4146"/>
-        <location filename="../oscar/overview.cpp" line="632"/>
+        <location filename="../oscar/daily.cpp" line="4156"/>
+        <location filename="../oscar/overview.cpp" line="648"/>
         <source>%1 Graphs</source>
         <translation>%1 графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4150"/>
-        <location filename="../oscar/overview.cpp" line="636"/>
+        <location filename="../oscar/daily.cpp" line="4160"/>
+        <location filename="../oscar/overview.cpp" line="652"/>
         <source>%1 of %2 Graphs</source>
         <translation>%1 из %2 графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4187"/>
+        <location filename="../oscar/daily.cpp" line="4197"/>
         <source>%1 Event Types</source>
         <translation>%1 типов событий</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4191"/>
+        <location filename="../oscar/daily.cpp" line="4201"/>
         <source>%1 of %2 Event Types</source>
         <translation>%1 из %2 типов событий</translation>
     </message>
@@ -25235,7 +25243,7 @@ Glasgow Index: %1
     </message>
     <message>
         <location filename="../oscar/Graphs/gAnalysisCharts.cpp" line="99"/>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="123"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="125"/>
         <source>Glasgow Index</source>
         <translation>Glasgow Index</translation>
     </message>
@@ -25375,12 +25383,12 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Обструктивное апноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="96"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="98"/>
         <source>An apnea OSCAR&apos;s own analysis judges obstructive (experimental)</source>
         <translation>Апноэ, которое собственный анализ OSCAR считает обструктивным (экспериментально)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="97"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="99"/>
         <source>aOA</source>
         <translation>aOA</translation>
     </message>
@@ -25389,12 +25397,12 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Центральное апноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="99"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="101"/>
         <source>An apnea OSCAR&apos;s own analysis judges central, with an open airway (experimental)</source>
         <translation>Апноэ, которое собственный анализ OSCAR считает центральным, при открытых дыхательных путях (экспериментально)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="100"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="102"/>
         <source>aCA</source>
         <translation>aCA</translation>
     </message>
@@ -25403,12 +25411,12 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Апноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="102"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="104"/>
         <source>An apnea found by OSCAR&apos;s own analysis that it could not classify</source>
         <translation>Апноэ, найденное собственным анализом OSCAR, которое он не смог классифицировать</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="103"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="105"/>
         <source>aA</source>
         <translation>aA</translation>
     </message>
@@ -25417,12 +25425,12 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Снижение потока (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="105"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="107"/>
         <source>A reduction of airflow of at least 30 % for 10 s or more: a hypopnea candidate</source>
         <translation>Снижение потока воздуха не менее чем на 30 % в течение 10 с и дольше: кандидат в гипопноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="106"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="108"/>
         <source>aFR</source>
         <translation>aFR</translation>
     </message>
@@ -25431,22 +25439,22 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">RERA (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="108"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="110"/>
         <source>Flow-limited or shrinking breaths ended by a large breath, as found by OSCAR&apos;s own analysis</source>
         <translation>Ограниченные или уменьшающиеся вдохи, завершившиеся большим вдохом, по собственному анализу OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="109"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="111"/>
         <source>aRE</source>
         <translation>aRE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="111"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="113"/>
         <source>A run of breaths with a flattened or otherwise limited inspiration</source>
         <translation>Серия вдохов с уплощённым или иначе ограниченным вдохом</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="112"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="114"/>
         <source>aFL</source>
         <translation>aFL</translation>
     </message>
@@ -25455,12 +25463,12 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Периодическое дыхание (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="114"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="116"/>
         <source>Breathing that waxes and wanes regularly, as found by OSCAR&apos;s own analysis</source>
         <translation>Регулярно нарастающее и затухающее дыхание по собственному анализу OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="115"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="117"/>
         <source>aPB</source>
         <translation>aPB</translation>
     </message>
@@ -25469,73 +25477,73 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Неоцениваемо (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="44"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="46"/>
         <location filename="../oscar/analysismark.cpp" line="57"/>
         <source>%1 · analysis</source>
         <translation>%1 · анализ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="96"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="98"/>
         <source>Obstructive Apnea</source>
         <translation>Обструктивное апноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="99"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="101"/>
         <source>Central Apnea</source>
         <translation>Центральное апноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="102"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="104"/>
         <source>Apnea</source>
         <translation>Апноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="105"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="107"/>
         <source>Flow Reduction</source>
         <translation>Снижение потока</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="114"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="116"/>
         <source>Periodic Breathing</source>
         <translation>Периодическое дыхание</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="117"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="119"/>
         <source>Time OSCAR&apos;s own analysis could not score: gaps, leaks, a weak signal</source>
         <translation>Время, которое собственный анализ OSCAR не смог оценить: разрывы, утечки, слабый сигнал</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="117"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="119"/>
         <source>Unscoreable</source>
         <translation>Неоцениваемо</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="118"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="120"/>
         <source>aUS</source>
         <translation>aUS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="120"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="122"/>
         <source>How limited each inspiration looks, 0 (normal) to 1 (clearly limited)</source>
         <translation>Насколько ограничен каждый вдох: от 0 (норма) до 1 (явно ограничен)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="121"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="123"/>
         <source>FL score</source>
         <translation>Оценка FL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="124"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="126"/>
         <source>Glasgow Index over the last 5 minutes: the share of breaths with each of 8 shape signs, summed (DaveSkvn&apos;s method)</source>
         <translation>Glasgow Index за последние 5 минут: сумма долей вдохов с каждым из 8 признаков формы (метод DaveSkvn)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="125"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="127"/>
         <source>aGI</source>
         <translation>aGI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="129"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="131"/>
         <source>aGIa</source>
         <translation>aGIa</translation>
     </message>
@@ -25544,7 +25552,7 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">GI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="127"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="129"/>
         <source>Glasgow Index, adapted</source>
         <translation>Glasgow Index, адаптированный</translation>
     </message>
@@ -25553,7 +25561,7 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Glasgow Index, адаптированный (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="128"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="130"/>
         <source>Glasgow Index over the last 5 minutes, with thresholds relative to the breath&apos;s size</source>
         <translation>Glasgow Index за последние 5 минут, с порогами относительно силы вдоха</translation>
     </message>
@@ -25566,17 +25574,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Обструктивное гипопноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="133"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="135"/>
         <source>A hypopnea with flow-limited breaths, as found by OSCAR&apos;s own analysis</source>
         <translation>Гипопноэ с ограниченными вдохами по собственному анализу OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="133"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="135"/>
         <source>Obstructive Hypopnea</source>
         <translation>Обструктивное гипопноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="134"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="136"/>
         <source>aOH</source>
         <translation>aOH</translation>
     </message>
@@ -25585,17 +25593,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Центральное гипопноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="136"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="138"/>
         <source>A hypopnea without flow limitation during periodic breathing, as found by OSCAR&apos;s own analysis</source>
         <translation>Гипопноэ без ограничения потока во время периодического дыхания по собственному анализу OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="136"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="138"/>
         <source>Central Hypopnea</source>
         <translation>Центральное гипопноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="137"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="139"/>
         <source>aCH</source>
         <translation>aCH</translation>
     </message>
@@ -25604,17 +25612,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Гипопноэ (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="139"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="141"/>
         <source>A hypopnea found by OSCAR&apos;s own analysis under the chosen hypopnea rule</source>
         <translation>Гипопноэ, найденное собственным анализом OSCAR по выбранному правилу</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="139"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="141"/>
         <source>Hypopnea</source>
         <translation>Гипопноэ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="140"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="142"/>
         <source>aH</source>
         <translation>aH</translation>
     </message>
@@ -25623,17 +25631,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Десатурация (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="144"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="146"/>
         <source>A fall of SpO2 by 3 % or more from its recent peak</source>
         <translation>Падение SpO2 на 3 % и более от недавнего максимума</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="144"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="146"/>
         <source>Desaturation</source>
         <translation>Десатурация</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="145"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="147"/>
         <source>aDS</source>
         <translation>aDS</translation>
     </message>
@@ -25642,17 +25650,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Циклическая десатурация (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="147"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="149"/>
         <source>Three or more desaturations in a row, 20-120 s apart</source>
         <translation>Три и более десатурации подряд с интервалом 20-120 с</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="147"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="149"/>
         <source>Cyclic Desaturation</source>
         <translation>Циклическая десатурация</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="148"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="150"/>
         <source>aCD</source>
         <translation>aCD</translation>
     </message>
@@ -25661,17 +25669,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Подъём пульса (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="150"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="152"/>
         <source>A sudden rise of the pulse rate over its recent level, often with an arousal</source>
         <translation>Внезапный подъём частоты пульса над недавним уровнем, часто вместе с пробуждением</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="150"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="152"/>
         <source>Pulse Rise</source>
         <translation>Подъём пульса</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="151"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="153"/>
         <source>aPR</source>
         <translation>aPR</translation>
     </message>
@@ -25680,17 +25688,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Низкий пульс (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="153"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="155"/>
         <source>Pulse rate below the low threshold for 30 s or more</source>
         <translation>Частота пульса ниже нижнего порога 30 с и дольше</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="153"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="155"/>
         <source>Low Pulse</source>
         <translation>Низкий пульс</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="154"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="156"/>
         <source>aLP</source>
         <translation>aLP</translation>
     </message>
@@ -25699,17 +25707,17 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Высокий пульс (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="156"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="158"/>
         <source>Pulse rate above the high threshold for 30 s or more</source>
         <translation>Частота пульса выше верхнего порога 30 с и дольше</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="156"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="158"/>
         <source>High Pulse</source>
         <translation>Высокий пульс</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="157"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="159"/>
         <source>aHP</source>
         <translation>aHP</translation>
     </message>
@@ -25718,43 +25726,43 @@ Pulse rises: %1 per hour</source>
         <translation type="vanished">Проблемная зона оксиметрии (анализ)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="159"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="161"/>
         <source>A stretch of the night with repeated desaturations or low SpO2 worth a look</source>
         <translation>Участок ночи с повторяющимися десатурациями или низкой SpO2, на который стоит посмотреть</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="159"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="161"/>
         <source>Oximetry Problem Zone</source>
         <translation>Проблемная зона оксиметрии</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="160"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="162"/>
         <source>aPZ</source>
         <translation>aPZ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="162"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="164"/>
         <source>Oximeter Artifact</source>
         <translation>Артефакт оксиметра</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="162"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="164"/>
         <source>A stretch of SpO2 the analysis leaves out: the probe moved, slipped, froze or was being put on</source>
         <translation>Отрезок SpO2, который анализ не учитывает: датчик сдвинулся, соскользнул, завис или его надевали</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="163"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="165"/>
         <source>aAR</source>
         <translation>aAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="169"/>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="170"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="171"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="172"/>
         <source>Analysis Stamp</source>
         <translation>Штамп анализа</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="169"/>
+        <location filename="../oscar/SleepLib/analysis/analysis_channels.cpp" line="171"/>
         <source>Version and parameters of OSCAR&apos;s own analysis of this session</source>
         <translation>Версия и параметры собственного анализа OSCAR для этой сессии</translation>
     </message>
@@ -30154,17 +30162,17 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>gGraphView</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="577"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="580"/>
         <source>100% zoom level</source>
         <translation>100% масштаб</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="579"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="582"/>
         <source>Restore X-axis zoom to 100% to view entire selected period.</source>
         <translation>Восстановить 100% масштаб по оси X для просмотра всего выбранного периода.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="581"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="584"/>
         <source>Restore X-axis zoom to 100% to view entire day&apos;s data.</source>
         <translation>Восстановить 100% масштаб по оси X для просмотра всего дня.</translation>
     </message>
@@ -30178,99 +30186,109 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
     <message>
         <location filename="../oscar/Graphs/gGraphView.cpp" line="572"/>
+        <source>Hide graph</source>
+        <translation>Скрыть график</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="575"/>
         <source>Align device time...</source>
         <translation>Выровнять время устройства...</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="573"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="576"/>
         <source>Shift this device&apos;s time for this night to line it up with the CPAP data.</source>
         <translation>Сдвинуть время этого устройства за эту ночь, чтобы совместить его с данными CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="583"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="586"/>
         <source>Reset Graph Heights</source>
         <translation>Сбросить высоту графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="584"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="587"/>
         <source>Resets all graphs to a uniform height.</source>
         <translation>Сбрасывает высоту всех графиков до одинакового значения.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="587"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="590"/>
         <source>Y-Axis</source>
         <translation>Ось Y</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="588"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="591"/>
         <source>Plots</source>
         <translation>Графики</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="593"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="597"/>
         <source>CPAP Overlays</source>
         <translation>Данные CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="596"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="601"/>
         <source>Oximeter Overlays</source>
         <translation>Данные оксиметра</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="599"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="605"/>
         <source>Dotted Lines</source>
         <translation>Пунктирные линии</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="603"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="610"/>
+        <source>Event types</source>
+        <translation>Типы событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="614"/>
         <source>Target Lines</source>
         <translation>Целевые линии</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="611"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="622"/>
         <source>Smoothing</source>
         <translation>Сглаживание</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="614"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="625"/>
         <source>None</source>
         <translation>Без сглаживания</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="614"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="625"/>
         <source>5 Hz</source>
         <translation>5 Гц</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="614"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="625"/>
         <source>1 Hz</source>
         <translation>1 Гц</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="625"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="636"/>
         <source>Shade desaturations</source>
         <translation>Заливка десатураций</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="628"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="639"/>
         <source>The area each desaturation adds to the hypoxic burden, under the SpO2 line</source>
         <translation>Площадь каждой десатурации, которая входит в гипоксическую нагрузку, под линией SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2091"/>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2144"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2102"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2155"/>
         <source>Double click title to pin / unpin
 Click and drag to reorder graphs</source>
         <translation>Двойной клик для закрепления
 Перетащите для смены порядка графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2474"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2486"/>
         <source>Remove Clone</source>
         <translation>Убрать клон</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2478"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2490"/>
         <source>Clone %1 Graph</source>
         <translation>Клонировать график %1</translation>
     </message>

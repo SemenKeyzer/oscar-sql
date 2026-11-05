@@ -29,6 +29,9 @@ namespace analysis {
 
 //! Adds the analysis channels to schema::channel; called by schema::init().
 void registerChannels();
+
+//! The device's channels first, then OSCAR's own analysis channels, each in the order given.
+QList<ChannelID> analysisChannelsLast(const QList<ChannelID> &channels);
 //! An analysis channel's name without " · analysis" (e.g. "Obstructive Apnea"); empty for other channels.
 QString channelBaseName(ChannelID code);
 //! The colour of \a code as a profile stored it: an analysis channel's former default colour becomes

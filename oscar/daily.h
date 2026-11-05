@@ -253,6 +253,8 @@ public slots:
     void on_RangeUpdate(double minx, double maxx);
 
 private slots:
+    //! The event types list after a type was switched elsewhere (the graph's menu).
+    void syncEventsCombo();
     void on_ReloadDay();
 
     void onAlignButtonClicked(bool checked);

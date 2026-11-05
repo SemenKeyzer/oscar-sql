@@ -215,6 +215,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     GraphView->resetLayout();
     GraphView->SaveDefaultSettings();
     GraphView->LoadSettings("Overview"); //no trans
+    moveComputedGraphsLastOnce();
     showPreset(OverviewPresets::shownPreset(OverviewPresets::fromKey(p_profile->general->lastOverviewPreset()),
                                             analysis::analysisShown()));
     applyAnalysisShown();
@@ -374,6 +375,10 @@ void Overview::CreateAllGraphs() {
 
             if (name.length() > 16) name = chan->label();
             gGraph *G = createGraph(chan->code(), name, chan->description());
+            if (chan->isComputed()) {   // OSCAR's own: marked, and named in full in the list
+                G->setComputed(true);
+                G->setListName(chan->fullname());
+            }
             gSummaryChart * sc = nullptr;
             if ((chan->type() == schema::FLAG) || (chan->type() == schema::MINOR_FLAG)) {
                 sc = new gSummaryChart(chan->code(), chan->machtype()); // gts was MT_CPAP
@@ -428,6 +433,7 @@ void Overview::CreateAllGraphs() {
     ZOMBIE->AddLayer(zombie);
     #endif
 
+    GraphView->moveComputedGraphsLast();   // OSCAR's own at the bottom (doctor 2026-11-05)
     connectgSummaryCharts();
 }
 
@@ -457,6 +463,7 @@ void Overview::RebuildGraphs(bool reset)
 
     // Load after resetLayout so user-adjusted heights are not overwritten by defaults.
     GraphView->LoadSettings("Overview");
+    moveComputedGraphsLastOnce();
     settingsLoaded = true;
 
     // A preset shown before the rebuild shows again, over the user's own choice just loaded
@@ -464,6 +471,15 @@ void Overview::RebuildGraphs(bool reset)
         setGraphVisibility(m_presets.reload(graphVisibility()));
         updateGraphCombo();
     }
+}
+
+void Overview::moveComputedGraphsLastOnce()
+{
+    // a layout saved earlier has them in the middle; moved once, then the order is the user's
+    const QString done = QStringLiteral("OverviewComputedGraphsLast");
+    if (p_profile->ExistsAndTrue(done)) return;
+    GraphView->moveComputedGraphsLast();
+    p_profile->Set(done, true);
 }
 
 void Overview::SaveGraphSettings()
@@ -1087,7 +1103,7 @@ void Overview::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        reopenComboPopup(ui->graphCombo);
     }
 
     ui->graphCombo->setCurrentIndex(0);

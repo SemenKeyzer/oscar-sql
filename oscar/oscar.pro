@@ -974,6 +974,7 @@ test {
         tests/analysischarttests.cpp \
         tests/nightsummarytests.cpp \
         tests/overviewpresetstests.cpp \
+        tests/graphmenustests.cpp \
         tests/settingscomparisontests.cpp \
         tests/doctorreporttests.cpp \
         tests/preferencessearchtests.cpp \
@@ -1040,6 +1041,7 @@ test {
         tests/analysischarttests.h \
         tests/nightsummarytests.h \
         tests/overviewpresetstests.h \
+        tests/graphmenustests.h \
         tests/settingscomparisontests.h \
         tests/doctorreporttests.h \
         tests/preferencessearchtests.h \

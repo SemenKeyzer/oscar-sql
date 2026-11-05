@@ -132,7 +132,7 @@ inline QString channelInfo(ChannelID code) {
 // Standard graph order
 const QList<QString> standardGraphOrder = {
     STR_GRAPH_SleepFlags, STR_GRAPH_AnalysisFlags, STR_GRAPH_FlowRate, STR_GRAPH_Pressure, STR_GRAPH_PressureWave, STR_GRAPH_LeakRate,
-    STR_GRAPH_FlowLimitation, STR_GRAPH_AnalysisFL, STR_GRAPH_AnalysisGlasgow, STR_GRAPH_Snore, STR_GRAPH_IE_Ratio, STR_GRAPH_FlowAbnormality, STR_GRAPH_TidalVolume, STR_GRAPH_MaskPressure, STR_GRAPH_RespRate, STR_GRAPH_MinuteVent,
+    STR_GRAPH_FlowLimitation, STR_GRAPH_Snore, STR_GRAPH_IE_Ratio, STR_GRAPH_FlowAbnormality, STR_GRAPH_TidalVolume, STR_GRAPH_MaskPressure, STR_GRAPH_RespRate, STR_GRAPH_MinuteVent,
     "RMVENT_AlvMinVent", "RMVENT_SpontCyc", "RMVENT_SpontTrig",   // ResMed ventilation (match channel codes)
     STR_GRAPH_PTB, STR_GRAPH_RespEvent, STR_GRAPH_Ti, STR_GRAPH_Te, STR_GRAPH_IE,
     STR_GRAPH_SleepStage, STR_GRAPH_Inclination, STR_GRAPH_Orientation, STR_GRAPH_Motion, STR_GRAPH_TestChan1,
@@ -143,13 +143,14 @@ const QList<QString> standardGraphOrder = {
     #if defined(STEADY_BREATHING)
     , STR_GRAPH_CPAP_SteadyBreathing
     #endif
+    , STR_GRAPH_AnalysisFL, STR_GRAPH_AnalysisGlasgow   // OSCAR's own at the bottom; its flags stay second
 };
 
 // Advanced graph order
 const QList<QString> advancedGraphOrder = {
     STR_GRAPH_SleepFlags, STR_GRAPH_AnalysisFlags, STR_GRAPH_FlowRate, STR_GRAPH_PressureWave, STR_GRAPH_MaskPressure, STR_GRAPH_TidalVolume, STR_GRAPH_MinuteVent,
     "RMVENT_AlvMinVent", "RMVENT_SpontCyc", "RMVENT_SpontTrig",   // ResMed ventilation (match channel codes)
-    STR_GRAPH_Ti, STR_GRAPH_Te, STR_GRAPH_IE, STR_GRAPH_FlowLimitation, STR_GRAPH_AnalysisFL, STR_GRAPH_AnalysisGlasgow, STR_GRAPH_FlowAbnormality, STR_GRAPH_Pressure, STR_GRAPH_LeakRate, STR_GRAPH_Snore,
+    STR_GRAPH_Ti, STR_GRAPH_Te, STR_GRAPH_IE, STR_GRAPH_FlowLimitation, STR_GRAPH_FlowAbnormality, STR_GRAPH_Pressure, STR_GRAPH_LeakRate, STR_GRAPH_Snore,
     STR_GRAPH_IE_Ratio, STR_GRAPH_RespRate, STR_GRAPH_PTB, STR_GRAPH_RespEvent,
     STR_GRAPH_SleepStage, STR_GRAPH_Inclination, STR_GRAPH_Orientation, STR_GRAPH_Motion, STR_GRAPH_TestChan1,
     STR_GRAPH_Oxi_Pulse, STR_GRAPH_Oxi_SPO2, STR_GRAPH_Oxi_Perf, STR_GRAPH_Oxi_Plethy,
@@ -159,6 +160,7 @@ const QList<QString> advancedGraphOrder = {
     #if defined(STEADY_BREATHING)
     , STR_GRAPH_CPAP_SteadyBreathing
     #endif
+    , STR_GRAPH_AnalysisFL, STR_GRAPH_AnalysisGlasgow   // OSCAR's own at the bottom; its flags stay second
 };
 
 // CPAP modes that should have Advanced graphs
@@ -760,10 +762,18 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     GraphView->resetLayout();
     GraphView->SaveDefaultSettings();
     GraphView->LoadSettings("Daily");
+    {   // a layout saved earlier has them in the middle; moved once, then the order is the user's
+        const QString done = QStringLiteral("DailyComputedGraphsLast");
+        if (!p_profile->ExistsAndTrue(done)) {
+            GraphView->moveComputedGraphsLast({ STR_GRAPH_AnalysisFlags });
+            p_profile->Set(done, true);
+        }
+    }
 
     connect(GraphView, SIGNAL(updateCurrentTime(double)), this, SLOT(on_LineCursorUpdate(double)));
     connect(GraphView, SIGNAL(updateRange(double,double)), this, SLOT(on_RangeUpdate(double,double)));
     connect(GraphView, SIGNAL(GraphsChanged()), this, SLOT(updateGraphCombo()));
+    connect(GraphView, &gGraphView::eventTypesChanged, this, &Daily::syncEventsCombo);
 
     // Watch for focusOut events on the JournalNotes widget
     ui->JournalNotes->installEventFilter(this);
@@ -4236,7 +4246,7 @@ void Daily::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        reopenComboPopup(ui->graphCombo);
     }
     ui->graphCombo->setCurrentIndex(0);
     setGraphText();
@@ -4303,6 +4313,7 @@ void Daily::updateEventsCombo(Day* day) {
     if (day) available.append(day->getSortedMachineChannels(chans));
     const bool analysisOn = analysis::analysisShown();
     available.removeIf([analysisOn](ChannelID c) { return !channelShown(c, analysisOn); });
+    available = analysis::analysisChannelsLast(available);
 
     ui->eventsCombo->clear();
     ui->eventsCombo->addItem(*icon_up_down, "", 0);   // text updated in setflagText
@@ -4323,10 +4334,24 @@ void Daily::updateEventsCombo(Day* day) {
         ui->eventsCombo->model()->setData(
             ui->eventsCombo->model()->index(comboxBoxIndex, 0),
             on ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
+        if (chan.isComputed()) {   // OSCAR's own stand out in the list as the graphs do
+            ui->eventsCombo->model()->setData(ui->eventsCombo->model()->index(comboxBoxIndex, 0), gGraph::computedBackground(), Qt::BackgroundRole);
+        }
         dailySearchTab->updateEvents(code,chan.fullname());
     }
     ui->eventsCombo->addItem(*icon_on,"" , Qt::ToolTipRole);
     ui->eventsCombo->setCurrentIndex(0);
+    setFlagText();
+}
+
+void Daily::syncEventsCombo()
+{
+    const int lastIndex = ui->eventsCombo->count() - 1;
+    for (int i = 1; i < lastIndex; i++) {
+        const bool on = schema::channel[ui->eventsCombo->itemData(i, Qt::UserRole).toUInt()].enabled();
+        ui->eventsCombo->setItemIcon(i, on ? *icon_on : *icon_off);
+        ui->eventsCombo->model()->setData(ui->eventsCombo->model()->index(i, 0), on ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
+    }
     setFlagText();
 }
 
@@ -4374,7 +4399,7 @@ void Daily::on_eventsCombo_activated(int index)
                 ui->eventsCombo->model()->index(index, 0),
                 b ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
         }
-        ui->eventsCombo->showPopup();
+        reopenComboPopup(ui->eventsCombo);
     }
 
     ui->eventsCombo->setCurrentIndex(0);

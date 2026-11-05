@@ -6,6 +6,8 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include <algorithm>
+
 #include "analysis_channels.h"
 
 #include <QColor>
@@ -168,6 +170,13 @@ void registerChannels()
     add(AN_Stamp, 0x1A30, SETTING, MT_UNKNOWN, "AnStamp",
         QObject::tr("Analysis Stamp"), QObject::tr("Version and parameters of OSCAR's own analysis of this session"),
         QObject::tr("Analysis Stamp"), QString(), Qt::black);
+}
+
+QList<ChannelID> analysisChannelsLast(const QList<ChannelID> &channels)
+{
+    QList<ChannelID> ordered = channels;
+    std::stable_partition(ordered.begin(), ordered.end(), [](ChannelID code) { return !schema::channel[code].isComputed(); });
+    return ordered;
 }
 
 QList<ChannelID> flowChannels()

@@ -12,6 +12,8 @@
 
 #include "common_gui.h"
 #include "Graphs/gAnalysisCharts.h"
+#include "SleepLib/analysis/analysis_channels.h"
+#include "SleepLib/schema.h"
 
 namespace OverviewPresets {
 
@@ -25,6 +27,7 @@ const QString kPressure = QStringLiteral("Pressure Settings");
 const QString kTimeInApnea = QStringLiteral("TTIA");
 
 QString analysis(gAnalysisChart::Kind kind) { return gAnalysisChart::code(kind); }
+QString channel(ChannelID code) { return schema::channel[code].code(); }
 
 } // namespace
 
@@ -38,7 +41,7 @@ QString title(Preset preset)
     switch (preset) {
     case All: return QCoreApplication::translate("OverviewPresets", "All");
     case Therapy: return QCoreApplication::translate("OverviewPresets", "Therapy");
-    case MaskLeaks: return QCoreApplication::translate("OverviewPresets", "Mask & Leaks");
+    case MaskLeaks: return QCoreApplication::translate("OverviewPresets", "Leaks");
     case Oxygen: return QCoreApplication::translate("OverviewPresets", "Pulse oximetry");
     case Analysis: break;
     }
@@ -71,7 +74,11 @@ QStringList graphNames(Preset preset)
         return {};
     case Therapy:
         return { kDeviceAhi, STR_GRAPH_Usage, kSessionTimes, kPressure, kTimeInApnea,
-                 analysis(gAnalysisChart::Ahi) };
+                 analysis(gAnalysisChart::Ahi),
+                 channel(CPAP_Obstructive), channel(AN_ObstructiveApnea), channel(CPAP_ClearAirway), channel(AN_CentralApnea),
+                 channel(CPAP_Apnea), channel(AN_Apnea), channel(CPAP_Hypopnea), channel(AN_Hypopnea),
+                 channel(AN_ObstructiveHypopnea), channel(AN_CentralHypopnea),
+                 channel(CPAP_CSR), channel(CPAP_PB), channel(AN_PeriodicBreathing) };
     case MaskLeaks:
         return { STR_GRAPH_LeakRate, QStringLiteral("LeakTotal"), QStringLiteral("LeakSpan") };   // the leaks only
     case Oxygen:
@@ -85,6 +92,9 @@ QStringList graphNames(Preset preset)
     QStringList names { kDeviceAhi };
     for (gAnalysisChart::Kind kind : gAnalysisChart::kinds())
         names << analysis(kind);
+    // and the per-channel charts of OSCAR's own channels, as they are ticked in Preferences
+    for (auto it = schema::channel.channels.cbegin(); it != schema::channel.channels.cend(); ++it)
+        if (it.value()->isComputed()) names << it.value()->code();
     return names;
 }
 

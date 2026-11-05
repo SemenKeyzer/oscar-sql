@@ -11,6 +11,8 @@
 #include "overviewpresets.h"
 #include "common_gui.h"
 #include "Graphs/gAnalysisCharts.h"
+#include "SleepLib/analysis/analysis_channels.h"
+#include "SleepLib/schema.h"
 
 using namespace OverviewPresets;
 
@@ -44,6 +46,7 @@ void OverviewPresetsTests::testKeys()
 
 void OverviewPresetsTests::testPresetGraphs()
 {
+    if (CPAP_Obstructive == 0) schema::init();
     QVERIFY(graphNames(All).isEmpty());
 
     const QStringList therapy = graphNames(Therapy);
@@ -73,6 +76,16 @@ void OverviewPresetsTests::testPresetGraphs()
     for (gAnalysisChart::Kind kind : gAnalysisChart::kinds())
         QVERIFY2(analysis.contains(gAnalysisChart::code(kind)), qPrintable(gAnalysisChart::code(kind)));
     QVERIFY(analysis.contains(QStringLiteral("AHIBreakdown")));
+
+    // Therapy: the indices with their analysis, CSR and periodic breathing (doctor 2026-11-05)
+    for (ChannelID code : { CPAP_Obstructive, CPAP_ClearAirway, CPAP_Apnea, CPAP_Hypopnea, CPAP_CSR, CPAP_PB,
+                            AN_ObstructiveApnea, AN_CentralApnea, AN_Apnea, AN_Hypopnea, AN_PeriodicBreathing })
+        QVERIFY2(therapy.contains(schema::channel[code].code()), qPrintable(schema::channel[code].code()));
+    // Analysis: every graph marked as OSCAR's own, not only the summary charts
+    for (ChannelID code : { AN_RERA, AN_GlasgowIndex, AN_Hypopnea, AN_FLScore, AN_CentralApnea, AN_Desaturation })
+        QVERIFY2(analysis.contains(schema::channel[code].code()), qPrintable(schema::channel[code].code()));
+    QVERIFY(!analysis.contains(schema::channel[CPAP_Obstructive].code()));
+    QCOMPARE(OverviewPresets::title(MaskLeaks), QStringLiteral("Leaks"));
 
     // breathing graphs stay with the user's own choice
     for (Preset p : presets())

@@ -55,6 +55,8 @@
 #include "Graphs/gSummaryChart.h"
 #include "Graphs/gYAxis.h"
 #include "Graphs/gFlagsLine.h"
+#include "Graphs/stayopenmenu.h"
+#include "SleepLib/analysis/analysis_channels.h"
 #include "SleepLib/profiles.h"
 #include "overview.h"
 #include "database/database_manager.h"
@@ -562,11 +564,12 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 #endif
 #endif
 
-    context_menu = new QMenu(this);
+    context_menu = new StayOpenMenu(this);
     pin_action = context_menu->addAction(QString(), this, SLOT(togglePin()));
     pin_icon = QPixmap(":/icons/pushpin.png");
 
     popout_action = context_menu->addAction(QObject::tr("Pop out Graph"), this, SLOT(popoutGraph()));
+    hide_action = context_menu->addAction(tr("Hide graph"), this, SLOT(hideMenuGraph()));
 
     snap_action = context_menu->addAction(QString(), this, SLOT(onSnapshotGraphToggle()));
     align_action = context_menu->addAction(tr("Align device time..."), this, SLOT(onAlignAction()));
@@ -585,21 +588,29 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
-    plots_menu = context_menu->addMenu(tr("Plots"));
+    plots_menu = new StayOpenMenu(tr("Plots"), context_menu);
+    context_menu->addMenu(plots_menu);
     connect(plots_menu, SIGNAL(triggered(QAction*)), this, SLOT(onPlotsClicked(QAction*)));
 
 //    overlay_menu = context_menu->addMenu("Overlays");
 
-    cpap_menu = context_menu->addMenu(tr("CPAP Overlays"));
+    cpap_menu = new StayOpenMenu(tr("CPAP Overlays"), context_menu);
+    context_menu->addMenu(cpap_menu);
     connect(cpap_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    oximeter_menu = context_menu->addMenu(tr("Oximeter Overlays"));
+    oximeter_menu = new StayOpenMenu(tr("Oximeter Overlays"), context_menu);
+    context_menu->addMenu(oximeter_menu);
     connect(oximeter_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    lines_menu = context_menu->addMenu(tr("Dotted Lines"));
+    lines_menu = new StayOpenMenu(tr("Dotted Lines"), context_menu);
+    context_menu->addMenu(lines_menu);
     connect(lines_menu, SIGNAL(triggered(QAction*)), this, SLOT(onLinesClicked(QAction*)));
 
     // Overview: the target lines (AHI 5/15/30, compliance hours) on or off for every chart
+    event_types_menu = new StayOpenMenu(tr("Event types"), context_menu);
+    context_menu->addMenu(event_types_menu);
+    connect(event_types_menu, SIGNAL(triggered(QAction*)), this, SLOT(onEventTypesClicked(QAction*)));
+
     target_lines_action = context_menu->addAction(tr("Target Lines"));
     target_lines_action->setObjectName(QStringLiteral("actionTargetLines"));
     target_lines_action->setCheckable(true);
@@ -2468,6 +2479,7 @@ void gGraphView::populateMenu(gGraph * graph)
     QAction * action;
 
     m_alignMenuGraph = graph;
+    hide_action->setVisible(!graph->isSnapshot());
     align_action->setVisible(m_alignMenuPredicate && !graph->isSnapshot() && m_alignMenuPredicate(graph));
 
     if (graph->isSnapshot()) {
@@ -2504,6 +2516,34 @@ void gGraphView::populateMenu(gGraph * graph)
         desat_fill_action->setVisible(first == OXI_SPO2);
         desat_fill_action->setChecked(AppSetting && AppSetting->showDesatFill());
     }
+
+    // A flags graph: its event types with ticks, as in the list above the graphs
+    event_types_menu->clear();
+    gFlagsGroup *flags = nullptr;
+    for (Layer *layer : graph->layers()) {
+        if ((flags = dynamic_cast<gFlagsGroup *>(layer))) break;
+    }
+    if (flags) {
+        for (gFlagsLine *line : flags->visibleLayers()) {
+            schema::Channel &chan = schema::channel[line->code()];
+            QWidgetAction *row = new QWidgetAction(event_types_menu);
+            QCheckBox *box = new QCheckBox(chan.fullname(), event_types_menu);
+            box->setMouseTracking(true);
+            box->setToolTip(chan.description());
+            box->setStyleSheet(QString("QCheckBox { padding-left: 5px; padding-top: 3px; padding-bottom: 3px; spacing: 5px; }"
+                             "QCheckBox:hover { background: %1; }"
+                             "QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid #888888; border-radius: 3px; background-color: white; }"
+                             "QCheckBox::indicator:checked { background-color: #0078d4; border-color: #005a9e; image: url(:/icons/white_tick.png); }")
+                            .arg(QApplication::palette().highlight().color().name()));
+            box->setChecked(chan.enabled());
+            row->setDefaultWidget(box);
+            row->setCheckable(true);
+            row->setData(QString("%1|%2").arg(graph->name()).arg(line->code()));
+            connect(box, SIGNAL(clicked()), row, SLOT(trigger()));
+            event_types_menu->addAction(row);
+        }
+    }
+    event_types_menu->menuAction()->setVisible(!event_types_menu->actions().isEmpty());
 
     limits_menu->clear();
     #ifndef REMOVE_FITNESS
@@ -2636,6 +2676,7 @@ void gGraphView::populateMenu(gGraph * graph)
         if (p_profile->general->showUnknownFlags()) showflags |= schema::UNKNOWN;
         QList<ChannelID> chans = lc->m_day->getSortedMachineChannels(showflags);
         chans.removeIf([](ChannelID c) { return !analysis::channelShown(c); });
+        chans = analysis::analysisChannelsLast(chans);
 
         QHash<MachineType, int> Vis;
 
@@ -2939,6 +2980,31 @@ void gGraphView::onOverlaysClicked(QAction *action)
 
 }
 
+
+void gGraphView::onEventTypesClicked(QAction *action)
+{
+    gGraph *graph = findGraph(action->data().toString().section("|", 0, 0));
+    schema::Channel &chan = schema::channel[action->data().toString().section("|", -1).toUInt()];
+    QWidgetAction *row = qobject_cast<QWidgetAction *>(action);
+    QCheckBox *box = row ? qobject_cast<QCheckBox *>(row->defaultWidget()) : nullptr;
+    chan.setEnabled(box ? box->isChecked() : !chan.enabled());
+    if (graph) {
+        for (Layer *layer : graph->layers()) {
+            if (auto *flags = dynamic_cast<gFlagsGroup *>(layer)) flags->refreshConfiguration(graph);
+        }
+    }
+    emit eventTypesChanged();
+    timedRedraw(0);
+}
+
+void gGraphView::hideMenuGraph()
+{
+    if (!m_alignMenuGraph) return;
+    m_alignMenuGraph->setVisible(false);
+    updateScale();
+    emit GraphsChanged();
+    timedRedraw(0);
+}
 
 void gGraphView::onLinesClicked(QAction *action)
 {
@@ -4241,9 +4307,16 @@ gGraph *gGraphView::findGraph(QString name)
 gGraph *gGraphView::findGraphTitle(QString title)
 {
     for (auto & graph : m_graphs) {
-        if (graph->title() == title) return graph;
+        if (graph->title() == title || graph->listName() == title) return graph;   // the lists show listName()
     }
     return nullptr;
+}
+
+void gGraphView::moveComputedGraphsLast(const QStringList &except)
+{
+    std::stable_partition(m_graphs.begin(), m_graphs.end(), [&except](gGraph *graph) {
+        return !graph || !graph->isComputed() || except.contains(graph->name());
+    });
 }
 
 int gGraphView::visibleGraphs()

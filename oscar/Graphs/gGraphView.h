@@ -458,6 +458,8 @@ class gGraphView
 
     //! \brief Returns the graph object matching the graph title, nullptr if it does not exist.
     gGraph *findGraphTitle(QString title);
+    //! OSCAR's own graphs to the bottom, keeping the order within each part; \a except stay where they are.
+    void moveComputedGraphsLast(const QStringList &except = {});
 
     //! \brief Returns true if control key is down during select operation
     inline bool metaSelect() const { return m_metaselect; }
@@ -636,6 +638,8 @@ class gGraphView
 
     QMenu * oximeter_menu;
     QMenu * cpap_menu;
+    QMenu * event_types_menu = nullptr;   //!< a flags graph's event types, with ticks
+    QAction * hide_action = nullptr;
 
 
     inline void setCurrentTime(double time) {
@@ -846,6 +850,8 @@ class gGraphView
     void updateCurrentTime(double);
     void updateRange(double,double);
     void GraphsChanged();
+    //! An event type was switched on or off from a graph's menu.
+    void eventTypesChanged();
     void XBoundsChanged(qint64 ,qint64);
     void alignDragStarted();
     void alignDragMoved(double rawDeltaMs, double msPerPx);
@@ -886,6 +892,8 @@ protected slots:
     void onLinesClicked(QAction *);
     void onPlotsClicked(QAction *);
     void onOverlaysClicked(QAction *);
+    void onEventTypesClicked(QAction *);
+    void hideMenuGraph();
     void onSnapshotGraphToggle();
     void onAlignAction();
 };
