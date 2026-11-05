@@ -1934,6 +1934,7 @@ void AnalysisIntegrationTests::testClearAllManualScoring()
     }
     QVERIFY(ManualScoring::addEdit(sessions[0], scoringEdit(ManualScoring::Kind::Add, CPAP_Hypopnea, 2480, 2500)));
     QVERIFY(ManualScoring::addEdit(sessions[1], scoringEdit(ManualScoring::Kind::Add, CPAP_Hypopnea, 2480, 2500)));
+    sessions[1]->setEnabled(false);   // its edits would come back when it is switched on again
 
     const QList<QDate> cleared = ManualScoring::clearAll(p_profile);
 
@@ -1941,6 +1942,7 @@ void AnalysisIntegrationTests::testClearAllManualScoring()
     QVERIFY(cleared.contains(second));
     QVERIFY(!cleared.contains(clean));
     QVERIFY(!ManualScoring::hasEdits(p_profile->daylist.value(first)));
+    sessions[1]->setEnabled(true);
     QVERIFY(!ManualScoring::hasEdits(p_profile->daylist.value(second)));
     QVERIFY(ManualScoring::clearAll(p_profile).isEmpty());
 

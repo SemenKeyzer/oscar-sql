@@ -88,7 +88,9 @@ void GraphMenusTests::testTickBesideItsTextKeepsMenuOpen()
     row->setDefaultWidget(box);
     row->setCheckable(true);
     connect(box, &QCheckBox::toggled, row, &QAction::setChecked);
+    StayOpenMenu::reportClicks(box, row, &menu);
     menu.addAction(row);
+    QSignalSpy reported(&menu, &QMenu::triggered);
     menu.show();
 
     // the row's empty right end: the box does not take that click itself
@@ -97,6 +99,14 @@ void GraphMenusTests::testTickBesideItsTextKeepsMenuOpen()
 
     QVERIFY(box->isChecked());
     QVERIFY(menu.isVisible());
+    QCOMPARE(reported.count(), 1);
+
+    // on the box itself, the same
+    QTest::mouseClick(box, Qt::LeftButton, Qt::NoModifier, QPoint(8, box->height() / 2));
+    QVERIFY(!box->isChecked());
+    QVERIFY(menu.isVisible());
+    QCOMPARE(reported.count(), 2);
+    QCOMPARE(reported.at(1).at(0).value<QAction *>(), row);
 }
 
 void GraphMenusTests::testPlainItemClosesMenu()

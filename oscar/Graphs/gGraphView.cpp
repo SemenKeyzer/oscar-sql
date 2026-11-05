@@ -2539,7 +2539,7 @@ void gGraphView::populateMenu(gGraph * graph)
             row->setDefaultWidget(box);
             row->setCheckable(true);
             row->setData(QString("%1|%2").arg(graph->name()).arg(line->code()));
-            connect(box, SIGNAL(clicked()), row, SLOT(trigger()));
+            StayOpenMenu::reportClicks(box, row, event_types_menu);
             event_types_menu->addAction(row);
         }
     }
@@ -2598,7 +2598,7 @@ void gGraphView::populateMenu(gGraph * graph)
                 widget->setData(QString("%1|%2").arg(graph->name()).arg(i));
 
                 connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-                connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+                StayOpenMenu::reportClicks(chbox, widget, lines_menu);
 
                 bool b = lc->m_dot_enabled[dot.code][dot.type]; //chan.calc[dot.type].enabled;
                 chbox->setChecked(b);
@@ -2645,7 +2645,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, plots_menu);
 
             bool b = lc->m_enabled[code];
             chbox->setChecked(b);
@@ -2701,7 +2701,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, chan.machtype() == MT_OXIMETER ? oximeter_menu : cpap_menu);
 
             bool b = lc->m_flags_enabled[code];
             chbox->setChecked(b);

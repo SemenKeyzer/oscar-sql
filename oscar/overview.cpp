@@ -464,12 +464,17 @@ void Overview::RebuildGraphs(bool reset)
 
     // Load after resetLayout so user-adjusted heights are not overwritten by defaults.
     GraphView->LoadSettings("Overview");
-    moveComputedGraphsLastOnce();
     settingsLoaded = true;
 
     // A preset shown before the rebuild shows again, over the user's own choice just loaded
     if (m_presets.preset() != OverviewPresets::All) {
         setGraphVisibility(m_presets.reload(graphVisibility()));
+        updateGraphCombo();
+    }
+
+    // the new graphs know nothing yet of the analysis and Glasgow switches
+    if (reset) {
+        applyAnalysisShown();
         updateGraphCombo();
     }
 }

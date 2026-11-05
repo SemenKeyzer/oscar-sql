@@ -155,6 +155,8 @@ public:
     static QString lsbHeaderHtml(const QString &name, int checkBox, const QString &afterLink = QString(), bool on = true);
     //! Hides the analysis graphs and the Analysis tab while the analysis is hidden (analysisShown()).
     void applyAnalysisShown();
+    //! The calendar's look of \a date, after its data changed from outside this page.
+    void refreshCalendarDay(QDate date) { UpdateCalendarDay(date); }
     //! Sets the "OSCAR analysis" button without emitting analysisToggled().
     void setAnalysisButtonChecked(bool on);
     //! Switches scoring mode on or off, as the "Scoring" button does (the View menu's item).

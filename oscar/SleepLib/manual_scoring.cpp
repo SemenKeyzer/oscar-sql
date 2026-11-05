@@ -708,7 +708,11 @@ QList<QDate> clearAll(Profile *profile)
     QList<QDate> cleared;
     if (!profile) return cleared;
     for (auto it = profile->daylist.cbegin(); it != profile->daylist.cend(); ++it) {
-        if (!hasEdits(it.value())) continue;
+        // a switched-off session's edits too: they would come back with it
+        const auto &sessions = it.value()->sessions;
+        const bool scored = std::any_of(sessions.cbegin(), sessions.cend(),
+                                        [](Session *s) { return ManualScoringRepository::hasScoring(keyOf(s)); });
+        if (!scored) continue;
         clearDay(it.value());
         storeDaySummary(it.value());
         cleared << it.key();

@@ -19,6 +19,13 @@ class StayOpenMenu : public QMenu
 public:
     using QMenu::QMenu;
 
+    //! A tick box row's clicks reach \a menu's triggered() without QAction::trigger(): after that
+    //! Qt hides the menu whenever the action is a widget action.
+    static void reportClicks(QCheckBox *box, QWidgetAction *row, QMenu *menu)
+    {
+        connect(box, &QCheckBox::clicked, menu, [menu, row]() { emit menu->triggered(row); });
+    }
+
 protected:
     void mousePressEvent(QMouseEvent *event) override
     {

@@ -2696,7 +2696,7 @@ void MainWindow::on_actionDeleteAllManualScoring_triggered()
     const QList<QDate> nights = ManualScoring::clearAll(p_profile);
     for (const QDate &date : nights) {
         if (m_analysis) m_analysis->updateDay(date, true);   // desaturations scored by hand leave the stored figures
-        if (daily) daily->UpdateCalendarDay(date);
+        if (daily) daily->refreshCalendarDay(date);
     }
     Statistics::forgetRXChanges();
     QApplication::restoreOverrideCursor();
