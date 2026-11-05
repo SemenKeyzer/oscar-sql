@@ -236,10 +236,14 @@ QString html(const DoctorReport &r, const QString &chartUrl, const QSizeF &chart
                   ? DoctorReport::tr("corrected by hand on %n night(s), by the device %1", nullptr, r.correctedNights)
                             .arg(number(r.deviceAhiUncorrected, 1)) + QStringLiteral(" · ")
                   : QString())
-                 + (r.analysisShown
+                 + (r.analysisShown && r.glasgowShown
                         ? DoctorReport::tr("OSCAR's analysis: %1 · flow limitation %2% (%3 min per night, %4% of breaths) · Glasgow Index %5 / %6 (adapted)")
                               .arg(number(r.analysisAhi, 1), number(r.flowLimitation, 0), number(r.flowLimitationMinutes, 0),
                                    number(r.flowLimitedBreaths, 0), number(r.glasgow, 1), number(r.glasgowAdapted, 1))
+                        : r.analysisShown
+                        ? DoctorReport::tr("OSCAR's analysis: %1 · flow limitation %2% (%3 min per night, %4% of breaths)")
+                              .arg(number(r.analysisAhi, 1), number(r.flowLimitation, 0), number(r.flowLimitationMinutes, 0),
+                                   number(r.flowLimitedBreaths, 0))
                         : QString()),
              r.ahiLevel(), r.analysisShown ? QStringLiteral(" ") + AnalysisMark::printPill() : QString()),
         tile(DoctorReport::tr("Leak"), withUnits(r.leak, 1, r.leakUnits),

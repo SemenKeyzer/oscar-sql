@@ -37,7 +37,7 @@ public:
     explicit BluetoothOximeterPage(QWidget *parent = nullptr);
     ~BluetoothOximeterPage() override;
 
-    void start();
+    void start(int scanMs = 15000);
     bool isBusy() const { return m_busy; }
     bool importedAny() const { return m_importedAny; }
 

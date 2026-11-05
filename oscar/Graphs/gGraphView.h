@@ -460,6 +460,8 @@ class gGraphView
     gGraph *findGraphTitle(QString title);
     //! OSCAR's own graphs to the bottom, keeping the order within each part; \a except stay where they are.
     void moveComputedGraphsLast(const QStringList &except = {});
+    //! An event type's new state after its row in the menu fired.
+    static bool eventTypeOn(bool boxChecked, bool enabled);
 
     //! \brief Returns true if control key is down during select operation
     inline bool metaSelect() const { return m_metaselect; }

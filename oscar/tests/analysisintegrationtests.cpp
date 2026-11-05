@@ -1964,8 +1964,14 @@ void AnalysisIntegrationTests::testRemoveAllMarks()
     QVERIFY(ManualScoring::addEdit(s, scoringEdit(ManualScoring::Kind::Mark, CPAP_ManualFlowLimit, 2600, 2700)));
     QVERIFY(ManualScoring::addEdit(s, scoringEdit(ManualScoring::Kind::Mark, CPAP_ManualFlowLimit, 2800, 2900)));
     QCOMPARE(ManualScoring::markCount(day), 2);
+    // one stretch over two sessions is stored on each: still one episode
+    Session *s2 = scoredSession(&cpap, 822, m_machineRow);
+    day->addSession(s2);
+    QVERIFY(ManualScoring::addEdit(s2, scoringEdit(ManualScoring::Kind::Mark, CPAP_ManualFlowLimit, 2800, 2900)));
+    QCOMPARE(ManualScoring::markCount(day), 2);
 
     QCOMPARE(ManualScoring::removeAllMarks(day), 2);
+    QVERIFY(ManualScoringRepository::editsForSession(ManualScoring::keyOf(s2)).isEmpty());
 
     QCOMPARE(ManualScoring::markCount(day), 0);
     QVERIFY(ManualScoring::hasEdits(day));   // the other edit stays

@@ -18,6 +18,8 @@
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include "SleepLib/appsettings.h"
+#include "SleepLib/loader_plugins/ble_oximeter_kind.h"
+#include "oximeterimport.h"
 #include "SleepLib/common.h"
 #include "SleepLib/machine.h"
 #include "SleepLib/preferences.h"
@@ -114,6 +116,50 @@ void UiShotsTests::testPreferencesFrames()
     QVERIFY(analysis);
     QVERIFY(!analysis->viewport()->autoFillBackground() && !analysis->widget()->autoFillBackground());
     QVERIFY(analysis->styleSheet().contains(QStringLiteral("transparent")));
+}
+
+void UiShotsTests::testOximetryWizardStart()
+{
+    p_profile->oxi->setSkipOxiIntroScreen(false);
+    OximeterImport wizard;
+    wizard.show();
+    QApplication::processEvents();
+    auto *page = wizard.findChild<QWidget *>(QStringLiteral("importSelectionPage"));
+    QVERIFY(page && page->isVisible());
+
+    // one Bluetooth button with what it supports on the second line; no RS01 here
+#ifdef HAVE_BLUETOOTH
+    auto *bluetooth = page->findChild<QPushButton *>(QStringLiteral("bluetoothImportButton"));
+    QVERIFY(bluetooth && bluetooth->text().contains(QLatin1Char('\n')));
+    QVERIFY(bluetooth->height() <= 60);
+#endif
+    QVERIFY(!page->findChild<QPushButton *>(QStringLiteral("rs01ImportButton")));
+    QVERIFY(!page->findChild<QPushButton *>(QStringLiteral("o2ringImportButton")));
+    auto *file = page->findChild<QPushButton *>(QStringLiteral("fileImportButton"));
+    QVERIFY(file && file->text().contains(QStringLiteral(".spo")));
+
+    // the text beside the buttons, and the tick that hides it, for good
+    auto *info = page->findChild<QLabel *>(QStringLiteral("startPageInfo"));
+    auto *hide = page->findChild<QCheckBox *>(QStringLiteral("skipWelcomeCheckbox"));
+    QVERIFY(info && info->isVisible() && hide && hide->isVisible());
+    const QString dir = qEnvironmentVariable("OSCAR_UI_SHOTS");
+    if (!dir.isEmpty()) wizard.grab().save(dir + QStringLiteral("/wizard.png"));
+    hide->click();
+    QVERIFY(!info->isVisible());
+    QVERIFY(p_profile->oxi->skipOxiIntroScreen());
+    OximeterImport again;
+    again.show();
+    QApplication::processEvents();
+    QVERIFY(!again.findChild<QLabel *>(QStringLiteral("startPageInfo"))->isVisible());
+    p_profile->oxi->setSkipOxiIntroScreen(false);
+}
+
+void UiShotsTests::testBleKinds()
+{
+    QCOMPARE(bleOximeterKind(QStringLiteral("O2Ring 1234")), BleOximeterKind::O2Ring);
+    QCOMPARE(bleOximeterKind(QStringLiteral("SpO208_1234")), BleOximeterKind::Contec);
+    QCOMPARE(bleOximeterKind(QStringLiteral("Headphones")), BleOximeterKind::None);
+    QCOMPARE(bleOximeterKind(QString()), BleOximeterKind::None);
 }
 
 void UiShotsTests::cleanupTestCase()

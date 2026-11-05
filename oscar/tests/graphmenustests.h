@@ -24,7 +24,7 @@ private slots:
     void testReleaseWithoutPressDoesNothing();
     void testReopenedListKeepsItsPlace();
     void testAnalysisChannelsLast();
-    void testFoundByListName();
+    void testEventTypeTick();
     void testComputedGraphsLast();
     void testGlasgowGraphs();
     void testStatisticsBanner();

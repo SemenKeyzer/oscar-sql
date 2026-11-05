@@ -251,6 +251,9 @@ void SettingsComparisonTests::testGlasgowColumn()
     QList<Row> rows { rowWith(4, Glasgow, 1.2), rowWith(5, Glasgow, 0.4) };
     QCOMPARE(best(rows, Glasgow), QSet<int>({ 1 }));
     QVERIFY(html(rows, Options()).contains(QCoreApplication::translate("SettingsComparison", "Glasgow Index")));
+    Options off;
+    off.glasgow = false;   // Preferences → Analysis
+    QVERIFY(!html(rows, off).contains(QCoreApplication::translate("SettingsComparison", "Glasgow Index")));
 }
 
 // The Statistics tab explains the columns; the doctor's PDF gets plain headings.

@@ -36,6 +36,7 @@ private slots:
     void testFlowLimitationFromRow();
     void testFlowLimitationInAhiTile();
     void testNightTileMark();
+    void testTherapyText();
     void testGlasgowLessReliableInTile();
     void testTilesHaveHelp();
     void testTileLinkKeepsItsOwnTooltip();

@@ -82,6 +82,9 @@ public:
     }
 };
 
+//! In the graphs' tick lists: the graph's name (its list text need not be unique).
+constexpr int kGraphNameRole = Qt::UserRole + 1;
+
 //! Opens a tick list again after a click on a line, where the user left it: not at the top.
 inline void reopenComboPopup(QComboBox *combo)
 {

@@ -124,6 +124,8 @@ private:
     //! The column's tick boxes as one: all, none, or some ticked.
     static Qt::CheckState columnState(QStandardItemModel *model, int column);
   private:
+    class QComboBox *m_themeCombo = nullptr;
+    class QCheckBox *m_tabsCentered = nullptr;
     void InitChanInfo();
     void InitWaveInfo();
 

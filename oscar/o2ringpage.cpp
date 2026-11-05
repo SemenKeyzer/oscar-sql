@@ -124,14 +124,14 @@ void O2RingPage::reset()
     m_clockError.clear();
 }
 
-void O2RingPage::start()
+void O2RingPage::start(int scanMs)
 {
     reset();
     m_busy = true;
     m_status->setText(tr("Searching for the ring..."));
     m_summary->setText(tr("Close the ViHealth app on the phone: the ring keeps one connection at a time. "
                           "Wear the ring so that it wakes up."));
-    m_scanner->start(15000);
+    m_scanner->start(scanMs);
 }
 
 void O2RingPage::startWithLink(O2RingLink *link, const QString &name)

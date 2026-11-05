@@ -121,6 +121,7 @@
 #include "reports.h"
 #include "statistics.h"
 #include "quickaccessbar.h"
+#include "apptheme.h"
 #include "SleepLib/manual_scoring.h"
 #include "pdfreportdialog.h"
 #include "helppanel.h"
@@ -869,7 +870,12 @@ bool MainWindow::OpenProfile(QString profileName)
     PERF_TIMER_STOP("MW::OP::Daily");
 
     // the main tabs light up like the Daily page's buttons
-    ui->tabWidget->tabBar()->setStyleSheet(OverviewPresets::tabBarStyle());
+    {
+        const AppTheme::Id theme = AppSetting->uiTheme().isEmpty()
+            ? (AppSetting->useFusionTheme() ? AppTheme::Fusion : AppTheme::Classic) : AppTheme::fromKey(AppSetting->uiTheme());
+        AppTheme::applyToTabs(ui->tabWidget, theme, AppSetting->tabsCentered());
+        if (theme == AppTheme::Office) ui->menubar->setStyleSheet(ui->menubar->styleSheet() + AppTheme::menuBarStyle(theme));
+    }
     connect(daily, &Daily::analysisToggled, this, &MainWindow::setAnalysisShown);
     // View → Scoring, like «Анализ OSCAR»: the same switch as the Daily button
     connect(ui->actionScoringMode, &QAction::toggled, this, [this](bool on) {
@@ -3979,6 +3985,18 @@ void MainWindow::on_actionImport_Somnopose_Data_triggered()
 {
     SomnoposeLoader somno;
     importNonCPAP(somno);
+}
+
+void MainWindow::on_actionImport_RS01_Data_triggered()
+{
+    if (!p_profile) return;
+    OximeterImport oxiimp(this);
+    oxiimp.openRS01();
+    oxiimp.exec();
+    updateAnalysis();
+    PopulatePurgeMenu();
+    if (overview) overview->ReloadGraphs();
+    if (welcome) welcome->refreshPage();
 }
 
 void MainWindow::on_actionImport_Viatom_Data_triggered()

@@ -682,6 +682,7 @@ void Overview::updateGraphCombo()
         bool vis = g->visible();
         ui->graphCombo->addItem(vis ? *icon_on : *icon_off, g->listName(), vis);
         int idx = ui->graphCombo->count() - 1;
+        ui->graphCombo->setItemData(idx, g->name(), kGraphNameRole);
         ui->graphCombo->model()->setData(
             ui->graphCombo->model()->index(idx, 0),
             vis ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
@@ -1083,8 +1084,7 @@ void Overview::showGraph(int index,bool show, bool updateGraph) {
         ui->graphCombo->model()->index(index, 0),
         show ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
     if (!updateGraph) return;
-    QString graphName = ui->graphCombo->itemText(index);
-    gGraph* graph=GraphView->findGraphTitle(graphName);
+    gGraph* graph=GraphView->findGraph(ui->graphCombo->itemData(index, kGraphNameRole).toString());   // the list's text may be shared
     if (graph) graph->setVisible(show);
 }
 

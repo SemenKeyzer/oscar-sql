@@ -145,7 +145,7 @@ void BluetoothOximeterPage::setStep(int step, bool allDone)
     }
 }
 
-void BluetoothOximeterPage::start()
+void BluetoothOximeterPage::start(int scanMs)
 {
     stopDevice();
     m_importer.reset();
@@ -170,7 +170,7 @@ void BluetoothOximeterPage::start()
     m_busy = true;
     setStep(StepScan);
     m_summary->setText(tr("Turn on Bluetooth in the oximeter's menu and close the Contec phone app first."));
-    m_scanner->start(15000);
+    m_scanner->start(scanMs);
 }
 
 void BluetoothOximeterPage::onScanFinished(const QList<ContecBleFoundDevice> &devices)

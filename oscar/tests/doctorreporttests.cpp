@@ -433,6 +433,17 @@ void DoctorReportTests::testHtmlAnalysisHidden()
 }
 
 // OSCAR's analysis in the doctor's PDF carries the printable mark.
+void DoctorReportTests::testGlasgowLeftOut()
+{
+    DoctorReport r = sampleReport();
+    r.analysisShown = true;
+    QVERIFY(DoctorReportPage::html(r, QStringLiteral("chart.png"), kChart).contains(QStringLiteral("Glasgow Index")));
+    r.glasgowShown = false;
+    const QString html = DoctorReportPage::html(r, QStringLiteral("chart.png"), kChart);
+    QVERIFY2(!html.contains(QStringLiteral("Glasgow Index")), qPrintable(html));
+    QVERIFY(html.contains(QStringLiteral("flow limitation")));
+}
+
 void DoctorReportTests::testDoctorReportMarked()
 {
     DoctorReport r = fullReport();

@@ -36,7 +36,7 @@ public:
     ~O2RingPage() override;
 
     //! Searches for rings, connects and lists the ring's records.
-    void start();
+    void start(int scanMs = 15000);
     //! As start(), over \a link that is already connected (\a name: the ring's Bluetooth name).
     void startWithLink(O2RingLink *link, const QString &name);
     void cancel();

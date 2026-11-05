@@ -224,7 +224,7 @@ void UiCoverageTests::testCodeCreatedControlsCovered()
     QStringList keys = { QStringLiteral("ui.menu.actionRecalculateAnalysis"), QStringLiteral("ui.menu.actionHelpPanel"), QStringLiteral("ui.daily.alignButton"), QStringLiteral("ui.daily.scoringButton"), QStringLiteral("ui.daily.scoringType"), QStringLiteral("ui.daily.scoringPrev"), QStringLiteral("ui.daily.scoringNext"), QStringLiteral("ui.daily.scoringWindow"), QStringLiteral("ui.daily.scoringNoRepeat"), QStringLiteral("ui.daily.nightScroll"),
                          QStringLiteral("ui.prefs.searchSettings"), QStringLiteral("ui.oximport.bluetoothImportButton"),
                          QStringLiteral("ui.oximport.bluetoothRetryButton"), QStringLiteral("ui.oximport.bluetoothDoneButton"),
-                         QStringLiteral("ui.oximport.o2ringImportButton") };
+                         QStringLiteral("ui.oximport.bleChooseRing"), QStringLiteral("ui.prefs.uiThemeCombo"), QStringLiteral("ui.prefs.tabsCentered"), QStringLiteral("ui.main.quickAccessSettings"), QStringLiteral("ui.menu.actionImport_RS01_Data"), QStringLiteral("ui.menu.actionDeleteAllManualScoring"), QStringLiteral("ui.daily.scoringNoRepeat") };
     // the Daily search tab is built in code
     for (const char *name : { "searchHelpButton", "searchMatchButton", "searchAddMatchButton", "searchClearButton", "searchStartButton",
                               "searchCommandButton", "searchOperationCombo", "searchOperationButton", "searchValueDouble",

@@ -34,8 +34,8 @@ qtHaveModule(bluetooth):!no_bluetooth {
     DEFINES += HAVE_BLUETOOTH
     SOURCES += SleepLib/loader_plugins/contec_ble_link.cpp bluetoothoximeterpage.cpp
     HEADERS += SleepLib/loader_plugins/contec_ble_link.h bluetoothoximeterpage.h
-    SOURCES += SleepLib/loader_plugins/o2ring_link.cpp o2ringpage.cpp
-    HEADERS += SleepLib/loader_plugins/o2ring_link.h o2ringpage.h
+    SOURCES += SleepLib/loader_plugins/o2ring_link.cpp o2ringpage.cpp SleepLib/loader_plugins/ble_any_scanner.cpp
+    HEADERS += SleepLib/loader_plugins/o2ring_link.h o2ringpage.h SleepLib/loader_plugins/ble_any_scanner.h
     test {
         SOURCES += tests/o2ringpagetests.cpp
         HEADERS += tests/o2ringpagetests.h
@@ -399,8 +399,10 @@ SOURCES += \
     Graphs/scoringresize.cpp \
     tabbuttons.cpp \
     quickaccessbar.cpp \
+    apptheme.cpp \
     analysismark.cpp \
     SleepLib/loader_plugins/o2ring_protocol.cpp \
+    SleepLib/loader_plugins/ble_oximeter_kind.cpp \
     SleepLib/loader_plugins/o2ring_downloader.cpp \
     SleepLib/loader_plugins/o2ring_import.cpp \
     Graphs/gManualScoringLayer.cpp \
@@ -757,8 +759,10 @@ HEADERS  += \
     Graphs/scoringresize.h \
     tabbuttons.h \
     quickaccessbar.h \
+    apptheme.h \
     analysismark.h \
     SleepLib/loader_plugins/o2ring_protocol.h \
+    SleepLib/loader_plugins/ble_oximeter_kind.h \
     SleepLib/loader_plugins/o2ring_downloader.h \
     SleepLib/loader_plugins/o2ring_import.h \
     Graphs/gManualScoringLayer.h \
@@ -978,6 +982,7 @@ test {
         tests/overviewpresetstests.cpp \
         tests/graphmenustests.cpp \
         tests/quickaccesstests.cpp \
+        tests/appthemetests.cpp \
         tests/settingscomparisontests.cpp \
         tests/doctorreporttests.cpp \
         tests/preferencessearchtests.cpp \
@@ -1046,6 +1051,7 @@ test {
         tests/overviewpresetstests.h \
         tests/graphmenustests.h \
         tests/quickaccesstests.h \
+        tests/appthemetests.h \
         tests/settingscomparisontests.h \
         tests/doctorreporttests.h \
         tests/preferencessearchtests.h \

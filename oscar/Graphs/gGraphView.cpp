@@ -2981,13 +2981,20 @@ void gGraphView::onOverlaysClicked(QAction *action)
 }
 
 
+bool gGraphView::eventTypeOn(bool boxChecked, bool enabled)
+{
+    return boxChecked != enabled ? boxChecked : !enabled;   // same: Enter on the row, the box was not clicked
+}
+
 void gGraphView::onEventTypesClicked(QAction *action)
 {
     gGraph *graph = findGraph(action->data().toString().section("|", 0, 0));
     schema::Channel &chan = schema::channel[action->data().toString().section("|", -1).toUInt()];
     QWidgetAction *row = qobject_cast<QWidgetAction *>(action);
     QCheckBox *box = row ? qobject_cast<QCheckBox *>(row->defaultWidget()) : nullptr;
-    chan.setEnabled(box ? box->isChecked() : !chan.enabled());
+    const bool on = eventTypeOn(box && box->isChecked(), chan.enabled());
+    chan.setEnabled(on);
+    if (box) box->setChecked(on);
     if (graph) {
         for (Layer *layer : graph->layers()) {
             if (auto *flags = dynamic_cast<gFlagsGroup *>(layer)) flags->refreshConfiguration(graph);
@@ -4307,7 +4314,7 @@ gGraph *gGraphView::findGraph(QString name)
 gGraph *gGraphView::findGraphTitle(QString title)
 {
     for (auto & graph : m_graphs) {
-        if (graph->title() == title || graph->listName() == title) return graph;   // the lists show listName()
+        if (graph->title() == title) return graph;
     }
     return nullptr;
 }

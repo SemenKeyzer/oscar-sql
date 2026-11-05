@@ -722,23 +722,23 @@ QList<QDate> clearAll(Profile *profile)
 
 int markCount(Day *day)
 {
-    int count = 0;
-    if (!day) return count;
+    if (!day) return 0;
+    QSet<QPair<qint64, qint64>> stretches;   // a stretch over two sessions is stored on each
     for (Session *s : day->sessions) {
         for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
-            if (e.kind == Kind::Mark) ++count;
+            if (e.kind == Kind::Mark) stretches.insert({ e.startMs, e.endMs });
         }
     }
-    return count;
+    return int(stretches.size());
 }
 
 int removeAllMarks(Day *day)
 {
-    int count = 0;
+    const int count = markCount(day);
     if (!day) return count;
     for (Session *s : day->sessions) {
         for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
-            if (e.kind == Kind::Mark && removeEdit(s, e.id)) ++count;
+            if (e.kind == Kind::Mark) removeEdit(s, e.id);
         }
     }
     return count;

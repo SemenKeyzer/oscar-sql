@@ -1920,6 +1920,7 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
     }
     r.analysisMissing = int(cpapNights.size() - current.size());
     r.analysisShown = analysis::analysisShown();
+    r.glasgowShown = p_profile && p_profile->analysis && p_profile->analysis->showGlasgow();
     if (!r.analysisShown) {
         // the analysis rows are hidden: the oximeter's own nights, and nothing missing
         r.analysisMissing = 0;
@@ -2004,6 +2005,7 @@ QString Statistics::GenerateSettingsComparison()
     for (int i = 0; i < rows.size(); ++i) options.rowColors << alternatingColor(counter);
 
     options.analysis = analysis::analysisShown();
+    options.glasgow = p_profile && p_profile->analysis && p_profile->analysis->showGlasgow();
     QString html = QStringLiteral("<div align=center><br>");
     if (options.analysis) html += QString("<p><i>%1</i></p>").arg(AnalysisPanel::disclaimer().toHtmlEscaped());
     analysis::AnalysisService *service = mainwin ? mainwin->analysisService() : nullptr;

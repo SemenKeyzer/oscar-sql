@@ -2254,6 +2254,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="actionImport_AppleHealth_Data"/>
     <addaction name="actionImport_Somnopose_Data"/>
     <addaction name="actionImport_Viatom_Data"/>
+    <addaction name="actionImport_RS01_Data"/>
     <addaction name="actionImport_RemStar_MSeries_Data"/>
     <addaction name="separator"/>
     <addaction name="actionTime_Corrections"/>
@@ -2826,6 +2827,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionPurgeRangeOfDays">
    <property name="text">
     <string>Purge Range of Days...</string>
+   </property>
+  </action>
+  <action name="actionImport_RS01_Data">
+   <property name="text">
+    <string>Import Contec RS01 Data</string>
    </property>
   </action>
   <action name="actionDeleteAllManualScoring">

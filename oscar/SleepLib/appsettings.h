@@ -89,6 +89,8 @@ const QString STR_AS_NasalFlowFilterHz = "NasalFlowFilterHz";
 const QString STR_AS_ShowDesatFill = "ShowDesatFill";
 const QString STR_AS_ScoringNoRepeat = "ScoringNoRepeat";
 const QString STR_AS_QuickAccess = "QuickAccessCommands";
+const QString STR_AS_UiTheme = "UiTheme";
+const QString STR_AS_TabsCentered = "TabsCentered";
 const QString STR_AS_QuickPurgeNoAsk = "QuickPurgeNoAsk";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
@@ -229,6 +231,9 @@ public:
   //! Whether the SpO2 graph shades each desaturation's area (the hypoxic burden).
   bool showDesatFill() const { return getPref(STR_AS_ShowDesatFill).toBool(); }
   bool scoringNoRepeat() const { return getPref(STR_AS_ScoringNoRepeat).toBool(); }
+  //! AppTheme key; empty until chosen (the old Fusion tick then decides)
+  QString uiTheme() const { return getPref(STR_AS_UiTheme).toString(); }
+  bool tabsCentered() const { return getPref(STR_AS_TabsCentered).toBool(); }
   QString quickAccessCommands() const { return getPref(STR_AS_QuickAccess).toString(); }
   bool quickPurgeNoAsk() const { return getPref(STR_AS_QuickPurgeNoAsk).toBool(); }
 
@@ -312,6 +317,8 @@ public:
   void setNasalFlowFilterHz(double hz) { setPref(STR_AS_NasalFlowFilterHz, hz); }
   void setShowDesatFill(bool b) { setPref(STR_AS_ShowDesatFill, b); }
   void setScoringNoRepeat(bool b) { setPref(STR_AS_ScoringNoRepeat, b); }
+  void setUiTheme(const QString &key) { setPref(STR_AS_UiTheme, key); }
+  void setTabsCentered(bool b) { setPref(STR_AS_TabsCentered, b); }
   void setQuickAccessCommands(const QString &ids) { setPref(STR_AS_QuickAccess, ids); }
   void setQuickPurgeNoAsk(bool b) { setPref(STR_AS_QuickPurgeNoAsk, b); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.

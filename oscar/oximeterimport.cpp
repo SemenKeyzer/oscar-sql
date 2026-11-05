@@ -23,6 +23,9 @@
 
 #include "oximeterimport.h"
 #include "rs01page.h"
+#ifdef HAVE_BLUETOOTH
+#include "SleepLib/loader_plugins/ble_any_scanner.h"
+#endif
 #include <QLabel>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -174,16 +177,8 @@ OximeterImport::OximeterImport(QWidget *parent) :
     pulse = spo2 = -1;
 
 
-    ui->skipWelcomeCheckbox->setChecked(p_profile->oxi->skipOxiIntroScreen());
-    if (p_profile->oxi->skipOxiIntroScreen()) {
-        ui->stackedWidget->setCurrentWidget(ui->importSelectionPage);
-        ui->nextButton->setVisible(false);
-        ui->informationButton->setVisible(true);
-    } else {
-        ui->stackedWidget->setCurrentWidget(ui->welcomePage);
-        ui->nextButton->setVisible(true);
-        ui->informationButton->setVisible(false);
-    }
+    ui->stackedWidget->setCurrentWidget(ui->importSelectionPage);
+    ui->nextButton->setVisible(false);
 
     ui->dateTimeEdit->setMinimumHeight(ui->dateTimeEdit->height()+10);
     setInformation();
@@ -215,13 +210,14 @@ OximeterImport::OximeterImport(QWidget *parent) :
     // Retry and Done serve whichever Bluetooth page is showing
     connect(m_btRetryButton, &QPushButton::clicked, this, [this]() {
         if (ui->stackedWidget->currentWidget() == m_o2ringPage) onO2RingImportClicked();
+        else if (ui->stackedWidget->currentWidget() == m_btPage) onContecImportClicked();
         else onBluetoothImportClicked();
     });
     connect(m_btDoneButton, &QPushButton::clicked, this, [this]() {
         onBluetoothFinished(ui->stackedWidget->currentWidget() == m_o2ringPage ? m_o2ringPage->importedAny()
                                                                                : m_btPage->importedAny());
     });
-    auto *btButton = new QPushButton(tr("Import over Bluetooth from a Contec oximeter (CMS50FW, CMS50D-BT, ...)"),
+    auto *btButton = new QPushButton(tr("Oximeter over Bluetooth") + QLatin1Char('\n') + tr("(Contec CMS50FW, CMS50D-BT...; Wellue O2Ring)"),
                                      ui->importSelectionPage);
     btButton->setObjectName(QStringLiteral("bluetoothImportButton"));
     // Dressed like the other import buttons: the oximeter picture, here with a Bluetooth badge.
@@ -231,20 +227,34 @@ OximeterImport::OximeterImport(QWidget *parent) :
     btButton->setSizePolicy(ui->directImportButton->sizePolicy());
     btButton->setMinimumHeight(ui->directImportButton->minimumHeight());
     btButton->setAutoDefault(false);
-    btButton->setToolTip(tr("Turn on Bluetooth in the oximeter's menu and close the Contec phone app first."));
+    btButton->setToolTip(tr("Turn on Bluetooth in the oximeter's menu, wear the ring so that it wakes up, and close the phone app first. OSCAR finds what is there."));
     ui->verticalLayout_6->insertWidget(ui->verticalLayout_6->indexOf(ui->directImportButton), btButton);
     connect(btButton, &QPushButton::clicked, this, &OximeterImport::onBluetoothImportClicked);
-    auto *o2ringButton = new QPushButton(tr("O2Ring (Bluetooth)"), ui->importSelectionPage);
-    o2ringButton->setObjectName(QStringLiteral("o2ringImportButton"));
-    o2ringButton->setIcon(QIcon(QPixmap::fromImage(
-        BluetoothOximeterPage::badgedIcon(QImage(QStringLiteral(":/icons/o2ring.png")), 128))));
-    o2ringButton->setIconSize(btButton->iconSize());
-    o2ringButton->setSizePolicy(btButton->sizePolicy());
-    o2ringButton->setMinimumHeight(btButton->minimumHeight());
-    o2ringButton->setAutoDefault(false);
-    o2ringButton->setToolTip(tr("Close the ViHealth app on the phone and wear the ring so that it wakes up."));
-    ui->verticalLayout_6->insertWidget(ui->verticalLayout_6->indexOf(btButton) + 1, o2ringButton);
-    connect(o2ringButton, &QPushButton::clicked, this, &OximeterImport::onO2RingImportClicked);
+    // the search for any of them, and the choice if both kinds are around
+    m_bleSearchPage = new QWidget(this);
+    m_bleSearchPage->setObjectName(QStringLiteral("bleSearchPage"));
+    auto *search = new QVBoxLayout(m_bleSearchPage);
+    m_bleSearchStatus = new QLabel(m_bleSearchPage);
+    m_bleSearchStatus->setWordWrap(true);
+    search->addWidget(m_bleSearchStatus);
+    m_bleChooseContec = new QPushButton(tr("Contec oximeter"), m_bleSearchPage);
+    m_bleChooseContec->setObjectName(QStringLiteral("bleChooseContec"));
+    m_bleChooseRing = new QPushButton(tr("O2Ring"), m_bleSearchPage);
+    m_bleChooseRing->setObjectName(QStringLiteral("bleChooseRing"));
+    for (QPushButton *b : { m_bleChooseContec, m_bleChooseRing }) {
+        b->setAutoDefault(false);
+        search->addWidget(b);
+    }
+    search->addStretch(1);
+    ui->stackedWidget->addWidget(m_bleSearchPage);
+    connect(m_bleChooseContec, &QPushButton::clicked, this, &OximeterImport::onContecImportClicked);
+    connect(m_bleChooseRing, &QPushButton::clicked, this, &OximeterImport::onO2RingImportClicked);
+    m_bleScanner = new BleAnyScanner(this);
+    connect(m_bleScanner, &BleAnyScanner::finished, this, &OximeterImport::onBleSearchFinished);
+    connect(m_bleScanner, &BleAnyScanner::failed, this, [this](const QString &message) {
+        m_bleSearchStatus->setText(message);
+        m_btRetryButton->show();
+    });
 #endif
 
     // Contec RS01 sleep screener: its USB disk, read only (no Bluetooth needed)
@@ -252,16 +262,6 @@ OximeterImport::OximeterImport(QWidget *parent) :
     ui->stackedWidget->addWidget(m_rs01Page);
     connect(m_rs01Page, &RS01Page::finished, this, &OximeterImport::onBluetoothFinished);
     connect(m_rs01Page, &RS01Page::busyChanged, this, [this](bool busy) { ui->cancelButton->setEnabled(!busy); });
-    auto *rs01Button = new QPushButton(tr("Contec RS01 sleep screener (USB)"), ui->importSelectionPage);
-    rs01Button->setObjectName(QStringLiteral("rs01ImportButton"));
-    rs01Button->setIcon(QIcon(QStringLiteral(":/icons/rs01.png")));
-    rs01Button->setIconSize(ui->directImportButton->iconSize());
-    rs01Button->setSizePolicy(ui->directImportButton->sizePolicy());
-    rs01Button->setMinimumHeight(ui->directImportButton->minimumHeight());
-    rs01Button->setAutoDefault(false);
-    rs01Button->setToolTip(tr("Switch the RS01 on, then plug it in: OSCAR copies its recordings and never writes to it."));
-    ui->verticalLayout_6->insertWidget(ui->verticalLayout_6->indexOf(ui->fileImportButton), rs01Button);
-    connect(rs01Button, &QPushButton::clicked, this, &OximeterImport::onRS01ImportClicked);
 
     // The start page by device (owner 2026-10-21): the cable's model and settings applied to every
     // button above them; they now have a page of their own, with the cable's two imports
@@ -288,7 +288,7 @@ OximeterImport::OximeterImport(QWidget *parent) :
         ui->stackedWidget->addWidget(m_cablePage);
         connect(back, &QPushButton::clicked, this, [this]() { ui->stackedWidget->setCurrentWidget(ui->importSelectionPage); });
 
-        auto *cableButton = new QPushButton(tr("Contec CMS50 over a USB cable (records, or connected all night)"), ui->importSelectionPage);
+        auto *cableButton = new QPushButton(tr("Contec CMS50 over a USB cable") + QLatin1Char('\n') + tr("(recordings, or connected all night)"), ui->importSelectionPage);
         cableButton->setObjectName(QStringLiteral("cableImportButton"));
         cableButton->setIcon(ui->directImportButton->icon());
         cableButton->setIconSize(ui->directImportButton->iconSize());
@@ -309,6 +309,42 @@ OximeterImport::OximeterImport(QWidget *parent) :
         fromFile->setAlignment(ui->label->alignment());
         fromFile->setFont(ui->label->font());
         ui->verticalLayout_6->insertWidget(ui->verticalLayout_6->indexOf(ui->fileImportButton), fromFile);
+    }
+
+    // The start page in two halves (doctor 2026-10-23, 2026-11-05): smaller buttons, the words beside them
+    {
+        ui->fileImportButton->setText(tr("Import from a file") + QLatin1Char('\n') + tr("(.spo, .spor, .spo2, .dat, .csv, .hd)"));
+        for (QPushButton *b : ui->importSelectionPage->findChildren<QPushButton *>()) {
+            b->setIconSize(QSize(32, 32));
+            b->setMinimumHeight(46);
+            b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        }
+        ui->importSelectionPage->setStyleSheet(ui->importSelectionPage->styleSheet()
+                                               + QStringLiteral("QPushButton { text-align: left; padding: 3px 8px; }"));
+        auto *left = new QVBoxLayout;
+        left->setSpacing(ui->verticalLayout_6->spacing());
+        while (QLayoutItem *item = ui->verticalLayout_6->takeAt(0)) left->addItem(item);
+        left->addStretch(1);
+        m_startInfo = new QLabel(startPageInfo(), ui->importSelectionPage);
+        m_startInfo->setObjectName(QStringLiteral("startPageInfo"));
+        m_startInfo->setWordWrap(true);
+        m_startInfo->setTextFormat(Qt::RichText);
+        m_startInfo->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+        m_startInfo->setStyleSheet(QStringLiteral("font-size: 11px;"));
+        ui->skipWelcomeCheckbox->setText(tr("Do not show this text"));
+        auto *right = new QVBoxLayout;
+        right->addWidget(m_startInfo);
+        right->addStretch(1);
+        right->addWidget(ui->skipWelcomeCheckbox);
+        auto *halves = new QHBoxLayout;
+        halves->addLayout(left, 1);
+        halves->addLayout(right, 1);
+        ui->verticalLayout_6->addLayout(halves);
+        const bool hidden = p_profile->oxi->skipOxiIntroScreen();
+        ui->skipWelcomeCheckbox->setChecked(hidden);
+        m_startInfo->setVisible(!hidden);
+        ui->skipWelcomeCheckbox->setVisible(!hidden);
+        ui->informationButton->setVisible(hidden);
     }
 
     // hover explanations: the strip at the bottom shows what the control under the mouse does
@@ -992,12 +1028,20 @@ void OximeterImport::on_showLiveGraphs_clicked(bool checked)
 void OximeterImport::on_skipWelcomeCheckbox_clicked(bool checked)
 {
     p_profile->oxi->setSkipOxiIntroScreen(checked);
+    if (!checked) return;
+    m_startInfo->hide();
+    ui->skipWelcomeCheckbox->hide();
+    ui->informationButton->setVisible(true);
 }
 
 void OximeterImport::on_informationButton_clicked()
 {
-    ui->stackedWidget->setCurrentWidget(ui->welcomePage);
-    ui->nextButton->setVisible(true);
+    // the text beside the buttons again
+    p_profile->oxi->setSkipOxiIntroScreen(false);
+    ui->skipWelcomeCheckbox->setChecked(false);
+    ui->stackedWidget->setCurrentWidget(ui->importSelectionPage);
+    m_startInfo->show();
+    ui->skipWelcomeCheckbox->show();
     ui->informationButton->setVisible(false);
 }
 
@@ -1286,6 +1330,45 @@ void OximeterImport::on_textBrowser_anchorClicked(const QUrl &arg1)
 void OximeterImport::onBluetoothImportClicked()
 {
 #ifdef HAVE_BLUETOOTH
+    ui->stackedWidget->setCurrentWidget(m_bleSearchPage);
+    ui->label_5->setPixmap(QPixmap(QStringLiteral(":/icons/oximeter.png")));
+    ui->nextButton->setVisible(false);
+    ui->retryButton->setVisible(false);
+    ui->informationButton->setVisible(false);
+    ui->cancelButton->setVisible(true);
+    m_btRetryButton->hide();
+    m_btDoneButton->hide();
+    m_bleChooseContec->hide();
+    m_bleChooseRing->hide();
+    m_bleSearchStatus->setText(tr("Searching for oximeters... Turn on Bluetooth in the oximeter's menu, wear the ring so that it wakes up, and close the phone app."));
+    m_bleScanner->start(15000);
+#endif
+}
+
+void OximeterImport::onBleSearchFinished(bool contec, bool o2ring)
+{
+#ifdef HAVE_BLUETOOTH
+    if (contec && o2ring) {
+        m_bleSearchStatus->setText(tr("Found both. Which one?"));
+        m_bleChooseContec->show();
+        m_bleChooseRing->show();
+    } else if (contec) {
+        onContecImportClicked();
+    } else if (o2ring) {
+        onO2RingImportClicked();
+    } else {
+        m_bleSearchStatus->setText(tr("No oximeter found. Turn on Bluetooth in the oximeter's menu, wear the ring so that it wakes up, close the phone app, and try again."));
+        m_btRetryButton->show();
+    }
+#else
+    Q_UNUSED(contec)
+    Q_UNUSED(o2ring)
+#endif
+}
+
+void OximeterImport::onContecImportClicked()
+{
+#ifdef HAVE_BLUETOOTH
     ui->stackedWidget->setCurrentWidget(m_btPage);
     ui->label_5->setPixmap(QPixmap(QStringLiteral(":/icons/oximeter.png")));
     ui->nextButton->setVisible(false);
@@ -1311,6 +1394,24 @@ void OximeterImport::onO2RingImportClicked()
     m_btDoneButton->hide();
     m_o2ringPage->start();
 #endif
+}
+
+void OximeterImport::openRS01()
+{
+    ui->skipWelcomeCheckbox->hide();
+    onRS01ImportClicked();
+}
+
+QString OximeterImport::startPageInfo()
+{
+    return tr("<p><b>Pulse oximetry in OSCAR</b></p>"
+              "<p>A pulse oximeter records your blood oxygen (SpO2) and pulse through the night. OSCAR puts them beside your CPAP data, "
+              "lined up in time, and finds the desaturations and pulse changes.</p>"
+              "<p><b>Over Bluetooth:</b> Contec CMS50FW, CMS50D-BT and similar; Wellue/Viatom O2Ring. OSCAR searches and finds what is switched on.</p>"
+              "<p><b>Over a USB cable:</b> Contec CMS50 models, their recordings or connected all night.</p>"
+              "<p><b>From a file:</b> saved by SpO2 Review, ViHealth and other programs.</p>"
+              "<p>A sleep screener Contec RS01 is imported from Data &rarr; Import.</p>"
+              "<p>If the clocks of the oximeter and the computer differ, you can line the recording up after the import.</p>");
 }
 
 void OximeterImport::onRS01ImportClicked()

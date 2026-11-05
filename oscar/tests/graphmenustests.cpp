@@ -166,16 +166,12 @@ void GraphMenusTests::testAnalysisChannelsLast()
     QCOMPARE(analysis::analysisChannelsLast({}), QList<ChannelID>());
 }
 
-void GraphMenusTests::testFoundByListName()
+void GraphMenusTests::testEventTypeTick()
 {
-    gGraphView view;
-    gGraph *graph = new gGraph(QStringLiteral("AnFL"), &view, QStringLiteral("FL"), QStringLiteral("x"), 100);
-    graph->setListName(QStringLiteral("Flow limitation · analysis"));
-
-    // the list shows the full name; its tick must reach the graph
-    QCOMPARE(view.findGraphTitle(QStringLiteral("Flow limitation · analysis")), graph);
-    QCOMPARE(view.findGraphTitle(QStringLiteral("FL")), graph);
-    QVERIFY(view.findGraphTitle(QStringLiteral("nothing")) == nullptr);
+    QVERIFY(gGraphView::eventTypeOn(true, false));    // ticked by the mouse
+    QVERIFY(!gGraphView::eventTypeOn(false, true));   // unticked by the mouse
+    QVERIFY(!gGraphView::eventTypeOn(true, true));    // Enter on a ticked row
+    QVERIFY(gGraphView::eventTypeOn(false, false));   // Enter on an unticked row
 }
 
 void GraphMenusTests::testGlasgowGraphs()

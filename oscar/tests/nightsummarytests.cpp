@@ -363,6 +363,16 @@ void NightSummaryTests::testFlowLimitationInAhiTile()
     QVERIFY2(!off.contains(QStringLiteral("3.3")), qPrintable(off));
 }
 
+void NightSummaryTests::testTherapyText()
+{
+    QCOMPARE(NightSummary::therapyText(MODE_CPAP, 7, 7), QStringLiteral("CPAP 7"));
+    QCOMPARE(NightSummary::therapyText(MODE_APAP, 8, 16), QStringLiteral("APAP 8–16"));
+    QCOMPARE(NightSummary::therapyText(MODE_APAP, 0, 0), QStringLiteral("APAP"));
+    QCOMPARE(NightSummary::therapyText(MODE_BILEVEL_FIXED, 8, 14), QStringLiteral("BiPAP 8/14"));
+    QCOMPARE(NightSummary::therapyText(MODE_BILEVEL_AUTO_FIXED_PS, 8, 14), QStringLiteral("BiPAP Auto"));
+    QCOMPARE(NightSummary::therapyText(MODE_UNKNOWN, 8, 14), QString());
+}
+
 void NightSummaryTests::testGlasgowLessReliableInTile()
 {
     NightSummaryView view;

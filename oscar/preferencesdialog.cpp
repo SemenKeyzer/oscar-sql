@@ -31,6 +31,9 @@
 #include <cmath>
 
 #include "preferencesdialog.h"
+#include "apptheme.h"
+#include <QComboBox>
+#include <functional>
 #include <QScreen>
 #include "helptips.h"
 #include <QBoxLayout>
@@ -303,6 +306,36 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->eventFlagSessionBar->setChecked(profile->appearance->eventFlagSessionBar());
     ui->disableDailyGraphTitles->setChecked(AppSetting->disableDailyGraphTitles());
     ui->useFusionTheme->setChecked(AppSetting->useFusionTheme());
+    ui->useFusionTheme->hide();   // the list below says it now
+    {
+        auto *form = new QHBoxLayout;
+        m_themeCombo = new QComboBox(ui->useFusionTheme->parentWidget());
+        m_themeCombo->setObjectName(QStringLiteral("uiThemeCombo"));
+        for (AppTheme::Id theme : AppTheme::themes()) m_themeCombo->addItem(AppTheme::title(theme), AppTheme::key(theme));
+        const QString key = AppSetting->uiTheme().isEmpty() ? AppTheme::key(AppSetting->useFusionTheme() ? AppTheme::Fusion : AppTheme::Classic) : AppSetting->uiTheme();
+        m_themeCombo->setCurrentIndex(qMax(0, m_themeCombo->findData(key)));
+        form->addWidget(new QLabel(tr("Theme (OSCAR will restart)"), ui->useFusionTheme->parentWidget()));
+        form->addWidget(m_themeCombo);
+        form->addStretch(1);
+        m_tabsCentered = new QCheckBox(tr("Tabs in the centre (OSCAR will restart)"), ui->useFusionTheme->parentWidget());
+        m_tabsCentered->setObjectName(QStringLiteral("tabsCentered"));
+        m_tabsCentered->setChecked(AppSetting->tabsCentered());
+        auto *host = qobject_cast<QBoxLayout *>(ui->useFusionTheme->parentWidget()->layout());
+        QLayout *owner = host;
+        std::function<QBoxLayout *(QLayout *)> holder = [&](QLayout *l) -> QBoxLayout * {
+            if (!l) return nullptr;
+            if (l->indexOf(ui->useFusionTheme) >= 0) return qobject_cast<QBoxLayout *>(l);
+            for (int i = 0; i < l->count(); i++) {
+                if (QBoxLayout *found = holder(l->itemAt(i)->layout())) return found;
+            }
+            return nullptr;
+        };
+        if (QBoxLayout *box = holder(owner)) {
+            const int at = box->indexOf(ui->useFusionTheme);
+            box->insertLayout(at, form);
+            box->insertWidget(at + 1, m_tabsCentered);
+        }
+    }
 
 #if defined(STEADY_BREATHING)
     SteadyBreathingState sbState = AppSetting->steadyBreathing();
@@ -1088,9 +1121,14 @@ bool PreferencesDialog::Save()
     p_profile->appearance->setEventFlagSessionBar(ui->eventFlagSessionBar->isChecked());
     AppSetting->setDisableDailyGraphTitles(ui->disableDailyGraphTitles->isChecked());
 
-    if (ui->useFusionTheme->isChecked() != AppSetting->useFusionTheme()) {
-        AppSetting->setUseFusionTheme(ui->useFusionTheme->isChecked());
-        needs_restart = true;
+    {
+        const QString theme = m_themeCombo->currentData().toString();
+        const bool fusion = theme == AppTheme::key(AppTheme::Fusion);
+        const QString was = AppSetting->uiTheme().isEmpty() ? AppTheme::key(AppSetting->useFusionTheme() ? AppTheme::Fusion : AppTheme::Classic) : AppSetting->uiTheme();
+        if (theme != was || m_tabsCentered->isChecked() != AppSetting->tabsCentered()) needs_restart = true;
+        AppSetting->setUiTheme(theme);
+        AppSetting->setUseFusionTheme(fusion);
+        AppSetting->setTabsCentered(m_tabsCentered->isChecked());
     }
 
     bool clicicalModeChanged = profile->cpap->clinicalMode() != ui->clinicalMode->isChecked() ;

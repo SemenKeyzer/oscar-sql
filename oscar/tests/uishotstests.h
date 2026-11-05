@@ -24,6 +24,8 @@ private slots:
     void initTestCase();
     void testPreferencesShots();
     void testPreferencesFrames();
+    void testOximetryWizardStart();
+    void testBleKinds();
     void cleanupTestCase();
 private:
     QApplication *m_app = nullptr;

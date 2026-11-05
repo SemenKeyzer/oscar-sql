@@ -34,6 +34,9 @@ namespace analysis { class AnalysisService; }
     */
 struct NightSummary {
     enum Level { Unknown, Good, Attention };
+    //! The therapy in a few words: "CPAP 7", "APAP 8–16", "BiPAP 8/14"; empty when unknown.
+    static QString therapyText(CPAPMode mode, double low, double high);
+    QString therapy;
     static constexpr int kTrendNights = 30;
     static constexpr double kAhiTarget = 5;
     static constexpr double kT90Target = 5;     //!< % of the time below 90 %

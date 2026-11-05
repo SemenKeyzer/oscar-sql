@@ -379,6 +379,7 @@ class MainWindow : public QMainWindow
     void on_actionImport_Somnopose_Data_triggered();
 
     void on_actionImport_Viatom_Data_triggered();
+    void on_actionImport_RS01_Data_triggered();
 
     //! \brief Populates the statistics with information.
     void on_statisticsButton_clicked();

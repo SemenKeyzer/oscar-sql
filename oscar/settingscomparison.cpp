@@ -222,6 +222,7 @@ QString html(const QList<Row> &rows, const Options &options)
     if (!options.analysis) {
         for (Column c : { AnalysisAhi, FlowLimitation, Glasgow, Odi3, Below90 }) columns.removeAll(c);
     }
+    if (!options.glasgow) columns.removeAll(Glasgow);
     QVector<QSet<int>> winners(ColumnCount);
     for (Column c : columns) winners[c] = best(rows, c);
 

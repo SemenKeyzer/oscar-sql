@@ -96,6 +96,7 @@ struct Options {
     QString settingsWidth;              //!< width of the settings column, e.g. "34%"; empty: as wide as it needs
     bool helpLinks = false;             //!< column heads and the note link their explanations (not in the PDF)
     bool analysis = true;               //!< the columns of OSCAR's analysis (off while it is hidden)
+    bool glasgow = true;                //!< the Glasgow Index column (Preferences → Analysis)
 };
 
 //! The whole comparison table: title, column heads, one row per group and the note.

@@ -68,6 +68,8 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_AS_ScoringNoRepeat, false);
     initPref(STR_AS_QuickAccess, QStringLiteral("purge,screenshot,pdfReport"));
     initPref(STR_AS_QuickPurgeNoAsk, false);
+    initPref(STR_AS_UiTheme, QString());
+    initPref(STR_AS_TabsCentered, false);
     initPref(STR_US_OpenTabAtStart, 1);
     initPref(STR_US_OpenTabAfterImport, 0);
     initPref(STR_US_AutoLaunchImport, false);

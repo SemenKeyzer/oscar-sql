@@ -65,7 +65,8 @@ QString leakNote(const NightSummary &s)
 QString pressureTileNote(const NightSummary &s)
 {
     const QString atMax = s.pressureMaxNote();
-    return atMax.isEmpty() ? s.pressureNote : s.pressureNote + QStringLiteral("; ") + atMax;
+    const QString note = atMax.isEmpty() ? s.pressureNote : s.pressureNote + QStringLiteral("; ") + atMax;
+    return s.therapy.isEmpty() ? note : s.therapy + QStringLiteral(" · ") + note;
 }
 
 // A figure with its unit in smaller type, so that the number reads first and the tile
@@ -147,6 +148,22 @@ const char *const kTileStyle =
     "#nsConcerns { color: #3d3000; }";
 
 } // namespace
+
+QString NightSummary::therapyText(CPAPMode mode, double low, double high)
+{
+    const QString lo = QLocale().toString(low, 'g', 3), hi = QLocale().toString(high, 'g', 3);
+    switch (mode) {
+    case MODE_CPAP: return QStringLiteral("CPAP %1").arg(hi);
+    case MODE_APAP: return low > 0 && high > 0 ? QStringLiteral("APAP %1–%2").arg(lo, hi) : QStringLiteral("APAP");
+    case MODE_BILEVEL_FIXED: return low > 0 && high > 0 ? QStringLiteral("BiPAP %1/%2").arg(lo, hi) : QStringLiteral("BiPAP");
+    case MODE_BILEVEL_AUTO_FIXED_PS:
+    case MODE_BILEVEL_AUTO_VARIABLE_PS: return QStringLiteral("BiPAP Auto");
+    case MODE_ASV:
+    case MODE_ASV_VARIABLE_EPAP: return QStringLiteral("ASV");
+    case MODE_AVAPS: return QStringLiteral("AVAPS");
+    default: return QString();
+    }
+}
 
 // --- NightSummary -----------------------------------------------------------------------
 
@@ -299,6 +316,12 @@ NightSummary buildNightSummaryFor(Profile *profile, analysis::AnalysisService *s
             s.leakUnits = schema::channel[CPAP_Leak].units();
         }
         pressureFigures(day, s.pressure, s.pressureUnits, s.pressureNote);
+        {
+            const CPAPMode mode = CPAPMode(int(day->settings_max(CPAP_Mode)));
+            const bool bilevel = mode == MODE_BILEVEL_FIXED || mode == MODE_BILEVEL_AUTO_FIXED_PS;
+            s.therapy = NightSummary::therapyText(mode, day->settings_min(bilevel ? CPAP_EPAP : mode == MODE_APAP ? CPAP_PressureMin : CPAP_Pressure),
+                                                  day->settings_max(bilevel ? CPAP_IPAP : mode == MODE_APAP ? CPAP_PressureMax : CPAP_Pressure));
+        }
         if (CPAPMode(int(day->settings_max(CPAP_Mode))) == MODE_APAP && day->getPressureChannelID() != NoChannel) {
             s.pressureMax = day->settings_max(CPAP_PressureMax);
             // the stored values carry a gain, so 14 reads 13.99998: allow a hair below the limit;
