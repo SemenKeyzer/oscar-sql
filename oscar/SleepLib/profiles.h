@@ -466,6 +466,7 @@ const QString STR_AN_Shown = "AnShown";
 const QString STR_AN_HypopneaRule = "AnHypopneaRule";
 const QString STR_AN_LimitOxiToCpap = "AnLimitOxiToCpap";
 const QString STR_AN_PulseRiseAsArousal = "AnPulseRiseAsArousal";
+const QString STR_AN_DefaultsVersion = "AnalysisDefaultsVersion";
 const QString STR_AN_ClassifyApneas = "AnClassifyApneas";
 const QString STR_AN_Spo2Thresholds = "AnSpo2Thresholds";
 const QString STR_AN_DesatMinDrop = "AnDesatMinDrop";
@@ -685,6 +686,9 @@ class AnalysisSettings : public PrefSettings
     //! The analysis parameters these settings describe.
     analysis::AnalysisParams params() const;
     void setParams(const analysis::AnalysisParams &params);
+    //! A profile saved under defaults version \a from: former defaults become today's (the doctor's pulse
+    //! values, 2026-11-05); values set by hand stay.
+    void upgradeDefaults(int from);
     //! Every parameter back to its default (the thresholds too).
     void resetToDefaults();
 

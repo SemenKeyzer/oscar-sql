@@ -229,3 +229,11 @@ void GlossaryTests::testRebuildsOnLanguageChange()
     QCoreApplication::removeTranslator(&translator);
     QCOMPARE(Glossary::find(QStringLiteral("ahi"))->summary, original);
 }
+
+// The Overview's set is «Pulse oximetry» in its help too (doctor 2026-11-05).
+void GlossaryTests::testPresetNamedPulseOximetry()
+{
+    const GlossaryEntry *e = Glossary::find(QStringLiteral("ui.overview.presetButton_3"));
+    QVERIFY(e);
+    QCOMPARE(e->term, QStringLiteral("Pulse oximetry"));
+}

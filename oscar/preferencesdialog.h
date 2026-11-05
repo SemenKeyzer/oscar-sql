@@ -120,6 +120,10 @@ class PreferencesDialog : public QDialog
 private:
     //! As large as its largest tab, within the screen.
     void fitToContent();
+  public:
+    //! The column's tick boxes as one: all, none, or some ticked.
+    static Qt::CheckState columnState(QStandardItemModel *model, int column);
+  private:
     void InitChanInfo();
     void InitWaveInfo();
 

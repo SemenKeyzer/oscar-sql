@@ -3465,6 +3465,20 @@ AnalysisSettings::AnalysisSettings(Profile *profile)
     initPref(STR_AN_ZoneMinDesats, defaults.oxi.zoneMinDesats);
     initPref(STR_AN_Spo2Thresholds, thresholdsText(defaultSpo2Thresholds()));
     for (const AnalysisNumber &n : analysisNumbers()) initPref(n.key, n.field(defaults));
+    initPref(STR_AN_DefaultsVersion, 1);   // profiles from before the version: the first
+    upgradeDefaults(getPref(STR_AN_DefaultsVersion).toInt());
+}
+
+void AnalysisSettings::upgradeDefaults(int from)
+{
+    if (from >= 2) return;
+    const struct { const QString &key; double former, now; } changed[] = {
+        { STR_AN_PulseRise, 6, 10 }, { STR_AN_BradyBpm, 40, 50 }, { STR_AN_TachyBpm, 120, 90 },
+    };
+    for (const auto &c : changed) {
+        if (qFuzzyCompare(getPref(c.key).toDouble(), c.former)) setPref(c.key, c.now);
+    }
+    setPref(STR_AN_DefaultsVersion, 2);
 }
 
 analysis::AnalysisParams AnalysisSettings::params() const

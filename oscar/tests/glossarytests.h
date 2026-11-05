@@ -19,6 +19,7 @@ private slots:
     void initTestCase();
     void testEntriesComplete();
     void testRequiredKeys();
+    void testPresetNamedPulseOximetry();
     void testTooltipAndPanel();
     void testChannelFallback();
     void testSearch();

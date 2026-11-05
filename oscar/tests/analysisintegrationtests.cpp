@@ -2634,6 +2634,28 @@ void AnalysisIntegrationTests::testDesatUndoAllCopies()
     delete os;
 }
 
+// The doctor's pulse defaults (2026-11-05): a rise of 10, bradycardia under 50, tachycardia over 90.
+// A profile that stored the former defaults gets the new ones; values set by hand stay.
+void AnalysisIntegrationTests::testPulseDefaults()
+{
+    const AnalysisParams d;
+    QCOMPARE(d.oxi.pulseRise, 10.0);
+    QCOMPARE(d.oxi.bradyBpm, 50.0);
+    QCOMPARE(d.oxi.tachyBpm, 90.0);
+    AnalysisSettings *settings = p_profile->analysis;
+    const AnalysisParams before = settings->params();
+    AnalysisParams old = before;
+    old.oxi.pulseRise = 6;
+    old.oxi.bradyBpm = 40;
+    old.oxi.tachyBpm = 110;   // set by hand: stays
+    settings->setParams(old);
+    settings->upgradeDefaults(1);
+    QCOMPARE(settings->params().oxi.pulseRise, 10.0);
+    QCOMPARE(settings->params().oxi.bradyBpm, 50.0);
+    QCOMPARE(settings->params().oxi.tachyBpm, 110.0);
+    settings->setParams(before);
+}
+
 // An event added by hand gets another type: the same edit, its span kept; the counts follow.
 void AnalysisIntegrationTests::testRetypeAdded()
 {

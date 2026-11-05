@@ -108,6 +108,7 @@ private slots:
     void testScreenerEditsStayOffCpap();
     void testDesatUndoAllCopies();
     void testAnalysisColoursMatchDevice();
+    void testPulseDefaults();
     void testDisplayLowPass();
     void testDesatFillShape();
     void testOverviewTitleWraps();

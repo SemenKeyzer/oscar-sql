@@ -10,7 +10,9 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QCheckBox>
 #include <QGroupBox>
+#include <QLabel>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QTabWidget>
@@ -81,17 +83,22 @@ void UiShotsTests::testPreferencesFrames()
 {
     PreferencesDialog dialog(nullptr, p_profile);
     auto box = [&dialog](const char *name) { return dialog.findChild<QGroupBox *>(QLatin1String(name)); };
-    auto text = [&dialog](const char *name) {
-        QPushButton *b = dialog.findChild<QPushButton *>(QLatin1String(name));
-        return b ? b->text() : QString();
-    };
-    QCOMPARE(text("channelsShowAll"), QStringLiteral("Events: select all"));
-    QCOMPARE(text("channelsShowNone"), QStringLiteral("Events: clear all"));
-    QCOMPARE(text("channelsOverviewAll"), QStringLiteral("Overview: select all"));
-    QCOMPARE(text("channelsOverviewNone"), QStringLiteral("Overview: clear all"));
-    QCOMPARE(text("waveformsShowAll"), QStringLiteral("Graphs: select all"));
-    QCOMPARE(text("waveformsShowNone"), QStringLiteral("Graphs: clear all"));
-    QCOMPARE(text("waveformsOverviewAll"), QStringLiteral("Overview: select all"));
+    // two tick boxes instead of four buttons (doctor 2026-11-05); the whole screen
+    auto tick = [&dialog](const char *name) { return dialog.findChild<QCheckBox *>(QLatin1String(name)); };
+    QVERIFY(tick("channelsAll") && tick("channelsOverview") && tick("waveformsAll") && tick("waveformsOverview"));
+    QCOMPARE(tick("channelsAll")->text(), QStringLiteral("Events"));
+    QCOMPARE(tick("channelsOverview")->text(), QStringLiteral("Overview"));
+    QCOMPARE(tick("waveformsAll")->text(), QStringLiteral("Graphs"));
+    QVERIFY(!dialog.findChild<QPushButton *>(QStringLiteral("channelsShowAll")));
+    QVERIFY(dialog.windowState() & Qt::WindowMaximized);
+    // the Advanced analysis settings say it plainly
+    QStringList labels;
+    for (QLabel *l : dialog.findChildren<QLabel *>()) labels << l->text();
+    for (const char *wanted : { "Apnea: flow reduction over", "Minimum event duration", "Maximum event duration (longer is unscoreable)",
+                                "Desaturation: SpO2 drop over", "Desaturation: minimum duration", "Desaturation: maximum duration",
+                                "Bradycardia: pulse below", "Tachycardia: pulse above", "Pulse rise over" }) {
+        QVERIFY2(labels.contains(QLatin1String(wanted)), wanted);
+    }
     // the outer frames around single groups go; what is inside stays
     for (const char *outer : { "steadyBreathingOverview", "clinicalGroupBox", "oximetryGroupBox" }) {
         QVERIFY2(box(outer) && box(outer)->title().isEmpty() && box(outer)->styleSheet().contains(QStringLiteral("border: none")), outer);

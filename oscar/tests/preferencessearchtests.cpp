@@ -189,4 +189,10 @@ void PreferencesSearchTests::testSetColumnChecked()
     PreferencesDialog::setColumnChecked(&model, 1, true);   // not checkable: left alone
     QVERIFY(!model.item(0)->child(0, 1)->isCheckable());
     QCOMPARE(model.item(0)->child(0, 1)->checkState(), Qt::Unchecked);
+    // the tick box over a column shows the column: all, none, or some
+    QCOMPARE(PreferencesDialog::columnState(&model, 2), Qt::Unchecked);
+    PreferencesDialog::setColumnChecked(&model, 2, true);
+    QCOMPARE(PreferencesDialog::columnState(&model, 2), Qt::Checked);
+    model.item(1)->child(0, 2)->setCheckState(Qt::Unchecked);
+    QCOMPARE(PreferencesDialog::columnState(&model, 2), Qt::PartiallyChecked);
 }

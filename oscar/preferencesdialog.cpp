@@ -482,25 +482,34 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     else
         ui->baseSpO2Option->setCurrentIndex(100-baseoption_data);
 
-    // "all" / "none" for the two check box columns of the Events and Signals tables
-    // each says which column it sets (doctor 2026-10-23): "Events: select all", "Overview: clear all"
-    auto addCheckButtons = [this](QHBoxLayout *row, QStandardItemModel *model, const QString &prefix, const QString &what) {
-        const struct { const char *name; int column; bool on; QString text; } buttons[] = {
-            { "ShowAll", 0, true, tr("%1: select all").arg(what) }, { "ShowNone", 0, false, tr("%1: clear all").arg(what) },
-            { "OverviewAll", 2, true, tr("Overview: select all") }, { "OverviewNone", 2, false, tr("Overview: clear all") },
+    // one tick box for each check box column of the Events and Signals tables (doctor 2026-11-05):
+    // ticked, all are; cleared, none; a dash when only some are
+    auto addColumnTicks = [this](QHBoxLayout *row, QStandardItemModel *model, const QString &prefix, const QString &what) {
+        const struct { const char *name; int column; QString text; } ticks[] = {
+            { "All", 0, what }, { "Overview", 2, tr("Overview") },
         };
         int at = 1;   // after the reset button
-        for (const auto &b : buttons) {
-            auto *button = new QPushButton(b.text, this);
-            button->setObjectName(prefix + QLatin1String(b.name));
-            const int column = b.column;
-            const bool on = b.on;
-            connect(button, &QPushButton::clicked, this, [model, column, on]() { setColumnChecked(model, column, on); });
-            row->insertWidget(at++, button);
+        for (const auto &t : ticks) {
+            auto *box = new QCheckBox(t.text, this);
+            box->setObjectName(prefix + QLatin1String(t.name));
+            box->setTristate(true);
+            const int column = t.column;
+            auto show = [box, model, column]() {
+                const QSignalBlocker block(box);
+                box->setCheckState(columnState(model, column));
+            };
+            connect(box, &QCheckBox::clicked, this, [model, column, show]() {
+                setColumnChecked(model, column, columnState(model, column) != Qt::Checked);   // from a dash: all
+                show();
+            });
+            connect(model, &QStandardItemModel::itemChanged, box, show);
+            connect(model, &QAbstractItemModel::modelReset, box, show);
+            show();
+            row->insertWidget(at++, box);
         }
     };
-    addCheckButtons(ui->horizontalLayout_20, chanModel, QStringLiteral("channels"), tr("Events"));
-    addCheckButtons(ui->horizontalLayout_22, waveModel, QStringLiteral("waveforms"), tr("Graphs"));
+    addColumnTicks(ui->horizontalLayout_20, chanModel, QStringLiteral("channels"), tr("Events"));
+    addColumnTicks(ui->horizontalLayout_22, waveModel, QStringLiteral("waveforms"), tr("Graphs"));
 
     // no frame inside a frame (doctor 2026-10-23): the outer boxes around a single group lose
     // their border and title; the groups inside keep theirs
@@ -533,6 +542,9 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     // no help strip here: the explanations show on hover and in the help panel (the doctor found the strip redundant)
     HelpTips::attachAll(this, QStringLiteral("prefs"));
     fitToContent();
+    // the whole screen: it was always enlarged by hand (doctor 2026-11-05)
+    setWindowFlag(Qt::WindowMaximizeButtonHint, true);
+    setWindowState(windowState() | Qt::WindowMaximized);
 }
 
 // Big enough for its largest tab, so nothing is cut off and nobody has to enlarge it (doctor
@@ -669,6 +681,21 @@ void PreferencesDialog::setColumnChecked(QStandardItemModel *model, int column, 
             if (it && it->isCheckable()) it->setCheckState(on ? Qt::Checked : Qt::Unchecked);
         }
     }
+}
+
+Qt::CheckState PreferencesDialog::columnState(QStandardItemModel *model, int column)
+{
+    int on = 0, off = 0;
+    for (int g = 0; model && g < model->rowCount(); ++g) {
+        QStandardItem *group = model->item(g);
+        for (int r = 0; group && r < group->rowCount(); ++r) {
+            QStandardItem *it = group->child(r, column);
+            if (!it || !it->isCheckable()) continue;
+            (it->checkState() == Qt::Checked ? on : off) += 1;
+        }
+    }
+    if (on && off) return Qt::PartiallyChecked;
+    return on ? Qt::Checked : Qt::Unchecked;
 }
 
 void PreferencesDialog::InitChanInfo()
