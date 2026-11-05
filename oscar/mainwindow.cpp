@@ -14,6 +14,7 @@
 #include <QHostInfo>
 #include <QFileDialog>
 #include <QInputDialog>
+#include <QCheckBox>
 #include <QMessageBox>
 #include <QResource>
 #include <QProgressBar>
@@ -119,6 +120,7 @@
 #include "SleepLib/performance_timer.h"
 #include "reports.h"
 #include "statistics.h"
+#include "quickaccessbar.h"
 #include "SleepLib/manual_scoring.h"
 #include "pdfreportdialog.h"
 #include "helppanel.h"
@@ -350,6 +352,8 @@ void MainWindow::SetupGUI()
     //ui->action_Link_Graph_Groups->setChecked(p_profile->general->linkGroups());
 
     first_load = true;
+
+    setupQuickAccess();
 
     profileSelector = new ProfileSelector(ui->tabWidget);
     ui->tabWidget->insertTab(0, profileSelector,  STR_TR_Profile);
@@ -3013,22 +3017,26 @@ void MainWindow::on_actionRebuildCPAP(QAction *action)
     p_profile->StoreMachines();
 }
 
-void MainWindow::on_actionPurgeMachine(QAction *action)
+Machine *MainWindow::machineOf(QAction *action) const
 {
-    QString data = action->data().toString();
-    QString cls = data.section(":",0,0);
-    QString serial = data.section(":", 1);
-    QList<Machine *> machines = p_profile->GetMachines();
-    Machine * mach = nullptr;
-    for (int i=0; i < machines.size(); ++i) {
-        Machine * m = machines.at(i);
-        if ((m->loaderName() == cls) && (m->serial() == serial)) {
-            mach = m;
-            break;
-        }
+    const QString data = action->data().toString();
+    const QString cls = data.section(":", 0, 0);
+    const QString serial = data.section(":", 1);
+    for (Machine *m : p_profile->GetMachines()) {
+        if ((m->loaderName() == cls) && (m->serial() == serial)) return m;
     }
-    if (!mach) return;
+    return nullptr;
+}
 
+bool MainWindow::hasBackups(Machine *mach) const
+{
+    const QString bpath = mach->getBackupPath();
+    MachineLoader *backupLoader = lookupLoader(mach);
+    return backupLoader ? backupLoader->canRebuildFrom(bpath) : dirCount(bpath) > 0;
+}
+
+QString MainWindow::purgeWarning(Machine *mach) const
+{
     QString machname = mach->brand();
     if (machname.isEmpty()) {
         machname = mach->loaderName();
@@ -3039,10 +3047,7 @@ void MainWindow::on_actionPurgeMachine(QAction *action)
     }
 
     QString backupnotice;
-    QString bpath = mach->getBackupPath();
-    MachineLoader *backupLoader = lookupLoader(mach);
-    bool backups = backupLoader ? backupLoader->canRebuildFrom(bpath) : dirCount(bpath) > 0;
-    if (backups) {
+    if (hasBackups(mach)) {
         backupnotice = "<p>" + tr("Note as a precaution, the backup folder will be left in place.") + "</p>";
     } else {
         backupnotice = "<p>" + tr("OSCAR does not have any backups for this device!") + "</p>" +
@@ -3050,17 +3055,82 @@ void MainWindow::on_actionPurgeMachine(QAction *action)
                                   "<font size=+2>you will lose this device's data <b>permanently</b>!</font>") + "</p>";
     }
 
-    if (staticQMessageBox::question(this, STR_MessageBox_Warning,
-            "<p><b>"+STR_MessageBox_Warning+":</b> "  +
+    return "<p><b>"+STR_MessageBox_Warning+":</b> "  +
             tr("You are about to <font size=+2>obliterate</font> OSCAR's device database for the following device:</p>") +
             "<p><font size=+2>" + machname + "</font></p>" +
             backupnotice+
-            "<p>"+tr("Are you <b>absolutely sure</b> you want to proceed?")+"</p>",
+            "<p>"+tr("Are you <b>absolutely sure</b> you want to proceed?")+"</p>";
+}
+
+void MainWindow::on_actionPurgeMachine(QAction *action)
+{
+    Machine *mach = machineOf(action);
+    if (!mach) return;
+
+    if (staticQMessageBox::question(this, STR_MessageBox_Warning, purgeWarning(mach),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes) {
-        qDebug() << "Purging" << machname;
+        qDebug() << "Purging" << mach->loaderName() << mach->serial();
         purgeMachine(mach);
     }
 
+}
+
+void MainWindow::quickPurge(QAction *action)
+{
+    Machine *mach = machineOf(action);
+    if (!mach) return;
+
+    // «Do not ask again» never covers a device without backups: that loss is for good
+    const bool backups = hasBackups(mach);
+    if (!backups || !AppSetting->quickPurgeNoAsk()) {
+        QMessageBox box(QMessageBox::Warning, STR_MessageBox_Warning, purgeWarning(mach), QMessageBox::Yes | QMessageBox::No, this);
+        box.setDefaultButton(QMessageBox::No);
+        QCheckBox *noAsk = backups ? new QCheckBox(tr("Do not ask again"), &box) : nullptr;
+        if (noAsk) box.setCheckBox(noAsk);
+        if (box.exec() != QMessageBox::Yes) return;
+        if (noAsk && noAsk->isChecked()) {
+            AppSetting->setQuickPurgeNoAsk(true);
+            if (m_quickAskTick) m_quickAskTick->setChecked(false);
+        }
+    }
+    qDebug() << "Purging" << mach->loaderName() << mach->serial();
+    purgeMachine(mach);
+}
+
+void MainWindow::setupQuickAccess()
+{
+    m_quickAccess = new QuickAccessBar(ui->tabWidget);
+    auto *devices = new QMenu(m_quickAccess);
+    connect(devices, &QMenu::aboutToShow, this, [this, devices]() {
+        devices->clear();
+        if (!p_profile) return;
+        for (Machine *mach : p_profile->GetMachines()) {
+            if (mach->type() != MT_JOURNAL) addMachineToMenu(mach, devices);
+        }
+    });
+    connect(devices, &QMenu::triggered, this, &MainWindow::quickPurge);
+
+    m_quickAccess->addCommand(QStringLiteral("purge"), tr("Delete data"), devices);
+    m_quickAccess->addCommand(QStringLiteral("screenshot"), tr("Screenshot"), ui->action_Screenshot);
+    m_quickAccess->addCommand(QStringLiteral("pdfReport"), tr("PDF report"), ui->actionPdf_Report);
+    m_quickAccess->addCommand(QStringLiteral("print"), tr("Print"), ui->actionPrint_Report);
+    m_quickAccess->addCommand(QStringLiteral("importCard"), tr("Import card"), ui->action_Import_Data);
+    m_quickAccess->addCommand(QStringLiteral("oximetry"), tr("Oximetry"), ui->actionView_Oximetry);
+    m_quickAccess->addCommand(QStringLiteral("backup"), tr("Backup"), ui->actionBackup_Profile);
+    m_quickAccess->addCommand(QStringLiteral("preferences"), tr("Preferences"), ui->action_Preferences);
+
+    m_quickAccess->setChosen(AppSetting->quickAccessCommands().split(QLatin1Char(','), Qt::SkipEmptyParts));
+    connect(m_quickAccess, &QuickAccessBar::chosenChanged, this, [](const QStringList &ids) {
+        AppSetting->setQuickAccessCommands(ids.join(QLatin1Char(',')));
+    });
+
+    m_quickAccess->settingsMenu()->addSeparator();
+    m_quickAskTick = m_quickAccess->settingsMenu()->addAction(tr("Ask before deleting a device's data"));
+    m_quickAskTick->setCheckable(true);
+    m_quickAskTick->setChecked(!AppSetting->quickPurgeNoAsk());
+    connect(m_quickAskTick, &QAction::toggled, this, [](bool ask) { AppSetting->setQuickPurgeNoAsk(!ask); });
+
+    ui->tabWidget->setCornerWidget(m_quickAccess, Qt::TopRightCorner);
 }
 
 void MainWindow::purgeMachine(Machine * mach)

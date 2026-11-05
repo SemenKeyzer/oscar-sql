@@ -88,6 +88,8 @@ const QString STR_AS_ShowTargetLines = "ShowTargetLines";
 const QString STR_AS_NasalFlowFilterHz = "NasalFlowFilterHz";
 const QString STR_AS_ShowDesatFill = "ShowDesatFill";
 const QString STR_AS_ScoringNoRepeat = "ScoringNoRepeat";
+const QString STR_AS_QuickAccess = "QuickAccessCommands";
+const QString STR_AS_QuickPurgeNoAsk = "QuickPurgeNoAsk";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
 const QString STR_GEN_AutoOpenLastUsed = "AutoOpenLastUsed";
@@ -227,6 +229,8 @@ public:
   //! Whether the SpO2 graph shades each desaturation's area (the hypoxic burden).
   bool showDesatFill() const { return getPref(STR_AS_ShowDesatFill).toBool(); }
   bool scoringNoRepeat() const { return getPref(STR_AS_ScoringNoRepeat).toBool(); }
+  QString quickAccessCommands() const { return getPref(STR_AS_QuickAccess).toString(); }
+  bool quickPurgeNoAsk() const { return getPref(STR_AS_QuickPurgeNoAsk).toBool(); }
 
   void setProfileName(QString name) { setPref(STR_GEN_Profile, m_profileName=name); }
   void setAutoLaunchImport(bool b) { setPref(STR_US_AutoLaunchImport, b); }
@@ -308,6 +312,8 @@ public:
   void setNasalFlowFilterHz(double hz) { setPref(STR_AS_NasalFlowFilterHz, hz); }
   void setShowDesatFill(bool b) { setPref(STR_AS_ShowDesatFill, b); }
   void setScoringNoRepeat(bool b) { setPref(STR_AS_ScoringNoRepeat, b); }
+  void setQuickAccessCommands(const QString &ids) { setPref(STR_AS_QuickAccess, ids); }
+  void setQuickPurgeNoAsk(bool b) { setPref(STR_AS_QuickPurgeNoAsk, b); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   void setShowDatabaseMenu(bool b) { QSettings s; s.setValue("ShowDatabaseMenu", b); }
 

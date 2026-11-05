@@ -322,6 +322,7 @@ class MainWindow : public QMainWindow
 
     //! \brief Destroy the CPAP data for the currently selected day, so it can be freshly imported again
     void on_actionDeleteAllManualScoring_triggered();
+    void quickPurge(QAction *action);
     void on_actionPurge_Current_Day_triggered();
     void on_actionPurgeCurrentDayOximetry_triggered();
     void on_actionPurgeCurrentDaySleepStage_triggered();
@@ -473,6 +474,12 @@ public slots:
     void reloadProfile();
 
 private:
+    void setupQuickAccess();
+    Machine *machineOf(QAction *action) const;
+    bool hasBackups(Machine *mach) const;
+    QString purgeWarning(Machine *mach) const;
+    class QuickAccessBar *m_quickAccess = nullptr;   //!< the commands used most, on the tab row
+    QAction *m_quickAskTick = nullptr;
     class HelpPanel *m_helpPanel = nullptr;
 
     QString getMainWindowTitle();

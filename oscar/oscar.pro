@@ -398,6 +398,7 @@ SOURCES += \
     Graphs/scoringgesture.cpp \
     Graphs/scoringresize.cpp \
     tabbuttons.cpp \
+    quickaccessbar.cpp \
     analysismark.cpp \
     SleepLib/loader_plugins/o2ring_protocol.cpp \
     SleepLib/loader_plugins/o2ring_downloader.cpp \
@@ -755,6 +756,7 @@ HEADERS  += \
     Graphs/scoringgesture.h \
     Graphs/scoringresize.h \
     tabbuttons.h \
+    quickaccessbar.h \
     analysismark.h \
     SleepLib/loader_plugins/o2ring_protocol.h \
     SleepLib/loader_plugins/o2ring_downloader.h \
@@ -975,6 +977,7 @@ test {
         tests/nightsummarytests.cpp \
         tests/overviewpresetstests.cpp \
         tests/graphmenustests.cpp \
+        tests/quickaccesstests.cpp \
         tests/settingscomparisontests.cpp \
         tests/doctorreporttests.cpp \
         tests/preferencessearchtests.cpp \
@@ -1042,6 +1045,7 @@ test {
         tests/nightsummarytests.h \
         tests/overviewpresetstests.h \
         tests/graphmenustests.h \
+        tests/quickaccesstests.h \
         tests/settingscomparisontests.h \
         tests/doctorreporttests.h \
         tests/preferencessearchtests.h \

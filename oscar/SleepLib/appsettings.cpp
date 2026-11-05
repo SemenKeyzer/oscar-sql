@@ -66,6 +66,8 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_AS_NasalFlowFilterHz, 5.0);
     initPref(STR_AS_ShowDesatFill, true);
     initPref(STR_AS_ScoringNoRepeat, false);
+    initPref(STR_AS_QuickAccess, QStringLiteral("purge,screenshot,pdfReport"));
+    initPref(STR_AS_QuickPurgeNoAsk, false);
     initPref(STR_US_OpenTabAtStart, 1);
     initPref(STR_US_OpenTabAfterImport, 0);
     initPref(STR_US_AutoLaunchImport, false);
