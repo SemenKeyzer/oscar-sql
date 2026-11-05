@@ -78,7 +78,7 @@ private slots:
 
     void on_informationButton_clicked();
     void onBleSearchFinished(bool contec, bool o2ring);
-    void onContecImportClicked();
+    void onContecImportClicked(int scanMs = 15000);
 
     void on_syncButton_clicked();
 
@@ -88,7 +88,7 @@ private slots:
 
     void on_chooseSessionButton_clicked();
     void onBluetoothImportClicked();
-    void onO2RingImportClicked();
+    void onO2RingImportClicked(int scanMs = 15000);
     void onRS01ImportClicked();
     void onBluetoothFinished(bool importedSomething);
     void onBluetoothEnded(bool canRetry);
@@ -141,6 +141,9 @@ private:
     QPushButton *m_bleChooseContec = nullptr;
     QPushButton *m_bleChooseRing = nullptr;
     class QLabel *m_startInfo = nullptr;
+    class QHBoxLayout *m_startHalves = nullptr;
+    //! The kind's own search after the joint one saw the device: a short one
+    static constexpr int kRescanMs = 6000;
     O2RingPage *m_o2ringPage = nullptr;
     class RS01Page *m_rs01Page = nullptr;
     QWidget *m_cablePage = nullptr;   //!< the CMS50 cable's model, settings and its two imports

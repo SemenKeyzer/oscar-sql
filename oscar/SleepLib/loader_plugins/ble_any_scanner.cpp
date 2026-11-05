@@ -33,6 +33,7 @@ void BleAnyScanner::start(int timeoutMs)
         connect(m_agent, &QBluetoothDeviceDiscoveryAgent::finished, this, &BleAnyScanner::finish);
         connect(m_agent, &QBluetoothDeviceDiscoveryAgent::errorOccurred, this,
                 [this](QBluetoothDeviceDiscoveryAgent::Error error) {
+            if (!m_running) return;   // the stopped search's late word: its page has moved on
             m_running = false;
             m_settle.stop();
             switch (error) {
@@ -61,6 +62,9 @@ void BleAnyScanner::stop()
 
 void BleAnyScanner::consider(const QBluetoothDeviceInfo &info)
 {
+    const QBluetoothDeviceInfo::CoreConfigurations config = info.coreConfigurations();
+    if (config != QBluetoothDeviceInfo::UnknownCoreConfiguration
+        && !(config & QBluetoothDeviceInfo::LowEnergyCoreConfiguration)) return;   // classic only: the pages would not find it
     switch (bleOximeterKind(info.name())) {
     case BleOximeterKind::Contec: m_contec = true; break;
     case BleOximeterKind::O2Ring: m_o2ring = true; break;

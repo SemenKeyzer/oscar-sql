@@ -151,11 +151,14 @@ const char *const kTileStyle =
 
 QString NightSummary::therapyText(CPAPMode mode, double low, double high)
 {
+    // a setting no session recorded comes as the float's extremes
+    auto known = [](double v) { return v > 0 && v < 100; };
     const QString lo = QLocale().toString(low, 'g', 3), hi = QLocale().toString(high, 'g', 3);
+    const bool both = known(low) && known(high);
     switch (mode) {
-    case MODE_CPAP: return QStringLiteral("CPAP %1").arg(hi);
-    case MODE_APAP: return low > 0 && high > 0 ? QStringLiteral("APAP %1–%2").arg(lo, hi) : QStringLiteral("APAP");
-    case MODE_BILEVEL_FIXED: return low > 0 && high > 0 ? QStringLiteral("BiPAP %1/%2").arg(lo, hi) : QStringLiteral("BiPAP");
+    case MODE_CPAP: return known(high) ? QStringLiteral("CPAP %1").arg(hi) : QStringLiteral("CPAP");
+    case MODE_APAP: return both ? QStringLiteral("APAP %1–%2").arg(lo, hi) : QStringLiteral("APAP");
+    case MODE_BILEVEL_FIXED: return both ? QStringLiteral("BiPAP %1/%2").arg(lo, hi) : QStringLiteral("BiPAP");
     case MODE_BILEVEL_AUTO_FIXED_PS:
     case MODE_BILEVEL_AUTO_VARIABLE_PS: return QStringLiteral("BiPAP Auto");
     case MODE_ASV:

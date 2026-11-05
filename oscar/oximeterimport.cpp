@@ -247,8 +247,8 @@ OximeterImport::OximeterImport(QWidget *parent) :
     }
     search->addStretch(1);
     ui->stackedWidget->addWidget(m_bleSearchPage);
-    connect(m_bleChooseContec, &QPushButton::clicked, this, &OximeterImport::onContecImportClicked);
-    connect(m_bleChooseRing, &QPushButton::clicked, this, &OximeterImport::onO2RingImportClicked);
+    connect(m_bleChooseContec, &QPushButton::clicked, this, [this]() { onContecImportClicked(kRescanMs); });
+    connect(m_bleChooseRing, &QPushButton::clicked, this, [this]() { onO2RingImportClicked(kRescanMs); });
     m_bleScanner = new BleAnyScanner(this);
     connect(m_bleScanner, &BleAnyScanner::finished, this, &OximeterImport::onBleSearchFinished);
     connect(m_bleScanner, &BleAnyScanner::failed, this, [this](const QString &message) {
@@ -339,11 +339,13 @@ OximeterImport::OximeterImport(QWidget *parent) :
         auto *halves = new QHBoxLayout;
         halves->addLayout(left, 1);
         halves->addLayout(right, 1);
+        m_startHalves = halves;
         ui->verticalLayout_6->addLayout(halves);
         const bool hidden = p_profile->oxi->skipOxiIntroScreen();
         ui->skipWelcomeCheckbox->setChecked(hidden);
         m_startInfo->setVisible(!hidden);
         ui->skipWelcomeCheckbox->setVisible(!hidden);
+        halves->setStretch(1, hidden ? 0 : 1);   // no empty half beside the buttons
         ui->informationButton->setVisible(hidden);
     }
 
@@ -1031,6 +1033,7 @@ void OximeterImport::on_skipWelcomeCheckbox_clicked(bool checked)
     if (!checked) return;
     m_startInfo->hide();
     ui->skipWelcomeCheckbox->hide();
+    m_startHalves->setStretch(1, 0);
     ui->informationButton->setVisible(true);
 }
 
@@ -1042,6 +1045,7 @@ void OximeterImport::on_informationButton_clicked()
     ui->stackedWidget->setCurrentWidget(ui->importSelectionPage);
     m_startInfo->show();
     ui->skipWelcomeCheckbox->show();
+    m_startHalves->setStretch(1, 1);
     ui->informationButton->setVisible(false);
 }
 
@@ -1353,9 +1357,9 @@ void OximeterImport::onBleSearchFinished(bool contec, bool o2ring)
         m_bleChooseContec->show();
         m_bleChooseRing->show();
     } else if (contec) {
-        onContecImportClicked();
+        onContecImportClicked(kRescanMs);
     } else if (o2ring) {
-        onO2RingImportClicked();
+        onO2RingImportClicked(kRescanMs);
     } else {
         m_bleSearchStatus->setText(tr("No oximeter found. Turn on Bluetooth in the oximeter's menu, wear the ring so that it wakes up, close the phone app, and try again."));
         m_btRetryButton->show();
@@ -1366,7 +1370,7 @@ void OximeterImport::onBleSearchFinished(bool contec, bool o2ring)
 #endif
 }
 
-void OximeterImport::onContecImportClicked()
+void OximeterImport::onContecImportClicked(int scanMs)
 {
 #ifdef HAVE_BLUETOOTH
     ui->stackedWidget->setCurrentWidget(m_btPage);
@@ -1377,11 +1381,13 @@ void OximeterImport::onContecImportClicked()
     ui->cancelButton->setVisible(true);
     m_btRetryButton->hide();
     m_btDoneButton->hide();
-    m_btPage->start();
+    m_btPage->start(scanMs);
+#else
+    Q_UNUSED(scanMs)
 #endif
 }
 
-void OximeterImport::onO2RingImportClicked()
+void OximeterImport::onO2RingImportClicked(int scanMs)
 {
 #ifdef HAVE_BLUETOOTH
     ui->stackedWidget->setCurrentWidget(m_o2ringPage);
@@ -1392,7 +1398,9 @@ void OximeterImport::onO2RingImportClicked()
     ui->cancelButton->setVisible(true);
     m_btRetryButton->hide();
     m_btDoneButton->hide();
-    m_o2ringPage->start();
+    m_o2ringPage->start(scanMs);
+#else
+    Q_UNUSED(scanMs)
 #endif
 }
 

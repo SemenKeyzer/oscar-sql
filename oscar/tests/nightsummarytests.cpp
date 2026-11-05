@@ -9,6 +9,8 @@
 #include "analysismark.h"
 #include "nightsummarytests.h"
 
+#include <cfloat>
+
 #include <QApplication>
 #include <QFrame>
 #include <QLabel>
@@ -371,6 +373,10 @@ void NightSummaryTests::testTherapyText()
     QCOMPARE(NightSummary::therapyText(MODE_BILEVEL_FIXED, 8, 14), QStringLiteral("BiPAP 8/14"));
     QCOMPARE(NightSummary::therapyText(MODE_BILEVEL_AUTO_FIXED_PS, 8, 14), QStringLiteral("BiPAP Auto"));
     QCOMPARE(NightSummary::therapyText(MODE_UNKNOWN, 8, 14), QString());
+    // a setting the device did not record: Day gives the extremes of a float, not a pressure
+    QCOMPARE(NightSummary::therapyText(MODE_CPAP, FLT_MAX, -FLT_MAX), QStringLiteral("CPAP"));
+    QCOMPARE(NightSummary::therapyText(MODE_APAP, FLT_MAX, 16), QStringLiteral("APAP"));
+    QCOMPARE(NightSummary::therapyText(MODE_BILEVEL_FIXED, 8, -FLT_MAX), QStringLiteral("BiPAP"));
 }
 
 void NightSummaryTests::testGlasgowLessReliableInTile()
