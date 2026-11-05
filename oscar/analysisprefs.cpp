@@ -136,9 +136,13 @@ AnalysisPreferencesPage::AnalysisPreferencesPage(QWidget *parent)
     m_zoneMinDesats = number(1, 20, 1, 0, QString());
     m_zoneMinDesats->setObjectName(QStringLiteral("zoneMinDesats"));
     form->addRow(tr("Problem zones: desaturations in a window"), m_zoneMinDesats);
+    m_showGlasgow = new QCheckBox(tr("Show the Glasgow Index"), advancedContent);
+    m_showGlasgow->setObjectName(QStringLiteral("showGlasgow"));
+    form->addRow(m_showGlasgow);
     m_showAdapted = new QCheckBox(tr("Show the adapted Glasgow Index next to the original"), advancedContent);
     m_showAdapted->setObjectName(QStringLiteral("showGlasgowAdapted"));
     form->addRow(m_showAdapted);
+    connect(m_showGlasgow, &QCheckBox::toggled, m_showAdapted, &QWidget::setEnabled);
     layout->addWidget(m_advanced);
 
     auto *reset = new QPushButton(tr("Reset to Defaults"), this);
@@ -171,6 +175,8 @@ void AnalysisPreferencesPage::setRecalculationCounter(const std::function<int(co
 }
 
 bool AnalysisPreferencesPage::showGlasgowAdapted() const { return m_showAdapted->isChecked(); }
+bool AnalysisPreferencesPage::showGlasgow() const { return m_showGlasgow->isChecked(); }
+void AnalysisPreferencesPage::setShowGlasgow(bool show) { m_showGlasgow->setChecked(show); m_showAdapted->setEnabled(show); }
 void AnalysisPreferencesPage::setShowGlasgowAdapted(bool show) { m_showAdapted->setChecked(show); }
 
 void AnalysisPreferencesPage::updateRecalculationNote()

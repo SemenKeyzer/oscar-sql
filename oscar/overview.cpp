@@ -31,6 +31,7 @@
 #include "glossary.h"
 #include "ui_overview.h"
 #include "combocheckdelegate.h"
+#include "SleepLib/analysis/analysis_channels.h"
 #include "common_gui.h"
 #include "Graphs/gXAxis.h"
 #include "Graphs/gLineChart.h"
@@ -606,7 +607,8 @@ void Overview::applyAnalysisShown()
         gGraph *g = (*GraphView)[i];
         if (!g) continue;
         const bool analysisGraph = analysisGraphs.contains(g->name()) || schema::channel[g->name()].isComputed();
-        g->setSuppressed(!shown && analysisGraph);
+        const bool glasgowOff = analysis::isGlasgowGraph(g->name()) && !p_profile->analysis->showGlasgow();
+        g->setSuppressed((!shown && analysisGraph) || glasgowOff);
     }
     if (QAbstractButton *button = m_presetButtons->button(OverviewPresets::Analysis)) button->setVisible(shown);
     if (!shown && m_presetButtons->checkedId() == OverviewPresets::Analysis) showPreset(OverviewPresets::All);

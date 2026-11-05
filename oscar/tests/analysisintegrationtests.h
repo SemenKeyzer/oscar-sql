@@ -37,6 +37,8 @@ private slots:
     void testAhiSameEverywhere();
     void testScoringAllowedInClinicalMode();
     void testPdfShowsDeviceAhi();
+    void testClearAllManualScoring();
+    void testRemoveAllMarks();
     void testStatisticsFootnote();
     // final review
     void testScoringFollowsTimeCorrection();

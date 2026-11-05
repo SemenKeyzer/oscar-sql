@@ -489,6 +489,8 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     SF->AddLayer(new gXAxis(COLOR_Text,false),LayerBottom,0,gXAxis::Margin);
 
     gFlagsGroup *afg = new gFlagsGroup(true);
+    analysisFlagsGroup = afg;
+    analysisFlags = AF;
     AF->AddLayer(afg);
     AF->setBlockZoom(true);
     AF->AddLayer(new gShadowArea());
@@ -849,15 +851,18 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
         for (int minutes : { 1, 3, 5, 10 }) m_scoringWindow->addItem(tr("%1 min").arg(minutes), minutes);
         m_scoringWindow->setCurrentIndex(1);   // 3 minutes, as six 30-second epochs
         row->addWidget(m_scoringWindow);
-        // the type repeated for each new selection, and the button that stops repeating it
+        // the type repeated for each new selection, and the box that keeps it from repeating
         m_repeatLabel = new QLabel(m_scoringBanner);
         m_repeatLabel->setObjectName(QStringLiteral("scoringRepeat"));
         row->addWidget(m_repeatLabel);
-        m_repeatReset = new QToolButton(m_scoringBanner);
-        m_repeatReset->setObjectName(QStringLiteral("scoringRepeatReset"));
-        m_repeatReset->setText(tr("Stop repeating"));
-        row->addWidget(m_repeatReset);
-        connect(m_repeatReset, &QToolButton::clicked, this, [this]() { setRepeatType(0); });
+        m_noRepeat = new QCheckBox(tr("Do not repeat"), m_scoringBanner);
+        m_noRepeat->setObjectName(QStringLiteral("scoringNoRepeat"));
+        m_noRepeat->setChecked(AppSetting->scoringNoRepeat());
+        row->addWidget(m_noRepeat);
+        connect(m_noRepeat, &QCheckBox::toggled, this, [this](bool on) {
+            AppSetting->setScoringNoRepeat(on);
+            if (on) setRepeatType(0);
+        });
         connect(prev, &QToolButton::clicked, this, [this]() { stepScoring(false); });
         connect(next, &QToolButton::clicked, this, [this]() { stepScoring(true); });
     }
@@ -1522,6 +1527,10 @@ void Daily::UpdateCalendarDay(QDate date)
 
     if (haspos) {
         charAttr.setFontOverline(true);            // has sleep position info
+    }
+
+    if (ManualScoring::hasEdits(p_profile->GetDay(date))) {
+        charAttr.setBackground(QBrush(QColor(0xC8, 0xE6, 0xC9), Qt::SolidPattern));   // scored by hand
     }
 
     ui->calendar->setDateTextFormat(date, charAttr);
@@ -2905,7 +2914,8 @@ void Daily::applyAnalysisShown()
     const bool shown = analysis::analysisShown();
     for (auto it = graphlist.cbegin(); it != graphlist.cend(); ++it) {
         const bool analysisGraph = it.key() == STR_GRAPH_AnalysisFlags || schema::channel[it.key()].isComputed();
-        if (it.value()) it.value()->setSuppressed(!shown && analysisGraph);
+        const bool glasgowOff = analysis::isGlasgowGraph(it.key()) && !p_profile->analysis->showGlasgow();
+        if (it.value()) it.value()->setSuppressed((!shown && analysisGraph) || glasgowOff);
     }
     if (m_analysisTab && m_tabButtons) m_tabButtons->setPageVisible(m_analysisTab, shown);
     updateGraphCombo();   // the list and the "N graphs" count leave out the hidden ones
@@ -4207,6 +4217,7 @@ void Daily::setFlagText () {
         ui->eventsCombo->model()->index(lastIndex, 0),
         numOff == 0 ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
     sleepFlagsGroup->refreshConfiguration(sleepFlags); // need to know display changes before painting.
+    analysisFlagsGroup->refreshConfiguration(analysisFlags);   // its rows must not overlap either
 }
 
 void Daily::showAllGraphs(bool show) {
@@ -4734,7 +4745,7 @@ QString Daily::getAnalysisInformation(Day *day)
     htmlLsbSectionHeader(html, tr("Analysis (second opinion)"), LSB_ANALYSIS, AnalysisMark::pill());
     if (!leftSideBarEnable[LSB_ANALYSIS]) return html;
     html += AnalysisPanel::sidebarHtml(day, m_analysisResult, m_analysisSource, p_profile->analysis->spo2Thresholds(),
-                                       p_profile->analysis->showGlasgowAdapted());
+                                       p_profile->analysis->showGlasgowAdapted(), p_profile->analysis->showGlasgow());
     html += "<hr/>\n";
     return html;
 }
@@ -4901,6 +4912,8 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
         }
     } else if (action == QLatin1String("undo")) {
         ManualScoring::undoEdit(day, choice.value(QStringLiteral("editId")).toLongLong());
+    } else if (action == QLatin1String("removeAllMarks")) {
+        ManualScoring::removeAllMarks(day);
     } else if (action == QLatin1String("desat")) {   // a desaturation scored by hand on SpO2 (doctor 2026-10-23)
         e.kind = Kind::Desat;
         e.startMs = startMs;
@@ -4930,6 +4943,7 @@ void Daily::scoringChanged()
 {
     Statistics::forgetRXChanges();   // the cached settings rows hold the old counts
     ManualScoring::storeDaySummary(p_profile->GetDay(previous_date, MT_CPAP));   // read by the SQL reports
+    UpdateCalendarDay(previous_date);
     // as when a session is switched off: every page shows the corrected figures; the night reloads,
     // and the graphs stay where the doctor was looking
     // (LoadDate reloads on the next turn of the event loop: the range is put back after that reload)
@@ -4966,7 +4980,7 @@ void Daily::onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint g
     GraphView->ignoreMouseFor(400);   // the click that closed it must not zoom (Windows)
     if (chosen) {
         const QVariantMap choice = chosen->data().toMap();
-        setRepeatType(ScoringMenus::repeatableType(choice));
+        setRepeatType(ScoringMenus::repeatAfterChoice(choice, m_noRepeat && m_noRepeat->isChecked()));
         applyScoring(choice, startMs, endMs);
     }
 }
@@ -5033,7 +5047,7 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint globalPos)
             for (const ManualScoring::Edit &e : ManualScoringRepository::editsForSession(ManualScoring::keyOf(s))) {
                 if (timeMs < e.startMs + c || timeMs > e.endMs + c) continue;
                 if (e.kind == ManualScoring::Kind::Exclude) menu.reset(ScoringMenus::forExcluded(e.id, this));
-                else if (e.kind == ManualScoring::Kind::Mark) menu.reset(ScoringMenus::forMark(e.id, this));
+                else if (e.kind == ManualScoring::Kind::Mark) menu.reset(ScoringMenus::forMark(e.id, this, ManualScoring::markCount(day)));
                 else if (e.kind == ManualScoring::Kind::Keep) menu.reset(ScoringMenus::forKept(e.id, this));
             }
         }
@@ -5223,7 +5237,6 @@ void Daily::setRepeatType(ChannelID type)
     if (!m_repeatLabel) return;
     m_repeatLabel->setText(type ? ScoringMenus::repeatText(type) : QString());
     m_repeatLabel->setVisible(type != 0);
-    m_repeatReset->setVisible(type != 0);
 }
 
 Daily::NightScroll Daily::nightScroll(qint64 nightFirst, qint64 nightLast, qint64 shownFirst, qint64 shownLast)

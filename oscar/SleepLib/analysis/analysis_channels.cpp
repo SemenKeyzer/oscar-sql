@@ -179,6 +179,12 @@ QList<ChannelID> analysisChannelsLast(const QList<ChannelID> &channels)
     return ordered;
 }
 
+bool isGlasgowGraph(const QString &name)
+{
+    return name == QLatin1String("AnalysisGlasgow") || name == schema::channel[AN_GlasgowIndex].code()
+           || name == schema::channel[AN_GlasgowAdapted].code();
+}
+
 QList<ChannelID> flowChannels()
 {
     return { AN_ObstructiveApnea, AN_CentralApnea, AN_Apnea, AN_FlowReduction, AN_RERA,

@@ -321,6 +321,7 @@ class MainWindow : public QMainWindow
     void on_action_Rebuild_Oximetry_Index_triggered();
 
     //! \brief Destroy the CPAP data for the currently selected day, so it can be freshly imported again
+    void on_actionDeleteAllManualScoring_triggered();
     void on_actionPurge_Current_Day_triggered();
     void on_actionPurgeCurrentDayOximetry_triggered();
     void on_actionPurgeCurrentDaySleepStage_triggered();

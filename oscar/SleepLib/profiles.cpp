@@ -3457,6 +3457,7 @@ AnalysisSettings::AnalysisSettings(Profile *profile)
     initPref(STR_AN_Enabled, defaults.enabled);
     initPref(STR_AN_ShowFlowDifferences, true);
     initPref(STR_AN_ShowGlasgowAdapted, false);
+    initPref(STR_AN_ShowGlasgow, false);
     initPref(STR_AN_Shown, false);
     initPref(STR_AN_HypopneaRule, int(defaults.day.rule));
     initPref(STR_AN_LimitOxiToCpap, defaults.day.limitOxiToCpap);

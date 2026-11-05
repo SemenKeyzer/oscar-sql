@@ -20,6 +20,8 @@
 
 //! A doctor's corrections of the device's apneas and hypopneas, kept apart from the device data:
 //! events added, removed or retyped, and stretches excluded from scoring (noise, awake).
+class Profile;
+
 namespace ManualScoring {
 
 enum class Kind { Add, Remove, Retype, Exclude, Resize, Mark, Keep, Desat, RemoveDesat };   //!< Desat: a desaturation scored by hand on SpO2; RemoveDesat: one of the analysis' taken out (by its end)   //!< Mark: a stretch of a span type (flow limitation); Keep: «Не артефакт» over the oximetry
@@ -191,6 +193,12 @@ bool hasEdits(Day *day);
 void storeDaySummary(Day *day);
 //! Removes every edit of the day's sessions.
 void clearDay(Day *day);
+//! Removes the manual scoring of every night of \a profile; returns the nights that had any.
+QList<QDate> clearAll(Profile *profile);
+//! The stretches of flow limitation marked by hand on \a day.
+int markCount(Day *day);
+//! Removes them all; returns how many.
+int removeAllMarks(Day *day);
 
 //! Whether «Артефакт» / «Не артефакт» stretches are kept on \a s: an enabled CPAP or oximeter session.
 bool isStretchSession(Session *s);

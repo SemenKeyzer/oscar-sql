@@ -41,13 +41,15 @@ class ScoringMenus
     //! A desaturation on SpO2 ending at \a endMs: deleted (the analysis'), or undone (\a manualEditId, scored by hand).
     static QMenu *forDesat(qint64 endMs, qint64 manualEditId, QWidget *parent);
     //! The menu of a marked flow limitation stretch: undo it.
-    static QMenu *forMark(qint64 editId, QWidget *parent);
+    static QMenu *forMark(qint64 editId, QWidget *parent, int countOfMarks = 1);
     //! The name of a scored channel in the menus: "Obstructive apnea", …
     static QString typeName(ChannelID channel);
     //! "flow limitation m:ss" for a marked stretch of \a ms.
     static QString markText(qint64 ms);
     //! The event type a menu choice adds (it is then repeated for the next selections); 0 for anything else.
     static ChannelID repeatableType(const QVariantMap &choice);
+    //! The type to repeat after \a choice: none while «Do not repeat» is ticked.
+    static ChannelID repeatAfterChoice(const QVariantMap &choice, bool noRepeat);
     //! The choice that adds \a type, as picking it in the selection menu would.
     static QVariantMap repeatChoice(ChannelID type);
     //! "Repeat: <type>" for the scoring banner.

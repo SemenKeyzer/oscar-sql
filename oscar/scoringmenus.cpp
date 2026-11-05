@@ -165,12 +165,13 @@ QMenu *ScoringMenus::forEvent(const EffectiveEvent &e, QWidget *parent, int coun
     return menu;
 }
 
-QMenu *ScoringMenus::forMark(qint64 editId, QWidget *parent)
+QMenu *ScoringMenus::forMark(qint64 editId, QWidget *parent, int countOfMarks)
 {
     auto *menu = new QMenu(parent);
     menu->setAttribute(Qt::WA_NoMouseReplay);   // the click that closes it must not zoom the graph (Windows)
     menu->setObjectName(QStringLiteral("scoringMarkMenu"));
-    keyed(menu, tr("Undo flow limitation"), QLatin1Char('U'))->setData(data("undo", 0, 0, 0, editId));
+    keyed(menu, tr("Delete episode"), QLatin1Char('U'))->setData(data("undo", 0, 0, 0, editId));
+    if (countOfMarks > 1) menu->addAction(tr("Delete all episodes (%1)").arg(countOfMarks))->setData(data("removeAllMarks"));
     installLetterKeys(menu);
     return menu;
 }
@@ -344,6 +345,11 @@ ChannelID ScoringMenus::repeatableType(const QVariantMap &choice)
 QVariantMap ScoringMenus::repeatChoice(ChannelID type)
 {
     return data(type == CPAP_ManualFlowLimit ? "mark" : "add", type);
+}
+
+ChannelID ScoringMenus::repeatAfterChoice(const QVariantMap &choice, bool noRepeat)
+{
+    return noRepeat ? ChannelID(0) : repeatableType(choice);
 }
 
 QString ScoringMenus::repeatText(ChannelID type)

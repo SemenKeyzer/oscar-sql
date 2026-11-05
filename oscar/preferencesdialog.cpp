@@ -193,6 +193,7 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     QTimer::singleShot(0, m_search, [this]() { m_search->setFocus(); });
     m_analysisPage->load(profile->analysis->params(), profile->analysis->spo2Thresholds());
     m_analysisPage->setShowGlasgowAdapted(profile->analysis->showGlasgowAdapted());
+    m_analysisPage->setShowGlasgow(profile->analysis->showGlasgow());
     if (mainwin && mainwin->analysisService()) {
         analysis::AnalysisService *service = mainwin->analysisService();
         m_analysisPage->setRecalculationCounter([service](const analysis::AnalysisParams &p) { return service->outdatedCountFor(p); },
@@ -1281,6 +1282,7 @@ bool PreferencesDialog::Save()
     profile->analysis->setParams(newAnalysis);
     profile->analysis->setSpo2Thresholds(m_analysisPage->spo2Thresholds());
     profile->analysis->setShowGlasgowAdapted(m_analysisPage->showGlasgowAdapted());
+    profile->analysis->setShowGlasgow(m_analysisPage->showGlasgow());
     // now, so that a reprocess below already runs the analysis with the new parameters
     if (analysisParamsChanged && mainwin && mainwin->analysisService()) mainwin->analysisService()->reloadSettings();
 

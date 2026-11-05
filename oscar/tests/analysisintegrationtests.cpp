@@ -1917,6 +1917,60 @@ void AnalysisIntegrationTests::testPdfShowsDeviceAhi()
 
 namespace { Session *screenerSession(Machine *mach, SessionID id); }
 
+void AnalysisIntegrationTests::testClearAllManualScoring()
+{
+    Machine cpap(p_profile, 81);
+    cpap.info.type = MT_CPAP;
+    cpap.setDatabaseId(m_machineRow);
+    const QDate first = kNightDate.addDays(90), second = first.addDays(1), clean = first.addDays(2);
+    QList<Session *> sessions;
+    for (const QDate &date : { first, second, clean }) {
+        Day *day = new Day();
+        day->setDate(date);
+        Session *s = scoredSession(&cpap, 811 + first.daysTo(date), m_machineRow);
+        day->addSession(s);
+        p_profile->daylist.insert(date, day);
+        sessions << s;
+    }
+    QVERIFY(ManualScoring::addEdit(sessions[0], scoringEdit(ManualScoring::Kind::Add, CPAP_Hypopnea, 2480, 2500)));
+    QVERIFY(ManualScoring::addEdit(sessions[1], scoringEdit(ManualScoring::Kind::Add, CPAP_Hypopnea, 2480, 2500)));
+
+    const QList<QDate> cleared = ManualScoring::clearAll(p_profile);
+
+    QVERIFY(cleared.contains(first));
+    QVERIFY(cleared.contains(second));
+    QVERIFY(!cleared.contains(clean));
+    QVERIFY(!ManualScoring::hasEdits(p_profile->daylist.value(first)));
+    QVERIFY(!ManualScoring::hasEdits(p_profile->daylist.value(second)));
+    QVERIFY(ManualScoring::clearAll(p_profile).isEmpty());
+
+    for (const QDate &date : { first, second, clean }) delete p_profile->daylist.take(date);
+}
+
+void AnalysisIntegrationTests::testRemoveAllMarks()
+{
+    Machine cpap(p_profile, 82);
+    cpap.info.type = MT_CPAP;
+    cpap.setDatabaseId(m_machineRow);
+    const QDate date = kNightDate.addDays(95);
+    Day *day = new Day();
+    day->setDate(date);
+    Session *s = scoredSession(&cpap, 821, m_machineRow);
+    day->addSession(s);
+    p_profile->daylist.insert(date, day);
+    QVERIFY(ManualScoring::addEdit(s, scoringEdit(ManualScoring::Kind::Add, CPAP_Hypopnea, 2480, 2500)));
+    QVERIFY(ManualScoring::addEdit(s, scoringEdit(ManualScoring::Kind::Mark, CPAP_ManualFlowLimit, 2600, 2700)));
+    QVERIFY(ManualScoring::addEdit(s, scoringEdit(ManualScoring::Kind::Mark, CPAP_ManualFlowLimit, 2800, 2900)));
+    QCOMPARE(ManualScoring::markCount(day), 2);
+
+    QCOMPARE(ManualScoring::removeAllMarks(day), 2);
+
+    QCOMPARE(ManualScoring::markCount(day), 0);
+    QVERIFY(ManualScoring::hasEdits(day));   // the other edit stays
+
+    delete p_profile->daylist.take(date);
+}
+
 void AnalysisIntegrationTests::testStatisticsFootnote()
 {
     Machine cpap(p_profile, 80);
@@ -1944,6 +1998,7 @@ void AnalysisIntegrationTests::testStatisticsFootnote()
     // then the average of those nights
     const QString table = Statistics::manualAnalysisTable(date.addDays(-3), date);
     QVERIFY2(table.contains(ManualMark::pill()), qPrintable(table));
+    QVERIFY(table.startsWith(QStringLiteral("<br>")));   // not stuck to the table above (doctor 2026-11-05)
     QVERIFY(table.contains(QLocale().toString(date, QLocale::ShortFormat)));
     const double ahi = day->count(AllAhiChannels) / day->ahiHours();
     QVERIFY2(table.contains(QStringLiteral("%1 (%2)").arg(ahi, 0, 'f', 2).arg(day->deviceAHI(), 0, 'f', 2)), qPrintable(table));

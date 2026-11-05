@@ -17,6 +17,7 @@ class ScoringModeTests : public QObject
     Q_OBJECT
 private slots:
     void testMarkedOnlyOnFlowGraph();
+    void testLengthText();
     void testMarkedItems();
     void testDragMarkEdge();
     void testDragSelectsInScoringMode();

@@ -462,6 +462,7 @@ const QString STR_OS_baseSpO2Option = "baseSpO2Option";
 const QString STR_AN_Enabled = "AnEnabled";
 const QString STR_AN_ShowFlowDifferences = "AnShowFlowDifferences";
 const QString STR_AN_ShowGlasgowAdapted = "AnShowGlasgowAdapted";
+const QString STR_AN_ShowGlasgow = "AnShowGlasgow";
 const QString STR_AN_Shown = "AnShown";
 const QString STR_AN_HypopneaRule = "AnHypopneaRule";
 const QString STR_AN_LimitOxiToCpap = "AnLimitOxiToCpap";
@@ -703,6 +704,9 @@ class AnalysisSettings : public PrefSettings
     //! Show the adapted Glasgow Index next to the original (a display choice, off: one index is clearer).
     bool showGlasgowAdapted() const { return getPref(STR_AN_ShowGlasgowAdapted).toBool(); }
     void setShowGlasgowAdapted(bool show) { setPref(STR_AN_ShowGlasgowAdapted, show); }
+    //! Show the Glasgow Index at all: its block, graphs and figures (a display choice, off until switched on).
+    bool showGlasgow() const { return getPref(STR_AN_ShowGlasgow).toBool(); }
+    void setShowGlasgow(bool show) { setPref(STR_AN_ShowGlasgow, show); }
 
     //! The "OSCAR analysis" switch: whether the pages show the analysis at all (a display choice,
     //! off until switched on; the analysis itself is always computed).

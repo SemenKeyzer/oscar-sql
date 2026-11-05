@@ -36,6 +36,14 @@ ManualScoring::Result gManualScoringLayer::forSource(const ManualScoring::Result
     return out;
 }
 
+QString gManualScoringLayer::lengthText(double seconds)
+{
+    // tenths under a minute, then minutes and seconds (doctor 2026-11-05)
+    if (qRound(seconds * 10) < 600) return QStringLiteral("%1 %2").arg(QLocale().toString(seconds, 'f', 1), tr("s"));
+    const qint64 whole = qRound64(seconds);
+    return QStringLiteral("%1:%2").arg(whole / 60).arg(whole % 60, 2, 10, QLatin1Char('0'));
+}
+
 QList<gManualScoringLayer::Item> gManualScoringLayer::items(const ManualScoring::Result &result, qint64 minX, qint64 maxX,
                                                             bool markers, bool boxes, bool flowGraph)
 {
@@ -47,7 +55,7 @@ QList<gManualScoringLayer::Item> gManualScoringLayer::items(const ManualScoring:
             if (e.endMs < minX || start > maxX) continue;
             // zoomed in: the type at the top left and the length at the top right, as a sleep lab marks them
             const QString type = zoomed ? schema::channel[e.channel].label() : QString();
-            const QString length = zoomed ? QStringLiteral("%1 %2").arg(QLocale().toString(e.durationSec, 'f', 1), tr("s")) : QString();
+            const QString length = zoomed ? lengthText(e.durationSec) : QString();
             switch (e.origin) {
             case Origin::Device:
                 // inside a stretch only when dragged there: the box stays, to drag it back out
@@ -73,9 +81,7 @@ QList<gManualScoringLayer::Item> gManualScoringLayer::items(const ManualScoring:
     }
     for (const auto &span : result.flowLimitedSpans) {   // flow limitation marked by hand: on the flow graph, at any zoom
         if (!flowGraph || span.second < minX || span.first > maxX) continue;
-        const qint64 seconds = (span.second - span.first + 500) / 1000;
-        const QString length = QStringLiteral("%1:%2").arg(seconds / 60).arg(seconds % 60, 2, 10, QLatin1Char('0'));
-        out.append({ Item::Marked, span.first, span.second, CPAP_ManualFlowLimit, tr("FL %1").arg(length), QString() });
+        out.append({ Item::Marked, span.first, span.second, CPAP_ManualFlowLimit, tr("FL · manual"), lengthText((span.second - span.first) / 1000.0) });
     }
     return out;
 }
@@ -146,7 +152,7 @@ void gManualScoringLayer::paint(QPainter &painter, gGraph &w, const QRegion &reg
             painter.drawLine(QPointF(x1, r.top()), QPointF(x1, r.bottom()));
             painter.drawLine(QPointF(x2, r.top()), QPointF(x2, r.bottom()));
             painter.setPen(QColor(0x1f, 0x5f, 0x3b));
-            labels(box, it.label, QString(), 3, 2);
+            labels(box, it.label, it.duration, 3, 2);
             break;
         case Item::Event:
             painter.fillRect(box, QColor(color.red(), color.green(), color.blue(), 55));

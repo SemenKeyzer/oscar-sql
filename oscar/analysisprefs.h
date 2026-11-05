@@ -47,6 +47,8 @@ class AnalysisPreferencesPage : public QWidget
     void setRecalculationCounter(const std::function<int(const analysis::AnalysisParams &)> &counter, bool enabledNow);
     //! The display choice "show the adapted Glasgow Index" (not a parameter: nothing recalculates).
     bool showGlasgowAdapted() const;
+    bool showGlasgow() const;
+    void setShowGlasgow(bool show);
     void setShowGlasgowAdapted(bool show);
 
   private:
@@ -71,6 +73,7 @@ class AnalysisPreferencesPage : public QWidget
     QList<Field> m_fields;
     QDoubleSpinBox *m_zoneMinDesats;
     QCheckBox *m_showAdapted;
+    QCheckBox *m_showGlasgow = nullptr;
     QLabel *m_recalcNote;
     QTimer *m_recalcTimer;
     std::function<int(const analysis::AnalysisParams &)> m_counter;

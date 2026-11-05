@@ -84,6 +84,9 @@ QString eventLabel(RespEvent type)
     return QStringLiteral("RERA");
 }
 
+// The author's classification of the index
+constexpr double kGlasgowClean = 0.2, kGlasgowSerious = 3.0;
+
 // The Glasgow Index (DaveSkvn's), original and adapted, with its nine signs.
 QString glasgowHtml(const DayResult &r, bool adapted)
 {
@@ -106,7 +109,12 @@ QString glasgowHtml(const DayResult &r, bool adapted)
     } else {
         html += wide(QStringLiteral("<b>%1</b>").arg(HelpTips::term(AnalysisPanel::tr("Glasgow Index"), QStringLiteral("glasgow"))));
     }
-    html += line(AnalysisPanel::tr("Index"), value(r.glasgow.index()), value(r.glasgowAdapted.index()));
+    // graded in colour, as the oximetry's figures are
+    const double index = r.glasgow.index();
+    const QString graded = std::isnan(index) ? value(index)
+        : QStringLiteral("%1 <b style='color:%2'>%3</b>").arg(value(index), QLatin1String(index <= kGlasgowClean ? "#2e7d32" : index < kGlasgowSerious ? "#ef6c00" : "#c62828"),
+                                                             AnalysisPanel::glasgowGradeWord(index).toHtmlEscaped());
+    html += line(AnalysisPanel::tr("Index"), graded, value(r.glasgowAdapted.index()));
     if (!r.glasgow.isEmpty() || !r.glasgowAdapted.isEmpty()) {
         static const char *const kGlasgowKeys[GiComponentCount] = { "gi_skew", "gi_spike", "gi_flattop", "gi_topheavy",
             "gi_multipeak", "gi_nopause", "gi_inspirrate", "gi_multibreath", "gi_ampvar" };
@@ -127,7 +135,7 @@ QString glasgowHtml(const DayResult &r, bool adapted)
             AnalysisPanel::tr("Less reliable here: the flow is recorded at %1 Hz, the method was made for 25 Hz.").arg(r.flowRateHz));
     }
     html += QStringLiteral("<p><font size=-1>%1</font></p>").arg(
-        AnalysisPanel::tr("Author's scale: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians."));
+        AnalysisPanel::tr("Author's classification: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians."));
     return html;
 }
 
@@ -145,6 +153,18 @@ QString AnalysisPanel::duration(qint64 ms)
     return QStringLiteral("%1m %2s").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0'));
 }
 
+QString AnalysisPanel::therapyDuration(double hours)
+{
+    const qint64 minutes = qRound64(hours * 60);
+    return tr("%1 h %2 min").arg(minutes / 60).arg(minutes % 60);
+}
+
+QString AnalysisPanel::glasgowGradeWord(double index)
+{
+    if (index <= kGlasgowClean) return tr("clean");
+    return index < kGlasgowSerious ? tr("some problems") : tr("serious problems");
+}
+
 QString AnalysisPanel::offset(qint64 ms)
 {
     const qint64 s = (std::llabs(ms) + 500) / 1000;
@@ -153,7 +173,7 @@ QString AnalysisPanel::offset(qint64 ms)
 }
 
 QString AnalysisPanel::sidebarHtml(Day *day, const DayResult &r, const QString &oxiSource,
-                                   const QList<double> &spo2Thresholds, bool showGlasgowAdapted)
+                                   const QList<double> &spo2Thresholds, bool showGlasgowAdapted, bool showGlasgow)
 {
     QString html;
     html += QStringLiteral("<p><i><font size=-1>%1</font></i></p>").arg(disclaimer().toHtmlEscaped());
@@ -178,7 +198,7 @@ QString AnalysisPanel::sidebarHtml(Day *day, const DayResult &r, const QString &
             html += row(HelpTips::term(tr("RERA /h"), QStringLiteral("rera")), perHour(r.reras.size(), analysisHours));
             html += row(HelpTips::term(tr("Periodic breathing, % time"), QStringLiteral("csr")),
                         r.flowSeconds > 0 ? number(100.0 * r.pbSeconds / r.flowSeconds) : QStringLiteral("&mdash;"));
-            html += row(tr("Hours"), number(analysisHours, 2));
+            html += row(tr("Recording duration"), therapyDuration(analysisHours));
         } else {
             html += QStringLiteral("<tr><td></td><td align=right><b>%1</b></td><td align=right><b>%2</b></td></tr>")
                         .arg(tr("Device"), tr("Analysis"));
@@ -201,11 +221,14 @@ QString AnalysisPanel::sidebarHtml(Day *day, const DayResult &r, const QString &
             html += row3(HelpTips::term(tr("Periodic breathing, % time"), QStringLiteral("csr")),
                          devicePb ? number(day->calcPON(CPAP_CSR) + day->calcPON(CPAP_PB)) : QStringLiteral("&mdash;"),
                          r.flowSeconds > 0 ? number(100.0 * r.pbSeconds / r.flowSeconds) : QStringLiteral("&mdash;"));
-            html += row3(tr("Hours"), number(deviceHours, 2), number(analysisHours, 2));
+            html += row3(tr("Therapy duration"), therapyDuration(deviceHours), therapyDuration(analysisHours));
         }
         html += QStringLiteral("</table>");
 
-        if (r.flScored && r.flBreaths > 0) {
+        // flow limitation and the Glasgow Index: a block of their own, a gap above it (doctor 2026-11-05)
+        const bool flSentence = r.flScored && r.flBreaths > 0;
+        if (flSentence || showGlasgow) html += QStringLiteral("<p>&nbsp;</p>");
+        if (flSentence) {
             // one sentence that ties the figures together: the time is the % above, the breaths are
             // more because single limited breaths count too (doctor 2026-10-09: "three numbers")
             const QString pct = r.flDenominator() > 0 ? number(100.0 * r.flSeconds / r.flDenominator()) : QStringLiteral("&mdash;");
@@ -217,7 +240,7 @@ QString AnalysisPanel::sidebarHtml(Day *day, const DayResult &r, const QString &
                       .arg(duration(1000LL * r.flSeconds), pct, duration(1000LL * r.flLongestSeconds)),
                 QStringLiteral("fl_time")));
         }
-        html += glasgowHtml(r, showGlasgowAdapted);
+        if (showGlasgow) html += glasgowHtml(r, showGlasgowAdapted);
 
         // the rule line in bold, the three values on the next one
         html += QStringLiteral("<p><b>%1</b><br>%2 = %3 | %4 = %5 | %6 = %7</p>")

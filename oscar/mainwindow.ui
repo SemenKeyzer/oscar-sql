@@ -2262,6 +2262,7 @@ p, li { white-space: pre-wrap; }
     <addaction name="action_Rebuild_Oximetry_Index"/>
     <addaction name="menu_Rebuild_CPAP_Data"/>
     <addaction name="separator"/>
+    <addaction name="actionDeleteAllManualScoring"/>
     <addaction name="menu_Advanced"/>
    </widget>
    <addaction name="menu_File"/>
@@ -2825,6 +2826,11 @@ p, li { white-space: pre-wrap; }
   <action name="actionPurgeRangeOfDays">
    <property name="text">
     <string>Purge Range of Days...</string>
+   </property>
+  </action>
+  <action name="actionDeleteAllManualScoring">
+   <property name="text">
+    <string>Delete all manual scoring</string>
    </property>
   </action>
   <action name="actionPurge_Current_Day">

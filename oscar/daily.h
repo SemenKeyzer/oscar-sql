@@ -529,7 +529,7 @@ private:
     void updateNightScroll(qint64 from, qint64 to);
     ChannelID m_repeatType = 0;          //!< the scoring type repeated for new selections
     QLabel *m_repeatLabel = nullptr;
-    QToolButton *m_repeatReset = nullptr;
+    class QCheckBox *m_noRepeat = nullptr;   //!< kept on: the menu asks for each selection
     class QFrame *m_scoringBanner = nullptr;   //!< the hint and the navigation through the events
     QComboBox *m_scoringType = nullptr;   //!< which events ◀ ▶ step through
     QComboBox *m_scoringWindow = nullptr; //!< how much of the night a step shows
@@ -568,6 +568,8 @@ private:
     gGraphView *GraphView,*snapGV;
     gGraph* sleepFlags;
     gFlagsGroup* sleepFlagsGroup;
+    gFlagsGroup *analysisFlagsGroup = nullptr;
+    gGraph *analysisFlags = nullptr;
     MyScrollBar *scrollbar;
     QHBoxLayout *layout;
     QLabel *emptyToggleArea;

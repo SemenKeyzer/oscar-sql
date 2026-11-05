@@ -1110,7 +1110,8 @@ Statistics::Statistics(QObject *parent) :
                              "gi", "gia", "pb", "agreement",
                              "#oximetry", "odi3", "odi4" }) {
         // the adapted Glasgow Index only when asked for (Preferences → Analysis)
-        if (qstrcmp(key, "gia") == 0 && !(p_profile && p_profile->analysis && p_profile->analysis->showGlasgowAdapted())) continue;
+        if (qstrcmp(key, "gia") == 0 && !(p_profile && p_profile->analysis && p_profile->analysis->showGlasgowAdapted() && p_profile->analysis->showGlasgow())) continue;
+        if (qstrcmp(key, "gi") == 0 && !(p_profile && p_profile->analysis && p_profile->analysis->showGlasgow())) continue;
         rows.push_back(StatisticsRow(QString::fromLatin1(key), SC_ANALYSIS, MT_UNKNOWN));
     }
     if (p_profile && p_profile->analysis) {
@@ -1181,6 +1182,30 @@ QString Statistics::getUserInfo () {
 
 const QString table_width = "width='100%'";
 // Create the page header in HTML.  Includes everything from <head> through <body>
+QString Statistics::personBannerHtml(const QString &userInfo)
+{
+    if (userInfo.isEmpty()) return QString();
+    // a schematic figure: a head and shoulders
+    QPixmap figure(160, 160);
+    figure.fill(Qt::transparent);
+    {
+        QPainter painter(&figure);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor(0x90, 0xA4, 0xAE));
+        painter.drawEllipse(QRectF(50, 16, 60, 60));
+        painter.drawChord(QRectF(20, 88, 120, 130), 0, 180 * 16);
+    }
+    QByteArray bytes;
+    QBuffer buffer(&bytes);
+    buffer.open(QIODevice::WriteOnly);
+    figure.save(&buffer, "PNG");
+    const QString image = QStringLiteral("<img src='data:image/png;base64,%1' width=64 height=64 ALT='person'>").arg(QString::fromLatin1(bytes.toBase64()));
+    return QStringLiteral("<div align=center><font size='+0'><table class=curved %1><tr>"
+                          "<td align='left' valign='middle' width='80'>%2</td>"
+                          "<td align='left' valign='middle'>%3</td></tr></table></div>").arg(table_width, image, userInfo);
+}
+
 QString Statistics::generateHeader(bool onScreen)
 {
     QString html = QString("<html><head>");
@@ -1229,23 +1254,7 @@ QString Statistics::generateHeader(bool onScreen)
 
     "<body>"; //leftmargin=0 topmargin=5 rightmargin=0>";
 
-    QPixmap logoPixmap(":/icons/logo-lg.png");
-
- //       html += "<div align=center><table class=curved width='100%'>"
-    html += "<div align=center>"
-                "<font size='+0'>"
-            "<table class=curved " + table_width + ">"
-            "<tr>"
-                "<td align='left' valign='middle'>" + getUserInfo() + "</td>"
-                "<td align='right' valign='middle' width='200'>"
-                    "<font size='+2'>" + STR_TR_OSCAR + "&nbsp;&nbsp;&nbsp;</font><br>"
-                    "<font size='+1'>" + QObject::tr("Usage Statistics") + "&nbsp;&nbsp;&nbsp;</font>"
-                "</td>"
-                "<td align='right' valign='middle' width='110'>" + resizeHTMLPixmap(logoPixmap,80,80)+"&nbsp;&nbsp;&nbsp;<br>"
-                "</td>"
-            "</tr>"
-            "</table>"
-            "</div>";
+    html += personBannerHtml(getUserInfo());   // the figures start at the top; only the patient above them
 
     return html;
 }
@@ -2987,7 +2996,7 @@ QString Statistics::manualAnalysisTable(const QDate &from, const QDate &to)
     }
 
     const QString cell = QStringLiteral("<td align=right>%1</td>");
-    QString html = QStringLiteral("<div align=center><table cellpadding=3 cellspacing=0 style='border:1px solid #81C784;'>");
+    QString html = QStringLiteral("<br><div align=center><table cellpadding=3 cellspacing=0 style='border:1px solid #81C784;'>");
     html += QStringLiteral("<tr><td colspan=%1>%2<b>%3</b> %4</td></tr>")
                 .arg(nights.size() + 2).arg(ManualMark::barMark(), tr("Manual analysis").toHtmlEscaped(), ManualMark::pill());
     html += QStringLiteral("<tr><td><i>%1</i></td>").arg(tr("manual scoring (device)").toHtmlEscaped());

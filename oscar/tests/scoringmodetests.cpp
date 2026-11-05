@@ -238,6 +238,17 @@ void ScoringModeTests::testStaleTargetIgnored()
 }
 
 // A marked flow limitation stretch is drawn as one item with its length, at any zoom.
+void ScoringModeTests::testLengthText()
+{
+    using L = gManualScoringLayer;
+    const QString s = gManualScoringLayer::tr("s");
+    QCOMPARE(L::lengthText(12.34), QStringLiteral("%1 %2").arg(QLocale().toString(12.3, 'f', 1), s));
+    QCOMPARE(L::lengthText(59.94), QStringLiteral("%1 %2").arg(QLocale().toString(59.9, 'f', 1), s));
+    QCOMPARE(L::lengthText(59.96), QStringLiteral("1:00"));   // not "60.0 s"
+    QCOMPARE(L::lengthText(60), QStringLiteral("1:00"));
+    QCOMPARE(L::lengthText(130.4), QStringLiteral("2:10"));
+}
+
 void ScoringModeTests::testMarkedItems()
 {
     using Item = gManualScoringLayer::Item;
@@ -250,7 +261,8 @@ void ScoringModeTests::testMarkedItems()
         ++marked;
         QCOMPARE(it.start, qint64(100000));
         QCOMPARE(it.end, qint64(230000));
-        QCOMPARE(it.label, QStringLiteral("FL 2:10"));
+        QCOMPARE(it.label, QStringLiteral("FL · manual"));
+        QCOMPARE(it.duration, QStringLiteral("2:10"));   // on the right, as on other events
     }
     QCOMPARE(marked, 1);
 }

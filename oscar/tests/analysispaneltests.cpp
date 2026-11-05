@@ -514,7 +514,32 @@ void AnalysisPanelTests::testGlasgowRows()
                                  AnalysisPanel::tr("No pause"), AnalysisPanel::tr("Inspiration rate"),
                                  AnalysisPanel::tr("Double inspiration"), AnalysisPanel::tr("Variable amplitude") })
         QVERIFY2(html.contains(name), qPrintable(name));
-    QVERIFY(html.contains(AnalysisPanel::tr("Author's scale: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians.")));
+    QVERIFY(html.contains(AnalysisPanel::tr("Author's classification: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians.")));
+    QVERIFY2(html.contains(AnalysisPanel::tr("some problems")), qPrintable(html));   // 0.40: graded, in colour
+
+    // its own block, apart from the figures above it (doctor 2026-11-05)
+    QVERIFY(html.contains(QStringLiteral("<p>&nbsp;</p>")));
+    QVERIFY(html.indexOf(QStringLiteral("<p>&nbsp;</p>")) < html.indexOf(AnalysisPanel::tr("Glasgow Index")));
+
+    // switched off in Preferences: no block at all
+    const QString off = AnalysisPanel::sidebarHtml(nullptr, r, QString(), {}, false, false);
+    QVERIFY(!off.contains(AnalysisPanel::tr("Glasgow Index")));
+    QVERIFY(!off.contains(QStringLiteral("0.40")));
+}
+
+void AnalysisPanelTests::testGlasgowGrades()
+{
+    QCOMPARE(AnalysisPanel::glasgowGradeWord(0.2), AnalysisPanel::tr("clean"));
+    QCOMPARE(AnalysisPanel::glasgowGradeWord(0.21), AnalysisPanel::tr("some problems"));
+    QCOMPARE(AnalysisPanel::glasgowGradeWord(2.99), AnalysisPanel::tr("some problems"));
+    QCOMPARE(AnalysisPanel::glasgowGradeWord(3.0), AnalysisPanel::tr("serious problems"));
+}
+
+void AnalysisPanelTests::testTherapyDuration()
+{
+    QCOMPARE(AnalysisPanel::therapyDuration(6.65), AnalysisPanel::tr("%1 h %2 min").arg(6).arg(39));
+    QCOMPARE(AnalysisPanel::therapyDuration(0.5), AnalysisPanel::tr("%1 h %2 min").arg(0).arg(30));
+    QCOMPARE(AnalysisPanel::therapyDuration(1.9999), AnalysisPanel::tr("%1 h %2 min").arg(2).arg(0));   // not "1 h 60 min"
 }
 
 void AnalysisPanelTests::testGlasgowDash()
@@ -527,7 +552,7 @@ void AnalysisPanelTests::testGlasgowDash()
     QVERIFY(html.contains(AnalysisPanel::tr("Flow limitation and cardiogenic oscillations need 10 Hz: not scored.")));
     QVERIFY(!html.contains(AnalysisPanel::tr("Flat top")));
     QVERIFY(html.contains(AnalysisPanel::tr("Not computed: the flow is recorded below 10 Hz.")));
-    QVERIFY(!html.contains(AnalysisPanel::tr("Author's scale: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians.")));
+    QVERIFY(!html.contains(AnalysisPanel::tr("Author's classification: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians.")));
 }
 
 void AnalysisPanelTests::testFlowLimitationLineOldStamp()

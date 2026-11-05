@@ -22,6 +22,7 @@ private slots:
     void testFlowLimitationItem();
     void testRepeatMark();
     void testMarkMenu();
+    void testNoRepeat();
     void testMarkEditRow();
     void testRepeatType();
     void testMixedApneaCounts();

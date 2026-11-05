@@ -119,6 +119,7 @@
 #include "SleepLib/performance_timer.h"
 #include "reports.h"
 #include "statistics.h"
+#include "SleepLib/manual_scoring.h"
 #include "pdfreportdialog.h"
 #include "helppanel.h"
 #include "helptips.h"
@@ -2679,6 +2680,23 @@ void MainWindow::RestartApplication(QString cmdline)
     }
 
 #endif
+}
+
+void MainWindow::on_actionDeleteAllManualScoring_triggered()
+{
+    if (!p_profile) return;
+    if (QMessageBox::question(this, tr("Delete all manual scoring"),
+                              tr("Delete the manual scoring of all nights? This cannot be undone."),
+                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const QList<QDate> nights = ManualScoring::clearAll(p_profile);
+    for (const QDate &date : nights) {
+        if (m_analysis) m_analysis->updateDay(date, true);   // desaturations scored by hand leave the stored figures
+        if (daily) daily->UpdateCalendarDay(date);
+    }
+    Statistics::forgetRXChanges();
+    QApplication::restoreOverrideCursor();
+    refreshAnalysisViews();
 }
 
 void MainWindow::on_actionPurge_Current_Day_triggered()

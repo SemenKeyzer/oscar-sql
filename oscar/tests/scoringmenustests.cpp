@@ -298,12 +298,27 @@ void ScoringMenusTests::testRepeatMark()
 
 void ScoringMenusTests::testMarkMenu()
 {
-    QScopedPointer<QMenu> m(ScoringMenus::forMark(42, nullptr));
-    QAction *undo = find(m.data(), QStringLiteral("Undo flow limitation"));
-    QVERIFY(undo);
-    QCOMPARE(undo->text(), QStringLiteral("Undo flow limitation\tU"));
-    QCOMPARE(undo->data().toMap().value(QStringLiteral("action")).toString(), QStringLiteral("undo"));
-    QCOMPARE(undo->data().toMap().value(QStringLiteral("editId")).toLongLong(), qint64(42));
+    QScopedPointer<QMenu> m(ScoringMenus::forMark(42, nullptr, 3));
+    QAction *one = find(m.data(), QStringLiteral("Delete episode"));
+    QVERIFY(one);
+    QCOMPARE(one->text(), QStringLiteral("Delete episode\tU"));
+    QCOMPARE(one->data().toMap().value(QStringLiteral("action")).toString(), QStringLiteral("undo"));
+    QCOMPARE(one->data().toMap().value(QStringLiteral("editId")).toLongLong(), qint64(42));
+    QAction *all = find(m.data(), QStringLiteral("Delete all episodes (3)"));
+    QVERIFY(all);
+    QCOMPARE(all->data().toMap().value(QStringLiteral("action")).toString(), QStringLiteral("removeAllMarks"));
+
+    // the only one: nothing more to delete
+    QScopedPointer<QMenu> single(ScoringMenus::forMark(42, nullptr, 1));
+    QVERIFY(!find(single.data(), QStringLiteral("Delete all episodes (1)")));
+}
+
+void ScoringMenusTests::testNoRepeat()
+{
+    const ChannelID chosen = ScoringMenus::repeatableType(ScoringMenus::repeatChoice(CPAP_Hypopnea));
+    QCOMPARE(chosen, CPAP_Hypopnea);
+    QCOMPARE(ScoringMenus::repeatAfterChoice(ScoringMenus::repeatChoice(CPAP_Hypopnea), false), CPAP_Hypopnea);
+    QCOMPARE(ScoringMenus::repeatAfterChoice(ScoringMenus::repeatChoice(CPAP_Hypopnea), true), ChannelID(0));
 }
 
 void ScoringMenusTests::testMarkEditRow()

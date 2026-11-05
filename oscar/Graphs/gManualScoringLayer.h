@@ -54,6 +54,8 @@ class gManualScoringLayer : public Layer
                              bool flowGraph = false);
     //! The time range a graph draws: the whole night for a block-zoomed graph (event and analysis
     //! flags), else the zoomed range.
+    //! An event's length as drawn on its box.
+    static QString lengthText(double seconds);
     static QPair<qint64, qint64> drawnRange(bool blockZoom, qint64 minX, qint64 maxX, qint64 rMinX, qint64 rMaxX);
     //! \a result with the edge \a view is dragging where it is now.
     static ManualScoring::Result withDrag(const ManualScoring::Result &result, const gGraphView &view);

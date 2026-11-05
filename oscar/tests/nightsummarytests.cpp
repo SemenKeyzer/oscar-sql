@@ -352,6 +352,15 @@ void NightSummaryTests::testFlowLimitationInAhiTile()
     const QString all = notes.join(QLatin1Char('\n'));
     QVERIFY2(all.contains(NightSummaryView::tr("%1 min").arg(QStringLiteral("32"))), qPrintable(all));   // in the flow limitation tile
     QVERIFY2(all.contains(NightSummaryView::tr("Glasgow %1 / %2").arg(QStringLiteral("3.3"), QStringLiteral("2.9"))), qPrintable(all));
+
+    // switched off in Preferences: the flow limitation stays, the index goes
+    s.showGlasgow = false;
+    view.setSummary(s);
+    notes.clear();
+    for (QLabel *l : view.findChildren<QLabel *>(QStringLiteral("nsNote"))) notes << l->text();
+    const QString off = notes.join(QLatin1Char('\n'));
+    QVERIFY2(off.contains(NightSummaryView::tr("%1 min").arg(QStringLiteral("32"))), qPrintable(off));
+    QVERIFY2(!off.contains(QStringLiteral("3.3")), qPrintable(off));
 }
 
 void NightSummaryTests::testGlasgowLessReliableInTile()

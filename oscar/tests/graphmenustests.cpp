@@ -26,6 +26,7 @@
 #include "SleepLib/analysis/analysis_channels.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
+#include "statistics.h"
 
 namespace {
 
@@ -165,6 +166,26 @@ void GraphMenusTests::testFoundByListName()
     QCOMPARE(view.findGraphTitle(QStringLiteral("Flow limitation · analysis")), graph);
     QCOMPARE(view.findGraphTitle(QStringLiteral("FL")), graph);
     QVERIFY(view.findGraphTitle(QStringLiteral("nothing")) == nullptr);
+}
+
+void GraphMenusTests::testGlasgowGraphs()
+{
+    QVERIFY(analysis::isGlasgowGraph(QStringLiteral("AnalysisGlasgow")));
+    QVERIFY(analysis::isGlasgowGraph(schema::channel[AN_GlasgowIndex].code()));
+    QVERIFY(analysis::isGlasgowGraph(schema::channel[AN_GlasgowAdapted].code()));
+    QVERIFY(!analysis::isGlasgowGraph(schema::channel[AN_FLScore].code()));
+    QVERIFY(!analysis::isGlasgowGraph(QStringLiteral("AnalysisFL")));
+}
+
+void GraphMenusTests::testStatisticsBanner()
+{
+    QVERIFY(Statistics::personBannerHtml(QString()).isEmpty());   // nothing above the figures then
+
+    const QString banner = Statistics::personBannerHtml(QStringLiteral("Name: Smith, John<br>"));
+    QVERIFY(banner.contains(QStringLiteral("Name: Smith, John")));
+    QVERIFY(banner.contains(QStringLiteral("ALT='person'")));
+    QVERIFY(!banner.contains(QStringLiteral("ALT='logo'")));
+    QVERIFY(!banner.contains(QObject::tr("Usage Statistics")));
 }
 
 void GraphMenusTests::testComputedGraphsLast()

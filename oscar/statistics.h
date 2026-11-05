@@ -243,6 +243,8 @@ class Statistics : public QObject
     //! The manual analysis of \a from to \a to: a column per night scored by hand (the latest 12),
     //! each figure "manual (device)", then their average; empty without such nights.
     static QString manualAnalysisTable(const QDate &from, const QDate &to);
+    //! Above the figures, with personal data on: a schematic figure and the patient; otherwise nothing.
+    static QString personBannerHtml(const QString &userInfo);
 
     QString UpdateRecordsBox();
 

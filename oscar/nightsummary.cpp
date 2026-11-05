@@ -270,6 +270,7 @@ NightSummary buildNightSummaryFor(Profile *profile, analysis::AnalysisService *s
     s.date = date;
     s.daysSinceData = int(s.date.daysTo(today));
     s.complianceHours = profile->cpap->complianceHours();
+    s.showGlasgow = profile->analysis->showGlasgow();
     const bool analysisOn = service && service->params().enabled;
     const AnalysisDailyData row = analysisOn ? service->row(s.date) : AnalysisDailyData();
 
@@ -646,7 +647,7 @@ void NightSummaryView::setSummary(const NightSummary &s)
                                  tr("Apneas and hypopneas per hour, as the device counted them.")), QStringLiteral("ahi"));
         if (s.hasFlowLimitation) {   // OSCAR's analysis: a tile of its own
             QString note = HelpTips::term(tr("%1 min").arg(QString::number(s.flMinutes, 'f', 0)), QStringLiteral("fl_time"));
-            if (s.hasGlasgow) {
+            if (s.hasGlasgow && s.showGlasgow) {
                 note += QStringLiteral(" · ") + HelpTips::term(tr("Glasgow %1 / %2").arg(num(s.glasgow), num(s.glasgowAdapted)), QStringLiteral("glasgow"))
                       + (s.glasgowLessReliable ? QLatin1Char(' ') + tr("(less reliable on this device)") : QString());
             }

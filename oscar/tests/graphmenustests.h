@@ -26,6 +26,8 @@ private slots:
     void testAnalysisChannelsLast();
     void testFoundByListName();
     void testComputedGraphsLast();
+    void testGlasgowGraphs();
+    void testStatisticsBanner();
 
 private:
     class QApplication *m_app = nullptr;

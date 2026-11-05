@@ -703,6 +703,43 @@ void clearDay(Day *day)
     }
 }
 
+QList<QDate> clearAll(Profile *profile)
+{
+    QList<QDate> cleared;
+    if (!profile) return cleared;
+    for (auto it = profile->daylist.cbegin(); it != profile->daylist.cend(); ++it) {
+        if (!hasEdits(it.value())) continue;
+        clearDay(it.value());
+        storeDaySummary(it.value());
+        cleared << it.key();
+    }
+    return cleared;
+}
+
+int markCount(Day *day)
+{
+    int count = 0;
+    if (!day) return count;
+    for (Session *s : day->sessions) {
+        for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
+            if (e.kind == Kind::Mark) ++count;
+        }
+    }
+    return count;
+}
+
+int removeAllMarks(Day *day)
+{
+    int count = 0;
+    if (!day) return count;
+    for (Session *s : day->sessions) {
+        for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
+            if (e.kind == Kind::Mark && removeEdit(s, e.id)) ++count;
+        }
+    }
+    return count;
+}
+
 } // namespace ManualScoring
 
 namespace ManualScoring {

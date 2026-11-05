@@ -45,7 +45,7 @@ class AnalysisPanel
     //! the device and notes. Links: "analysis=differences" (the Analysis tab) and
     //! "align=oximeter" (align the oximeter by the suggested offset).
     static QString sidebarHtml(Day *day, const analysis::DayResult &result, const QString &oxiSource,
-                               const QList<double> &spo2Thresholds, bool showGlasgowAdapted = false);
+                               const QList<double> &spo2Thresholds, bool showGlasgowAdapted = false, bool showGlasgow = true);
 
     //! The disclaimer shown wherever the analysis is (spec §1).
     static QString disclaimer();
@@ -56,6 +56,10 @@ class AnalysisPanel
 
     //! "12m 05s", or "1h 02m" from an hour.
     static QString duration(qint64 ms);
+    //! Hours as "6 h 39 min" (doctor 2026-11-05: not 6.65).
+    static QString therapyDuration(double hours);
+    //! The Glasgow Index on its author's classification: up to 0.2 clean, from about 3 serious.
+    static QString glasgowGradeWord(double index);
     //! An offset as "+0:02:00".
     static QString offset(qint64 ms);
 

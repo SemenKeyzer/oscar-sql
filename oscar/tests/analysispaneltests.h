@@ -24,6 +24,8 @@ private slots:
     void testSidebarScreenerNoDeviceColumn();
     void testFlowLimitationLine();
     void testGlasgowRows();
+    void testGlasgowGrades();
+    void testTherapyDuration();
     void testGlasgowDash();
     void testFlowLimitationLineOldStamp();
     void testGlasgowLessReliableBelowTwentyHz();

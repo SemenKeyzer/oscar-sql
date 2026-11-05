@@ -54,6 +54,7 @@ struct NightSummary {
     bool hasFlowLimitation = false; //!< scored by the analysis (flow at 10 Hz or more)
     double flPercent = 0;           //!< % of the analysed time
     double flMinutes = 0;
+    bool showGlasgow = true;   //!< Preferences → Analysis
     bool hasGlasgow = false;
     double glasgow = 0;             //!< Glasgow Index, original and adapted
     double glasgowAdapted = 0;
