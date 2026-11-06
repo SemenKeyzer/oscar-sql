@@ -304,12 +304,7 @@ NightSummary buildNightSummaryFor(Profile *profile, analysis::AnalysisService *s
         s.ahi = day->calcAHI();
         s.correctedByHand = day->hasManualScoring();
         s.deviceAhi = day->deviceAHI();
-        if (row.id && row.hasFlow && row.flowSeconds > 0) {
-            s.hasAnalysisAhi = true;
-            const int events = row.nObstructiveApnea + row.nCentralApnea + row.nApnea
-                             + row.nObstructiveHypopnea + row.nCentralHypopnea + row.nHypopnea;
-            s.analysisAhi = events / (row.flowSeconds / 3600.0);
-        }
+        s.takeCpapAnalysis(row);
         s.takeFlowLimitation(row);
         if (day->channelHasData(CPAP_Leak)) {
             s.hasLeak = true;
@@ -769,6 +764,15 @@ NightSummary::Level NightSummary::spo2Level() const
     // The classic drops follow the profile's own thresholds, so only ODI 3 % is judged.
     if (oxi.fromAnalysis && oxi.desaturations / oxi.hours >= kOdiTarget) return Attention;
     return Good;
+}
+
+void NightSummary::takeCpapAnalysis(const AnalysisDailyData &row)
+{
+    if (!row.id || !row.hasFlow || row.screener || row.flowSeconds <= 0) return;   // a screener's events are no CPAP's
+    hasAnalysisAhi = true;
+    const int events = row.nObstructiveApnea + row.nCentralApnea + row.nApnea
+                     + row.nObstructiveHypopnea + row.nCentralHypopnea + row.nHypopnea;
+    analysisAhi = events / (row.flowSeconds / 3600.0);
 }
 
 void NightSummary::takeScreener(const AnalysisDailyData &row)

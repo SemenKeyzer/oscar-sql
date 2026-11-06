@@ -43,6 +43,7 @@ private slots:
     void testTrendCaptionsHaveHelp();
     void testTileTooltipFromInnerLabel();
     void testScreenerFromRow();
+    void testCpapAnalysisNotFromScreener();
     void testScreenerTile();
 
 private:

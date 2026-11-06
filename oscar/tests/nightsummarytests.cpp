@@ -646,6 +646,25 @@ void NightSummaryTests::testScreenerFromRow()
     QVERIFY(!oxi.screener);
 }
 
+// A CPAP night's analysis AHI is the CPAP's flow: a night whose only analysed flow is a screener's
+// (a CPAP without a flow signal, worn with an RS01) shows none on the CPAP's tile.
+void NightSummaryTests::testCpapAnalysisNotFromScreener()
+{
+    AnalysisDailyData row;
+    row.id = 1;
+    row.hasFlow = true;
+    row.flowSeconds = 3600;
+    row.nApnea = 5;
+    NightSummary cpap;
+    cpap.takeCpapAnalysis(row);
+    QVERIFY(cpap.hasAnalysisAhi);
+    QCOMPARE(cpap.analysisAhi, 5.0);
+    row.screener = true;
+    NightSummary mixed;
+    mixed.takeCpapAnalysis(row);
+    QVERIFY(!mixed.hasAnalysisAhi);
+}
+
 // The screener's night gets an REI tile marked as the analysis'; an oximeter-only night without
 // nasal flow gets none.
 void NightSummaryTests::testScreenerTile()

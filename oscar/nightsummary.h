@@ -64,6 +64,8 @@ struct NightSummary {
     bool glasgowLessReliable = false; //!< the flow is recorded below 20 Hz (Prisma: 10 Hz)
     //! Takes the flow limitation figures from the analysis' row for the night.
     void takeFlowLimitation(const AnalysisDailyData &row);
+    //! A CPAP night's analysis AHI from its row; none when the analysed flow was a screener's only.
+    void takeCpapAnalysis(const AnalysisDailyData &row);
     bool screener = false;          //!< no CPAP; a sleep screener's flow analysed: analysisAhi is an REI
     int reiApneas = 0;
     int reiHypopneas = 0;
