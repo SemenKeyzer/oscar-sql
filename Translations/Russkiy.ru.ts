@@ -2268,8 +2268,8 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <location filename="../oscar/daily.cpp" line="962"/>
         <location filename="../oscar/daily.cpp" line="1075"/>
         <location filename="../oscar/daily.cpp" line="1467"/>
-        <location filename="../oscar/daily.cpp" line="4909"/>
-        <location filename="../oscar/daily.cpp" line="5097"/>
+        <location filename="../oscar/daily.cpp" line="4882"/>
+        <location filename="../oscar/daily.cpp" line="5062"/>
         <source>Manual scoring</source>
         <translation>Ручная разметка</translation>
     </message>
@@ -2277,13 +2277,13 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <location filename="../oscar/daily.cpp" line="281"/>
         <location filename="../oscar/daily.cpp" line="801"/>
         <location filename="../oscar/daily.cpp" line="1458"/>
-        <location filename="../oscar/daily.cpp" line="2703"/>
+        <location filename="../oscar/daily.cpp" line="2676"/>
         <source>OSCAR analysis</source>
         <translation>Анализ OSCAR</translation>
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="287"/>
-        <location filename="../oscar/daily.cpp" line="2702"/>
+        <location filename="../oscar/daily.cpp" line="2675"/>
         <source>Manual analysis</source>
         <translation>Ручной анализ</translation>
     </message>
@@ -2458,7 +2458,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>%1 после ручной разметки: %2 (анализ %3)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5283"/>
+        <location filename="../oscar/daily.cpp" line="5250"/>
         <source>Flow limitation (manual scoring): %1% of the night, %2 min</source>
         <translation>Ограничение потока (ручная разметка): %1 % ночи, %2 мин</translation>
     </message>
@@ -2476,52 +2476,52 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">анализ OSCAR: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2586"/>
+        <location filename="../oscar/daily.cpp" line="2559"/>
         <source>Breathing Disturbances (Apple)</source>
         <translation>Нарушения дыхания (Apple)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2598"/>
+        <location filename="../oscar/daily.cpp" line="2571"/>
         <source>Wrist Temperature</source>
         <translation>Температура запястья</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2679"/>
+        <location filename="../oscar/daily.cpp" line="2652"/>
         <source>Time within the watch&apos;s sleep session spent without the CPAP mask on, and its share of that session</source>
         <translation>Время сеанса сна по данным часов, проведённое без маски CPAP, и его доля в этом сеансе</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2684"/>
+        <location filename="../oscar/daily.cpp" line="2657"/>
         <source>Unmasked Sleep</source>
         <translation>Сон без маски</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2934"/>
+        <location filename="../oscar/daily.cpp" line="2907"/>
         <source>Channel %1</source>
         <translation>Канал %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3105"/>
+        <location filename="../oscar/daily.cpp" line="3078"/>
         <source>no data :(</source>
         <translation>Нет данных</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3106"/>
+        <location filename="../oscar/daily.cpp" line="3079"/>
         <source>Sorry, this device only provides compliance data.</source>
         <translation>К сожалению, этот аппарат предоставляет только общие данные.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3129"/>
+        <location filename="../oscar/daily.cpp" line="3102"/>
         <source>No CPAP data is available for this day</source>
         <translation>Данные CPAP за этот день отсутствуют</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3891"/>
+        <location filename="../oscar/daily.cpp" line="3864"/>
         <source>This bookmark is in a currently disabled area..</source>
         <translation>Закладка в недоступной сейчас области.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5099"/>
+        <location filename="../oscar/daily.cpp" line="5064"/>
         <source>added %1, removed %2, type changed %3, bounds changed %4, %5 (%6 stretches)</source>
         <translation>добавлено %1, убрано %2, сменён тип %3, границы изменены %4, %5 (участков: %6)</translation>
     </message>
@@ -2530,7 +2530,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">добавлено %1, убрано %2, сменён тип %3, %4 (участков: %5)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="5195"/>
+        <location filename="../oscar/daily.cpp" line="5162"/>
         <source>All events [%1]</source>
         <translation>Все события [%1]</translation>
     </message>
@@ -2553,17 +2553,17 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="959"/>
-        <location filename="../oscar/daily.cpp" line="5093"/>
+        <location filename="../oscar/daily.cpp" line="5058"/>
         <source>Undo this change</source>
         <translation>Отменить эту правку</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4907"/>
+        <location filename="../oscar/daily.cpp" line="4880"/>
         <source>Change all %1 events of type &quot;%2&quot; to &quot;%3&quot;?</source>
         <translation>Сменить тип всех событий «%2» (%1) на «%3»?</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4908"/>
+        <location filename="../oscar/daily.cpp" line="4881"/>
         <source>Remove all %1 events of type &quot;%2&quot;? They will no longer count.</source>
         <translation>Убрать все события «%2» (%1)? Они перестанут учитываться.</translation>
     </message>
@@ -2572,7 +2572,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="vanished">добавлено %1, убрано %2, сменён тип %3, исключено %4 мин (участков: %5)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/daily.cpp" line="5104"/>
+        <location filename="../oscar/daily.cpp" line="5071"/>
         <source>%n change(s) refer to an event that is no longer there</source>
         <translation>
             <numerusform>%n правка ссылается на событие, которого больше нет</numerusform>
@@ -2582,7 +2582,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
     </message>
     <message>
         <location filename="../oscar/daily.cpp" line="959"/>
-        <location filename="../oscar/daily.cpp" line="5107"/>
+        <location filename="../oscar/daily.cpp" line="5074"/>
         <source>Undo all scoring of this night</source>
         <translation>Отменить всю разметку ночи</translation>
     </message>
@@ -2693,17 +2693,17 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Событий в час: по аппарату → после ручной разметки</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2787"/>
+        <location filename="../oscar/daily.cpp" line="2760"/>
         <source>Unable to display Pie Chart on this system</source>
         <translation>В этой системе невозможно отобразить круговую диаграмму</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3152"/>
+        <location filename="../oscar/daily.cpp" line="3125"/>
         <source>&quot;Nothing&apos;s here!&quot;</source>
         <translation>&quot;Здесь ничего нет!&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3155"/>
+        <location filename="../oscar/daily.cpp" line="3128"/>
         <source>No data is available for this day.</source>
         <translation>Данных за этот день нет.</translation>
     </message>
@@ -2777,7 +2777,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Время избыточных утечек</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2757"/>
+        <location filename="../oscar/daily.cpp" line="2730"/>
         <source>Event Breakdown</source>
         <translation>Разбор событий</translation>
     </message>
@@ -2787,37 +2787,37 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Этот аппарат не записывает подробные данные</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3096"/>
+        <location filename="../oscar/daily.cpp" line="3069"/>
         <source>Sessions all off!</source>
         <translation>Все сеансы отключены!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3098"/>
+        <location filename="../oscar/daily.cpp" line="3071"/>
         <source>Sessions exist for this day but are switched off.</source>
         <translation>В этот день есть сеансы, но они отключены.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3101"/>
+        <location filename="../oscar/daily.cpp" line="3074"/>
         <source>Impossibly short session</source>
         <translation>Недопустимо короткий сеанс</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3102"/>
+        <location filename="../oscar/daily.cpp" line="3075"/>
         <source>Zero hours??</source>
         <translation>Ноль часов??</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3107"/>
+        <location filename="../oscar/daily.cpp" line="3080"/>
         <source>Complain to your Equipment Provider!</source>
         <translation>Обратитесь к поставщику вашего аппарата!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3531"/>
+        <location filename="../oscar/daily.cpp" line="3504"/>
         <source>Pick a Colour</source>
         <translation>Выберите цвет</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3842"/>
+        <location filename="../oscar/daily.cpp" line="3815"/>
         <source>Bookmark at %1</source>
         <translation>Закладка на %1</translation>
     </message>
@@ -2855,57 +2855,57 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>События, найденные собственным анализом OSCAR (экспериментально)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4498"/>
-        <location filename="../oscar/daily.cpp" line="4553"/>
-        <location filename="../oscar/daily.cpp" line="4564"/>
-        <location filename="../oscar/daily.cpp" line="4691"/>
+        <location filename="../oscar/daily.cpp" line="4471"/>
+        <location filename="../oscar/daily.cpp" line="4526"/>
+        <location filename="../oscar/daily.cpp" line="4537"/>
+        <location filename="../oscar/daily.cpp" line="4664"/>
         <source>Align Device Time</source>
         <translation>Выравнивание времени устройства</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4499"/>
+        <location filename="../oscar/daily.cpp" line="4472"/>
         <source>Save or cancel the change in the Time Corrections window first.</source>
         <translation>Сначала сохраните или отмените изменение в окне «Коррекция времени».</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4554"/>
+        <location filename="../oscar/daily.cpp" line="4527"/>
         <source>Save the time shift of %1 for %2?</source>
         <translation>Сохранить сдвиг времени %1 для %2?</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4564"/>
-        <location filename="../oscar/daily.cpp" line="4691"/>
+        <location filename="../oscar/daily.cpp" line="4537"/>
+        <location filename="../oscar/daily.cpp" line="4664"/>
         <source>Couldn&apos;t save the time correction.</source>
         <translation>Не удалось сохранить коррекцию времени.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4580"/>
+        <location filename="../oscar/daily.cpp" line="4553"/>
         <source>No CPAP data this night to align against.</source>
         <translation>За эту ночь нет данных CPAP для выравнивания.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4584"/>
+        <location filename="../oscar/daily.cpp" line="4557"/>
         <source>Other corrections also apply: %1</source>
         <translation>Также действуют другие коррекции: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4587"/>
+        <location filename="../oscar/daily.cpp" line="4560"/>
         <source>Large offset - check the device clock or use a date-range correction.</source>
         <translation>Большой сдвиг — проверьте часы устройства или используйте коррекцию для диапазона дат.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4591"/>
+        <location filename="../oscar/daily.cpp" line="4564"/>
         <source>Drag the framed graphs or use the buttons. Arrow keys: 10 s, Shift+arrow: 1 min.</source>
         <translation>Перетаскивайте графики в рамке или используйте кнопки. Стрелки: 10 с, Shift+стрелка: 1 мин.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4662"/>
+        <location filename="../oscar/daily.cpp" line="4635"/>
         <source>%1  (Δ %2)</source>
         <translation>%1  (Δ %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4740"/>
-        <location filename="../oscar/daily.cpp" line="4745"/>
+        <location filename="../oscar/daily.cpp" line="4713"/>
+        <location filename="../oscar/daily.cpp" line="4718"/>
         <source>Analysis (second opinion)</source>
         <translation>Анализ (второе мнение)</translation>
     </message>
@@ -14826,45 +14826,45 @@ Outdated days need it after an update or a change of settings. All days runs eve
 <context>
     <name>NightSummaryView</name>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="626"/>
+        <location filename="../oscar/nightsummary.cpp" line="621"/>
         <source>Last night</source>
         <translation>Прошлая ночь</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="627"/>
+        <location filename="../oscar/nightsummary.cpp" line="622"/>
         <source>Night of %1</source>
         <translation>Ночь на %1</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="631"/>
+        <location filename="../oscar/nightsummary.cpp" line="626"/>
         <source>Details</source>
         <translation>Подробнее</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="640"/>
+        <location filename="../oscar/nightsummary.cpp" line="635"/>
         <source>Worth a look</source>
         <translation>Есть на что обратить внимание</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="648"/>
+        <location filename="../oscar/nightsummary.cpp" line="643"/>
         <source>Within your targets</source>
         <translation>Всё в пределах целей</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="519"/>
-        <location filename="../oscar/nightsummary.cpp" line="660"/>
+        <location filename="../oscar/nightsummary.cpp" line="514"/>
+        <location filename="../oscar/nightsummary.cpp" line="655"/>
         <source>Usage</source>
         <translation>Использование</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="519"/>
-        <location filename="../oscar/nightsummary.cpp" line="661"/>
+        <location filename="../oscar/nightsummary.cpp" line="514"/>
+        <location filename="../oscar/nightsummary.cpp" line="656"/>
         <source>target %1 h or more</source>
         <translation>цель — от %1 ч</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="663"/>
-        <location filename="../oscar/nightsummary.cpp" line="694"/>
+        <location filename="../oscar/nightsummary.cpp" line="658"/>
+        <location filename="../oscar/nightsummary.cpp" line="689"/>
         <source>target under %1</source>
         <translation>цель — меньше %1</translation>
     </message>
@@ -14873,13 +14873,13 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">анализ OSCAR: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="672"/>
-        <location filename="../oscar/nightsummary.cpp" line="748"/>
+        <location filename="../oscar/nightsummary.cpp" line="667"/>
+        <location filename="../oscar/nightsummary.cpp" line="743"/>
         <source>AHI</source>
         <translation>AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="673"/>
+        <location filename="../oscar/nightsummary.cpp" line="668"/>
         <source>Apneas and hypopneas per hour, as the device counted them.</source>
         <translation>Апноэ и гипопноэ в час по подсчёту аппарата.</translation>
     </message>
@@ -14892,63 +14892,63 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">среднее</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="521"/>
-        <location filename="../oscar/nightsummary.cpp" line="685"/>
+        <location filename="../oscar/nightsummary.cpp" line="516"/>
+        <location filename="../oscar/nightsummary.cpp" line="680"/>
         <source>Leak</source>
         <translation>Утечка</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="524"/>
-        <location filename="../oscar/nightsummary.cpp" line="689"/>
+        <location filename="../oscar/nightsummary.cpp" line="519"/>
+        <location filename="../oscar/nightsummary.cpp" line="684"/>
         <source>Pressure</source>
         <translation>Давление</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="529"/>
+        <location filename="../oscar/nightsummary.cpp" line="524"/>
         <source>ODI 3%: %1 per hour</source>
         <translation>ODI 3%: %1 в час</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="530"/>
-        <location filename="../oscar/nightsummary.cpp" line="710"/>
+        <location filename="../oscar/nightsummary.cpp" line="525"/>
+        <location filename="../oscar/nightsummary.cpp" line="705"/>
         <source>SpO2 drops (classic): %1 per hour</source>
         <translation>падения SpO2 (классич.): %1 в час</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="666"/>
+        <location filename="../oscar/nightsummary.cpp" line="661"/>
         <source>OSCAR analysis — %1</source>
         <translation>анализ OSCAR — %1</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="669"/>
-        <location filename="../oscar/nightsummary.cpp" line="697"/>
+        <location filename="../oscar/nightsummary.cpp" line="664"/>
+        <location filename="../oscar/nightsummary.cpp" line="692"/>
         <source>manual scoring — %1</source>
         <translation>ручная разметка — %1</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="675"/>
+        <location filename="../oscar/nightsummary.cpp" line="670"/>
         <location filename="../oscar/tests/nightsummarytests.cpp" line="355"/>
         <location filename="../oscar/tests/nightsummarytests.cpp" line="364"/>
         <source>%1 min</source>
         <translation>%1 мин</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="681"/>
+        <location filename="../oscar/nightsummary.cpp" line="676"/>
         <source>Flow limitation</source>
         <translation>Ограничение потока</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="705"/>
+        <location filename="../oscar/nightsummary.cpp" line="700"/>
         <source>ODI 4%: %1 per hour (%2), 3%: %3</source>
         <translation>ODI 4%: %1 в час (%2), 3%: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="714"/>
+        <location filename="../oscar/nightsummary.cpp" line="709"/>
         <source>Hypoxic burden: %1 %·min/h (%2), all desaturations %3</source>
         <translation>Гипоксическая нагрузка: %1 %·мин/ч (%2), по всем падениям %3</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="717"/>
+        <location filename="../oscar/nightsummary.cpp" line="712"/>
         <source>Hypoxic burden, all desaturations: %1 %·min/h</source>
         <translation>Гипоксическая нагрузка по всем падениям: %1 %·мин/ч</translation>
     </message>
@@ -14957,12 +14957,12 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">ODI 3%: %1 в час, 4%: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="711"/>
+        <location filename="../oscar/nightsummary.cpp" line="706"/>
         <source>T90: %1 min</source>
         <translation>T90: %1 мин</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="712"/>
+        <location filename="../oscar/nightsummary.cpp" line="707"/>
         <source>lowest %1%, average %2%</source>
         <translation>мин. %1%, средняя %2%</translation>
     </message>
@@ -14971,13 +14971,13 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">Гипоксическая нагрузка: %1 %·мин/ч (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="720"/>
+        <location filename="../oscar/nightsummary.cpp" line="715"/>
         <source>pulse %1 (%2 to %3)</source>
         <translation>пульс %1 (от %2 до %3)</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="531"/>
-        <location filename="../oscar/nightsummary.cpp" line="722"/>
+        <location filename="../oscar/nightsummary.cpp" line="526"/>
+        <location filename="../oscar/nightsummary.cpp" line="717"/>
         <source>SpO2 below 90%</source>
         <translation>SpO2 ниже 90%</translation>
     </message>
@@ -14986,7 +14986,7 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">ограничение потока %1% (%2 мин) · Glasgow %3 / %4</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="678"/>
+        <location filename="../oscar/nightsummary.cpp" line="673"/>
         <location filename="../oscar/tests/nightsummarytests.cpp" line="397"/>
         <source>(less reliable on this device)</source>
         <translation>(на этом аппарате менее надёжен)</translation>
@@ -15000,23 +15000,23 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">исправлено вручную (по аппарату %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="677"/>
+        <location filename="../oscar/nightsummary.cpp" line="672"/>
         <location filename="../oscar/tests/nightsummarytests.cpp" line="356"/>
         <source>Glasgow %1 / %2</source>
         <translation>Glasgow %1 / %2</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="695"/>
+        <location filename="../oscar/nightsummary.cpp" line="690"/>
         <source>apneas %1, hypopneas %2</source>
         <translation>апноэ %1, гипопноэ %2</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="698"/>
+        <location filename="../oscar/nightsummary.cpp" line="693"/>
         <source>REI</source>
         <translation>REI</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="700"/>
+        <location filename="../oscar/nightsummary.cpp" line="695"/>
         <source>Apneas and hypopneas per hour of the analysed recording, by OSCAR&apos;s analysis of the screener&apos;s nasal flow.</source>
         <translation>Апноэ и гипопноэ в час проанализированной записи, по анализу OSCAR носового потока скринера.</translation>
     </message>
@@ -15025,37 +15025,37 @@ Outdated days need it after an update or a change of settings. All days runs eve
         <translation type="vanished">ODI 3%: %1 в час (%2), 4%: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="724"/>
+        <location filename="../oscar/nightsummary.cpp" line="719"/>
         <source>Share of the time with valid SpO2 readings spent below 90%: %1 min.</source>
         <translation>Время с валидными показаниями SpO2 ниже 90%: %1 мин.</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="727"/>
+        <location filename="../oscar/nightsummary.cpp" line="722"/>
         <source>SpO2</source>
         <translation>SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="728"/>
+        <location filename="../oscar/nightsummary.cpp" line="723"/>
         <source>not recorded this night; latest &lt;a href=&apos;daily=%1&apos;&gt;%2&lt;/a&gt;</source>
         <translation>в эту ночь не записывалась; последняя — &lt;a href=&apos;daily=%1&apos;&gt;%2&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="733"/>
+        <location filename="../oscar/nightsummary.cpp" line="728"/>
         <source>Pulse</source>
         <translation>Пульс</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="733"/>
+        <location filename="../oscar/nightsummary.cpp" line="728"/>
         <source>bpm</source>
         <translation>уд/мин</translation>
     </message>
     <message>
-        <location filename="../oscar/nightsummary.cpp" line="734"/>
+        <location filename="../oscar/nightsummary.cpp" line="729"/>
         <source>from %1 to %2</source>
         <translation>от %1 до %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/nightsummary.cpp" line="742"/>
+        <location filename="../oscar/nightsummary.cpp" line="737"/>
         <source>Usage: %1 of %n night(s) with %2 h or more</source>
         <translation>
             <numerusform>Использование: %1 из %n ночи — от %2 ч</numerusform>
@@ -15064,7 +15064,7 @@ Outdated days need it after an update or a change of settings. All days runs eve
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/nightsummary.cpp" line="749"/>
+        <location filename="../oscar/nightsummary.cpp" line="744"/>
         <source>AHI: median %1 over %n night(s)</source>
         <translation>
             <numerusform>AHI: медиана %1 за %n ночь</numerusform>
@@ -24891,24 +24891,24 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Эта страница на других языках:</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4166"/>
+        <location filename="../oscar/daily.cpp" line="4139"/>
         <location filename="../oscar/overview.cpp" line="655"/>
         <source>%1 Graphs</source>
         <translation>%1 графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4170"/>
+        <location filename="../oscar/daily.cpp" line="4143"/>
         <location filename="../oscar/overview.cpp" line="659"/>
         <source>%1 of %2 Graphs</source>
         <translation>%1 из %2 графиков</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4207"/>
+        <location filename="../oscar/daily.cpp" line="4180"/>
         <source>%1 Event Types</source>
         <translation>%1 типов событий</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="4211"/>
+        <location filename="../oscar/daily.cpp" line="4184"/>
         <source>%1 of %2 Event Types</source>
         <translation>%1 из %2 типов событий</translation>
     </message>
@@ -26157,34 +26157,39 @@ Pulse rises: %1 per hour</source>
         <translation>%1: не удалось сохранить запись.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="96"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="98"/>
         <source>setting the clock is not available on this system</source>
         <translation>установка часов недоступна в этой системе</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="97"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="99"/>
         <source>the RS01 was not found on USB (switch it on before plugging in the cable)</source>
         <translation>RS01 не найден по USB (включите прибор до подключения кабеля)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="98"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="100"/>
         <source>the RS01 could not be opened (another program may be using it, or the system asks for permission)</source>
         <translation>не удалось открыть RS01 (его может занимать другая программа, или система запрашивает разрешение)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="99"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="101"/>
         <source>the device did not answer as an RS01</source>
         <translation>прибор ответил не как RS01</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="100"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="102"/>
         <source>the RS01 did not answer</source>
         <translation>RS01 не ответил</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="101"/>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="103"/>
         <source>the RS01 did not confirm the new time</source>
         <translation>RS01 не подтвердил новое время</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_hid.cpp" line="104"/>
+        <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
+        <translation>дата на компьютере вне лет, которые хранит RS01 (2000–2127)</translation>
     </message>
 </context>
 <context>
@@ -29516,18 +29521,38 @@ Make sure you trust the recipient before sharing this data.</source>
         <source>Worst Device Setting</source>
         <translation>Худшие настройки аппарата</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../oscar/statistics.cpp" line="2999"/>
+        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="2040"/>
+        <source>Average AHI (%n night(s))</source>
+        <translation>
+            <numerusform>Среднее AHI (%n ночь)</numerusform>
+            <numerusform>Среднее AHI (%n ночи)</numerusform>
+            <numerusform>Среднее AHI (%n ночей)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../oscar/statistics.cpp" line="3000"/>
+        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="2041"/>
+        <source>Average REI (%n night(s))</source>
+        <translation>
+            <numerusform>Среднее REI (%n ночь)</numerusform>
+            <numerusform>Среднее REI (%n ночи)</numerusform>
+            <numerusform>Среднее REI (%n ночей)</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="3004"/>
+        <location filename="../oscar/statistics.cpp" line="3019"/>
         <source>manual scoring (device)</source>
         <translation>ручная разметка (аппарат)</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="3008"/>
+        <location filename="../oscar/statistics.cpp" line="3023"/>
         <source>REI · (analysis)</source>
         <translation>REI · (анализ)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/statistics.cpp" line="3011"/>
+        <location filename="../oscar/statistics.cpp" line="3002"/>
         <location filename="../oscar/tests/analysisintegrationtests.cpp" line="2014"/>
         <source>Average (%n night(s))</source>
         <translation>
@@ -29537,12 +29562,12 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="3040"/>
+        <location filename="../oscar/statistics.cpp" line="3062"/>
         <source>Flow limitation marked by hand, % (min)</source>
         <translation>Ограничение потока по ручной разметке, % (мин)</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="3048"/>
+        <location filename="../oscar/statistics.cpp" line="3084"/>
         <source>Hours</source>
         <translation>Часы</translation>
     </message>
@@ -29555,7 +29580,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="3003"/>
+        <location filename="../oscar/statistics.cpp" line="3018"/>
         <source>Manual analysis</source>
         <translation>Ручной анализ</translation>
     </message>
@@ -29695,14 +29720,14 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="138"/>
-        <location filename="../oscar/statistics.cpp" line="2992"/>
-        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="3206"/>
+        <location filename="../oscar/statistics.cpp" line="3007"/>
+        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="3267"/>
         <source>AHI / REI</source>
         <translation>AHI / REI</translation>
     </message>
     <message>
         <location filename="../oscar/statistics.cpp" line="142"/>
-        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="3201"/>
+        <location filename="../oscar/tests/analysisintegrationtests.cpp" line="3262"/>
         <source>AHI</source>
         <translation>AHI</translation>
     </message>
@@ -30639,7 +30664,7 @@ Click and drag to reorder graphs</source>
     <message>
         <location filename="../oscar/Graphs/gManualScoringLayer.cpp" line="42"/>
         <location filename="../oscar/tests/scoringmodetests.cpp" line="122"/>
-        <location filename="../oscar/tests/scoringmodetests.cpp" line="244"/>
+        <location filename="../oscar/tests/scoringmodetests.cpp" line="258"/>
         <source>s</source>
         <translation>с</translation>
     </message>
