@@ -23,6 +23,7 @@ private slots:
     void testClockYearRange();
     void testReplies();
     void testErrorTexts();
+    void testClockTimeRounded();
     void testAwaitReplyWithinDeadline();
 };
 DECLARE_TEST(RS01ClockTests)

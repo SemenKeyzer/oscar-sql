@@ -116,9 +116,9 @@ void RS01Page::setDeviceClock()
 {
     // from the computer's local time; HID only, the device's disk stays untouched
     QApplication::setOverrideCursor(Qt::WaitCursor);
-    const QDateTime now = QDateTime::currentDateTime();
+    QDateTime now = QDateTime::currentDateTime();
     RS01Hid::Error error = RS01Hid::Error::None;
-    const bool ok = RS01Hid::setClock(now, &error);
+    const bool ok = RS01Hid::setClock(&now, &error);
     QApplication::restoreOverrideCursor();
     m_clock->setText(clockText(ok, now, RS01Hid::errorText(error)));
     m_clock->show();

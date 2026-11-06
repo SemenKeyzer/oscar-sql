@@ -47,6 +47,13 @@ QByteArray rs01IdentifyCommand()
     return withChecksum(QByteArray(1, char(0x81)));
 }
 
+QDateTime rs01ClockTime(const QDateTime &now)
+{
+    QDateTime t = now.addMSecs(500);
+    t.setTime(QTime(t.time().hour(), t.time().minute(), t.time().second()));
+    return t;
+}
+
 QByteArray rs01ClockCommand(const QDateTime &local)
 {
     const QDate d = local.date();

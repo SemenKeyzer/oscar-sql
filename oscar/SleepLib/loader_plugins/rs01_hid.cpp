@@ -47,15 +47,14 @@ bool RS01Hid::available()
 #endif
 }
 
-bool RS01Hid::setClock(const QDateTime &local, Error *error)
+bool RS01Hid::setClock(QDateTime *setTo, Error *error)
 {
     auto fail = [error](Error e) {
         if (error) *error = e;
         return false;
     };
 #ifdef OSCAR_HIDAPI
-    const QByteArray clock = rs01ClockCommand(local);
-    if (clock.isEmpty()) return fail(Error::BadReply);
+    if (rs01ClockCommand(QDateTime::currentDateTime()).isEmpty()) return fail(Error::BadTime);   // the computer's date
     if (hid_init() != 0) return fail(Error::CannotOpen);
     hid_device_info *found = hid_enumerate(kVendor, kProduct);
     const bool present = found != nullptr;
@@ -74,7 +73,10 @@ bool RS01Hid::setClock(const QDateTime &local, Error *error)
     if (who.isEmpty()) result = Error::NoReply;
     else if (!rs01IsIdentifyReply(who)) result = Error::NotRS01;
     else {
-        const QByteArray done = exchange(dev, clock, rs01IsClockReply);
+        // the time as close as can be to its sending
+        const QDateTime when = rs01ClockTime(QDateTime::currentDateTime());
+        if (setTo) *setTo = when;
+        const QByteArray done = exchange(dev, rs01ClockCommand(when), rs01IsClockReply);
         if (done.isEmpty()) result = Error::NoReply;
         else if (!rs01IsClockReply(done)) result = Error::BadReply;
     }
@@ -84,7 +86,7 @@ bool RS01Hid::setClock(const QDateTime &local, Error *error)
     if (error) *error = Error::None;
     return true;
 #else
-    Q_UNUSED(local)
+    Q_UNUSED(setTo)
     return fail(Error::NotAvailable);
 #endif
 }
@@ -99,6 +101,7 @@ QString RS01Hid::errorText(Error error)
     case Error::NotRS01: return QObject::tr("the device did not answer as an RS01");
     case Error::NoReply: return QObject::tr("the RS01 did not answer");
     case Error::BadReply: return QObject::tr("the RS01 did not confirm the new time");
+    case Error::BadTime: return QObject::tr("the computer's date is outside the years the RS01 keeps (2000–2127)");
     }
     return QString();
 }

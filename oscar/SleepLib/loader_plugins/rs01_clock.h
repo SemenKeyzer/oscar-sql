@@ -22,6 +22,8 @@ quint8 rs01Checksum(const QByteArray &commandAndParams);
 QByteArray rs01IdentifyCommand();
 //! «83 YY MM DD hh mm ss 00 00 CK» for the local time \a local; empty outside the years 2000–2127.
 QByteArray rs01ClockCommand(const QDateTime &local);
+//! The whole second to send for \a now: the nearest one (the device starts the second it is given).
+QDateTime rs01ClockTime(const QDateTime &now);
 //! An RS01 answering in protocol A, with a valid checksum (a leading report ID 0x00 is skipped).
 bool rs01IsIdentifyReply(const QByteArray &reply);
 //! «F3 00 73»: the clock was set.

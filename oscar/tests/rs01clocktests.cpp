@@ -81,18 +81,30 @@ void RS01ClockTests::testErrorTexts()
 {
     QSet<QString> texts;
     for (RS01Hid::Error e : { RS01Hid::Error::NotAvailable, RS01Hid::Error::NotFound, RS01Hid::Error::CannotOpen,
-                              RS01Hid::Error::NotRS01, RS01Hid::Error::NoReply, RS01Hid::Error::BadReply }) {
+                              RS01Hid::Error::NotRS01, RS01Hid::Error::NoReply, RS01Hid::Error::BadReply,
+                              RS01Hid::Error::BadTime }) {
         const QString t = RS01Hid::errorText(e);
         QVERIFY(!t.isEmpty());
         texts.insert(t);
     }
-    QCOMPARE(texts.size(), 6);
+    QCOMPARE(texts.size(), 7);
+    QVERIFY(RS01Hid::errorText(RS01Hid::Error::BadTime).contains(QStringLiteral("2127")));   // the computer's date, not the device
     QVERIFY(RS01Hid::errorText(RS01Hid::Error::NotFound).contains(QStringLiteral("before")));
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     QVERIFY(RS01Hid::available());
 #else
     QVERIFY(!RS01Hid::available());
 #endif
+}
+
+// The device keeps whole seconds and starts the one it is given: the time sent is the nearest
+// second, taken just before it is sent, not the one the button was pressed in.
+void RS01ClockTests::testClockTimeRounded()
+{
+    const QDateTime base(QDate(2026, 11, 6), QTime(22, 15, 3));
+    QCOMPARE(rs01ClockTime(base.addMSecs(400)), base);
+    QCOMPARE(rs01ClockTime(base.addMSecs(600)), base.addSecs(1));
+    QCOMPARE(rs01ClockTime(base), base);
 }
 
 // Waiting for a reply: one deadline for the whole exchange, unrelated reports let pass, and when no

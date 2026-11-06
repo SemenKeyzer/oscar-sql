@@ -16,11 +16,12 @@
     \brief Talks to the RS01 over its USB HID interface (VID 28E9, PID 01F3) through hidapi: only to
     identify it and set its clock. Nothing goes to its disk. macOS and Windows only. */
 struct RS01Hid {
-    enum class Error { None, NotAvailable, NotFound, CannotOpen, NotRS01, NoReply, BadReply };
+    enum class Error { None, NotAvailable, NotFound, CannotOpen, NotRS01, NoReply, BadReply, BadTime };
     //! Whether this build can talk to the device at all.
     static bool available();
-    //! Sets the device's clock to \a local (the computer's local time); false with \a error why not.
-    static bool setClock(const QDateTime &local, Error *error = nullptr);
+    //! Sets the device's clock to the computer's local time, taken just before it is sent (in \a setTo);
+    //! false with \a error why not.
+    static bool setClock(QDateTime *setTo, Error *error = nullptr);
     //! What to tell the user about \a error.
     static QString errorText(Error error);
 };
