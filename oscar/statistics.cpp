@@ -161,7 +161,9 @@ void Statistics::loadRXChanges()
     // another language is deleted here and rebuilt by updateRXChanges() (GitLab #258).
     // A profile with no language recorded yet has its cache deleted once: that cache may
     // have been written before the language was recorded.
-    const QString language = AppSetting->language();
+    const QString language = pressureUnit() == PU_HPa
+            ? AppSetting->language() + QStringLiteral("/hPa")
+            : AppSetting->language();
     if ((*p_profile)[STR_PREF_RxCacheLanguage].toString() != language) {
         if (QFile::exists(path) && !QFile::remove(path)) {
             // Not loaded and not recorded, so the next call tries again.
@@ -2455,7 +2457,9 @@ QString StatisticsRow::value(QDate start, QDate end)
         if ((val == std::numeric_limits<EventDataType>::min()) || (val == std::numeric_limits<EventDataType>::max())) {
             value = "Err";
         } else {
-            value = fmt.arg(val, 0, 'f', decimals);
+            // a pressure's level in the unit chosen; a count or a share of time stays
+            const bool level = calc == SC_AVG || calc == SC_WAVG || calc == SC_MEDIAN || calc == SC_90P || calc == SC_MIN || calc == SC_MAX;
+            value = fmt.arg(level && code != NoChannel ? schema::channel[code].display(val) : val, 0, 'f', decimals);
         }
     }
     return value;

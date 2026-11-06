@@ -135,20 +135,20 @@ PressureInfo pressureInfo(Day *day)
     p.unit = units;
     p.valid = true;
 
-    auto range = [](double lo, double hi) { return number(lo, 1) + QString::fromUtf8("–") + number(hi, 1); };
+    auto range = [](double lo, double hi) { return number(displayPressure(lo), 1) + QString::fromUtf8("–") + number(displayPressure(hi), 1); };
 
     if (mode == MODE_CPAP) {
         // DreamStation ventilators report EPAP/IPAP data, but the setting is Pressure
         double pressure = day->settings_max(CPAP_Pressure);
         p.compared = pressure;
-        p.value = number(pressure, 1);
-        p.sub = welcomeText("Your CPAP device used a constant %1 %2 of air").arg(pressure).arg(units);
+        p.value = number(displayPressure(pressure), 1);
+        p.sub = welcomeText("Your CPAP device used a constant %1 %2 of air").arg(displayPressure(pressure), 0, 'f', 1).arg(units);
     } else if (mode == MODE_APAP) {
         double pressure = day->percentile(pressChanID, perc / 100.0);
         p.compared = pressure;
-        p.value = number(pressure, 1);
+        p.value = number(displayPressure(pressure), 1);
         p.sub = welcomeText("Your pressure was under %1 %2 for %3% of the time.")
-                    .arg(pressure).arg(units).arg(perc);
+                    .arg(displayPressure(pressure), 0, 'f', 1).arg(units).arg(perc);
     } else if (mode == MODE_BILEVEL_FIXED) {
         double epap = day->settings_min(CPAP_EPAP);
         double ipap = day->settings_max(CPAP_IPAP);
@@ -165,7 +165,7 @@ PressureInfo pressureInfo(Day *day)
         p.compared = ipap;
         p.value = range(epap, ipap);
         p.sub = welcomeText("Your device was under %1-%2 %3 for %4% of the time.")
-                    .arg(epap).arg(ipap).arg(units).arg(perc);
+                    .arg(displayPressure(epap), 0, 'f', 1).arg(displayPressure(ipap), 0, 'f', 1).arg(units).arg(perc);
     } else if (mode == MODE_ASV) {
         double ipap = day->percentile(pressChanID, perc / 100.0);
         double epap = qRound(10.0 * day->settings_wavg(CPAP_EPAP)) / 10.0;
@@ -173,9 +173,9 @@ PressureInfo pressureInfo(Day *day)
         p.compared = ipap;
         p.value = range(epap, ipap);
         p.sub = welcomeText("Your EPAP pressure fixed at %1 %2.")
-                    .arg(epap).arg(schema::channel[epapDataChanID].units())
+                    .arg(displayPressure(epap), 0, 'f', 1).arg(schema::channel[epapDataChanID].units())
                 + " " + welcomeText("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                    .arg(ipap).arg(units).arg(perc);
+                    .arg(displayPressure(ipap), 0, 'f', 1).arg(units).arg(perc);
     } else if (mode == MODE_AVAPS) {
         double ipap = day->percentile(pressChanID, perc / 100.0);
         p.bilevel = true;
@@ -186,15 +186,15 @@ PressureInfo pressureInfo(Day *day)
             double epaphi = qRound(10.0 * day->settings_max(CPAP_EPAPHi)) / 10.0;
             p.value = range(epaplo, ipap);
             p.sub = welcomeText("Your EPAP pressure ranged from %1 to %2 %3.")
-                        .arg(epaplo).arg(epaphi).arg(schema::channel[epapDataChanID].units());
+                        .arg(displayPressure(epaplo), 0, 'f', 1).arg(displayPressure(epaphi), 0, 'f', 1).arg(schema::channel[epapDataChanID].units());
         } else {
             double epap = qRound(10.0 * day->settings_wavg(CPAP_EPAP)) / 10.0;
             p.value = range(epap, ipap);
             p.sub = welcomeText("Your EPAP pressure fixed at %1 %2.")
-                        .arg(epap).arg(schema::channel[epapDataChanID].units());
+                        .arg(displayPressure(epap), 0, 'f', 1).arg(schema::channel[epapDataChanID].units());
         }
         p.sub += " " + welcomeText("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                           .arg(ipap).arg(units).arg(perc);
+                           .arg(displayPressure(ipap), 0, 'f', 1).arg(units).arg(perc);
     } else if (mode == MODE_ASV_VARIABLE_EPAP || mode == MODE_BILEVEL_AUTO_VARIABLE_PS) {
         double ipap = day->percentile(pressChanID, perc / 100.0);
         double epap = day->percentile(epapDataChanID, perc / 100.0);
@@ -202,9 +202,9 @@ PressureInfo pressureInfo(Day *day)
         p.compared = ipap;
         p.value = range(epap, ipap);
         p.sub = welcomeText("Your EPAP pressure was under %1 %2 for %3% of the time.")
-                    .arg(epap).arg(schema::channel[epapDataChanID].units()).arg(perc)
+                    .arg(displayPressure(epap), 0, 'f', 1).arg(schema::channel[epapDataChanID].units()).arg(perc)
                 + " " + welcomeText("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                    .arg(ipap).arg(units).arg(perc);
+                    .arg(displayPressure(ipap), 0, 'f', 1).arg(units).arg(perc);
     } else if (mode == MODE_TRILEVEL_AUTO_VARIABLE_PDIFF) {
         double ipap = day->percentile(pressChanID, perc / 100.0);
         double eepap = day->percentile(epapDataChanID, perc / 100.0);
@@ -212,9 +212,9 @@ PressureInfo pressureInfo(Day *day)
         p.compared = ipap;
         p.value = range(eepap, ipap);
         p.sub = welcomeText("Your EEPAP pressure was under %1 %2 for %3% of the time.")
-                    .arg(eepap).arg(schema::channel[epapDataChanID].units()).arg(perc)
+                    .arg(displayPressure(eepap), 0, 'f', 1).arg(schema::channel[epapDataChanID].units()).arg(perc)
                 + " " + welcomeText("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                    .arg(ipap).arg(units).arg(perc);
+                    .arg(displayPressure(ipap), 0, 'f', 1).arg(units).arg(perc);
     } else {
         p.valid = false;
     }
@@ -316,7 +316,7 @@ bool buildPressure(const CardContext &ctx, MetricData &m)
     m.better = UiKit::Better::Neutral;
     applySeries(m, collect(ctx.night, [](Day *d) {
         PressureInfo p = pressureInfo(d);
-        return p.valid ? p.compared : kNoData;
+        return p.valid ? displayPressure(p.compared) : kNoData;
     }));
     m.value = pressure.value;
     m.unit = pressure.unit;

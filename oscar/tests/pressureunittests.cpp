@@ -14,6 +14,7 @@
 
 #include "SleepLib/appsettings.h"
 #include "SleepLib/common.h"
+#include "SleepLib/day.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
 #include "Graphs/gGraph.h"
@@ -111,4 +112,13 @@ void PressureUnitTests::testGraphScale()
     setPressureUnit(PU_HPa);
     QCOMPARE(pressure.yDisplayScale(), hpa_per_cmh2o);
     QCOMPARE(leak.yDisplayScale(), 1.0);
+}
+
+void PressureUnitTests::testPressureSettingText()
+{
+    Day day;
+    QCOMPARE(day.validPressure(10), QStringLiteral("10.0"));
+    setPressureUnit(PU_HPa);
+    QCOMPARE(day.validPressure(10), QStringLiteral("9.8"));
+    QCOMPARE(day.validPressure(std::numeric_limits<EventDataType>::max()), QObject::tr("n/a"));
 }

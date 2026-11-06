@@ -24,6 +24,7 @@ private slots:
     void testChannelUnits();
     void testAxisTicks();
     void testGraphScale();
+    void testPressureSettingText();
 
 private:
     class QApplication *m_app = nullptr;
