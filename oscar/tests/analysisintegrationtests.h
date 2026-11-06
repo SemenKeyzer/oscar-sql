@@ -110,6 +110,7 @@ private slots:
     void testScreenerEditsStayOffCpap();
     void testScreenerUnderCpap();
     void testDesatEditForNarrowed();
+    void testScreenerSummaryAfterReanalysis();
     void testDesatUndoAllCopies();
     void testAnalysisColoursMatchDevice();
     void testPulseDefaults();

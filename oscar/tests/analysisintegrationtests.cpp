@@ -3563,6 +3563,35 @@ void AnalysisIntegrationTests::testStageOneNasalFlow()
     delete sess;
 }
 
+// A screener's edits are kept against the analysis' events: analysed again (a new version), the
+// night's manual summary follows the new events, here an edit whose apnea is no longer found.
+void AnalysisIntegrationTests::testScreenerSummaryAfterReanalysis()
+{
+    Machine mach(p_profile, 33);
+    mach.info.type = MT_OXIMETER;
+    mach.info.serial = QStringLiteral("RS01T7");
+    Session *sess = nasalSession(&mach, 331);
+    sess->setOpened(true);
+    const qint64 fake = sess->first() + 100000;   // an apnea an older analysis found, where none is
+    sess->AddEventList(AN_Apnea, EVL_Event)->AddEvent(fake, 15);
+    QVERIFY(ManualScoring::isScreenerSession(sess));
+    ManualScoring::Edit remove;
+    remove.kind = ManualScoring::Kind::Remove;
+    remove.channel = CPAP_Apnea;
+    remove.startMs = remove.endMs = fake;
+    QVERIFY(ManualScoring::addEdit(sess, remove));
+    QCOMPARE(sess->manualNotFound(), 0);
+    Day day;
+    day.setDate(QDate(2026, 3, 6));
+    day.addSession(sess);
+    analyzeDay(&day, AnalysisParams(), false, true);
+    QCOMPARE(eventCount(*sess, AN_Apnea), 1);   // the pause, not the old one
+    QCOMPARE(sess->manualNotFound(), 1);
+    ManualScoringRepository::removeAllForSession(ManualScoring::keyOf(sess));
+    day.removeSession(sess);
+    delete sess;
+}
+
 // Sessions analysed before the nasal flow was read (their stamp says "no flow") are analysed again.
 void AnalysisIntegrationTests::testNasalSessionReanalysedAfterBump()
 {

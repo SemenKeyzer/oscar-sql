@@ -371,9 +371,13 @@ int spanSeconds(const QVector<Span> &spans)
 // (matched by their end within 2 s) go; each stretch scored by hand becomes one, measured from
 // the highest SpO2 in the 30 s before it, and replaces any found desaturation it overlaps. Seconds
 // without SpO2 (artefacts) give none.
-void applyManualDesaturations(QVector<Desaturation> &desats, const Grid &s, const OxiOverrides &o)
+int applyManualDesaturations(QVector<Desaturation> &desats, const Grid &s, const OxiOverrides &o)
 {
-    if (o.addDesat.isEmpty() && o.removeDesat.isEmpty()) return;
+    if (o.addDesat.isEmpty() && o.removeDesat.isEmpty()) return 0;
+    int unmatched = 0;
+    for (qint64 t : o.removeDesat) {
+        if (std::none_of(desats.begin(), desats.end(), [t](const Desaturation &d) { return qAbs(d.end - t) <= 2000; })) ++unmatched;
+    }
     // the doctor's own first: a stretch without SpO2, or without a fall, gives none and takes none away
     QVector<Desaturation> added;
     const QVector<float> &v = s.v;
@@ -419,6 +423,7 @@ void applyManualDesaturations(QVector<Desaturation> &desats, const Grid &s, cons
     }), desats.end());
     desats += added;
     std::sort(desats.begin(), desats.end(), [](const Desaturation &a, const Desaturation &b) { return a.start < b.start; });
+    return unmatched;
 }
 
 
@@ -816,7 +821,7 @@ OxiResult analyzeOximetry(const Grid &spo2Raw, const Grid &pulseRaw, const OxiPa
 
     if (r.hasSpo2) {
         r.desaturations = findDesaturations(spo2, params);
-        applyManualDesaturations(r.desaturations, spo2, overrides);
+        r.unmatchedRemovals = applyManualDesaturations(r.desaturations, spo2, overrides);
         r.cyclic = findCyclic(r.desaturations, params.desatMinDrop);
     }
     if (r.hasPulse) {

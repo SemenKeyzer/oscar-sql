@@ -488,6 +488,12 @@ void OxiAnalyzerTests::testManualDesaturations()
     o.addDesat.append(seconds(s, 895, 935));
     const OxiResult r = analyzeOximetry(s, livePulse(1800), OxiParams(), o);
     QCOMPARE(r.desaturations.size(), 2);                     // the 1400 one and the added one
+    QCOMPARE(r.unmatchedRemovals, 0);
+
+    // a deletion the analysis no longer has a desaturation for (analysed again) is counted, not silent
+    OxiOverrides stale;
+    stale.removeDesat.append(s.timeAt(600));
+    QCOMPARE(analyzeOximetry(s, livePulse(1800), OxiParams(), stale).unmatchedRemovals, 1);
     const Desaturation *added = nullptr;
     for (const Desaturation &d : r.desaturations) {
         if (d.manual) added = &d;

@@ -5064,6 +5064,8 @@ QString Daily::getManualScoring(Day *day)
                 .arg(tr("added %1, removed %2, type changed %3, bounds changed %4, %5 (%6 stretches)")
                          .arg(added).arg(removed).arg(retyped).arg(resized).arg(ScoringMenus::excludedText(excludedMs)).arg(stretches.size())
                          .toHtmlEscaped());
+    // and desaturations deleted by hand that the analysis, run again, no longer finds
+    if (m_analysisShown) notFound += m_analysisResult.oxi.unmatchedRemovals;
     if (notFound > 0) {
         html += QStringLiteral("<tr><td colspan=5><font color='#c0392b'>%1</font></td></tr>\n")
                     .arg(tr("%n change(s) refer to an event that is no longer there", nullptr, notFound).toHtmlEscaped());

@@ -99,6 +99,7 @@ struct OxiResult {
     float pulseMax = kNoData;
 
     QVector<OxiArtifact> artifacts; //!< left out of everything below, in time order
+    int unmatchedRemovals = 0;      //!< desaturations deleted by hand that the analysis no longer finds
 
     int countDesaturations(double minDepth) const;
     int artifactSeconds() const;
@@ -131,7 +132,8 @@ struct OxiOverrides {
 QVector<OxiArtifact> findOxiArtifacts(const Grid &spo2Raw, const Grid &pulseRaw, const OxiOverrides &overrides = OxiOverrides());
 //! The desaturations scored by hand: \a o's removed ones taken out of \a desats, each added stretch
 //! measured on \a s; an added one replaces the found ones it overlaps (only when it could be measured).
-void applyManualDesaturations(QVector<Desaturation> &desats, const Grid &s, const OxiOverrides &o);
+//! Returns how many of \a o's deletions matched no desaturation.
+int applyManualDesaturations(QVector<Desaturation> &desats, const Grid &s, const OxiOverrides &o);
 //! Sets the seconds \a artifacts cover to no data.
 void maskArtifacts(Grid &g, const QVector<OxiArtifact> &artifacts);
 //! Leaves \a artifacts out of \a spo2, and those that silence the whole probe (frozen, probe on

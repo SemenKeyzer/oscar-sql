@@ -7,6 +7,7 @@
  * for more details. */
 
 #include "SleepLib/manual_scoring.h"
+#include "database/manual_scoring_repository.h"
 #include "day_analysis.h"
 
 #include <QCryptographicHash>
@@ -537,6 +538,10 @@ DayAnalysis analyzeDay(Day *day, const AnalysisParams &params, bool onlyIfOutdat
 
     // the hypopneas go back into the session whose flow they were found in (a CPAP's or a screener's)
     bool ok = storeHypopneas(flowSessions(sessions), out.result);
+    // a screener's edits are kept against the analysis' events, which may have changed: its summary again
+    for (Session *s : sessions) {
+        if (ManualScoring::isScreenerSession(s) && ManualScoringRepository::hasScoring(ManualScoring::keyOf(s))) ManualScoring::refresh(s);
+    }
     ok = storeOxiArtifacts(sessions, out.result) && ok;
     if (profileId > 0) {
         AnalysisDailyData row = toDailyRow(out.result, params, inputs, out.oxiSource);
