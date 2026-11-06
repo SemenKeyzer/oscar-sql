@@ -542,6 +542,21 @@ void resetChannels()
     setOrders();
 }
 
+QString Channel::units() const
+{
+    return isPressure() ? pressureUnitLabel() : m_unit;
+}
+
+bool Channel::isPressure() const
+{
+    return !m_unit.isEmpty() && m_unit == STR_UNIT_CMH2O;
+}
+
+double Channel::display(double value) const
+{
+    return isPressure() ? displayPressure(value) : value;
+}
+
 Channel::Channel(ChannelID id, ChanType type, MachineType machtype, ScopeType scope, QString code, QString fullname,
                  QString description, QString label, QString unit, DataType datatype, QColor color, int link):
     m_id(id),

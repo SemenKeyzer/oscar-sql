@@ -154,6 +154,9 @@ class gGraph : public QObject
     //! \brief Rounds Y scale values to make them look nice..
     //         Applies the Graph Preference min/max settings.
     void roundY(EventDataType &miny, EventDataType &maxy);
+    //! \brief The factor the y axis shows its figures in: hPa per cmH2O on a pressure graph while
+    //! pressures are shown in hPa, else 1
+    double yDisplayScale();
 
 //    //! \brief Process all Layers GLBuffer (Vertex) objects, drawing the actual OpenGL stuff.
 //    void drawGLBuf();

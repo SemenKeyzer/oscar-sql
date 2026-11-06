@@ -424,6 +424,28 @@ QString weightString(float kg, UnitSystem us, bool rounded)
     return ("Bad UnitSystem");
 }
 
+static PressureUnit s_pressureUnit = PU_CmH2O;
+
+PressureUnit pressureUnit()
+{
+    return s_pressureUnit;
+}
+
+void setPressureUnit(PressureUnit unit)
+{
+    s_pressureUnit = unit;
+}
+
+double displayPressure(double cmH2O)
+{
+    return s_pressureUnit == PU_HPa ? cmH2O * hpa_per_cmh2o : cmH2O;
+}
+
+QString pressureUnitLabel()
+{
+    return s_pressureUnit == PU_HPa ? STR_UNIT_HPA : STR_UNIT_CMH2O;
+}
+
 // Format perssure relief
 QString formatRelief (QString relief)
 {
@@ -702,6 +724,7 @@ QString STR_UNIT_POUND;
 QString STR_UNIT_OUNCE;
 QString STR_UNIT_KG;
 QString STR_UNIT_CMH2O;
+QString STR_UNIT_HPA;
 QString STR_UNIT_Hours;
 QString STR_UNIT_Minutes;
 QString STR_UNIT_Seconds;
@@ -919,6 +942,7 @@ void initializeStrings()
     STR_UNIT_OUNCE = QObject::tr("oz");
     STR_UNIT_KG = QObject::tr("kg");
     STR_UNIT_CMH2O = QObject::tr("cmH2O");
+    STR_UNIT_HPA = QObject::tr("hPa");
     STR_UNIT_Hours = QObject::tr("Hours");
     STR_UNIT_Minutes = QObject::tr("Minutes");
     STR_UNIT_Seconds = QObject::tr("Seconds");

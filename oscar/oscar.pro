@@ -984,6 +984,7 @@ test {
         tests/quickaccesstests.cpp \
         tests/appthemetests.cpp \
         tests/settingscomparisontests.cpp \
+        tests/pressureunittests.cpp \
         tests/doctorreporttests.cpp \
         tests/preferencessearchtests.cpp \
         tests/pdfreportoptionstests.cpp \
@@ -1053,6 +1054,7 @@ test {
         tests/quickaccesstests.h \
         tests/appthemetests.h \
         tests/settingscomparisontests.h \
+        tests/pressureunittests.h \
         tests/doctorreporttests.h \
         tests/preferencessearchtests.h \
         tests/pdfreportoptionstests.h \

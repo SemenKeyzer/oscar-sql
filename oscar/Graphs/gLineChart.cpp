@@ -406,7 +406,7 @@ QString gLineChart::getMetaString(qint64 time)
     for (const auto code : m_codes) {
         if (m_day->channelHasData(code)) {
             val = m_day->lookupValue(code, time, m_square_plot);
-            lasttext += " "+QString("%1: %2").arg(schema::channel[code].label()).arg(val,0,'f',2); //.arg(schema::channel[code].units());
+            lasttext += " "+QString("%1: %2").arg(schema::channel[code].label()).arg(schema::channel[code].display(val),0,'f',2); //.arg(schema::channel[code].units());
 
             if (code == CPAP_IPAP || code == CPAP_IPAPSet) {
                 ipap = val;
@@ -420,7 +420,7 @@ QString gLineChart::getMetaString(qint64 time)
     }
     if (addPS) {
         val = ipap - epap;
-        lasttext += " "+QString("%1: %2").arg(schema::channel[CPAP_PS].label()).arg(val,0,'f',2);//.arg(schema::channel[CPAP_PS].units());
+        lasttext += " "+QString("%1: %2").arg(schema::channel[CPAP_PS].label()).arg(schema::channel[CPAP_PS].display(val),0,'f',2);//.arg(schema::channel[CPAP_PS].units());
     }
 
     lasttime = time;

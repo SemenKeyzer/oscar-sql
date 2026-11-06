@@ -126,6 +126,7 @@ private:
   private:
     class QComboBox *m_themeCombo = nullptr;
     class QCheckBox *m_tabsCentered = nullptr;
+    class QComboBox *m_pressureUnit = nullptr;
     void InitChanInfo();
     void InitWaveInfo();
 

@@ -320,6 +320,15 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
         m_tabsCentered = new QCheckBox(tr("Tabs in the centre (OSCAR will restart)"), ui->useFusionTheme->parentWidget());
         m_tabsCentered->setObjectName(QStringLiteral("tabsCentered"));
         m_tabsCentered->setChecked(AppSetting->tabsCentered());
+        auto *units = new QHBoxLayout;
+        m_pressureUnit = new QComboBox(ui->useFusionTheme->parentWidget());
+        m_pressureUnit->setObjectName(QStringLiteral("pressureUnitCombo"));
+        m_pressureUnit->addItem(STR_UNIT_CMH2O, (int)PU_CmH2O);
+        m_pressureUnit->addItem(STR_UNIT_HPA, (int)PU_HPa);
+        m_pressureUnit->setCurrentIndex(qMax(0, m_pressureUnit->findData((int)AppSetting->pressureUnit())));
+        units->addWidget(new QLabel(tr("Pressure unit (OSCAR will restart)"), ui->useFusionTheme->parentWidget()));
+        units->addWidget(m_pressureUnit);
+        units->addStretch(1);
         auto *host = qobject_cast<QBoxLayout *>(ui->useFusionTheme->parentWidget()->layout());
         QLayout *owner = host;
         std::function<QBoxLayout *(QLayout *)> holder = [&](QLayout *l) -> QBoxLayout * {
@@ -334,6 +343,7 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
             const int at = box->indexOf(ui->useFusionTheme);
             box->insertLayout(at, form);
             box->insertWidget(at + 1, m_tabsCentered);
+            box->insertLayout(at + 2, units);
         }
     }
 
@@ -1129,6 +1139,9 @@ bool PreferencesDialog::Save()
         AppSetting->setUiTheme(theme);
         AppSetting->setUseFusionTheme(fusion);
         AppSetting->setTabsCentered(m_tabsCentered->isChecked());
+        const PressureUnit unit = (PressureUnit)m_pressureUnit->currentData().toInt();
+        if (unit != AppSetting->pressureUnit()) needs_restart = true;
+        AppSetting->setPressureUnit(unit);
     }
 
     bool clicicalModeChanged = profile->cpap->clinicalMode() != ui->clinicalMode->isChecked() ;

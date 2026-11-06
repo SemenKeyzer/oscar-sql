@@ -91,6 +91,7 @@ const QString STR_AS_ScoringNoRepeat = "ScoringNoRepeat";
 const QString STR_AS_QuickAccess = "QuickAccessCommands";
 const QString STR_AS_UiTheme = "UiTheme";
 const QString STR_AS_TabsCentered = "TabsCentered";
+const QString STR_AS_PressureUnit = "PressureUnit";
 const QString STR_AS_QuickPurgeNoAsk = "QuickPurgeNoAsk";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
@@ -234,6 +235,8 @@ public:
   //! AppTheme key; empty until chosen (the old Fusion tick then decides)
   QString uiTheme() const { return getPref(STR_AS_UiTheme).toString(); }
   bool tabsCentered() const { return getPref(STR_AS_TabsCentered).toBool(); }
+  //! The unit pressures are shown in; the data keep cmH2O
+  PressureUnit pressureUnit() const { return (PressureUnit)getPref(STR_AS_PressureUnit).toInt(); }
   QString quickAccessCommands() const { return getPref(STR_AS_QuickAccess).toString(); }
   bool quickPurgeNoAsk() const { return getPref(STR_AS_QuickPurgeNoAsk).toBool(); }
 
@@ -319,6 +322,7 @@ public:
   void setScoringNoRepeat(bool b) { setPref(STR_AS_ScoringNoRepeat, b); }
   void setUiTheme(const QString &key) { setPref(STR_AS_UiTheme, key); }
   void setTabsCentered(bool b) { setPref(STR_AS_TabsCentered, b); }
+  void setPressureUnit(PressureUnit unit) { setPref(STR_AS_PressureUnit, (int)unit); ::setPressureUnit(unit); }
   void setQuickAccessCommands(const QString &ids) { setPref(STR_AS_QuickAccess, ids); }
   void setQuickPurgeNoAsk(bool b) { setPref(STR_AS_QuickPurgeNoAsk, b); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.

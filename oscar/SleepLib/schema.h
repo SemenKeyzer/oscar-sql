@@ -130,7 +130,12 @@ class Channel
     const QString &defaultLabel() const { return m_defaultLabel; }
 
     //! \brief Units, such as cmH2O, events per hour, etc.  See STR_UNIT_* for possible values.
-    const QString &units() { return m_unit; }
+    //! A pressure's is the unit pressures are shown in (hPa, if chosen).
+    QString units() const;
+    //! \brief Whether the channel is a pressure (registered in cmH2O).
+    bool isPressure() const;
+    //! \brief A value of this channel as shown: a pressure in the unit chosen.
+    double display(double value) const;
 
     //! \brief Seems to be some kind of sort order for event flags.  Not sure this is used.
     inline short order() const { return m_order; }

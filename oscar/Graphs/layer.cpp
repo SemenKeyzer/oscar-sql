@@ -295,3 +295,8 @@ bool LayerGroup::keyPressEvent(QKeyEvent *event, gGraph *graph)
 
     return false;
 }
+
+bool Layer::showsPressure()
+{
+    return m_code != NoChannel && schema::channel[m_code].isPressure();
+}
