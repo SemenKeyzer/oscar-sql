@@ -1821,7 +1821,7 @@ QList<SettingsComparison::Row> Statistics::settingsComparisonRows(const QDate &f
             }
         }
         if (leakHours > 0) row.values[SettingsComparison::Leak] = leak / leakHours;
-        if (pressureHours > 0) row.values[SettingsComparison::Pressure] = pressure / pressureHours;
+        if (pressureHours > 0) row.values[SettingsComparison::Pressure] = displayPressure(pressure / pressureHours);   // in the unit chosen
         rows << row;
     }
     if (showDevice) *showDevice = devices.size() > 1;
@@ -1901,7 +1901,7 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
     if (ahiHours > 0) r.deviceAhi = events / ahiHours;
     if (hours > 0) r.deviceAhiUncorrected = rawEvents / hours;
     if (leakHours > 0) r.leak = leak / leakHours;
-    if (pressureHours > 0) r.pressure = pressure / pressureHours;
+    if (pressureHours > 0) r.pressure = displayPressure(pressure / pressureHours);   // in the unit chosen
 
     // OSCAR's analysis over the CPAP nights only, as in the settings table; with any of them
     // unanalysed or out of date its figures are left out rather than showing part of the period
@@ -2902,7 +2902,9 @@ QString StatisticsRow::value(QDate start, QDate end, MachineType typeOverride)
         if ((val == std::numeric_limits<EventDataType>::min()) || (val == std::numeric_limits<EventDataType>::max())) {
             value = QCoreApplication::translate("StatisticsRow", "Err");
         } else {
-            value = fmt.arg(val, 0, 'f', decimals);
+            // a pressure's level in the unit chosen; a count or a share of time stays
+            const bool level = calc == SC_AVG || calc == SC_WAVG || calc == SC_MEDIAN || calc == SC_90P || calc == SC_MIN || calc == SC_MAX;
+            value = fmt.arg(level && code != NoChannel ? schema::channel[code].display(val) : val, 0, 'f', decimals);
         }
     }
     return value;

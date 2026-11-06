@@ -1926,18 +1926,18 @@ QString Daily::getMachineSettings(Day * day) {
                 int value = it.value().toInt();
                 data = chan.option(value);
                 if (data.isEmpty()) {
-                    data = QString().number(value) + " " + chan.units();;
+                    data = QString::number(chan.display(value), 'g', 3) + " " + chan.units();
                 }
             } else if (chan.datatype() == schema::BOOL) {
                 data = (it.value().toBool() ? STR_TR_Yes : STR_TR_No);
             } else if (chan.datatype() == schema::DOUBLE) {
-                data = QString().number(it.value().toDouble(),'f',2) + " "+chan.units();
+                data = QString().number(chan.display(it.value().toDouble()),'f',2) + " "+chan.units();
             } else if (chan.datatype() == schema::DEFAULT) {
                 // Check for any options that override the default numeric display.
                 int value = it.value().toInt();
                 data = chan.option(value);
                 if (data.isEmpty()) {
-                    data = QString().number(it.value().toDouble(),'f',2) + " "+chan.units();
+                    data = QString().number(chan.display(it.value().toDouble()),'f',2) + " "+chan.units();
                 }
             } else {
                 // INTEGER and anything else.  A registered option overrides the numeric
@@ -1947,7 +1947,7 @@ QString Daily::getMachineSettings(Day * day) {
                 // Channels with no options behave exactly as before.
                 data = chan.option(it.value().toInt());
                 if (data.isEmpty()) {
-                    data = it.value().toString() + " "+ chan.units();
+                    data = (chan.isPressure() ? QString::number(chan.display(it.value().toDouble()), 'g', 3) : it.value().toString()) + " "+ chan.units();
                 }
             }
             if (code ==0xe202)      // Format EPR relief correctly
@@ -2149,24 +2149,25 @@ QString Daily::getStatisticsInfo(Day * day)
 
         mn=day->Min(code);
         perc=day->percentile(code,percentile);
+        const schema::Channel &shown = schema::channel[code];   // a pressure in the unit chosen
 
         if (ST_mid == ST_PERC) {
             med=day->percentile(code,0.5);
             tmp=day->wavg(code);
             if (tmp>0 || mx==0) {
-                tooltip+=QString("<br/>"+STR_TR_WAvg+": %1").arg(tmp,0,'f',2);
+                tooltip+=QString("<br/>"+STR_TR_WAvg+": %1").arg(shown.display(tmp),0,'f',2);
             }
         } else if (ST_mid == ST_WAVG) {
             med=day->wavg(code);
             tmp=day->percentile(code,0.5);
             if (tmp>0 || mx==0) {
-                tooltip+=QString("<br/>"+STR_TR_Median+": %1").arg(tmp,0,'f',2);
+                tooltip+=QString("<br/>"+STR_TR_Median+": %1").arg(shown.display(tmp),0,'f',2);
             }
         } else if (ST_mid == ST_AVG) {
             med=day->avg(code);
             tmp=day->percentile(code,0.5);
             if (tmp>0 || mx==0) {
-                tooltip+=QString("<br/>"+STR_TR_Median+": %1").arg(tmp,0,'f',2);
+                tooltip+=QString("<br/>"+STR_TR_Median+": %1").arg(shown.display(tmp),0,'f',2);
             }
         }
 
@@ -2177,10 +2178,10 @@ QString Daily::getStatisticsInfo(Day * day)
         const QString helpKey = Glossary::keyForChannel(code);
         html+=QString("<tr><td align=left title='%6'>%1</td><td align=right>%2</td><td align=right>%3</td><td align=right>%4</td><td align=right>%5</td></tr>")
             .arg(helpKey.isEmpty() ? schema::channel[code].label() : HelpTips::term(schema::channel[code].label(), helpKey))
-            .arg(mn,0,'f',2)
-            .arg(med,0,'f',2)
-            .arg(perc,0,'f',2)
-            .arg(mx,0,'f',2)
+            .arg(shown.display(mn),0,'f',2)
+            .arg(shown.display(med),0,'f',2)
+            .arg(shown.display(perc),0,'f',2)
+            .arg(shown.display(mx),0,'f',2)
             .arg(tooltip);
         ccnt++;
 

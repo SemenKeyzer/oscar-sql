@@ -42,10 +42,10 @@ QString num(double v, int decimals = 1)
     return QString::number(v, 'f', decimals);
 }
 
-// A pressure as the devices set it: 10, 9.8.
+// A pressure as the devices set it: 10, 9.8; in hPa, if chosen.
 QString pressureText(double v)
 {
-    return QString::number(std::round(v * 10) / 10);
+    return QString::number(std::round(displayPressure(v) * 10) / 10);
 }
 
 QString duration(double hours)
@@ -153,7 +153,8 @@ QString NightSummary::therapyText(CPAPMode mode, double low, double high)
 {
     // a setting no session recorded comes as the float's extremes
     auto known = [](double v) { return v > 0 && v < 100; };
-    const QString lo = QLocale().toString(low, 'g', 3), hi = QLocale().toString(high, 'g', 3);
+    auto shown = [](double v) { return QLocale().toString(std::round(displayPressure(v) * 10) / 10, 'g', 3); };   // hPa, if chosen
+    const QString lo = shown(low), hi = shown(high);
     const bool both = known(low) && known(high);
     switch (mode) {
     case MODE_CPAP: return known(high) ? QStringLiteral("CPAP %1").arg(hi) : QStringLiteral("CPAP");

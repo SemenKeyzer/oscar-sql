@@ -14,8 +14,10 @@
 
 #include "SleepLib/appsettings.h"
 #include "SleepLib/common.h"
+#include "SleepLib/day.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
+#include "nightsummary.h"
 #include "Graphs/gGraph.h"
 #include "Graphs/gGraphView.h"
 #include "Graphs/gLineChart.h"
@@ -111,4 +113,22 @@ void PressureUnitTests::testGraphScale()
     setPressureUnit(PU_HPa);
     QCOMPARE(pressure.yDisplayScale(), hpa_per_cmh2o);
     QCOMPARE(leak.yDisplayScale(), 1.0);
+}
+
+void PressureUnitTests::testPressureSettingText()
+{
+    Day day;
+    QCOMPARE(day.validPressure(10), QStringLiteral("10.0"));
+    setPressureUnit(PU_HPa);
+    QCOMPARE(day.validPressure(10), QStringLiteral("9.8"));
+    QCOMPARE(day.validPressure(std::numeric_limits<EventDataType>::max()), QObject::tr("n/a"));
+}
+
+void PressureUnitTests::testTherapyTile()
+{
+    QCOMPARE(NightSummary::therapyText(MODE_APAP, 8, 16), QStringLiteral("APAP 8–16"));
+    setPressureUnit(PU_HPa);
+    const QLocale l;
+    QCOMPARE(NightSummary::therapyText(MODE_APAP, 8, 16), QStringLiteral("APAP %1–%2").arg(l.toString(7.8), l.toString(15.7)));
+    QCOMPARE(NightSummary::therapyText(MODE_CPAP, 10, 10), QStringLiteral("CPAP %1").arg(l.toString(9.8)));
 }
