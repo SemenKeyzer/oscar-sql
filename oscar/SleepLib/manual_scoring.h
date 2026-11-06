@@ -24,7 +24,10 @@ class Profile;
 
 namespace ManualScoring {
 
-enum class Kind { Add, Remove, Retype, Exclude, Resize, Mark, Keep, Desat, RemoveDesat };   //!< Desat: a desaturation scored by hand on SpO2; RemoveDesat: one of the analysis' taken out (by its end)   //!< Mark: a stretch of a span type (flow limitation); Keep: «Не артефакт» over the oximetry
+//! An edit's kind. Mark: a stretch of a span type (flow limitation); Keep: «Не артефакт» over the
+//! oximetry; Desat: a desaturation scored by hand on SpO2; RemoveDesat: one of the analysis' taken out
+//! (by its end).
+enum class Kind { Add, Remove, Retype, Exclude, Resize, Mark, Keep, Desat, RemoveDesat };
 
 //! Which session an edit belongs to. Kept by what survives a rebuild of the device's data
 //! (which deletes and re-creates the database rows): the profile, the device's serial number and

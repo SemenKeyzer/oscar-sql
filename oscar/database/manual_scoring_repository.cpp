@@ -42,17 +42,17 @@ QString kindName(Kind k)
     return QString();
 }
 
-Kind kindOf(const QString &name)
+// The kind stored as \a name; false for one this build does not know (a newer OSCAR's).
+bool kindOf(const QString &name, Kind *kind)
 {
-    if (name == QLatin1String("remove")) return Kind::Remove;
-    if (name == QLatin1String("retype")) return Kind::Retype;
-    if (name == QLatin1String("exclude")) return Kind::Exclude;
-    if (name == QLatin1String("resize")) return Kind::Resize;
-    if (name == QLatin1String("mark")) return Kind::Mark;
-    if (name == QLatin1String("keep")) return Kind::Keep;
-    if (name == QLatin1String("desat")) return Kind::Desat;
-    if (name == QLatin1String("removedesat")) return Kind::RemoveDesat;
-    return Kind::Add;
+    for (Kind k : { Kind::Add, Kind::Remove, Kind::Retype, Kind::Exclude, Kind::Resize, Kind::Mark, Kind::Keep,
+                    Kind::Desat, Kind::RemoveDesat }) {
+        if (name == kindName(k)) {
+            *kind = k;
+            return true;
+        }
+    }
+    return false;
 }
 
 void bindKey(QSqlQuery &q, const SessionKey &key)
@@ -119,9 +119,9 @@ QList<Edit> ManualScoringRepository::editsForSession(const SessionKey &key)
     if (!run(q, "editsForSession")) return out;
     while (q.next()) {
         Edit e;
+        if (!kindOf(q.value(1).toString(), &e.kind)) continue;   // left out rather than read as an Add
         e.id = q.value(0).toLongLong();
         e.key = key;
-        e.kind = kindOf(q.value(1).toString());
         e.channel = q.value(2).toUInt();
         e.newChannel = q.value(3).toUInt();
         e.startMs = q.value(4).toLongLong();

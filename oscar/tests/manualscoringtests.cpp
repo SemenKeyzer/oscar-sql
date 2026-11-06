@@ -364,6 +364,24 @@ void ManualScoringTests::testStoreAndLoadEdits()
     QVERIFY(ManualScoringRepository::editsForSession(key(999)).isEmpty());
 }
 
+// An edit of a kind this build does not know (written by a newer OSCAR) is left out, not read as an Add.
+void ManualScoringTests::testUnknownKindSkipped()
+{
+    Edit e = edit(0, Kind::Add, CPAP_Hypopnea, 480 * kSec, 500 * kSec);
+    e.key = key(141);
+    const qint64 id = ManualScoringRepository::add(e);
+    QVERIFY(id > 0);
+    QVERIFY(ManualScoringRepository::add(e) > 0);
+    QSqlQuery q(DatabaseManager::instance().database());
+    q.prepare(QStringLiteral("UPDATE manual_scoring SET kind = 'future' WHERE id = ?"));
+    q.addBindValue(id);
+    QVERIFY(q.exec());
+    const QList<Edit> loaded = ManualScoringRepository::editsForSession(key(141));
+    QCOMPARE(loaded.size(), 1);
+    QVERIFY(loaded[0].id != id);
+    QVERIFY(ManualScoringRepository::removeAllForSession(key(141)));
+}
+
 void ManualScoringTests::testRemoveEdit()
 {
     Edit e = edit(0, Kind::Add, CPAP_Hypopnea, 1, 2);

@@ -50,6 +50,7 @@ private slots:
     void testBulkRetypeResized();
     // storage
     void testStoreAndLoadEdits();
+    void testUnknownKindSkipped();
     void testRemoveEdit();
     void testSummaryRoundTrip();
     void testEditsOutliveSessionRows();
