@@ -4992,15 +4992,7 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint globalPos)
         best = nullptr;
         for (const analysis::Desaturation &d : m_analysisResult.oxi.desaturations) {
             if (timeMs < d.start - slack || timeMs > d.end + slack) continue;
-            qint64 editId = 0;
-            if (d.manual) {
-                for (Session *s : day->sessions) {
-                    const qint64 c = s->correctionMs();
-                    for (const ManualScoring::Edit &e : ManualScoringRepository::editsForSession(ManualScoring::keyOf(s))) {
-                        if (e.kind == ManualScoring::Kind::Desat && qAbs(e.startMs + c - d.start) <= 1500 && qAbs(e.endMs + c - d.end) <= 1500) editId = e.id;
-                    }
-                }
-            }
+            const qint64 editId = d.manual ? ManualScoring::desatEditFor(day, d.start, d.end) : 0;
             menu.reset(ScoringMenus::forDesat(d.end, editId, this));
             break;
         }

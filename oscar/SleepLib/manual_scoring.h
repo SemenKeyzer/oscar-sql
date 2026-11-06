@@ -182,6 +182,9 @@ struct ScreenerIndex {
 ScreenerIndex screenerIndex(Day *day, double analysedSeconds);
 //! The same over the analysed flow its screener sessions' stamps record.
 ScreenerIndex screenerIndex(Day *day);
+//! The id of the doctor's desaturation edit behind a manual desaturation start–end (graph time), or 0:
+//! the edit's span holds it (the analysis narrows a span to the SpO2 it has); the tightest one wins.
+qint64 desatEditFor(Day *day, qint64 start, qint64 end);
 //! A sleep screener's analysis events of one channel inside a CPAP session's time.
 struct UnderCpap {
     int events = 0;

@@ -644,6 +644,23 @@ ScreenerIndex screenerIndex(Day *day)
     return screenerIndex(day, seconds);
 }
 
+qint64 desatEditFor(Day *day, qint64 start, qint64 end)
+{
+    constexpr qint64 kSlackMs = 1500;   // a sample either side
+    qint64 id = 0, span = std::numeric_limits<qint64>::max();
+    for (Session *s : day->sessions) {
+        const qint64 c = s->correctionMs();
+        for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
+            if (e.kind != Kind::Desat || e.startMs + c > start + kSlackMs || e.endMs + c < end - kSlackMs) continue;
+            if (e.endMs - e.startMs < span) {
+                span = e.endMs - e.startMs;
+                id = e.id;
+            }
+        }
+    }
+    return id;
+}
+
 UnderCpap screenerUnderCpap(Day *day, ChannelID code)
 {
     UnderCpap u;

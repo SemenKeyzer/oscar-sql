@@ -2625,12 +2625,12 @@ void AnalysisIntegrationTests::testSessionForEdit()
 // events by count, spans (periodic breathing) by their seconds.
 void AnalysisIntegrationTests::testScreenerUnderCpap()
 {
-    Machine cpap(p_profile, 126);
+    Machine cpap(p_profile, 128);
     cpap.info.type = MT_CPAP;
-    Machine rs01(p_profile, 127);
+    Machine rs01(p_profile, 129);
     rs01.info.type = MT_OXIMETER;
-    Session *cs = scoredSession(&cpap, 1261, m_machineRow);   // kStart .. +1 h
-    Session *ns = screenerSession(&rs01, 1271);                // apneas at +600, +1200 s
+    Session *cs = scoredSession(&cpap, 1281, m_machineRow);   // kStart .. +1 h
+    Session *ns = screenerSession(&rs01, 1291);                // apneas at +600, +1200 s
     ns->really_set_first(synth::kStart - 3600000);
     EventList *pb = ns->AddEventList(AN_PeriodicBreathing, EVL_Event);
     pb->AddEvent(synth::kStart - 600000, 30);   // before the mask
@@ -2728,6 +2728,33 @@ void AnalysisIntegrationTests::testDesatUndoAllCopies()
     day.removeSession(cs);
     day.removeSession(os);
     delete cs;
+    delete os;
+}
+
+// A desaturation scored by hand that the analysis narrowed to the SpO2 it has is still the doctor's:
+// its edit is found for the undo, rather than offered for deletion as the analysis' own.
+void AnalysisIntegrationTests::testDesatEditForNarrowed()
+{
+    Machine oxi(p_profile, 130);
+    oxi.info.type = MT_OXIMETER;
+    oxi.info.serial = QStringLiteral("OXIT6");
+    Session *os = new Session(&oxi, 1301);
+    os->really_set_first(synth::kStart);
+    os->really_set_last(synth::kStart + 3600000);
+    os->setOpened(true);
+    Day day;
+    day.addSession(os);
+    ManualScoring::Edit e;
+    e.kind = ManualScoring::Kind::Desat;
+    e.startMs = synth::kStart + 600000;
+    e.endMs = synth::kStart + 640000;
+    QVERIFY(ManualScoring::addEdit(os, e));
+    const qint64 id = ManualScoringRepository::editsForSession(ManualScoring::keyOf(os)).first().id;
+    QCOMPARE(ManualScoring::desatEditFor(&day, synth::kStart + 600000, synth::kStart + 640000), id);
+    QCOMPARE(ManualScoring::desatEditFor(&day, synth::kStart + 605000, synth::kStart + 632000), id);   // narrowed
+    QCOMPARE(ManualScoring::desatEditFor(&day, synth::kStart + 700000, synth::kStart + 720000), qint64(0));
+    ManualScoring::clearDay(&day);
+    day.removeSession(os);
     delete os;
 }
 
