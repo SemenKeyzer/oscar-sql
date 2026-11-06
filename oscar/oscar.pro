@@ -1029,6 +1029,7 @@ test {
         tests/eventstreetests.cpp \
         tests/zeotests.cpp \
         tests/applehealthtests.cpp \
+        tests/pressureunittests.cpp \
         tests/machinetests.cpp \
         tests/insightstests.cpp \
         tests/machinepurgedatetests.cpp \
@@ -1103,6 +1104,7 @@ test {
         tests/eventstreetests.h \
         tests/zeotests.h \
         tests/applehealthtests.h \
+        tests/pressureunittests.h \
         tests/machinetests.h \
         tests/insightstests.h \
         tests/machinepurgedatetests.h \

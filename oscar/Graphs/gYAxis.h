@@ -100,6 +100,10 @@ class gYAxis: public Layer
     //         Values can be multiplied by this to convert formats
     float Scale() { return m_yaxis_scale; }
 
+    //! \brief The ticks, as shown, for the range \a miny-\a maxy shown times \a scale: round
+    //! steps of 1, 2, 2.5 or 5 times a power of ten, at most \a maxTicks of them
+    static QVector<double> displayTicks(double miny, double maxy, double scale, int maxTicks);
+
   protected:
     bool m_show_minor_ticks;
     bool m_show_major_ticks;

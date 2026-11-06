@@ -104,6 +104,16 @@ const quint16 filetype_sessenabled = 5;
 
 enum UnitSystem { US_Undefined, US_Metric, US_English };
 
+//! \brief The unit pressures are shown in (doctor 2026-11-05); the data keep cmH2O.
+enum PressureUnit { PU_CmH2O = 0, PU_HPa = 1 };
+PressureUnit pressureUnit();
+void setPressureUnit(PressureUnit unit);
+const double hpa_per_cmh2o = 0.980665;
+//! \brief A pressure in cmH2O in the unit shown.
+double displayPressure(double cmH2O);
+//! \brief "cmH2O" or "hPa", translated.
+QString pressureUnitLabel();
+
 typedef float EventDataType;
 
 struct ValueCount {
@@ -290,6 +300,7 @@ extern QString STR_UNIT_POUND;
 extern QString STR_UNIT_OUNCE;
 extern QString STR_UNIT_KG;
 extern QString STR_UNIT_CMH2O;
+extern QString STR_UNIT_HPA;
 extern QString STR_UNIT_Hours;
 extern QString STR_UNIT_Minutes;
 extern QString STR_UNIT_Seconds;

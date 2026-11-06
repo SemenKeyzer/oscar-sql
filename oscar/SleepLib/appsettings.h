@@ -99,6 +99,7 @@ const QString STR_US_HasSDCardImport = "HasSDCardImport";
 const QString STR_US_NotifyMessagBoxOption = "NotifyMessagBoxOption";
 const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshots";
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
+const QString STR_AS_PressureUnit = "PressureUnit";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
 const QString STR_GEN_AutoOpenLastUsed = "AutoOpenLastUsed";
@@ -260,6 +261,7 @@ public:
   bool showDatabaseMenu() const { QSettings s; return s.value("ShowDatabaseMenu", false).toBool(); }
   inline const QString & language() const { return m_language; }
   bool showPersonalData() const { return getPref(STR_US_ShowPersonalData).toBool(); }
+  PressureUnit pressureUnit() const { return (PressureUnit)getPref(STR_AS_PressureUnit).toInt(); }
 
   void setProfileName(QString name) { setPref(STR_GEN_Profile, m_profileName=name); }
   void setAutoLaunchImport(bool b) { setPref(STR_US_AutoLaunchImport, b); }
@@ -342,6 +344,7 @@ public:
   void setNotifyMessagBoxOption(bool b) { setPref(STR_US_NotifyMessagBoxOption, b); }
   void setDontAskWhenSavingScreenshots(bool b) { setPref(STR_US_DontAskWhenSavingScreenshots, b); }
   void setShowPersonalData(bool b) { setPref(STR_US_ShowPersonalData, b); }
+  void setPressureUnit(PressureUnit unit) { setPref(STR_AS_PressureUnit, (int)unit); ::setPressureUnit(unit); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   void setShowDatabaseMenu(bool b) { QSettings s; s.setValue("ShowDatabaseMenu", b); }
 

@@ -68,6 +68,9 @@ class Layer
     //! \brief Return the ChannelID used in this layer
     const ChannelID & code() { return m_code; }
 
+    //! \brief Whether the layer draws pressures against the y axis (its channel's, by default)
+    virtual bool showsPressure();
+
     const LayerType & layerType() { return m_layertype; }
 
     //! \brief returns true if this layer contains no data.

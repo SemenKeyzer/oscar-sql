@@ -15,6 +15,7 @@
 #include <QDebug>
 
 #include <math.h>
+#include <cmath>
 
 #include "Graphs/glcommon.h"
 #include "Graphs/gGraph.h"
@@ -238,6 +239,29 @@ void gYAxis::paint(QPainter &painter, gGraph &w, const QRegion &region)
 
         QRect r2;
         float shorttick = 4.0 * w.printScaleX();
+        // a pressure graph in hPa: the ticks on round hPa (the data keep cmH2O)
+        const double scale = w.yDisplayScale();
+        if (scale != 1) {
+            const QVector<double> shown = displayTicks(miny, maxy, scale, int(max_yticks));
+            const double step = shown.size() > 1 ? (shown[1] - shown[0]) / scale : 0;
+            for (double v : shown) {
+                const double raw = v / scale;
+                h = top + height - (raw - miny) * ymult;
+                fd = Format(v, dy * scale < 5 ? 2 : 1);
+                r2 = fm.boundingRect(fd);
+                w.renderText(fd, left + width - shorttick*2 - r2.width(), (h + (r2.height() / 2.0)), 0, m_text_color, defaultfont);
+                ticks.append(QLineF(left + width - shorttick, h, left + width, h));
+                for (int i = 1; i < 4 && step > 0; i++) {
+                    const double g = h + (step / 4) * i * ymult;
+                    if (g > top + height + 0.002) break;
+                    ticks.append(QLineF(left + width - shorttick/2, g, left + width, g));
+                }
+            }
+            painter.setPen(Qt::black);
+            painter.drawLines(ticks);
+            w.graphView()->lines_drawn_this_frame += ticks.size();
+            return;
+        }
         for (double i = miny; i <= maxy + min_ytick + 0.001; i += min_ytick) {
             ty = (i - miny) * ymult;
 
@@ -279,6 +303,23 @@ void gYAxis::paint(QPainter &painter, gGraph &w, const QRegion &region)
 
     }
 }
+QVector<double> gYAxis::displayTicks(double miny, double maxy, double scale, int maxTicks)
+{
+    QVector<double> ticks;
+    const double from = miny * scale, to = maxy * scale;
+    if (to <= from || maxTicks < 1) return ticks;
+    const double rough = (to - from) / maxTicks;
+    const double power = std::pow(10.0, std::floor(std::log10(rough)));
+    double step = 10 * power;
+    for (double nice : { 1.0, 2.0, 2.5, 5.0 }) {
+        if (nice * power >= rough - 1e-9) { step = nice * power; break; }
+    }
+    for (double v = std::ceil(from / step - 1e-9) * step; v <= to + 1e-9; v += step) {
+        ticks.append(std::round(v / step) * step);
+    }
+    return ticks;
+}
+
 const QString gYAxis::Format(EventDataType v, int dp)
 {
     return QString::number(v, 'f', dp);
