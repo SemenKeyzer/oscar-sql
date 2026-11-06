@@ -352,6 +352,12 @@ QDataStream & operator<<(QDataStream & out, const RXItem & rx)
 
     return out;
 }
+// What the cache's ready-made texts were written in: the language, and hPa if chosen
+static QString rxCacheTexts()
+{
+    return pressureUnit() == PU_HPa ? currentLanguage() + QStringLiteral("/hPa") : currentLanguage();
+}
+
 void Statistics::loadRXChanges()
 {
     QString path = p_profile->Get("{" + STR_GEN_DataFolder + "}/RXChanges.cache" );
@@ -376,14 +382,14 @@ void Statistics::loadRXChanges()
     quint16 version;
     in >> version;
     // The items hold ready-made texts (mode, relief, pressure): a cache from before the
-    // language was kept, or in another language, is rebuilt. Before version 2 a period's
+    // language was kept, or in another language or pressure unit, is rebuilt. Before version 2 a period's
     // first night counted the oximeter's time as well, so those caches are rebuilt too.
     if (version < 3) {   // version 3 added the hours the AHI counts over (manual scoring)
         return;
     }
     QString language;
     in >> language;
-    if (language != currentLanguage()) {
+    if (language != rxCacheTexts()) {
         return;
     }
 
@@ -416,7 +422,7 @@ void Statistics::saveRXChanges()
     out.setVersion(QDataStream::Qt_5_0);
     out << magic;
     out << (quint16)3;
-    out << currentLanguage();
+    out << rxCacheTexts();
     out << rxitems;
 
 }
