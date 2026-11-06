@@ -26,6 +26,7 @@ private slots:
     void testGraphScale();
     void testPressureSettingText();
     void testTherapyTile();
+    void testComparisonColumn();
 
 private:
     class QApplication *m_app = nullptr;

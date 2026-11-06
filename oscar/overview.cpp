@@ -337,7 +337,7 @@ void Overview::CreateAllGraphs() {
     stg = new gSessionTimesChart();
     STG->AddLayer(stg);
 
-    PR = createGraph("Pressure Settings", STR_TR_Pressure, STR_TR_Pressure + "\n(" + STR_UNIT_CMH2O + ")");
+    PR = createGraph("Pressure Settings", STR_TR_Pressure, STR_TR_Pressure + "\n(" + pressureUnitLabel() + ")");
     pres = new gPressureChart();
     PR->AddLayer(pres);
     //chartsToBeMonitored.insert(pres,PR);

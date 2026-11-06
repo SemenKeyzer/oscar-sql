@@ -9,6 +9,7 @@
 #include "analysismark.h"
 #include "settingscomparison.h"
 #include "helptips.h"
+#include "SleepLib/common.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -190,7 +191,7 @@ QString columnTitle(Column column, const Options &options)
     case AnalysisAhi: return QCoreApplication::translate("SettingsComparison", "Analysis AHI");
     case Leak: return QCoreApplication::translate("SettingsComparison", "Leak");
     case Pressure:
-        return QCoreApplication::translate("SettingsComparison", "Pressure %1%").arg(locale.toString(options.percentile));
+        return QCoreApplication::translate("SettingsComparison", "Pressure %1%, %2").arg(locale.toString(options.percentile), pressureUnitLabel());
     case FlowLimitation: return QCoreApplication::translate("SettingsComparison", "Flow limitation, %");
     case Glasgow: return QCoreApplication::translate("SettingsComparison", "Glasgow Index");
     case Odi3: return QCoreApplication::translate("SettingsComparison", "ODI 3%");

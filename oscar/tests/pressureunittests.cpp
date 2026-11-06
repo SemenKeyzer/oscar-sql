@@ -18,6 +18,7 @@
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
 #include "nightsummary.h"
+#include "settingscomparison.h"
 #include "Graphs/gGraph.h"
 #include "Graphs/gGraphView.h"
 #include "Graphs/gLineChart.h"
@@ -131,4 +132,17 @@ void PressureUnitTests::testTherapyTile()
     const QLocale l;
     QCOMPARE(NightSummary::therapyText(MODE_APAP, 8, 16), QStringLiteral("APAP %1–%2").arg(l.toString(7.8), l.toString(15.7)));
     QCOMPARE(NightSummary::therapyText(MODE_CPAP, 10, 10), QStringLiteral("CPAP %1").arg(l.toString(9.8)));
+}
+
+void PressureUnitTests::testComparisonColumn()
+{
+    SettingsComparison::Row row;
+    row.group.mode = QStringLiteral("APAP");
+    row.group.pressure = QStringLiteral("8-16");
+    row.group.dates = { QDate(2026, 9, 1) };
+    row.values[SettingsComparison::Pressure] = 12;
+    const SettingsComparison::Options options;
+    QVERIFY(SettingsComparison::html({ row }, options).contains(QStringLiteral("95%, ") + STR_UNIT_CMH2O));
+    setPressureUnit(PU_HPa);
+    QVERIFY(SettingsComparison::html({ row }, options).contains(QStringLiteral("95%, ") + STR_UNIT_HPA));
 }

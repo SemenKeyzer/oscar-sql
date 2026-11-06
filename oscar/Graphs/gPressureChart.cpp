@@ -92,10 +92,10 @@ void gPressureChart::afterDraw(QPainter &, gGraph &graph, QRectF rect)
         }
         presstr.append(QString("%1 %2/%3/%4/%5").
                 arg(STR_TR_APAP).
-                arg(getCalc(CPAP_PressureMin, ST_SETMIN)->min,0,'f',1).
-                arg(getCalc(pressure, ST_MID)->mid(), 0, 'f', 1).
-                arg(getCalc(pressure, ST_90P)->mid(),0,'f',1).
-                arg(getCalc(CPAP_PressureMax, ST_SETMAX)->max, 0, 'f', 1));
+                arg(displayPressure(getCalc(CPAP_PressureMin, ST_SETMIN)->min),0,'f',1).
+                arg(displayPressure(getCalc(pressure, ST_MID)->mid()), 0, 'f', 1).
+                arg(displayPressure(getCalc(pressure, ST_90P)->mid()),0,'f',1).
+                arg(displayPressure(getCalc(CPAP_PressureMax, ST_SETMAX)->max), 0, 'f', 1));
 
     }
 
@@ -136,9 +136,9 @@ QString gPressureChart::channelRange(ChannelID code, const QString & label)
     SummaryCalcItem* calc = getCalc(code);
     return QString("%1 %2/%3/%4").
             arg(label).
-            arg(calc->min, 0, 'f', 1).
-            arg(calc->mid(), 0, 'f', 1).
-            arg(calc->max, 0, 'f', 1);
+            arg(displayPressure(calc->min), 0, 'f', 1).
+            arg(displayPressure(calc->mid()), 0, 'f', 1).
+            arg(displayPressure(calc->max), 0, 'f', 1);
 }
 
 
