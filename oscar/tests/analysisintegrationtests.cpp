@@ -2036,6 +2036,11 @@ void AnalysisIntegrationTests::testStatisticsFootnote()
     QVERIFY2(both.contains(QLocale().toString(night, QLocale::ShortFormat)), qPrintable(both));
     QVERIFY2(both.contains(QStringLiteral("4.00 (3.00)")), qPrintable(both));   // REI by hand 4, analysis 3
     QVERIFY(both.contains(Statistics::tr("REI")));
+    // CPAP and screener nights averaged apart: an AHI is not an REI, nor their hours alike
+    QVERIFY2(both.contains(Statistics::tr("Average AHI (%n night(s))", nullptr, 1)), qPrintable(both));
+    QVERIFY(both.contains(Statistics::tr("Average REI (%n night(s))", nullptr, 1)));
+    QCOMPARE(both.count(QStringLiteral("4.00 (3.00)")), 2);   // the night and its average
+    QCOMPARE(both.count(QStringLiteral("%1 (%2)").arg(ahi, 0, 'f', 2).arg(day->deviceAHI(), 0, 'f', 2)), 2);
     p_profile->daylist.remove(night);
     ManualScoringRepository::removeAllForSession(ManualScoring::keyOf(ns));
     sday->removeSession(ns);

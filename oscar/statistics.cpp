@@ -2985,8 +2985,23 @@ QString Statistics::manualAnalysisTable(const QDate &from, const QDate &to)
         nights.prepend(n);
     }
     if (nights.isEmpty()) return QString();
-    bool anyScreener = false;
-    for (const Night &n : nights) anyScreener = anyScreener || n.screener;
+    bool anyScreener = false, anyCpap = false;
+    for (const Night &n : nights) {
+        anyScreener = anyScreener || n.screener;
+        anyCpap = anyCpap || !n.screener;
+    }
+    // the averages: a CPAP's AHI and a screener's REI apart when both are here
+    struct Group { bool screener; bool all; QString title; };
+    QList<Group> groups;
+    if (anyScreener && anyCpap) {
+        int cpapNights = 0;
+        for (const Night &n : nights) cpapNights += n.screener ? 0 : 1;
+        groups = { { false, false, tr("Average AHI (%n night(s))", nullptr, cpapNights) },
+                   { true, false, tr("Average REI (%n night(s))", nullptr, int(nights.size()) - cpapNights) } };
+    } else {
+        groups = { { false, true, tr("Average (%n night(s))", nullptr, int(nights.size())) } };
+    }
+    auto inGroup = [](const Group &g, const Night &n) { return g.all || g.screener == n.screener; };
 
     struct Figure { QString name; QList<ChannelID> codes; };
     QList<Figure> figures { { anyScreener ? tr("AHI / REI") : STR_TR_AHI, *ahiChannelGroup(AllAhiChannels) } };
@@ -3000,7 +3015,7 @@ QString Statistics::manualAnalysisTable(const QDate &from, const QDate &to)
     const QString cell = QStringLiteral("<td align=right>%1</td>");
     QString html = QStringLiteral("<br><div align=center><table cellpadding=3 cellspacing=0 style='border:1px solid #81C784;'>");
     html += QStringLiteral("<tr><td colspan=%1>%2<b>%3</b> %4</td></tr>")
-                .arg(nights.size() + 2).arg(ManualMark::barMark(), tr("Manual analysis").toHtmlEscaped(), ManualMark::pill());
+                .arg(nights.size() + 1 + groups.size()).arg(ManualMark::barMark(), tr("Manual analysis").toHtmlEscaped(), ManualMark::pill());
     html += QStringLiteral("<tr><td><i>%1</i></td>").arg(tr("manual scoring (device)").toHtmlEscaped());
     for (const Night &n : nights) {
         // a screener's night: the analysis is its base, the index an REI
@@ -3008,29 +3023,36 @@ QString Statistics::manualAnalysisTable(const QDate &from, const QDate &to)
                                                           n.screener ? QStringLiteral("<br/><small>%1</small>").arg(tr("REI · (analysis)").toHtmlEscaped())
                                                                      : QString()));
     }
-    html += cell.arg(QStringLiteral("<b>%1</b>").arg(tr("Average (%n night(s))", nullptr, int(nights.size())).toHtmlEscaped()));
+    for (const Group &g : groups) html += cell.arg(QStringLiteral("<b>%1</b>").arg(g.title.toHtmlEscaped()));
     html += QStringLiteral("</tr>");
     auto pair = [](double manual, double base) { return QStringLiteral("%1 (%2)").arg(manual, 0, 'f', 2).arg(base, 0, 'f', 2); };
-    double hours = 0, baseHours = 0;
-    for (const Night &n : nights) {
-        hours += n.hours;
-        baseHours += n.baseHours;
-    }
     int line = 0;
     for (const Figure &f : figures) {
         html += QStringLiteral("<tr%1><td>%2</td>").arg(line++ % 2 ? QStringLiteral(" bgcolor='#F1F8F3'") : QString(), f.name);
-        double manualSum = 0, baseSum = 0;
-        for (const Night &n : nights) {
+        auto sums = [&f](const Night &n) {
             double m = 0, b = 0;
             for (ChannelID c : f.codes) {
                 m += n.manual.value(c);
                 b += n.base.value(c);
             }
-            manualSum += m;
-            baseSum += b;
-            html += cell.arg(pair(n.hours > 0 ? m / n.hours : 0, n.baseHours > 0 ? b / n.baseHours : 0));
+            return qMakePair(m, b);
+        };
+        for (const Night &n : nights) {
+            const auto mb = sums(n);
+            html += cell.arg(pair(n.hours > 0 ? mb.first / n.hours : 0, n.baseHours > 0 ? mb.second / n.baseHours : 0));
         }
-        html += cell.arg(QStringLiteral("<b>%1</b>").arg(pair(hours > 0 ? manualSum / hours : 0, baseHours > 0 ? baseSum / baseHours : 0)));
+        for (const Group &g : groups) {
+            double manualSum = 0, baseSum = 0, hours = 0, baseHours = 0;
+            for (const Night &n : nights) {
+                if (!inGroup(g, n)) continue;
+                const auto mb = sums(n);
+                manualSum += mb.first;
+                baseSum += mb.second;
+                hours += n.hours;
+                baseHours += n.baseHours;
+            }
+            html += cell.arg(QStringLiteral("<b>%1</b>").arg(pair(hours > 0 ? manualSum / hours : 0, baseHours > 0 ? baseSum / baseHours : 0)));
+        }
         html += QStringLiteral("</tr>");
     }
     // flow limitation marked by hand: % of the night and minutes
@@ -3042,12 +3064,35 @@ QString Statistics::manualAnalysisTable(const QDate &from, const QDate &to)
             html += cell.arg(n.baseHours > 0 ? QStringLiteral("%1 (%2)").arg(100.0 * n.flMs / 3600000.0 / n.baseHours, 0, 'f', 1).arg(n.flMs / 60000.0, 0, 'f', 0)
                                              : QStringLiteral("&mdash;"));
         }
-        html += cell.arg(QStringLiteral("<b>%1 (%2)</b>").arg(100.0 * flTotal / 3600000.0 / baseHours, 0, 'f', 1).arg(flTotal / 60000.0 / nights.size(), 0, 'f', 0));
+        for (const Group &g : groups) {
+            if (g.screener) {   // not marked on a screener's nasal flow
+                html += cell.arg(QStringLiteral("&mdash;"));
+                continue;
+            }
+            double baseHours = 0;
+            int count = 0;
+            for (const Night &n : nights) {
+                if (!inGroup(g, n)) continue;
+                baseHours += n.baseHours;
+                ++count;
+            }
+            html += cell.arg(QStringLiteral("<b>%1 (%2)</b>").arg(baseHours > 0 ? 100.0 * flTotal / 3600000.0 / baseHours : 0, 0, 'f', 1)
+                                                          .arg(count > 0 ? flTotal / 60000.0 / count : 0, 0, 'f', 0));
+        }
         html += QStringLiteral("</tr>");
     }
     html += QStringLiteral("<tr><td>%1</td>").arg(tr("Hours").toHtmlEscaped());
     for (const Night &n : nights) html += cell.arg(QString::number(n.baseHours, 'f', 2));
-    html += cell.arg(QStringLiteral("<b>%1</b>").arg(baseHours / nights.size(), 0, 'f', 2));
+    for (const Group &g : groups) {
+        double baseHours = 0;
+        int count = 0;
+        for (const Night &n : nights) {
+            if (!inGroup(g, n)) continue;
+            baseHours += n.baseHours;
+            ++count;
+        }
+        html += cell.arg(QStringLiteral("<b>%1</b>").arg(count > 0 ? baseHours / count : 0, 0, 'f', 2));
+    }
     html += QStringLiteral("</tr></table></div><br/>");
     return html;
 }
