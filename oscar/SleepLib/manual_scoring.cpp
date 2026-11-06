@@ -644,6 +644,33 @@ ScreenerIndex screenerIndex(Day *day)
     return screenerIndex(day, seconds);
 }
 
+UnderCpap screenerUnderCpap(Day *day, ChannelID code)
+{
+    UnderCpap u;
+    QVector<QPair<qint64, qint64>> cpap;
+    for (Session *s : day->sessions) {
+        if (s->enabled() && s->type() == MT_CPAP) cpap.append({ s->first(), s->last() });
+    }
+    if (cpap.isEmpty()) return u;
+    for (Session *s : day->sessions) {
+        if (!s->enabled() || s->type() == MT_CPAP) continue;
+        const qint64 shift = s->correctionMs();
+        for (EventList *el : s->eventlist.value(code)) {
+            for (quint32 i = 0; i < el->count(); ++i) {
+                const qint64 t = el->time(i) + shift;
+                for (const auto &c : cpap) {
+                    if (t >= c.first && t <= c.second) {
+                        ++u.events;
+                        u.seconds += el->data(i);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return u;
+}
+
 Session *sessionOfKind(Day *day, qint64 t, bool screener)
 {
     Session *best = nullptr;

@@ -2616,6 +2616,35 @@ void AnalysisIntegrationTests::testSessionForEdit()
     delete ns;
 }
 
+// A screener's events and spans under the mask are the CPAP's time: the Daily rows leave them out,
+// events by count, spans (periodic breathing) by their seconds.
+void AnalysisIntegrationTests::testScreenerUnderCpap()
+{
+    Machine cpap(p_profile, 126);
+    cpap.info.type = MT_CPAP;
+    Machine rs01(p_profile, 127);
+    rs01.info.type = MT_OXIMETER;
+    Session *cs = scoredSession(&cpap, 1261, m_machineRow);   // kStart .. +1 h
+    Session *ns = screenerSession(&rs01, 1271);                // apneas at +600, +1200 s
+    ns->really_set_first(synth::kStart - 3600000);
+    EventList *pb = ns->AddEventList(AN_PeriodicBreathing, EVL_Event);
+    pb->AddEvent(synth::kStart - 600000, 30);   // before the mask
+    pb->AddEvent(synth::kStart + 900000, 60);   // under it
+    Day day;
+    day.addSession(cs);
+    day.addSession(ns);
+    ManualScoring::UnderCpap u = ManualScoring::screenerUnderCpap(&day, AN_Apnea);
+    QCOMPARE(u.events, 2);
+    u = ManualScoring::screenerUnderCpap(&day, AN_PeriodicBreathing);
+    QCOMPARE(u.events, 1);
+    QCOMPARE(u.seconds, 60.0);
+    day.removeSession(cs);
+    QCOMPARE(ManualScoring::screenerUnderCpap(&day, AN_Apnea).events, 0);   // no CPAP: nothing under a mask
+    day.removeSession(ns);
+    delete cs;
+    delete ns;
+}
+
 // A screener's edits stay with the screener (review 2026-10-24): a CPAP night's AHI, its "corrected
 // by hand" and its counts do not move; each event knows whose it is, and edits to it go there.
 void AnalysisIntegrationTests::testScreenerEditsStayOffCpap()

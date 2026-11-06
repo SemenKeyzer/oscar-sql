@@ -108,6 +108,7 @@ private slots:
     void testScreenerIndex();
     void testSessionForEdit();
     void testScreenerEditsStayOffCpap();
+    void testScreenerUnderCpap();
     void testDesatUndoAllCopies();
     void testAnalysisColoursMatchDevice();
     void testPulseDefaults();

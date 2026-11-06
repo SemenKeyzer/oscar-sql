@@ -179,6 +179,13 @@ struct ScreenerIndex {
 ScreenerIndex screenerIndex(Day *day, double analysedSeconds);
 //! The same over the analysed flow its screener sessions' stamps record.
 ScreenerIndex screenerIndex(Day *day);
+//! A sleep screener's analysis events of one channel inside a CPAP session's time.
+struct UnderCpap {
+    int events = 0;
+    double seconds = 0;   //!< their durations: a span's (periodic breathing) time under the mask
+};
+//! The screener's events of channel \a code under \a day's enabled CPAP sessions (graph time).
+UnderCpap screenerUnderCpap(Day *day, ChannelID code);
 //! The session of \a day of that kind (a screener's, or the CPAP's) holding \a t, or the nearest one.
 Session *sessionOfKind(Day *day, qint64 t, bool screener);
 //! Whether \a day's screener sessions have edits that change its breathing events (not SpO2 ones only).

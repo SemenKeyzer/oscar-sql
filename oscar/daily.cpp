@@ -2467,36 +2467,6 @@ QString Daily::getIndices(Day * day, QHash<ChannelID, EventDataType>& values, do
     return html;
 }
 
-namespace {
-
-// A sleep screener's analysis events of channel \a code inside a CPAP session's time (graph time).
-int screenerEventsUnderCpap(Day *day, ChannelID code)
-{
-    QVector<QPair<qint64, qint64>> cpap;
-    for (Session *s : day->sessions) {
-        if (s->enabled() && s->type() == MT_CPAP) cpap.append({ s->first(), s->last() });
-    }
-    if (cpap.isEmpty()) return 0;
-    int n = 0;
-    for (Session *s : day->sessions) {
-        if (!s->enabled() || s->type() == MT_CPAP) continue;
-        const qint64 shift = s->correctionMs();
-        for (EventList *el : s->eventlist.value(code)) {
-            for (quint32 i = 0; i < el->count(); ++i) {
-                const qint64 t = el->time(i) + shift;
-                for (const auto &c : cpap) {
-                    if (t >= c.first && t <= c.second) {
-                        ++n;
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return n;
-}
-
-} // namespace
 
 QString Daily::indicesHtml(Day *day, bool analysisShown, QHash<ChannelID, EventDataType> &values, double analysedHours)
 {
@@ -2539,7 +2509,10 @@ QString Daily::indicesHtml(Day *day, bool analysisShown, QHash<ChannelID, EventD
             }
         }
         if (chan.type() == schema::SPAN) {
-            val = (100.0 / channelHours)*(day->sum(code)/3600.0);
+            // a screener's spans under the mask are the CPAP's time, as its events are below
+            const double under = chan.isComputed() && chan.machtype() == MT_CPAP && !screenerRow
+                ? ManualScoring::screenerUnderCpap(day, code).seconds : 0;
+            val = (100.0 / channelHours)*((day->sum(code) - under)/3600.0);
             data = QString("%1%").arg(val,0,'f',2);
         } else if (code == CPAP_VSnore2) {  // TODO: This should be generalized rather than special-casing a single channel here.
             val = day->sum(code) / channelHours;
@@ -2549,7 +2522,7 @@ QString Daily::indicesHtml(Day *day, bool analysisShown, QHash<ChannelID, EventD
             if (chan.isComputed() && chan.machtype() == MT_CPAP && !screenerRow) {
                 // a screener's events under the mask are the CPAP's: the day scores that time from its flow
                 const double h = ManualScoring::countedChannels().contains(code) ? day->ahiHours() : double(day->hours(MT_CPAP));
-                val = h > 0 ? (day->count(code) - screenerEventsUnderCpap(day, code)) / h : 0;
+                val = h > 0 ? (day->count(code) - ManualScoring::screenerUnderCpap(day, code).events) / h : 0;
             } else if (chan.isComputed()) val = day->count(code) / channelHours;
             else val = chan.machtype() == MT_CPAP ? day->devicePerHour(code) : day->count(code) / channelHours;
             data = QString("%1").arg(val,0,'f',2);
