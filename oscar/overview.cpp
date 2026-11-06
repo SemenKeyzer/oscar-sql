@@ -323,7 +323,7 @@ void Overview::CreateAllGraphs() {
     STG->setTitleColor(stg->mainColor());
     watchDetails(stg, STG);
 
-    PR = createGraph("Pressure Settings", STR_TR_Pressure, STR_TR_Pressure + "\n(" + STR_UNIT_CMH2O + ")");
+    PR = createGraph("Pressure Settings", STR_TR_Pressure, STR_TR_Pressure + "\n(" + pressureUnitLabel() + ")");
     pres = new gPressureChart();
     PR->AddLayer(pres);
     PR->setTitleColor(schema::channel[CPAP_Pressure].defaultColor());

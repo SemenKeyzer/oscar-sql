@@ -504,7 +504,7 @@ void gSummaryChart::afterDraw(QPainter &painter, gGraph &graph, QRectF rect)
         if (calcitems.size() == 1) {
             float val = calc.min;
             if (val < 99998)
-                strlist.append(QObject::tr("Min: %1").arg(val,0,'f',2));
+                strlist.append(QObject::tr("Min: %1").arg(chan.display(val),0,'f',2));
         }
 
         float mid = 0;
@@ -565,11 +565,12 @@ void gSummaryChart::afterDraw(QPainter &painter, gGraph &graph, QRectF rect)
             txt = QString("???: ");
             break;
         }
-        strlist.append(QString("%1%2").arg(txt).arg(val,0,'f',2));
+        const bool level = calc.type != ST_CPH && calc.type != ST_SPH;   // a pressure's level in the unit chosen
+        strlist.append(QString("%1%2").arg(txt).arg(level ? chan.display(val) : val,0,'f',2));
         if (calcitems.size() == 1) {
             val = calc.max;
             if (val > -99998)
-                strlist.append(QObject::tr("Max: %1").arg(val,0,'f',2));
+                strlist.append(QObject::tr("Max: %1").arg(chan.display(val),0,'f',2));
         }
     }
 
@@ -630,7 +631,10 @@ QString gSummaryChart::tooltipData(Day *, int idx)
     int i = slices.size();
     while (i > 0) {
         i--;
-        txt += QString("\n%1: %2").arg(slices[i].name).arg(float(slices[i].value), 0, 'f', 2);
+        const SummaryCalcItem *calc = slices[i].calc;   // a pressure's level in the unit chosen
+        const bool level = calc && calc->type != ST_CPH && calc->type != ST_SPH && calc->type != ST_HOURS;
+        const double value = level ? schema::channel[calc->code].display(slices[i].value) : slices[i].value;
+        txt += QString("\n%1: %2").arg(slices[i].name).arg(value, 0, 'f', 2);
     }
     return txt;
 }
