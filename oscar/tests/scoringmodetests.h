@@ -33,6 +33,7 @@ private slots:
     void testBoxesOnlyInScoringMode();
     void testResizeHit();
     void testResizeHitTieAndRemoved();
+    void testResizeHitOwnEventsOnly();
     void testResizeDragClamp();
     void testResizedIntoStretchStaysGrabbable();
     void testStaleTargetIgnored();

@@ -12,7 +12,7 @@
 
 namespace ScoringResize {
 
-Target hit(const ManualScoring::Result &r, qint64 minX, qint64 maxX, int plotWidth, int x, bool boxesShown)
+Target hit(const ManualScoring::Result &r, qint64 minX, qint64 maxX, int plotWidth, int x, bool boxesShown, bool screenerEvents)
 {
     Target best;
     if (maxX <= minX || plotWidth <= 0) return best;
@@ -31,6 +31,7 @@ Target hit(const ManualScoring::Result &r, qint64 minX, qint64 maxX, int plotWid
             const ManualScoring::EffectiveEvent &e = r.events.at(i);
             // inside a stretch only when dragged there: it keeps its box, so it can come back out
             if (e.origin == ManualScoring::Origin::Removed || (e.excluded && e.resizeEditId == 0)) continue;
+            if (e.screener != screenerEvents) continue;   // the other kind's: no box on this graph
             Target t;
             t.kind = Target::Event;
             t.eventIndex = i;

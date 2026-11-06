@@ -195,6 +195,20 @@ void ScoringModeTests::testResizeHitTieAndRemoved()
     QCOMPARE(ScoringResize::hit(r, 0, 600000, 600, 302, true).kind, Target::Event);
 }
 
+// The CPAP's flow graph grabs the CPAP's event edges only: a screener's event there has no box.
+void ScoringModeTests::testResizeHitOwnEventsOnly()
+{
+    using ScoringResize::Target;
+    ManualScoring::Result r;
+    r.events = { boxEvent(300, 10), boxEvent(500, 10) };
+    r.events[1].screener = true;
+    QCOMPARE(ScoringResize::hit(r, 0, 600000, 600, 300, true).eventIndex, 0);
+    QCOMPARE(ScoringResize::hit(r, 0, 600000, 600, 500, true).kind, Target::None);   // the screener's
+    const Target t = ScoringResize::hit(r, 0, 600000, 600, 500, true, true);       // on the nasal flow
+    QCOMPARE(t.kind, Target::Event);
+    QCOMPARE(t.eventIndex, 1);
+}
+
 void ScoringModeTests::testResizeDragClamp()
 {
     ScoringResize::Target right;

@@ -32,8 +32,10 @@ struct Target {
 
 //! The edge at plot position \a x (pixels) of a plot \a plotWidth wide showing [\a minX, \a maxX] ms:
 //! the nearest within kGrabPx; an event's edge only when \a boxesShown, and never of a removed event
-//! or one inside an excluded stretch (they have no box); a tie goes to the event.
-Target hit(const ManualScoring::Result &r, qint64 minX, qint64 maxX, int plotWidth, int x, bool boxesShown);
+//! or one inside an excluded stretch (they have no box); a tie goes to the event. Only the events of
+//! the graph's own kind: a screener's when \a screenerEvents (its nasal flow), the CPAP's otherwise.
+Target hit(const ManualScoring::Result &r, qint64 minX, qint64 maxX, int plotWidth, int x, bool boxesShown,
+           bool screenerEvents = false);
 
 //! Whether \a t still names the same event or stretch in \a r (the events may be rebuilt during a drag).
 bool stillTargets(const ManualScoring::Result &r, const Target &t);
