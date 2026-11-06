@@ -247,7 +247,7 @@ const Raw kEntries[] = {
     { "glasgow", QT_TRANSLATE_NOOP("Glossary", "Glasgow Index"), QT_TRANSLATE_NOOP("Glossary", "DaveSkvn's index of breath shapes"),
       QT_TRANSLATE_NOOP("Glossary", "The sum of the shares of breaths with each of 8 unusual shape signs; 0 is clean breathing."),
       QT_TRANSLATE_NOOP("Glossary", "Made by DaveSkvn for ResMed recordings at 25 Hz. In practice it is driven mostly by 'no pause' and 'variable amplitude' and tells flow limitation apart weakly; rely on the flow limitation time first."),
-      QT_TRANSLATE_NOOP("Glossary", "Author's guide: 0–0.2 clean, about 3 serious problems."), true, "glasgow_adapted,fl_time,gi_nopause,gi_flattop", "AnGlasgowIndex" },
+      QT_TRANSLATE_NOOP("Glossary", "Author's guide: 0–0.2 clean, about 3 serious problems. AirwayLab's: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant flow limitation."), true, "glasgow_adapted,fl_time,gi_nopause,gi_flattop", "AnGlasgowIndex" },
     { "glasgow_adapted", QT_TRANSLATE_NOOP("Glossary", "Glasgow Index (adapted)"), QT_TRANSLATE_NOOP("Glossary", "thresholds relative to the breath"),
       QT_TRANSLATE_NOOP("Glossary", "The same signs on OSCAR's own breaths, with thresholds relative to the breath's size."), QT_TRANSLATE_NOOP("Glossary", "Fairer between devices and weak breaths than the original."), QT_TRANSLATE_NOOP("Glossary", "As the original."), true, "glasgow", "AnGlasgowAdapted" },
     { "gi_skew", QT_TRANSLATE_NOOP("Glossary", "Skew"), QT_TRANSLATE_NOOP("Glossary", "lopsided inspiration"), QT_TRANSLATE_NOOP("Glossary", "Most of the inspiration's volume falls before or after its middle."), QT_TRANSLATE_NOOP("Glossary", "Flagged when less than 45% or more than 55% of the volume is in the first half."), "", true, "glasgow", "" },

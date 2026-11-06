@@ -63,6 +63,7 @@ void GlossaryTests::testTooltipAndPanel()
     QVERIFY(ahi.contains(Glossary::find(QStringLiteral("ahi"))->norm.toHtmlEscaped()));
     const QString glasgow = Glossary::panel(QStringLiteral("glasgow"));
     QVERIFY(glasgow.contains(QStringLiteral("help:glasgow_adapted")));
+    QVERIFY(Glossary::find(QStringLiteral("glasgow"))->norm.contains(QStringLiteral("AirwayLab")));   // both classifications (doctor 2026-11-05)
     QVERIFY(glasgow.contains(QCoreApplication::translate("Glossary", "Experimental measure of OSCAR's analysis, not a medical norm.")));
     QVERIFY(Glossary::tooltip(QStringLiteral("nope")).isEmpty());
     QVERIFY(Glossary::panel(QStringLiteral("nope")).isEmpty());

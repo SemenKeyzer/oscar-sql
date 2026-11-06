@@ -4703,7 +4703,7 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
     <name>Glossary</name>
     <message>
         <location filename="../oscar/glossary.cpp" line="324"/>
-        <location filename="../oscar/tests/glossarytests.cpp" line="66"/>
+        <location filename="../oscar/tests/glossarytests.cpp" line="67"/>
         <source>Experimental measure of OSCAR&apos;s analysis, not a medical norm.</source>
         <translation>Экспериментальная мера анализа OSCAR, не медицинская норма.</translation>
     </message>
@@ -6484,8 +6484,8 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
     </message>
     <message>
         <location filename="../oscar/glossary.cpp" line="250"/>
-        <source>Author&apos;s guide: 0–0.2 clean, about 3 serious problems.</source>
-        <translation>Ориентир автора: 0–0,2 — чисто, около 3 — серьёзные проблемы.</translation>
+        <source>Author&apos;s guide: 0–0.2 clean, about 3 serious problems. AirwayLab&apos;s: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant flow limitation.</source>
+        <translation>Ориентир автора: 0–0,2 — чисто, около 3 — серьёзные проблемы. AirwayLab: ниже 1,0 — слабое, 1,0–2,0 — умеренное, выше 2,0 — значительное ограничение потока.</translation>
     </message>
     <message>
         <location filename="../oscar/glossary.cpp" line="251"/>
