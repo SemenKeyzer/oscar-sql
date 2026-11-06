@@ -60,6 +60,8 @@ class AnalysisPanel
     static QString therapyDuration(double hours);
     //! The Glasgow Index on its author's classification: up to 0.2 clean, from about 3 serious.
     static QString glasgowGradeWord(double index);
+    //! The Glasgow Index on AirwayLab's classification: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant.
+    static QString airwayLabGradeWord(double index);
     //! An offset as "+0:02:00".
     static QString offset(qint64 ms);
 

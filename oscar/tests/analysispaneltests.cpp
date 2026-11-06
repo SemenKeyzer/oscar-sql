@@ -516,6 +516,8 @@ void AnalysisPanelTests::testGlasgowRows()
         QVERIFY2(html.contains(name), qPrintable(name));
     QVERIFY(html.contains(AnalysisPanel::tr("Author's classification: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians.")));
     QVERIFY2(html.contains(AnalysisPanel::tr("some problems")), qPrintable(html));   // 0.40: graded, in colour
+    QVERIFY2(html.contains(AnalysisPanel::tr("low flow limitation")), qPrintable(html));   // and by AirwayLab
+    QVERIFY(html.contains(AnalysisPanel::tr("AirwayLab classification: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant flow limitation.")));
 
     // its own block, apart from the figures above it (doctor 2026-11-05)
     QVERIFY(html.contains(QStringLiteral("<p>&nbsp;</p>")));
@@ -533,6 +535,12 @@ void AnalysisPanelTests::testGlasgowGrades()
     QCOMPARE(AnalysisPanel::glasgowGradeWord(0.21), AnalysisPanel::tr("some problems"));
     QCOMPARE(AnalysisPanel::glasgowGradeWord(2.99), AnalysisPanel::tr("some problems"));
     QCOMPARE(AnalysisPanel::glasgowGradeWord(3.0), AnalysisPanel::tr("serious problems"));
+
+    // the second classification, AirwayLab's (doctor 2026-11-05, item 9): below 1.0, 1.0–2.0, above 2.0
+    QCOMPARE(AnalysisPanel::airwayLabGradeWord(0.99), AnalysisPanel::tr("low flow limitation"));
+    QCOMPARE(AnalysisPanel::airwayLabGradeWord(1.0), AnalysisPanel::tr("moderate flow limitation"));
+    QCOMPARE(AnalysisPanel::airwayLabGradeWord(2.0), AnalysisPanel::tr("moderate flow limitation"));
+    QCOMPARE(AnalysisPanel::airwayLabGradeWord(2.01), AnalysisPanel::tr("significant flow limitation"));
 }
 
 void AnalysisPanelTests::testTherapyDuration()

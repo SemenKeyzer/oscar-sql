@@ -86,6 +86,7 @@ QString eventLabel(RespEvent type)
 
 // The author's classification of the index
 constexpr double kGlasgowClean = 0.2, kGlasgowSerious = 3.0;
+constexpr double kAirwayLabModerate = 1.0, kAirwayLabSignificant = 2.0;   // airwaylab.app/about/glasgow-index
 
 // The Glasgow Index (DaveSkvn's), original and adapted, with its nine signs.
 QString glasgowHtml(const DayResult &r, bool adapted)
@@ -115,6 +116,13 @@ QString glasgowHtml(const DayResult &r, bool adapted)
         : QStringLiteral("%1 <b style='color:%2'>%3</b>").arg(value(index), QLatin1String(index <= kGlasgowClean ? "#2e7d32" : index < kGlasgowSerious ? "#ef6c00" : "#c62828"),
                                                              AnalysisPanel::glasgowGradeWord(index).toHtmlEscaped());
     html += line(AnalysisPanel::tr("Index"), graded, value(r.glasgowAdapted.index()));
+    if (!std::isnan(index)) {
+        // the second classification, AirwayLab's (doctor 2026-11-05)
+        html += line(AnalysisPanel::tr("AirwayLab"),
+                     QStringLiteral("<b style='color:%1'>%2</b>").arg(QLatin1String(index < kAirwayLabModerate ? "#2e7d32" : index <= kAirwayLabSignificant ? "#ef6c00" : "#c62828"),
+                                                                     AnalysisPanel::airwayLabGradeWord(index).toHtmlEscaped()),
+                     QString());
+    }
     if (!r.glasgow.isEmpty() || !r.glasgowAdapted.isEmpty()) {
         static const char *const kGlasgowKeys[GiComponentCount] = { "gi_skew", "gi_spike", "gi_flattop", "gi_topheavy",
             "gi_multipeak", "gi_nopause", "gi_inspirrate", "gi_multibreath", "gi_ampvar" };
@@ -136,6 +144,8 @@ QString glasgowHtml(const DayResult &r, bool adapted)
     }
     html += QStringLiteral("<p><font size=-1>%1</font></p>").arg(
         AnalysisPanel::tr("Author's classification: 0–0.2 clean breathing, about 3 serious problems. Experimental, not reviewed by physicians."));
+    html += QStringLiteral("<p><font size=-1>%1</font></p>").arg(
+        AnalysisPanel::tr("AirwayLab classification: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant flow limitation."));
     return html;
 }
 
@@ -163,6 +173,12 @@ QString AnalysisPanel::glasgowGradeWord(double index)
 {
     if (index <= kGlasgowClean) return tr("clean");
     return index < kGlasgowSerious ? tr("some problems") : tr("serious problems");
+}
+
+QString AnalysisPanel::airwayLabGradeWord(double index)
+{
+    if (index < kAirwayLabModerate) return tr("low flow limitation");
+    return index <= kAirwayLabSignificant ? tr("moderate flow limitation") : tr("significant flow limitation");
 }
 
 QString AnalysisPanel::offset(qint64 ms)
