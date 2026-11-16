@@ -5,7 +5,7 @@ index: Overview; Date range!Overview; F6; Usage graph; AHI graph!Overview
 
 # Overview
 
-The **Overview** shows trends over many days, with one bar (or point) per day. Use it to see whether your AHI, leaks, pressure and usage are improving or getting worse. Open it with the **Overview** button on the left, *View → View Overview*, or <kbd>F6</kbd>.
+The **Overview** shows trends over many days, with one bar (or point) per day. Use it to see whether your AHI, leaks, pressure and usage are improving or getting worse. Open it with the **Overview** tab at the top of the window, *View → View Overview*, or <kbd>F6</kbd>.
 
 [[idx:Overview]]
 
@@ -38,7 +38,7 @@ Each graph shows one daily figure. Common ones are:
 
 Hover over a bar to see the day's values. Double-click a bar to open that day in the [Daily view](daily.md).
 
-- The graph drop-down at the bottom shows or hides graphs.
+- The **Graphs** button at the top (on the [Classic](appearance.md#modern-and-classic-design) page, the graph drop-down at the bottom) shows or hides graphs.
 - **Layout** saves and restores graph arrangements.
 - **Hint** shows the graph controls.
 - *Overview Linecharts* in [Preferences → Appearance](preferences.md#graph-settings) chooses between **Bar Tops** and **Line Chart** for line-style graphs.

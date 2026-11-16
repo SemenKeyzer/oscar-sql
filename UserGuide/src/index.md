@@ -37,6 +37,9 @@ OSCAR 2 replaces OSCAR 1.x. It looks and works much like OSCAR 1.7, but stores e
 | Apple Watch data from Apple Health | *Data → Import Apple Health Data* | [Apple Health](other-devices.md#apple-health-apple-watch) |
 | A new Oximetry Wizard with USB, Bluetooth and file imports | *Data → Oximetry Wizard* | [Oximeters](oximetry.md) |
 | Device time corrections and clock-drift analysis | *Data → Time Corrections*, *Drift Analysis* | [Data tools](data-tools.md) |
+| Modern design for the Welcome, Daily and Overview pages, with the Classic pages still available | Button at the right end of the tabs, or *Preferences → Appearance* | [Modern and Classic design](appearance.md#modern-and-classic-design) |
+| Light and dark mode | Moon/sun button at the right end of the tabs, or *Preferences → Appearance* | [Light and dark mode](appearance.md#light-and-dark-mode) |
+| Imports from the command line, without opening OSCAR's window, for scripts and scheduled tasks | `--import` option | [Unattended imports](command-line.md) |
 | More machines: Yuwell, BMC/React Health G3 and G3X, Sefam, Apex, Löwenstein prisma VENT and more | — | [Supported CPAP devices](supported-cpap.md) |
 
 OSCAR 2 keeps its data in its own folder, `OSCAR20_Data`, separate from the `OSCAR_Data` folder OSCAR 1.x uses. Both versions can be installed side by side. Keep OSCAR 1.x until you are happy with OSCAR 2.

@@ -320,11 +320,20 @@ Enables SessionBar in Event Flags, SpO2, Pulse, and Movement Graphs
 Disable daily graph titles
 :   For high-resolution screens where the titles overlap the labels.
 
+Colour scheme
+:   [[idx:Colour scheme]] **Follow system** (light or dark, as set on your computer), **Light** or **Dark**. The moon/sun button at the right end of the tabs also switches between Light and Dark. Where that button is not shown, OSCAR restarts to apply a change. See [Modern and Classic design, light and dark](appearance.md#light-and-dark-mode).
+
 Use Fusion theme (OSCAR will restart)
 :   Uses Qt's Fusion style instead of your system's, for the same look on every platform.
 
 Use system tooltip colors
 :   Shows tooltips, including those on graphs, in your system's colours instead of OSCAR's black on yellow. Follows high contrast themes, and dark mode if it was on when OSCAR started.
+
+Use Modern design
+:   [[idx:Modern design]] Shows the Modern Welcome, Daily and Overview pages; untick for the Classic pages. The same as the design button at the right end of the tabs. See [Modern and Classic design](appearance.md#modern-and-classic-design).
+
+Welcome card colour
+:   For the Modern Welcome page only. **Plain**: only the arrows are coloured. **By group**: a tint shows the kind of figure (breathing, mask or usage). **By status**: a card turns green or red when the night is better or worse than both of your averages.
 
 ### Statistics
 

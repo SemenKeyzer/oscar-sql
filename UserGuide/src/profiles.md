@@ -10,7 +10,7 @@ A **profile** holds one person's data: the devices they use, every night importe
 ## The Profiles page
 
 [[idx:Profiles!page]]
-When OSCAR starts, it shows the **Profiles** page (unless it is set to [open the last profile automatically](preferences.md#memory-and-startup-options)). You can return to it at any time with the **Profiles** button on the left of the main window.
+When OSCAR starts, it shows the **Profiles** page (unless it is set to [open the last profile automatically](preferences.md#memory-and-startup-options)). You can return to it at any time with the **Profile** tab at the top of the window.
 
 | Control | What it does |
 |---|---|

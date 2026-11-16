@@ -5,13 +5,13 @@ index: Daily view; Calendar; Journal; Notes; Feelings; Weight; BMI; Bookmarks; E
 
 # Daily View
 
-The **Daily** view shows one night in full detail: the statistics, settings, events and graphs for every session your devices recorded. Open it with the **Daily** button on the left, *View → View Daily*, or <kbd>F5</kbd>.
+The **Daily** view shows one night in full detail: the statistics, settings, events and graphs for every session your devices recorded. Open it with the **Daily** tab at the top of the window, *View → View Daily*, or <kbd>F5</kbd>.
 
 The view has three parts:
 
 - the **left sidebar**, with the calendar, the night's details and the journal tabs,
 - the **graph area**, with one graph per kind of data,
-- the **right sidebar** (*View → Right Sidebar*, <kbd>F10</kbd>), with the main view buttons.
+- the **right sidebar** (*View → Right Sidebar*, <kbd>F10</kbd>), with **Bookmarks** and **Records** tabs.
 
 [[idx:Daily view]]
 
@@ -122,4 +122,4 @@ The graphs show the night's data against time. Typical graphs are:
 | SpO2 and Pulse | From an oximeter |
 | Sleep Stage, Position | From sleep trackers and position sensors |
 
-Which graphs appear depends on what your devices record. Use the graph drop-down at the bottom of the view to show or hide graphs, and **Layout** to save and restore graph arrangements. **Hint** shows the graph controls. See [Working with graphs](graphs.md) for zooming, moving and pinning graphs.
+Which graphs appear depends on what your devices record. Use the **Graphs** button (or, on the [Classic](appearance.md#modern-and-classic-design) page, the graph drop-down at the bottom) to show or hide graphs, and **Layout** to save and restore graph arrangements. **Help** (**Hint** on the Classic page) shows the graph controls. See [Working with graphs](graphs.md) for zooming, moving and pinning graphs.

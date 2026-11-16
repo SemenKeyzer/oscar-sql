@@ -31,7 +31,7 @@ The Daily view and the Overview use the same kind of graphs, and they work the s
 - **Reorder**: drag a graph by its title on the left to move it up or down.
 - **Resize**: drag the bottom edge of a graph to make it taller or shorter.
 - **Pin**: right-click a graph and choose **Pin *name* Graph** to keep it at the top while you scroll through the others. **Unpin** releases it.
-- **Show or hide**: use the graph drop-down at the bottom of the view.
+- **Show or hide**: use the **Graphs** button above the graphs (on the [Classic](appearance.md#modern-and-classic-design) pages, the graph drop-down at the bottom).
 - **Save a layout**: **Layout** saves the current arrangement and restores saved ones.
 
 [[idx:Reset graph heights]] [[idx:Graph order]]

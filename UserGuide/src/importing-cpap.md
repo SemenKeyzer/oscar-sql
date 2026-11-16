@@ -29,7 +29,7 @@ If your computer has no SD slot, any USB SD card reader works.
 1. Open your profile.
 2. Insert the card into your computer.
 3. Start the import in any of these ways:
-    - click **Import** on the left of the main window, or **CPAP Importer** on the Welcome page,
+    - click **Import CPAP data** on the Welcome page (**CPAP Importer** on the [Classic](appearance.md#modern-and-classic-design) Welcome page),
     - choose *File → Import CPAP Card Data*,
     - press <kbd>Shift</kbd>+<kbd>F2</kbd>.
 4. OSCAR looks for a card it recognises. When it finds one, it asks whether to import from it. Click **Yes**.

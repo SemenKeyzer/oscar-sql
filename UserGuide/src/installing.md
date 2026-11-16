@@ -40,13 +40,13 @@ The first time it runs, OSCAR creates *OSCAR Portable Data* next to *OSCAR Porta
 ### macOS
 
 [[idx:macOS!installing]] [[idx:Unidentified developer (macOS)]]
-1. Double-click the downloaded `.dmg` file. A window opens with the OSCAR icon and the Applications folder.
-2. Drag **OSCAR** onto **Applications**.
+1. Double-click the downloaded `.dmg` file. A window opens with the OSCAR20 icon and the Applications folder.
+2. Drag **OSCAR20** onto **Applications**. The name lets OSCAR 2 sit beside OSCAR 1.x, which is called OSCAR.
 3. Eject the disk image.
 
 The first time you open a new version, macOS may refuse with a message that OSCAR is from an *unidentified developer*. To open it:
 
-1. In the Applications folder, hold <kbd>Control</kbd> and click **OSCAR**, then choose **Open**.
+1. In the Applications folder, hold <kbd>Control</kbd> and click **OSCAR20**, then choose **Open**.
 2. In the window that appears, click **Open**.
 
 On newer versions of macOS the first window may have no *Open* button. Close it, then go to *System Settings → Privacy & Security*, scroll down to the message about OSCAR and click **Open Anyway**. You need to do this only once for each new version.

@@ -5,7 +5,7 @@ index: Statistics; Reports!Statistics page; Report mode; Device settings changes
 
 # Statistics
 
-The **Statistics** page is a summary report of your therapy. It is the page OSCAR usually shows after an import. Open it with the **Statistics** button on the left, *View → View Statistics*, or <kbd>F4</kbd>.
+The **Statistics** page is a summary report of your therapy. It is the page OSCAR usually shows after an import. Open it with the **Statistics** tab at the top of the window, *View → View Statistics*, or <kbd>F4</kbd>.
 
 [[idx:Statistics]]
 

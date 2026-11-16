@@ -10,6 +10,7 @@ oximetry.md
 other-devices.md
 
 # Looking at your data
+appearance.md
 daily.md
 overview.md
 statistics.md
@@ -20,6 +21,9 @@ preferences.md +
 data-tools.md
 export-backup-share.md
 database.md
+
+# Advanced use
+command-line.md +
 
 # Menus and keyboard
 menus.md +

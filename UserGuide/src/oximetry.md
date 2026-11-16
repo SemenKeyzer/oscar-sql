@@ -41,7 +41,7 @@ Linux
 ## The Oximetry Wizard
 
 [[idx:Oximetry Wizard]] [[idx:F7]]
-Open it with the **Oximetry** button on the left of the main window, *Data → Oximetry Wizard*, or <kbd>F7</kbd>. The wizard has four steps, shown across its top: **Oximeter**, **Method**, **Import** and **Match to CPAP**. The *About oximetry in OSCAR* link at the bottom explains what oximetry can and cannot tell you.
+Open it with **Oximetry wizard** on the Welcome page, *Data → Oximetry Wizard*, or <kbd>F7</kbd>. The wizard has four steps, shown across its top: **Oximeter**, **Method**, **Import** and **Match to CPAP**. The *About oximetry in OSCAR* link at the bottom explains what oximetry can and cannot tell you.
 
 ### Step 1: Oximeter {.noindex}
 
