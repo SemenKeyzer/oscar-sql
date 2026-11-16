@@ -32,6 +32,7 @@
 #include <QEventLoop>
 #include <QRegularExpression>
 #include <QStyleHints>
+#include <QStyle>
 #include <QStyleFactory>
 #include <QElapsedTimer>
 #include <QLockFile>
@@ -50,6 +51,7 @@
 #include "translation.h"
 #include "speedcheck.h"
 #include "tooltipcolors.h"
+#include "colorscheme.h"
 #include "SleepLib/common.h"
 #include "SleepLib/portablemode.h"
 #include "SleepLib/deviceconnection.h"
@@ -843,13 +845,14 @@ static bool handOverImportsOrWaitForLock(QLockFile &lockFile, const QString &pro
 
 #ifdef Q_OS_WIN
 /*! \class GraphicsCrashSentinelGuard
-    \brief Scope guard around the part of startup that uses OpenGL.
+    \brief Scope guard around a part of startup that uses OpenGL.
 
     Arming on construction and disarming on destruction means every normal exit from
-    main() clears the sentinel, including the early returns taken when the user cancels
-    a startup dialog, while a crash - which never runs destructors - leaves it set for
-    the next launch to find. MainWindow::Startup() disarms it explicitly as soon as the
-    window has been drawn, so a crash later in the session is not blamed on graphics.
+    the guarded scope clears the sentinel, while a crash - which never runs destructors -
+    leaves it set for the next launch to find. main() uses two: one around the OpenGL
+    version probe, and one from SetupGUI() onwards. MainWindow::Startup() disarms the
+    second explicitly as soon as the window has been drawn, so a crash later in the
+    session is not blamed on graphics.
     */
 class GraphicsCrashSentinelGuard
 {
@@ -922,6 +925,13 @@ int main(int argc, char *argv[]) {
         oscarCrashed = true;
     }
     if (oscarCrashed) {
+        // A crash in the launch right after MainWindow switched itself off the Software
+        // engine (because Software could not draw) means OpenGL cannot run here either.
+        // Remember that, or the two engines would take turns failing on every launch.
+        if (settings.value(GFXSoftwareFallbackSetting).toBool()) {
+            settings.setValue(GFXOpenGLUnusableSetting, true);
+            settings.remove(GFXSoftwareFallbackSetting);
+        }
         settings.setValue(GFXEngineSetting, (unsigned int)GFX_Software);
         forcedEngine = "Software Engine forced by previous crash";
         settings.remove(GFXCrashSentinelSetting);
@@ -951,9 +961,11 @@ int main(int argc, char *argv[]) {
     // store and AppDataLocation; changing it would orphan existing settings. The name users
     // see (e.g. appended to window titles on Linux) covers every 2.x release.
     QGuiApplication::setApplicationDisplayName(getAppName() + " 2");
+    // Dark-mode trial (ui-next only): the forced light colour scheme is off, so OSCAR follows
+    // the system's light or dark setting.
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
     ToolTipColors::captureSystemScheme();  // Qt hides the system's dark mode once Light is forced
-    mainapp.styleHints()->setColorScheme(Qt::ColorScheme::Light);
+//    mainapp.styleHints()->setColorScheme(Qt::ColorScheme::Light);
 #endif
     QStringList args = mainapp.arguments();
 
@@ -1159,29 +1171,33 @@ int main(int argc, char *argv[]) {
 
     initializeStrings(); // This must be called AFTER translator is installed, but before mainwindow is setup
 
-#ifdef Q_OS_WIN
-    // Arm the sentinel before the first use of OpenGL. Everything from here until the
-    // window has been drawn touches it: the version probe below, prepOpenGL() in
-    // MainWindow::SetupGUI(), and TestWindowsOpenGL() at the top of Startup(), which
-    // disarms it again. If any of that kills the process, the next launch finds the flag
-    // and reverts to the software engine; without this the crash simply repeats on every
-    // launch, leaving the user no way in (GitLab #277).
-    GraphicsCrashSentinelGuard graphicsCrashSentinel;
-#endif
-
     mainwin = new MainWindow;
+
+    float glVersion = 0;
+    {
+#ifdef Q_OS_WIN
+        // The graphics crash sentinel is armed only around the steps that use OpenGL: this
+        // version probe (its first use is inside makeBuildInfo()), and later the building and
+        // first paint of the main window. If either kills the process, the next launch finds
+        // the flag and reverts to the software engine; without this the crash simply repeats
+        // on every launch, leaving the user no way in (GitLab #277). The dialogs and database
+        // work in between are left out, so a crash or End Task there is not blamed on the
+        // graphics driver (GitLab #362).
+        GraphicsCrashSentinelGuard graphicsProbeSentinel;
+#endif
 
 // Moved buildInfo calls to after translation is available as makeBuildInfo includes tr() calls
 
-    QStringList info = makeBuildInfo(forcedEngine);
-    for (int i = 0; i < info.size(); ++i) {
-        qDebug().noquote() << info.at(i);
-    }
+        QStringList info = makeBuildInfo(forcedEngine);
+        for (int i = 0; i < info.size(); ++i) {
+            qDebug().noquote() << info.at(i);
+        }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    // OpenGL Detection
-    ////////////////////////////////////////////////////////////////////////////////////////////
-    float glVersion = getOpenGLVersion();
+        ////////////////////////////////////////////////////////////////////////////////////////
+        // OpenGL Detection
+        ////////////////////////////////////////////////////////////////////////////////////////
+        glVersion = getOpenGLVersion();
+    }
     qDebug().noquote() << "OpenGL version:" << getOpenGLVersionString();
 
 #ifdef BROKEN_OPENGL_BUILD
@@ -1197,6 +1213,10 @@ int main(int argc, char *argv[]) {
         qWarning().noquote() << "Insufficient OpenGL support (" + getOpenGLVersionString()
                                 + "); switching to the software graphics engine";
         setCurrentGFXEngine(GFX_Software);
+        // Stops MainWindow switching back to OpenGL if Software cannot draw either (#362).
+        settings.setValue(GFXOpenGLUnusableSetting, true);
+        settings.remove(GFXSoftwareFallbackSetting);
+        settings.sync();
         QMessageBox::warning(nullptr, STR_MessageBox_Warning,
                              QObject::tr("Your graphics hardware does not support the version of OpenGL that OSCAR needs.") + "\n\n" +
                              QObject::tr("OSCAR will restart using a slower but more compatible method of drawing."),
@@ -1539,6 +1559,7 @@ int main(int argc, char *argv[]) {
     if (AppSetting->useFusionTheme()) {
         QApplication::setStyle(QStyleFactory::create("Fusion"));
     }
+    ColorScheme::apply();    // light, dark or the system's; may switch to Fusion on older Qt
     ToolTipColors::apply();  // now from the preference, and for the final widget style
 
     QString language = settings.value(LangSetting, "").toString();
@@ -1793,6 +1814,13 @@ int main(int argc, char *argv[]) {
     if (check_updates) {
         mainwin->CheckForUpdates(false);
     }
+#endif
+
+#ifdef Q_OS_WIN
+    // Second graphics step: prepOpenGL() in SetupGUI(), the window's first paint, and
+    // TestWindowsOpenGL() at the top of MainWindow::Startup(), which disarms the sentinel
+    // once the window has been drawn. See graphicsProbeSentinel above.
+    GraphicsCrashSentinelGuard graphicsWindowSentinel;
 #endif
 
     sc.restart(400,"SetupGUI");

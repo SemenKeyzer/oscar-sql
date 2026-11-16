@@ -37,8 +37,11 @@
 #include <QCalendarWidget>
 #include <QDialogButtonBox>
 #include <QTextBrowser>
+#include <QGuiApplication>
+#include <QScrollBar>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QTabBar>
 #include <QClipboard>
 #include <QStandardPaths>
 #include <QDesktopServices>
@@ -48,6 +51,10 @@
 #include <QStorageInfo>
 #include <QOperatingSystemVersion>
 #include <cmath>
+#include <algorithm>
+#include <array>
+#include <limits>
+#include <vector>
 #if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
   #include <QRandomGenerator>
 #endif
@@ -83,6 +90,9 @@
 #include <QScopedValueRollback>
 
 #include "mainwindow.h"
+#include "welcomepage.h"
+#include "statisticsstyle.h"
+#include "sidebarstyle.h"
 #include "importhandover.h"
 #include "ui_mainwindow.h"
 #include "devicetimecorrectiondialog.h"
@@ -126,6 +136,9 @@
 #include "zip.h"
 #include "speedcheck.h"
 #include "tooltipcolors.h"
+#include "colorscheme.h"
+#include "uikit/iconbutton.h"
+#include "uikit/theme.h"
 
 #if QT_VERSION >= QT_VERSION_CHECK(5,4,0)
 #include <QOpenGLFunctions>
@@ -134,12 +147,20 @@
 CheckUpdates *updateChecker;
 bool openOk;
 
+//! \brief Added to a right sidebar panel's index to give its saved number: the numbers date
+//!        from when a Navigation panel came first, so Bookmarks is 1 and Records is 2
+static const int kSidebarPanelOffset = 1;
+
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
+    applyStatisticsTheme();     // nothing to show yet; the report follows when it is built
+    ui->filterBookmarks->setPlaceholderText(tr("Filter bookmarks"));
+    ui->filterBookmarksButton->setToolTip(tr("Clear the filter"));
+    // The sidebar is styled in SetupGUI(): its look depends on the app settings, which
+    // main() creates after this window
 
     {
         QAction *searchIcon = ui->filterBookmarks->addAction(
@@ -305,14 +326,6 @@ void MainWindow::SetupGUI(bool batchMode)
 #ifdef NO_CHECKUPDATES
     ui->action_Check_for_Updates->setVisible(false);
 #endif
-    ui->oximetryButton->setDisabled(true);
-    ui->dailyButton->setDisabled(true);
-    ui->overviewButton->setDisabled(true);
-    ui->statisticsButton->setDisabled(true);
-    ui->importButton->setDisabled(true);
-#ifdef helpless
-    ui->helpButton->setVisible(false);
-#endif
 
     m_restartRequired = false;
     // Initialize Status Bar objects
@@ -333,15 +346,20 @@ void MainWindow::SetupGUI(bool batchMode)
     // Start with the new Profile Tab
     ui->tabWidget->setCurrentWidget(profileSelector);   // setting this to daily shows the cube during loading..
     ui->tabWidget->setTabEnabled(1, false);             // this should be the Statistics tab
+    setupColorSchemeButton();
 
-    // toolbox is the right sidebar that contain the Navigation, bookmark , and Records tabs.
-    // Navigation has offset 0
-    // Bookmarks  has offset 1
-    // Records    has offset 2
-    ui->toolBox->setCurrentIndex(AppSetting->rightSidebarPanel());
+    applySidebarTheme();
+    // sidebarTabs is the right sidebar that holds the Bookmarks and Records panels. The saved
+    // panel number dates from when a Navigation panel came first (0), so Bookmarks is saved
+    // as 1 and Records as 2; a saved Navigation panel opens Records, the default.
+    {
+        const int panel = AppSetting->rightSidebarPanel() - kSidebarPanelOffset;
+        ui->sidebarTabs->setCurrentIndex(panel >= 0 && panel < ui->sidebarTabs->count()
+                                         ? panel : ui->sidebarTabs->indexOf(ui->recordsPage));
+    }
     bool b = AppSetting->rightSidebarVisible();
     ui->action_Sidebar_Toggle->setChecked(b);
-    ui->toolBox->setVisible(b);
+    ui->sidebarTabs->setVisible(b);
 
     bool oldState = ui->actionShowPersonalData->blockSignals(true);
     ui->actionShowPersonalData->setChecked(AppSetting->showPersonalData());
@@ -453,7 +471,21 @@ void MainWindow::changeEvent(QEvent *event)
     if (event->type() == QEvent::ThemeChange) {
         // Qt has reset the tooltips to the theme's palette. Set their colors again once the
         // change has been handled.
-        QTimer::singleShot(0, this, [] { ToolTipColors::apply(); });
+        QTimer::singleShot(0, this, [this] {
+            ToolTipColors::apply(true);
+            // Restyling resets the menus, labels and buttons to the system's own (smaller) fonts:
+            // Qt reloads them from the platform theme when the application style changes. Put
+            // OSCAR's font back before anything is drawn, or the menu bar shrinks for a moment.
+            setApplicationFont();
+            if (layout()) layout()->activate();     // the menu bar's height, now rather than after a paint
+            applyPageThemes();
+        });
+    }
+    if (event->type() == QEvent::ThemeChange || event->type() == QEvent::ApplicationPaletteChange
+        || event->type() == QEvent::PaletteChange) {
+        applyStatisticsTheme();
+        applySidebarTheme();
+        updateColorSchemeButton();
     }
     QMainWindow::changeEvent(event);
 }
@@ -811,7 +843,7 @@ bool MainWindow::OpenProfile(QString profileName)
     }
     SpeedCheck sc(500);
     PERF_TIMER_START("MW::OP::Welcome");
-    welcome = new Welcome(ui->tabWidget);
+    welcome = createWelcomePage();
     ui->tabWidget->insertTab(1, welcome, tr("Welcome"));
     sc.check("created Welcome page");
     PERF_TIMER_STOP("MW::OP::Welcome");
@@ -868,11 +900,6 @@ bool MainWindow::OpenProfile(QString profileName)
     QList<Machine *> stgmachines = p_profile->GetMachines(MT_SLEEPSTAGE);
     bool noMachines = machines.isEmpty() && posmachines.isEmpty() && oximachines.isEmpty() && stgmachines.isEmpty();
 
-    ui->importButton->setDisabled(false);
-    ui->oximetryButton->setDisabled(false);
-    ui->dailyButton->setDisabled(noMachines);
-    ui->overviewButton->setDisabled(noMachines);
-    ui->statisticsButton->setDisabled(noMachines);
     ui->tabWidget->setTabEnabled(2, !noMachines);       // daily, STR_TR_Daily);
     ui->tabWidget->setTabEnabled(3, !noMachines);       // overview, STR_TR_Overview);
     ui->tabWidget->setTabEnabled(4, !noMachines);       // statistics, STR_TR_Statistics);
@@ -953,6 +980,67 @@ void MainWindow::TestWindowsOpenGL()
     delete gl;
 #endif
 }
+
+bool MainWindow::fallBackIfSoftwareEngineCannotDraw()
+{
+#ifdef BROKEN_OPENGL_BUILD
+    return false;   // no OpenGL to fall back to
+#else
+    QSettings settings;
+    // The engine actually in use: the setting may have been changed since launch.
+    const bool software = QCoreApplication::testAttribute(Qt::AA_UseSoftwareOpenGL);
+
+    if (!windowDrawingFailed()) {
+        // This engine draws here. If it is OpenGL, whatever an earlier launch concluded
+        // about OpenGL (e.g. a driver that was being replaced at the time) no longer holds.
+        if (!software)
+            settings.remove(GFXOpenGLUnusableSetting);
+        settings.remove(GFXSoftwareFallbackSetting);
+        return false;
+    }
+
+    if (!software) {
+        qWarning() << "The OpenGL graphics engine could not draw the main window";
+        return false;
+    }
+
+    if (settings.value(GFXOpenGLUnusableSetting).toBool()) {
+        qWarning() << "The Software graphics engine cannot draw the main window, and OpenGL"
+                      " has already failed on this computer";
+        QMessageBox::warning(this, STR_MessageBox_Warning,
+            tr("OSCAR cannot draw its window with either of its graphics engines on this computer.") + "\n\n" +
+            tr("Please update your graphics driver, then start OSCAR while holding down the Shift key."),
+            QMessageBox::Ok);
+        return false;
+    }
+
+    qWarning() << "The Software graphics engine cannot draw the main window; switching to OpenGL";
+    setCurrentGFXEngine(GFX_OpenGL);
+    settings.setValue(GFXSoftwareFallbackSetting, true);
+    settings.sync();
+
+    // The message box is a separate window without OpenGL content, so it draws even
+    // though the main window cannot.
+    QMessageBox::warning(this, STR_MessageBox_Warning,
+        tr("OSCAR could not draw its window using the software graphics engine.") + "\n\n" +
+        tr("OSCAR will restart using your graphics card's OpenGL driver."),
+        QMessageBox::Ok);
+
+    // Keep the original command line (e.g. --datadir, --profile) except the arguments
+    // the restart adds itself and --legacy, which would select Software again.
+    const QStringList portableArgs = PortableMode::restartArguments();
+    const QStringList original = QCoreApplication::arguments();
+    QStringList extraArgs;
+    for (int i = 1; i < original.size(); i++) {
+        const QString &arg = original.at(i);
+        if (arg == "-p" || arg.compare("--legacy", Qt::CaseInsensitive) == 0 || portableArgs.contains(arg))
+            continue;
+        extraArgs << arg;
+    }
+    restartWithArguments(extraArgs);
+    return true;
+#endif
+}
 #endif
 
 
@@ -970,6 +1058,9 @@ void MainWindow::Startup()
     // is data rather than graphics and must not be blamed on the graphics engine.
     QApplication::processEvents();
     disarmGraphicsCrashSentinel();
+
+    if (fallBackIfSoftwareEngineCannotDraw())
+        return;
 #endif
 
     for (auto & loader : GetLoaders()) {
@@ -984,7 +1075,7 @@ void MainWindow::Startup()
             ui->tabWidget->setCurrentIndex(AppSetting->openTabAtStart());
 
             if (AppSetting->autoLaunchImport()) {
-                on_importButton_clicked();
+                on_action_Import_Data_triggered();
             }
         }
     } else {
@@ -1769,12 +1860,166 @@ void MainWindow::on_action_Fullscreen_triggered()
 
 void MainWindow::setRecBoxHTML(QString html)
 {
-    ui->recordsBox->setHtml(html);
+    m_recordsBody = html;
+    showSidebarHtml();
+}
+
+void MainWindow::showSidebarHtml()
+{
+    if (!AppSetting) return;    // as applySidebarTheme()
+    const QPalette palette = QGuiApplication::palette();
+    const QFont font = QApplication::font();
+    // Keep each panel where the user was reading it
+    auto show = [&](QTextBrowser *view, const QString &body, const QString &extraCss) {
+        QScrollBar *bar = view->verticalScrollBar();
+        const int position = bar->value();
+        view->setHtml(SidebarStyle::document(body, palette, font, extraCss));
+        bar->setValue(position);
+    };
+    show(ui->recordsBox, m_recordsBody, QStringLiteral("body { line-height: 0.95; }"));
+    show(ui->bookmarkView, m_bookmarksBody, QString());
+}
+
+void MainWindow::applySidebarTheme()
+{
+    // main() builds this window before the app settings, and a palette change can arrive in
+    // between; SetupGUI() styles the sidebar once the settings exist
+    if (!AppSetting) return;
+    const bool modern = AppSetting->useNewPages();
+    const QString key = paletteKey() + (modern ? "modern" : "classic");
+    if (key == m_sidebarThemeKey) return;
+    m_sidebarThemeKey = key;
+
+    ui->sidebarTabs->setStyleSheet(SidebarStyle::styleSheet(QGuiApplication::palette(), modern));
+    // The Modern cards stand clear of the sidebar's edge; the Classic boxes fill it
+    const int margin = SidebarStyle::panelMargin(modern);
+    for (QWidget *page : { ui->bookmarksPage, ui->recordsPage }) {
+        page->layout()->setContentsMargins(margin, margin, margin, margin);
+        page->layout()->setSpacing(margin);
+    }
+    showSidebarHtml();      // the text and link colours are written into the HTML
 }
 
 void MainWindow::setStatsHTML(QString html)
 {
-    ui->statisticsView->setHtml(html);
+    m_statsHtml = html;
+    ui->statisticsView->setHtml(StatisticsStyle::screenHtml(m_statsHtml, QGuiApplication::palette()));
+}
+
+QString MainWindow::paletteKey()
+{
+    const QPalette palette = QGuiApplication::palette();
+    return palette.color(QPalette::Window).name() + palette.color(QPalette::Base).name()
+           + palette.color(QPalette::Text).name() + palette.color(QPalette::Highlight).name();
+}
+
+void MainWindow::applyPageThemes()
+{
+    const QString key = paletteKey();
+    if (key == m_pageThemeKey) return;
+    m_pageThemeKey = key;
+    // The redesigned page's components take their colours when they are built
+    if (dynamic_cast<WelcomePage *>(welcome)) {
+        rebuildWelcomePage();
+    }
+    if (daily) {
+        daily->applyTheme();    // calendar and date button
+        // Daily's left panel is HTML with the text colour written in when the day is loaded
+        if (p_profile && daily->getDate().isValid()) {
+            daily->LoadDate(daily->getDate());
+        }
+    }
+}
+
+void MainWindow::setupColorSchemeButton()
+{
+    m_pageThemeKey = paletteKey();      // pages are built in the current colours
+
+    // QTabWidget caps a corner widget at the tab bar's height and aligns it to the bottom, so
+    // size the buttons to fit inside the bar. A little space keeps them off the window edge.
+    auto *corner = new QWidget(ui->tabWidget);
+    auto *layout = new QHBoxLayout(corner);
+    layout->setContentsMargins(0, 0, 6, 0);
+    layout->setSpacing(4);
+    const int side = qMax(20, ui->tabWidget->tabBar()->sizeHint().height() - 2);
+
+    auto *look = new UiKit::IconButton(corner);
+    look->setFrameless(true);
+    look->setSide(side);
+    layout->addWidget(look, 0, Qt::AlignVCenter);
+    m_pageLookButton = look;
+    connect(look, &QAbstractButton::clicked, this, &MainWindow::togglePageLook);
+
+    if (ColorScheme::canSwitchLive()) {     // otherwise Preferences > Appearance only, with a restart
+        auto *button = new UiKit::IconButton(corner);
+        button->setFrameless(true);
+        button->setSide(side);
+        layout->addWidget(button, 0, Qt::AlignVCenter);
+        m_colorSchemeButton = button;
+        connect(button, &QAbstractButton::clicked, this, &MainWindow::toggleColorScheme);
+    }
+    ui->tabWidget->setCornerWidget(corner, Qt::TopRightCorner);
+    corner->show();     // a corner widget set after the tab widget is shown starts hidden
+
+    updatePageLookButton();
+    updateColorSchemeButton();
+}
+
+void MainWindow::updatePageLookButton()
+{
+    auto *button = qobject_cast<UiKit::IconButton *>(m_pageLookButton);
+    if (!button) return;
+    const bool modern = AppSetting->useNewPages();
+    button->setLineIcon(modern ? UiKit::LineIcon::ClassicLook : UiKit::LineIcon::ModernLook);
+    const QString tip = modern ? tr("Switch to the Classic pages") : tr("Switch to the Modern pages");
+    button->setToolTip(tip);
+    button->setAccessibleName(tip);
+}
+
+void MainWindow::togglePageLook()
+{
+    AppSetting->setUseNewPages(!AppSetting->useNewPages());
+    p_pref->Save();             // keep the choice even if OSCAR doesn't close normally
+    if (welcome) rebuildWelcomePage();
+    rebuildDailyPage();
+    updatePageLookButton();
+    applySidebarTheme();
+}
+
+void MainWindow::updateColorSchemeButton()
+{
+    auto *button = qobject_cast<UiKit::IconButton *>(m_colorSchemeButton);
+    if (!button) return;
+    const bool dark = Theme::isDark(QGuiApplication::palette());
+    button->setLineIcon(dark ? UiKit::LineIcon::Sun : UiKit::LineIcon::Moon);
+    const QString tip = dark ? tr("Switch to light mode") : tr("Switch to dark mode");
+    button->setToolTip(tip);
+    button->setAccessibleName(tip);
+}
+
+void MainWindow::toggleColorScheme()
+{
+    const bool dark = Theme::isDark(QGuiApplication::palette());
+    AppSetting->setColorScheme(dark ? CSC_Light : CSC_Dark);
+    p_pref->Save();             // keep the choice even if OSCAR doesn't close normally
+    ColorScheme::apply();
+    updateColorSchemeButton();  // also comes with the palette change, but not on every platform
+}
+
+void MainWindow::applyStatisticsTheme()
+{
+    const QPalette palette = QGuiApplication::palette();
+    const QString key = palette.color(QPalette::Base).name() + palette.color(QPalette::Text).name()
+                        + palette.color(QPalette::Highlight).name();
+    if (key == m_statsThemeKey) return;
+    m_statsThemeKey = key;
+
+    if (m_statsHtml.isEmpty()) return;
+    // Re-show the report in the new colours where the user was reading it
+    QScrollBar *bar = ui->statisticsView->verticalScrollBar();
+    const int position = bar->value();
+    ui->statisticsView->setHtml(StatisticsStyle::screenHtml(m_statsHtml, palette));
+    bar->setValue(position);
 }
 
 
@@ -1783,19 +2028,13 @@ void MainWindow::updateFavourites()
     if (!p_profile) return;
     QDate date = p_profile->LastDay(MT_JOURNAL);
 
-    if (!date.isValid()) {
-        return;
-    }
+    // Built without colours: SidebarStyle::document() adds them when it is shown
+    QString html = "<table width=100% cellpadding=2 cellspacing=0>";
+    bool anyShown = false;
 
-    QString html = "<html><head><style type='text/css'>"
-                   "p,a,td,body { font-family: '" + QApplication::font().family() + "'; }"
-                   "p,a,td,body { font-size: " + QString::number(QApplication::font().pointSize() + 2) + "px; }"
-                   "a:link,a:visited { color: inherit; text-decoration: none; }" //font-weight: normal;
-                   "a:hover { background-color: inherit; color: white; text-decoration:none; font-weight: bold; }"
-                   "</style></head><body>"
-                   "<table width=100% cellpadding=2 cellspacing=0>";
-
-    do {
+    // No journal days at all gives an invalid date, and the "no bookmarks" note below
+    const QDate firstDate = p_profile->FirstDay(MT_JOURNAL);
+    while (date.isValid() && date >= firstDate) {
         Day *journal = p_profile->GetDay(date, MT_JOURNAL);
 
         if (journal) {
@@ -1836,29 +2075,24 @@ void MainWindow::updateFavourites()
                         }
                     }
 
-                    if (found) { html += tmp; }
+                    if (found && !tmp.isEmpty()) {
+                        html += tmp;
+                        anyShown = true;
+                    }
                 }
             }
         }
 
         date = date.addDays(-1);
-    } while (date >= p_profile->FirstDay(MT_JOURNAL));
-
-    html += "</table></body></html>";
-    ui->bookmarkView->setHtml(html);
-}
-
-void MainWindow::on_dailyButton_clicked()
-{
-    if (daily) {
-        QTimer::singleShot(0, this, [this]{ ui->tabWidget->setCurrentWidget(daily); daily->RedrawGraphs(); });
     }
-}
-void MainWindow::on_overviewButton_clicked()
-{
-    if (overview) {
-        QTimer::singleShot(0, this, [this]{ ui->tabWidget->setCurrentWidget(overview); });
+
+    html += "</table>";
+    if (!anyShown) {
+        html = "<i>" + (bookmarkFilter.isEmpty() ? tr("No bookmarks yet. Add them on the Daily page.")
+                                                 : tr("No bookmarks match the filter.")) + "</i>";
     }
+    m_bookmarksBody = html;
+    showSidebarHtml();
 }
 
 void MainWindow::aboutBoxLinkClicked(const QUrl &url)
@@ -1918,6 +2152,82 @@ void MainWindow::on_action_Advanced_Graph_Order_triggered()
     if (overview && (ui->tabWidget->currentWidget() == overview)) { overview->ResetGraphOrder(2); }
 }
 
+WelcomePageBase *MainWindow::createWelcomePage()
+{
+    if (AppSetting->useNewPages()) {
+        return new WelcomePage(ui->tabWidget);
+    }
+    return new Welcome(ui->tabWidget);
+}
+
+void MainWindow::rebuildWelcomePage()
+{
+    int index = ui->tabWidget->indexOf(welcome);
+    if (index < 0) return;
+    bool wasCurrent = (ui->tabWidget->currentWidget() == welcome);
+
+    // Remove the old page from the tab first so the tab widget never shows a deleted page
+    ui->tabWidget->removeTab(index);
+    delete welcome;
+
+    welcome = createWelcomePage();
+    ui->tabWidget->insertTab(index, welcome, tr("Welcome"));
+    if (wasCurrent) {
+        ui->tabWidget->setCurrentWidget(welcome);
+    }
+    welcome->refreshPage();
+}
+
+void MainWindow::rebuildDailyPage()
+{
+    if (!overview || !daily) return;
+    const int dailyIndex = ui->tabWidget->indexOf(daily);
+    const int overviewIndex = ui->tabWidget->indexOf(overview);
+    if (dailyIndex < 0 || overviewIndex < 0) return;
+    QWidget *current = ui->tabWidget->currentWidget();
+    const bool dailyCurrent = (current == daily);
+    const bool overviewCurrent = (current == overview);
+    const bool dailyEnabled = ui->tabWidget->isTabEnabled(dailyIndex);
+    const bool overviewEnabled = ui->tabWidget->isTabEnabled(overviewIndex);
+    const QDate date = daily->getDate();
+
+    // Save the day's journal notes before the page goes
+    daily->Unload();
+    daily->clearLastDay();
+
+    // Remove each old page from the tab first so the tab widget never shows a deleted page.
+    // Overview goes first, since it uses Daily's graph view. Deleting a page saves its graph
+    // layout, which the new page then loads.
+    ui->tabWidget->removeTab(ui->tabWidget->indexOf(overview));
+    delete overview;
+    overview = nullptr;
+    ui->tabWidget->removeTab(ui->tabWidget->indexOf(daily));
+    delete daily;
+    daily = nullptr;
+
+    daily = new Daily(ui->tabWidget, nullptr);
+    ui->tabWidget->insertTab(dailyIndex, daily, STR_TR_Daily);
+    connect(daily, &Daily::dateLoaded, this, [this](QDate date) {
+        if (m_correctionDialog) m_correctionDialog->setDate(date);
+    });
+    daily->ReloadGraphs();
+
+    overview = new Overview(ui->tabWidget, daily->graphView());
+    ui->tabWidget->insertTab(overviewIndex, overview, STR_TR_Overview);
+    overview->ReloadGraphs();
+
+    ui->tabWidget->setTabEnabled(dailyIndex, dailyEnabled);
+    ui->tabWidget->setTabEnabled(overviewIndex, overviewEnabled);
+    if (dailyCurrent) {
+        ui->tabWidget->setCurrentWidget(daily);
+    } else if (overviewCurrent) {
+        ui->tabWidget->setCurrentWidget(overview);
+    }
+    if (date.isValid()) {
+        daily->LoadDate(date);
+    }
+}
+
 void MainWindow::on_action_Preferences_triggered()
 {
     if (!p_profile) {
@@ -1928,10 +2238,22 @@ void MainWindow::on_action_Preferences_triggered()
     PreferencesDialog pd(this, p_profile);
     prefdialog = &pd;
 
+    const bool oldNewPages = AppSetting->useNewPages();
+    const WelcomeCardColour oldCardColour = AppSetting->welcomeCardColour();
+
     if (pd.exec() == PreferencesDialog::Accepted) {
         // Apply any updates from preference changes (notably fonts)
 
         setApplicationFont();
+
+        const bool pagesChanged = (oldNewPages != AppSetting->useNewPages());
+        if (welcome && (pagesChanged || oldCardColour != AppSetting->welcomeCardColour())) {
+            rebuildWelcomePage();
+        }
+        if (pagesChanged) {
+            rebuildDailyPage();
+            updatePageLookButton();
+        }
 
 
         if (m_clinicalMode != p_profile->cpap->clinicalMode()) {
@@ -2038,11 +2360,6 @@ void MainWindow::on_actionPurgeAllTimeCorrections_triggered()
 #include "oximeterimport.h"
 QDateTime datetimeDialog(QDateTime datetime, QString message);
 
-void MainWindow::on_oximetryButton_clicked()
-{
-    runOximetryWizard(false);
-}
-
 void MainWindow::runOximetryWizard(bool viatom)
 {
     if (p_profile) {
@@ -2089,14 +2406,215 @@ void MainWindow::on_action_Check_for_Updates_triggered()
     CheckForUpdates(true);
 }
 
+/*! \brief Reduces an image to 8-bit indexed with a palette chosen for that image.
+
+    Used by DelayedScreenshot() to save screenshots as PNG/8 (#390).
+
+    Qt's own conversion to Format_Indexed8 uses a fixed 6x6x6 colour cube once an image has
+    more than 256 colours, which shifts every colour to a multiple of 51 per channel - a dark
+    theme's near-black backgrounds come out visibly grey. This picks the palette from the
+    image instead:
+
+    1. Count the distinct colours. With 256 or fewer, Qt's conversion is already exact.
+    2. Split the colours into up to 256 boxes, each time dividing the box with the largest
+       weighted squared error at its mean along its worst channel.
+    3. Take each box's weighted mean as a palette entry and refine the palette with a few
+       k-means passes over the distinct colours.
+    4. Map every pixel to its colour's palette entry. No dithering, so flat areas stay flat
+       and compress well.
+
+    \param source Image in any format; alpha is ignored.
+    \return Format_Indexed8 image of the same size and device pixel ratio.
+ */
+static QImage quantizeToIndexed8(const QImage &source)
+{
+    const QImage rgb = source.convertToFormat(QImage::Format_RGB32);
+    const int width = rgb.width();
+    const int height = rgb.height();
+
+    // Distinct colours and how many pixels use each. Screenshots are mostly runs of one
+    // colour, so a run is counted with a single hash access.
+    QHash<QRgb, qint64> histogram;
+    for (int y = 0; y < height; ++y) {
+        const QRgb *line = reinterpret_cast<const QRgb *>(rgb.constScanLine(y));
+        int x = 0;
+        while (x < width) {
+            const QRgb value = line[x] | 0xff000000;
+            int run = 1;
+            while (x + run < width && (line[x + run] | 0xff000000) == value) {
+                ++run;
+            }
+            histogram[value] += run;
+            x += run;
+        }
+    }
+    if (histogram.size() <= 256) {
+        return rgb.convertToFormat(QImage::Format_Indexed8, Qt::ThresholdDither);
+    }
+
+    struct Entry {
+        int channel[3];     // red, green, blue
+        qint64 count;       // pixels of this colour
+    };
+    std::vector<Entry> entries;
+    entries.reserve(size_t(histogram.size()));
+    for (auto it = histogram.constBegin(); it != histogram.constEnd(); ++it) {
+        entries.push_back({ { qRed(it.key()), qGreen(it.key()), qBlue(it.key()) }, it.value() });
+    }
+
+    // A box is a range of entries. Its score is the weighted squared error along its worst
+    // channel; the split point is the weighted mean on that channel.
+    struct Box {
+        size_t begin;
+        size_t end;
+        int axis;
+        double mean;
+        double score;
+    };
+    auto measure = [&entries](size_t begin, size_t end) {
+        Box box{ begin, end, 0, 0.0, 0.0 };
+        double sum[3] = { 0.0, 0.0, 0.0 };
+        double sumSquares[3] = { 0.0, 0.0, 0.0 };
+        double total = 0.0;
+        for (size_t i = begin; i < end; ++i) {
+            const Entry &entry = entries[i];
+            total += double(entry.count);
+            for (int axis = 0; axis < 3; ++axis) {
+                const double weighted = double(entry.channel[axis]) * double(entry.count);
+                sum[axis] += weighted;
+                sumSquares[axis] += weighted * entry.channel[axis];
+            }
+        }
+        for (int axis = 0; axis < 3; ++axis) {
+            const double error = sumSquares[axis] - sum[axis] * sum[axis] / total;
+            if (error > box.score) {
+                box.score = error;
+                box.axis = axis;
+                box.mean = sum[axis] / total;
+            }
+        }
+        return box;
+    };
+
+    std::vector<Box> boxes;
+    boxes.push_back(measure(0, entries.size()));
+    while (boxes.size() < 256) {
+        auto worst = std::max_element(boxes.begin(), boxes.end(),
+                                      [](const Box &a, const Box &b) { return a.score < b.score; });
+        // Two colours one level apart give an error of at least 0.5; anything smaller is
+        // rounding noise from a box holding a single value on every channel.
+        if (worst->score < 0.25) {
+            break;
+        }
+        const Box box = *worst;
+        const auto middle = std::partition(entries.begin() + box.begin, entries.begin() + box.end,
+                                           [&box](const Entry &entry) {
+                                               return entry.channel[box.axis] <= box.mean;
+                                           });
+        const size_t split = size_t(middle - entries.begin());
+        if (split == box.begin || split == box.end) {
+            worst->score = 0.0;     // could not be divided; leave it alone
+            continue;
+        }
+        *worst = measure(box.begin, split);
+        boxes.push_back(measure(split, box.end));
+    }
+
+    // Starting palette: the weighted mean colour of each box.
+    const int paletteSize = int(boxes.size());
+    std::vector<std::array<double, 3>> palette(size_t(paletteSize), { 0.0, 0.0, 0.0 });
+    for (int p = 0; p < paletteSize; ++p) {
+        double total = 0.0;
+        for (size_t i = boxes[p].begin; i < boxes[p].end; ++i) {
+            total += double(entries[i].count);
+            for (int axis = 0; axis < 3; ++axis) {
+                palette[p][axis] += double(entries[i].channel[axis]) * double(entries[i].count);
+            }
+        }
+        for (int axis = 0; axis < 3; ++axis) {
+            palette[p][axis] /= total;
+        }
+    }
+
+    // k-means refinement: assign each distinct colour to its nearest palette entry, then
+    // move each palette entry to the weighted mean of the colours assigned to it.
+    std::vector<int> assignment(entries.size(), 0);
+    auto assign = [&]() {
+        for (size_t i = 0; i < entries.size(); ++i) {
+            double best = std::numeric_limits<double>::max();
+            for (int p = 0; p < paletteSize; ++p) {
+                double distance = 0.0;
+                for (int axis = 0; axis < 3; ++axis) {
+                    const double delta = palette[p][axis] - entries[i].channel[axis];
+                    distance += delta * delta;
+                }
+                if (distance < best) {
+                    best = distance;
+                    assignment[i] = p;
+                }
+            }
+        }
+    };
+    for (int pass = 0; pass < 3; ++pass) {
+        assign();
+        std::vector<std::array<double, 4>> sums(size_t(paletteSize), { 0.0, 0.0, 0.0, 0.0 });
+        for (size_t i = 0; i < entries.size(); ++i) {
+            std::array<double, 4> &sum = sums[assignment[i]];
+            for (int axis = 0; axis < 3; ++axis) {
+                sum[axis] += double(entries[i].channel[axis]) * double(entries[i].count);
+            }
+            sum[3] += double(entries[i].count);
+        }
+        for (int p = 0; p < paletteSize; ++p) {
+            if (sums[p][3] > 0.0) {     // an entry left with no colours keeps its position
+                for (int axis = 0; axis < 3; ++axis) {
+                    palette[p][axis] = sums[p][axis] / sums[p][3];
+                }
+            }
+        }
+    }
+    assign();
+
+    QList<QRgb> colorTable;
+    colorTable.reserve(paletteSize);
+    for (int p = 0; p < paletteSize; ++p) {
+        colorTable.append(qRgb(qRound(palette[p][0]), qRound(palette[p][1]), qRound(palette[p][2])));
+    }
+    QHash<QRgb, uchar> lookup;
+    lookup.reserve(qsizetype(entries.size()));
+    for (size_t i = 0; i < entries.size(); ++i) {
+        lookup.insert(qRgb(entries[i].channel[0], entries[i].channel[1], entries[i].channel[2]),
+                      uchar(assignment[i]));
+    }
+
+    QImage indexed(rgb.size(), QImage::Format_Indexed8);
+    indexed.setColorTable(colorTable);
+    indexed.setDevicePixelRatio(rgb.devicePixelRatio());
+    for (int y = 0; y < height; ++y) {
+        const QRgb *in = reinterpret_cast<const QRgb *>(rgb.constScanLine(y));
+        uchar *out = indexed.scanLine(y);
+        QRgb last = in[0] | 0xff000000;
+        uchar lastIndex = lookup.value(last);
+        for (int x = 0; x < width; ++x) {
+            const QRgb value = in[x] | 0xff000000;
+            if (value != last) {
+                last = value;
+                lastIndex = lookup.value(value);
+            }
+            out[x] = lastIndex;
+        }
+    }
+    return indexed;
+}
+
 bool toolbox_visible = false;
 void MainWindow::on_action_Screenshot_triggered()
 {
     setUpdatesEnabled(false);
     if (daily)
         daily->hideSpaceHogs();
-    toolbox_visible = ui->toolBox->isVisible();
-    ui->toolBox->hide();
+    toolbox_visible = ui->sidebarTabs->isVisible();
+    ui->sidebarTabs->hide();
     setUpdatesEnabled(true);
     QTimer::singleShot(250, this, SLOT(DelayedScreenshot()));
 }
@@ -2213,8 +2731,13 @@ void MainWindow::DelayedScreenshot()
 
     // png_filepath will be empty if the user canceled the file selection above.
     if (png_filepath.isEmpty() == false) {
-        qDebug() << "Saving screenshot to" << png_filepath;
-        if (!pixmap.save(png_filepath)) {
+        // Saved as an 8-bit indexed PNG (PNG/8) with a palette picked for this image, which
+        // is much smaller than a full-colour PNG - screenshots are mostly posted to forums.
+        // OSCAR's screens are flat colours, lines and text, so 256 colours are enough (#390).
+        const QImage indexed = quantizeToIndexed8(pixmap.toImage());
+        qDebug() << "Saving screenshot to" << png_filepath
+                 << "with" << indexed.colorCount() << "palette entries";
+        if (!indexed.save(png_filepath, "PNG")) {
             Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
         } else {
             Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
@@ -2226,13 +2749,13 @@ void MainWindow::DelayedScreenshot()
     setUpdatesEnabled(false);
     if (daily)
         daily->showSpaceHogs();
-    ui->toolBox->setVisible(toolbox_visible);
+    ui->sidebarTabs->setVisible(toolbox_visible);
     setUpdatesEnabled(true);
 }
 
 void MainWindow::on_actionView_Oximetry_triggered()
 {
-    on_oximetryButton_clicked();
+    runOximetryWizard(false);
 }
 
 void MainWindow::on_actionPrint_Report_triggered()
@@ -2405,6 +2928,14 @@ void MainWindow::reloadProfile()
 
 void MainWindow::RestartApplication(QString cmdline)
 {
+    QStringList extraArgs;
+    if (!cmdline.isEmpty())
+        extraArgs << cmdline;
+    restartWithArguments(extraArgs);
+}
+
+void MainWindow::restartWithArguments(const QStringList &extraArgs)
+{
     qDebug() << "Restarting OSCAR";
 
     // closeEvent() won't fire when we exit via QApplication::exit() + ::exit(0).
@@ -2442,10 +2973,7 @@ void MainWindow::RestartApplication(QString cmdline)
     args << "--args"; // OSCAR binary options after this
     args << "-p"; // -p starts with 1 second delay, to give this process time to save..
     args << PortableMode::restartArguments();
-
-
-
-    if (!cmdline.isEmpty()) { args << cmdline; }
+    args << extraArgs;
 
     if (QProcess::startDetached("/usr/bin/open", args)) {
         QApplication::instance()->exit();
@@ -2464,10 +2992,7 @@ void MainWindow::RestartApplication(QString cmdline)
     QStringList args;
     args << "-p";
     args << PortableMode::restartArguments();
-
-
-    if (!cmdline.isEmpty()) { args << cmdline; }
-
+    args << extraArgs;
 
     if (QProcess::startDetached(apppath, args)) {
         QApplication::instance()->exit();
@@ -2508,6 +3033,30 @@ void MainWindow::on_actionPurgeCurrentDayAllExceptNotes_triggered()
 void MainWindow::on_actionPurgeCurrentDayAll_triggered()
 {
     this->purgeDay(MT_JOURNAL);
+}
+
+// Changes the step shown by a purge's progress dialog. A max of 0 shows a busy bar.
+// Repaints only the dialog: after sessions are destroyed the main window must not paint until
+// its views have been reloaded, so this deliberately does not run the event loop.
+static void setPurgeProgressStep(ProgressDialog &progress, const QString &message, int max = 0)
+{
+    progress.setMessage(message);
+    progress.setProgressMax(max);
+    progress.setProgressValue(0);
+    progress.layout()->activate();
+    progress.repaint();
+}
+
+// Shows a purge's progress dialog. Call before any session is destroyed: this runs the event
+// loop so that the dialog appears.
+static void openPurgeProgress(ProgressDialog &progress, const QString &message, int max = 0)
+{
+    progress.setWindowTitle(MainWindow::tr("Purging Data"));
+    QPixmap icon = QPixmap(":/icons/logo-md.png").scaled(64, 64);
+    progress.setPixmap(icon);
+    progress.open();
+    setPurgeProgressStep(progress, message, max);
+    QApplication::processEvents();
 }
 
 // Destroy sessions for a single day matching type. Returns true if any sessions were purged.
@@ -2570,10 +3119,20 @@ void MainWindow::purgeDay(MachineType type)
         return;
     QDate date = daily->getDate();
     qDebug() << "Purging data from" << date;
+
+    ProgressDialog progress(this);
+    openPurgeProgress(progress, tr("Purging data for %1...").arg(QLocale().toString(date, QLocale::ShortFormat)));
+
     daily->Unload(date);
 
-    if (!purgeDayData(date, type))
+    // Opening and closing the progress dialog can make the main window repaint, possibly before
+    // the queued reload below runs. Daily must not be left pointing at the destroyed sessions.
+    daily->releaseDayData();
+
+    if (!purgeDayData(date, type)) {
+        daily->LoadDate(date);  // nothing changed, but releaseDayData() emptied the page
         return;
+    }
 
     Day *day = p_profile->GetDay(date, MT_UNKNOWN);
     {
@@ -2677,20 +3236,29 @@ void MainWindow::on_actionPurgeRangeOfDays_triggered()
         return;
     }
 
+    // The first dialog closed when its bar filled; the work below can take as long again.
+    ProgressDialog refreshProgress(this);
+    openPurgeProgress(refreshProgress, tr("Updating daily summaries..."), purgedDates.size());
+
     // Recalculate daily summaries for all affected dates
     {
         ProfileRepository profileRepo;
         ProfileData profileData = profileRepo.findByUsername(p_profile->user->userName());
         if (profileData.id > 0) {
             DailySummaryRepository summaryRepo;
+            int summariesDone = 0;
             for (const QDate &d : purgedDates) {
                 Day *day = p_profile->GetDay(d, MT_UNKNOWN);
                 bool recalculated = day && summaryRepo.calculateAndStoreFromDay(day, profileData.id);
                 if (!recalculated)
                     summaryRepo.invalidateDate(profileData.id, d);
+                refreshProgress.setProgressValue(++summariesDone);
+                QApplication::processEvents();
             }
         }
     }
+
+    setPurgeProgressStep(refreshProgress, tr("Refreshing the display..."));
 
     if (type == MT_JOURNAL)
         daily->clearJournalNotesEditor();
@@ -2927,11 +3495,26 @@ void MainWindow::on_actionPurgeMachine(QAction *action)
 
 void MainWindow::purgeMachine(Machine * mach)
 {
+    ProgressDialog progress(this);
+    openPurgeProgress(progress, tr("Purging data for %1 %2...").arg(mach->brand(), mach->model()),
+                      mach->sessionlist.size());
+
     // detect backups
     daily->Unload(daily->getDate());
 
+    // The progress callback below runs the event loop, so the main window can repaint while
+    // sessions are being destroyed. Daily must not be left pointing at them.
+    daily->releaseDayData();
+
+    const auto onSessionPurged = [&progress](int sessionsPurged) {
+        progress.setProgressValue(sessionsPurged);
+        QApplication::processEvents();
+    };
+
     // Technicially the above won't sessions under short session limit.. Using Purge to clean up the rest.
-    if (mach->Purge(3478216)) {
+    if (mach->Purge(3478216, onSessionPurged)) {
+        setPurgeProgressStep(progress, tr("Updating daily summaries..."));
+
         const QDate firstDay = mach->FirstDay();
         const QDate lastDay = mach->LastDay();
         mach->sessionlist.clear();
@@ -2969,7 +3552,10 @@ void MainWindow::purgeMachine(Machine * mach)
 
         PopulatePurgeMenu();
         p_profile->StoreMachines();
+        setPurgeProgressStep(progress, tr("Refreshing the display..."));
     } else {
+        progress.allowClose();
+        progress.close();
         staticQMessageBox::warning(this, STR_MessageBox_Error,
             tr("A file permission error caused the purge process to fail; you will have to delete the following folder manually:") +
             "\n\n" + QDir::toNativeSeparators(mach->getDataPath()), QMessageBox::Ok, QMessageBox::Ok);
@@ -3010,22 +3596,13 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 
 void MainWindow::on_action_Sidebar_Toggle_toggled(bool visible)
 {
-    ui->toolBox->setVisible(visible);
+    ui->sidebarTabs->setVisible(visible);
     AppSetting->setRightSidebarVisible(visible);
 }
 
-void MainWindow::on_toolBox_currentChanged(int index)
+void MainWindow::on_sidebarTabs_currentChanged(int index)
 {
-    AppSetting->setRightSidebarPanel(index);
-}
-
-void MainWindow::on_helpButton_clicked()
-{
-#ifndef helpless
-    ui->tabWidget->setCurrentWidget(help);
-#else
-    staticQMessageBox::information(this, STR_MessageBox_Error, tr("No help is available."));
-#endif
+    AppSetting->setRightSidebarPanel(index + kSidebarPanelOffset);
 }
 
 void MainWindow::on_actionView_Statistics_triggered()
@@ -3188,7 +3765,7 @@ void MainWindow::doReprocessEvents()
     p_profile->recalculateOximetryEvents(&progress);
     progress.close();
 
-    welcome = new Welcome(ui->tabWidget);
+    welcome = createWelcomePage();
     ui->tabWidget->insertTab(1, welcome, tr("Welcome"));
 
     daily = new Daily(ui->tabWidget, nullptr);
@@ -4100,20 +4677,13 @@ void MainWindow::JumpStatistics()
 }
 void MainWindow::JumpImport()
 {
-    on_importButton_clicked();
+    on_action_Import_Data_triggered();
 }
 void MainWindow::JumpOxiWizard()
 {
-    on_oximetryButton_clicked();
+    runOximetryWizard(false);
 }
 
-
-void MainWindow::on_statisticsButton_clicked()
-{
-    if (p_profile) {
-        QTimer::singleShot(0, this, [this]{ ui->tabWidget->setCurrentWidget(ui->statisticsTab); });
-    }
-}
 
 void MainWindow::init_reportModeUi()
 {
@@ -4253,6 +4823,9 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
             return;
         }
 
+        ProgressDialog progress(this);
+        openPurgeProgress(progress, tr("Purging oximetry data..."));
+
         QList<Session *> sessionlist=day->getSessions(MT_OXIMETER);
 
         for (auto & sess : sessionlist) {
@@ -4284,11 +4857,6 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
         staticQMessageBox::information(this, STR_MessageBox_Information,
             tr("Select the day with valid oximetry data in daily view first."),QMessageBox::Ok);
     }
-}
-
-void MainWindow::on_importButton_clicked()
-{
-    on_action_Import_Data_triggered();
 }
 
 
@@ -4987,11 +5555,6 @@ void MainWindow::on_actionSystem_Information_triggered()
     dlg.exec();
 }
 
-void MainWindow::on_profilesButton_clicked()
-{
-    ui->tabWidget->setCurrentWidget(profileSelector);
-}
-
 void MainWindow::on_bookmarkView_anchorClicked(const QUrl &arg1)
 {
     on_recordsBox_anchorClicked(arg1);
@@ -5019,8 +5582,8 @@ void MainWindow::on_recordsBox_anchorClicked(const QUrl &linkurl)
     } else if (link == "import") {
         // Don't run the importer directly from here because it destroys the object that called this function..
         // Schedule it instead
-        if (data == "cpap") QTimer::singleShot(0, mainwin, SLOT(on_importButton_clicked()));
-        if (data == "oximeter") QTimer::singleShot(0, mainwin, SLOT(on_oximetryButton_clicked()));
+        if (data == "cpap") QTimer::singleShot(0, mainwin, SLOT(on_action_Import_Data_triggered()));
+        if (data == "oximeter") QTimer::singleShot(0, mainwin, SLOT(on_actionView_Oximetry_triggered()));
     } else if (link == "statistics") {
         ui->tabWidget->setCurrentWidget(ui->statisticsTab);
     }

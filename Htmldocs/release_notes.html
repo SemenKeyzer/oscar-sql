@@ -13,6 +13,18 @@
    <p>
    <p>
 
+  <b>Changes and fixes in OSCAR v2.2.0-alpha-1</b>
+    <br>Portions of OSCAR are &copy; 2019-2026 by
+    <i>The OSCAR Team</i></p>
+    <ul style="margin-top:0">
+      <li>[new] OSCAR MODERN user interface. CLASSIC interface still available.</li>
+      <li>[new] Full support for both DARK and LIGHT mode</li>
+      <li>[fix] Reduce size of screen capture files by about 50%</li>
+      <li>[fix] Dark mode on Linux did not work on Daily left sidebar</li>
+      <li>[fix] Remove Navigation panel from right sidebar</li>
+    </ul>
+  <p>
+
   <b>Changes and fixes in OSCAR v2.1.2-alpha-1</b>
     <br>Portions of OSCAR are &copy; 2019-2026 by
     <i>The OSCAR Team</i></p>
@@ -22,7 +34,9 @@
       <li>[new] Added a CSV oximeter file import option</li>
       <li>[new] Support for Lowenstein Prisma VENT 40</li>
       <li>[new] Support for Lowenstein PrismaCR</li>
+      <li>[new] BMC G3X P5 B20A Plus supported</li>
       <li>[update] Redesign Oximetry Wizard UI</li>
+      <li>[update] Show progress while purging data</li>
       <li>[update] Both standard and graph tooltips are the same color</li>
       <li>[update] Tooltips are black on yellow by default; set Preferences > Appearance to use system default colors</li>
       <li>[update] Hover over calendar day to see color codes and data available for that day</li>
@@ -31,6 +45,14 @@
       <li>[fix] Permissive Mode can now be selected before any data has been imported, so Steady Breathing can be turned on without rebuilding data afterwards</li>
       <li>[fix] Selecting Permissive Mode in Preferences > Clinical makes the Steady Breathing option available right away, without closing Preferences first</li>
       <li>[fix] Windows builds now made with MSVC instead of MINGW and support bluetooth</li>
+      <li>[fix] Resmed loader ignored events just beyond end of session while CPAP machine counted them</li>
+      <li>[fix] Resmed loader did not import properly when two different SD cards used for same day on same machine</li>
+      <li>[fix] Possible crash when purging range of days with one day being viewed</li>
+      <li>[fix] Graphics software engine with certain Gen 9 Intel processors using onboard graphics may result in white screen</li>
+      <li>[fix] Some loaders were not honoring the option to skip making backups: BMC, Lowenstein Prisma, vREM, IntelliPap DV5</li>
+      <li>[fix] On ResMed AirCurve in BiLevel-S mode, Device Settings incorrectly showed a PS setting</li>
+      <li>[fix] Mac scrolled too fast with CMD + two-finger pull (second fix)</li>
+      <li>[fix] Crash if pop out a graph and then open a new profile without closing popout first</li>
     </ul>
    <p>
 

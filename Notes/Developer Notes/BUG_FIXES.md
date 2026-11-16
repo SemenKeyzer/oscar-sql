@@ -4,6 +4,301 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-11-15 - Classic Daily page half light, half dark in dark mode on Linux (GitLab #392)
+
+**Files:** `oscar/daily.cpp` (`Daily::applyTheme()`), `oscar/daily.h`, `oscar/dailySearchTab.cpp`,
+`oscar/dailySearchTab.h`
+
+**Symptom:** On Linux, with the Classic pages in dark mode, the Daily page's left side from the tabs
+down was white with black text, and the Details section titles were invisible. Windows was unaffected.
+
+**Root cause:** `daily.ui` sets a fixed palette on the whole Daily form (white Base, Window and
+Button, black text). Child widgets normally inherit a parent's palette, but Qt skips that inheritance
+for widgets styled through a style sheet (`QWidgetPrivate::naturalWidgetPalette()`, the
+`WA_StyleSheet` test). OSCAR sets an application style sheet on Windows only
+(`ToolTipColors::apply()`), so there the white palette never reached the tabs and panels. On Linux it
+did.
+
+**Fix:** `Daily::applyTheme()` keeps the form's palette in light mode and clears it in dark mode, so
+the page takes the application's colours and follows a live switch. The Search tab's fixed light
+style sheets are translated for dark mode with `GraphTheme::fill()` and `ink()`
+(`setThemedStyleSheet()`), and `DailySearchTab::applyTheme()` reapplies them on a switch.
+
+**Non-obvious:**
+- macOS has no application style sheet either, so it should have shown the same fault. Not checked.
+- `Daily::sessionbar` is now initialised to `nullptr`: `applyTheme()` runs in the constructor before
+  the bar exists.
+- The session bar keeps its light-mode colours in dark mode on both the Classic and Modern pages, by
+  decision. A first version of the fix darkened them; that part was taken out.
+- The Search tab's translator recognises only `#rrggbb`, `white` and `black`, and inverts white text
+  to dark. It is not used for the calendar's style sheet, whose selection and hover colours must stay
+  as they are; `applyTheme()` replaces only the calendar's backgrounds and text colours.
+- `mainwindow.ui` also has fixed palettes, on the Right Sidebar (`toolBox`, `navPage`,
+  `bookmarksPage`, `frame_2`). All sit under the `toolBox` style sheet, so they are not expected to
+  differ between platforms.
+- Found by reading the code and the Qt 6.12 source; the Linux check is with the reporter.
+
+---
+
+## 2026-11-15 - Modern Daily page: Statistics tooltips unreadable in Light mode (GitLab #391)
+
+**Files:** `oscar/dailydetailspanel.cpp` (`label()`)
+
+**Symptom:** In Light mode, hovering a channel name in the Statistics card showed a black box:
+dark text on a black background. The names in the Device Settings card did the same.
+
+**Root cause:** Qt styles a widget's tooltip from that widget's own style sheet, which takes
+precedence over the application's `QToolTip` rule. The cards' labels had a sheet with no selector
+(`color: ...; background: transparent;`), so the rule applied to the tooltip too: the label's text
+colour on a transparent background, which a tooltip window shows as black. Dark mode had the same
+fault, but its light text stayed readable.
+
+**Fix:** The sheet is now `QLabel { ... }`, which Qt does not match against a tooltip.
+
+**Non-obvious:**
+- Reproduced and checked with a stand-alone Qt 6.12 harness that grabs the tooltip and counts its
+  colours: transparent before, OSCAR's yellow (or the system's colours) after.
+- The Events card was unaffected: its tooltip is on the row widget, which has no style sheet.
+- The Classic page's tooltips (HTML `title` attributes) painted correctly in the same harness.
+- Any sheet with no selector does this on a widget that has a tooltip. `UiKit::Callout` has such
+  sheets, but its labels have no tooltips.
+
+---
+
+## 2026-11-14 - Crash popping out a graph after switching profile (GitLab #388)
+
+**Files:** `oscar/daily.cpp`
+
+**Symptom:** With a graph popped out of the Daily page and its window left open, switching or
+reopening a profile and then popping out a graph again crashed OSCAR (access violation in
+Qt6Widgets.dll).
+
+**Root cause:** The popout window, held in the static `gGraphView::dock`, is created as a child of
+the Daily page. Closing the profile deletes the Daily page and the window with it, but only the
+window's own close event cleared the pointer. `popoutGraph()` then reused the deleted window.
+Reprocess Events deletes the Daily page too.
+
+**Fix:** `Daily::~Daily()` clears `gGraphView::dock` when the window is its child. Verified by a
+scripted run on master: crashed before the fix, popped out again after it.
+
+---
+
+## 2026-11-13 - Ctrl/Cmd+wheel trackpad zoom moved in chunks (#306 follow-up)
+
+**Files:** `oscar/Graphs/gGraph.cpp`, `gGraph.h`
+
+**Symptom:** After the 2026-10-19 fix, trackpad zoom ran at the right speed but in visible
+jumps of one full step, not following the fingers.
+
+**Root cause:** The accumulator held back sub-notch deltas until they added up to 120 units,
+then fired one whole 0.75 / 1.5 step.
+
+**Fix:** `gGraph::wheelEvent()` now zooms by `0.75^(delta/120)` in and `1.5^(-delta/120)`
+out, as suggested by the reporter. A standard 120-unit notch still gives exactly 0.75 / 1.5;
+smaller deltas zoom by their fraction of a notch. `m_wheelAccum` is removed. A single event
+of 240+ units now zooms two steps rather than one.
+
+---
+
+## 2026-11-12 - ResMed AirCurve VAuto in BiLevel-S showed the VAuto PS setting (GitLab #383)
+
+**Files:** `oscar/SleepLib/loader_plugins/resmed_loader.cpp`
+
+**Symptom:** Device Settings for an AirCurve 10 VAuto running BiLevel-S listed a Pressure Support value,
+although BiLevel-S has only fixed IPAP and EPAP settings.
+
+**Root cause:** AirCurve STR files record every mode's settings each day. `CPAP_PS` maps to `S.VA.PS`
+(the VAuto PS setting), which was read regardless of mode and stored in the `MODE_BILEVEL_FIXED` branch of
+`StoreSettings`. The value can differ from IPAP − EPAP when the VAuto PS was not changed with the BiLevel
+pressures.
+
+**Fix:** `S.VA.PS` is no longer read when the mode is `MODE_BILEVEL_FIXED`. Existing sessions keep the old
+value until the data is re-imported; the loader version was not changed.
+
+---
+
+## 2026-11-11 - IntelliPAP DV5, Prisma and vREM loaders ignored the SD card backup preference (GitLab #382)
+
+**Files:** `oscar/SleepLib/loader_plugins/intellipap_loader.cpp`, `prisma_loader.cpp`, `vrem_loader.cpp`
+
+**Symptom:** Same as #381: these loaders copied the card into the backup folder on every import, even with
+"Create SD Card Backups during Import" turned off.
+
+**Root cause:** Each skipped the backup only when the import folder was the backup folder itself; none checked
+`backupCardData()`.
+
+**Fix:** Each now skips the backup step when `p_profile->session->backupCardData()` is false. Prisma shows its
+"Backing Up Files..." message only when it actually backs up, and vREM no longer creates the backup folder
+when the option is off. The IntelliPAP DV6 path (`backup6()`) already honored the option.
+
+**Non-obvious:** PRS1 has the same fault but was deliberately left unchanged. ResMed still always backs up
+`STR.edf` and `STR_Backup` on purpose: its settings history is read from the STR files in the backup folder,
+and ResMed cards prune old data.
+
+---
+
+## 2026-11-11 - BMC loaders ignored the "Create SD Card Backups during Import" preference (GitLab #381)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmc_loader.cpp`, `bmcg3x_loader.cpp`
+
+**Symptom:** Importing a BMC or BMC G3X card always copied the card into the device's backup folder, even with
+the backup option turned off in Preferences.
+
+**Root cause:** `BmcLoader::Open()` and `BmcG3xLoader::Open()` skipped the backup only when the import folder
+was the backup folder itself; neither checked `backupCardData()`.
+
+**Fix:** Both now skip the backup step when `p_profile->session->backupCardData()` is false.
+
+**Non-obvious:** With the option off, an existing backup is left untouched rather than cleared. The
+wipe-and-replace of the backup folder when the option is on was kept: BMC data files are fixed-name ring
+buffers, so merging an older backup with a newer card would mix inconsistent files.
+
+---
+
+## 2026-11-11 - Windows: non-graphics startup failures switched OSCAR to the Software engine (GitLab #362)
+
+**Files:** `oscar/main.cpp`, `oscar/SleepLib/common.cpp`
+
+**Symptom:** OSCAR could switch itself permanently to the Software graphics engine, with the message about a
+graphics-hardware incompatibility, after a startup that died for reasons unrelated to graphics.
+
+**Root cause:** The #277 crash sentinel was armed from `new MainWindow` until `MainWindow::Startup()`. That span
+includes the data-folder dialogs, opening the database, the schema-upgrade prompt, the integrity check after
+an unclean shutdown, and the update check. A crash, End Task, or Windows restart during any of them left the
+sentinel set, and the next launch blamed the graphics driver.
+
+**Fix:** Two guards now cover only the steps that use OpenGL: one around the version probe (first used inside
+`makeBuildInfo()`), and one from `SetupGUI()` until `Startup()` disarms it after the window is drawn.
+
+**Non-obvious:** A launch that exits through the OpenGL < 2.0 check never reaches the second guard, so that
+path cannot leave the sentinel set either.
+
+---
+
+## 2026-11-11 - Windows: all-white main window when the Software graphics engine cannot draw (GitLab #362)
+
+**Files:** `oscar/mainwindow.cpp`, `mainwindow.h` (`Startup()`, `fallBackIfSoftwareEngineCannotDraw()`,
+`restartWithArguments()`), `oscar/main.cpp`, `oscar/logger.cpp`, `oscar/SleepLib/common.cpp`, `common.h`
+
+**Symptom:** Only the title bar showed; the rest of the window stayed white. OSCAR otherwise ran and closed
+normally. Reinstalling did not help, because the graphics engine choice is kept in the registry. Holding Shift
+at launch (which toggles the engine) fixed it. Two reports, both on Intel HD/UHD 630 graphics.
+
+**Root cause:** Both users were on the Software engine (Mesa `opengl32sw.dll`), which on these PCs could not
+create the OpenGL context that draws a window holding a QOpenGLWidget. Qt logs `wglCreateContextAttribsARB()
+failed` and `Failed to create QRhi for QBackingStoreRhiSupport`, and nothing in the window is drawn. Neither
+user chose Software; OSCAR's own one-way switches (crash sentinel, OpenGL < 2.0 check, both from #277) can
+select it, and nothing ever switched back. Which switch fired for these users was not determined.
+
+**Fix:** The log message handler watches for Qt's `Failed to create QRhi for QBackingStoreRhiSupport` warning.
+`Startup()`, once the window has been painted, checks it: on the Software engine OSCAR switches to OpenGL,
+says so, and restarts with its original arguments (minus `--legacy`). If OpenGL is already known to be
+unusable on the PC, it tells the user to update the graphics driver instead of restarting.
+
+**Non-obvious:**
+- A probe cannot detect this. In the reporter's log, OSCAR's startup OpenGL probe created a Software context
+  successfully moments before every window context failed, through the same Qt code path (a dummy window).
+  Qt's warning is the only reliable signal.
+- Loop guards: `OpenGLUnusable` is set by the OpenGL < 2.0 switch, and by a crash in the launch right after a
+  fallback (`SoftwareEngineFallback` still set when the sentinel fires). It is cleared when OpenGL draws.
+  Without them, a PC where neither engine works would switch engines on every launch.
+
+---
+
+## 2026-11-10 - BMC P5 B20A Plus registered as tested; leak scale and firmware version corrected
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcg3x_loader.cpp` (`Open()`),
+`oscar/SleepLib/loader_plugins/bmcG3xDataParsing.cpp` (`G3xLeakScaleTenthsPerRawUnit()`,
+`ParseMachineInfo()`)
+
+**Symptom:** Importing a P5 B20A Plus card showed the "untested model" and "untested firmware"
+dialogs. Leak read about 60% high, and the reported firmware was older than the device's.
+
+**Validation (48 nights, parser run against the whole card, no warnings):** waveform durations
+match the device's nightly totals, and median pressures match the IT block. The IT block holds
+per-hour indices for each event type (see `BMC_G3X_IDX_File_Layout.md`). Counts from the `.evt`
+file reproduce them within rounding on nearly every night; two nights (2026-10-07, 2026-10-16)
+differ by a few percent and the device omits OH/CH on 2026-10-11 to 2026-10-13. Inspiratory
+volume integrated from the flow waveform runs 3-12% above minute ventilation on every night.
+
+**Fixes:**
+
+- Added `P5-1.02.` and the IDX fallback `P5-1.SC.00.` to the known firmware, and `P5 B20A Plus`
+  to the known models.
+- `G3xLeakScaleTenthsPerRawUnit()` applied the G3 factor of 0.16 to the P5. It now uses 0.10, as
+  on the E5, confirmed by the device's own nightly leak statistics (see
+  `Notes/loaders/G3X/leak_field_analysis.md`).
+- `ParseMachineInfo()` took the first version token in the `.log`, which is the oldest version
+  on a device updated since its log began (reported `P5-1.02.04.01`, device runs
+  `P5-1.02.05.10`). It now scans the whole log and reports the newest. This also applies to G3
+  devices: one updated from 2.11 to 2.12 now resolves to leak field 0x568 by firmware version.
+
+---
+
+## 2026-11-09 - ResMed: re-importing the last day drops a session imported from another SD card (GitLab #376)
+
+**Files:** `oscar/SleepLib/loader_plugins/resmed_loader.cpp`, `resmed_loader.h`, `oscar/tests/resmedtests.cpp`,
+`resmedtests.h`
+
+**Symptom:** A user swaps SD cards each time a card is removed. After a two-session night (session 1 on
+card A, imported in the morning; session 2 on card B), importing card B left the day with session 2 only.
+
+**Root cause:** Each import re-reads the last stored day. When `checkSummaryDay()` expects more sessions than
+are stored (max of STR.edf mask-on/off pairs and EDF session groups), it purged every stored session of the
+day and re-imported the day from the files being imported. Card B holds only session 2's files, so session 1
+was not re-created. The purge used `Day::removeSession()`, which leaves the database rows, so session 1
+probably reappeared after a restart while the day's cached summary still reflected session 2 only.
+
+**Fix:** Only the stored sessions that a new waveform file (EVE/CSL excluded) overlaps in time are replaced
+(`ResmedLoader::sessionsOverlappedByFiles()`); the others are kept. Replaced sessions are removed with
+`Session::Destroy()`, which deletes their database rows too.
+
+**Non-obvious:**
+- A session's files are never split between two cards, so a stored session that no new file overlaps came
+  from another card.
+- Matching is by time overlap, not session ID: the ID is the STR mask-on time when a pair contains the file,
+  otherwise the earliest EDF start, so the same session can get a different ID on a second import.
+- An STR pair whose files are on the other card creates nothing: `ResDayTask::run()` skips groups without
+  files, and makes summary-only sessions only on days with no EDF files at all.
+- Not addressed: the count check still decides whether the day is re-imported at all, so a session that grew
+  since the last import (same session count) is not refreshed; that was already the case before. The
+  original #376 report (a day earlier than `LastDay()` is never re-read) needs a debug log. Two different
+  CPAP devices on one day is #377.
+
+---
+
+## 2026-11-07 - ResMed: events logged just after the waveforms stop are dropped (GitLab #363)
+
+**Files:** `oscar/SleepLib/loader_plugins/resmed_loader.cpp`, `resmed_loader.h`, `oscar/tests/resmedtests.cpp`,
+`resmedtests.h`
+
+**Symptom:** OSCAR showed AHI 0.00 where the AirSense 10's own report showed 0.4. OSCAR 1.7.x behaves the
+same way.
+
+**Root cause:** `LoadEVE` kept only events inside the session's `[first, last]` range, and a ResMed session
+ends with its last waveform sample. The device writes some events into EVE.edf after the waveform files stop
+(the last breaths before mask-off) and counts them in its own indices. In the #363 night, the only event,
+an obstructive apnea, was 19 s past the waveform end.
+
+**Fix:** An event up to 60 s past the session's waveform end now belongs to that session, and the session's
+end moves to it. `ResmedLoader::eventGraceEnd()` stops the grace 1 ms before another of the day's sessions
+starts, and gives none when another session is still running, so no event goes to two sessions. Each
+kept event is written to the debug log (`LoadEVE: ... session end moved to it (#363)`).
+
+**Non-obvious:**
+- Across 1,287 test-card nights, 83 (6.4%) had such an event, all under 60 s past the end (none between
+  60 s and 10 min). On every night checked against STR.edf (78), the device's indices count them.
+- Moving the session's end matters: without it the kept event lies past `Day::last()`, so the flags graph
+  doesn't draw it and `calcAHIGraph` never counts it.
+- With the session ending on the event, the event sits exactly on the Event Flags graph's right edge, under
+  the outline, and is hard to see there. Drawing it one pixel inside didn't help (the row backgrounds stop one
+  pixel short of the border, so a light-blue line on white can't be seen). Padding the graph's range by 0.5%
+  of the day made it visible but was left out; it is visible on the Flow Rate graph and in the event list.
+- The STR mask-off time can't be the limit: it is whole minutes, and the #363 event is 6 s after it.
+- Nights already imported change only when re-imported; the loader version was not bumped.
+
+---
+
 ## 2026-11-04 - Tooltip colors: startup prompts missed, defined three times, no system option (GitLab #371)
 
 **Files:** `oscar/tooltipcolors.cpp`, `tooltipcolors.h` (new), `oscar/main.cpp`, `mainwindow.cpp`,
@@ -7809,3 +8104,58 @@ reloaded at the end as before, and now also on the "no data found" path, which p
 - Overview does not need the same treatment. `gSummaryChart::daylist` keeps the purged `Day` objects, but
   `Profile::unlinkDay()` does not delete them, and purged sessions have been removed from them.
 - The crash was not reproduced and the fix was not run on macOS. Confirmation needs a macOS run.
+
+## 2026-11-09 - Build fails with Qt 6.5-6.7: setColorScheme() needs Qt 6.8 (GitLab #378)
+
+**Files:** `oscar/main.cpp`, `oscar/profileselector.cpp` (comment only)
+
+**Symptom:** Building with Qt 6.5, 6.6 or 6.7 stops with an error in `main.cpp`: `QStyleHints` has no member
+`setColorScheme`.
+
+**Root cause:** The call that forces the Light colour scheme was guarded with `QT_VERSION_CHECK(6, 5, 0)`. Qt 6.5
+added only the read-only `colorScheme()`; `setColorScheme()` and `unsetColorScheme()` arrived in Qt 6.8 (listed
+under "New in Qt 6.8" in the Qt documentation).
+
+**Fix:** The `setColorScheme()` call has its own Qt 6.8 guard. `ToolTipColors::captureSystemScheme()`, which only
+reads `colorScheme()`, keeps the 6.5 guard.
+
+**Non-obvious:**
+- Builds on Qt 6.5-6.7 now follow the system scheme instead of forcing Light, as builds on Qt before 6.5 already
+  did. In system dark mode those builds show OSCAR's light-only pages with dark widgets.
+- Not compiled against Qt 6.5-6.7 here (none installed); the Qt 6.12 build is unchanged.
+
+## 2026-11-10 - Purge selected day: Daily could repaint destroyed sessions (GitLab #375)
+
+**Files:** `oscar/mainwindow.cpp` (`MainWindow::purgeDay()`)
+
+**Symptom:** None reported. Found while checking the progress dialogs added to the purges in `c0c0012f`.
+
+**Root cause:** The single-day purge now opens a progress dialog. As with the range purge (#375), the activation
+change can repaint the main window. The repaint can come after the sessions are destroyed and before Daily's queued
+reload runs, and Daily still pointed at those sessions.
+
+**Fix:** `purgeDay()` calls `Daily::releaseDayData()` after `Unload()`, and reloads the page when nothing was purged.
+
+**Non-obvious:**
+- The reporter's logs for #375 confirm the range case: in all three crashes, the viewed day was the first day of the
+  range and the log stopped after three purged days. All three range purges that completed had the viewed day outside
+  the range or at its end. All the logs were from 2.1.1, which predates the range fix.
+- The oximetry purge does not need this: the session bar and the graph layers checked hold only CPAP sessions.
+
+## 2026-11-12 - Opening a profile: generic CPAP picture shown briefly at the end (GitLab #385)
+
+**Files:** `oscar/SleepLib/machine.cpp` (`Machine::Load()`), `oscar/SleepLib/progressdialog.h`
+
+**Symptom:** While a profile opened, the progress window showed the CPAP device's picture, then for a moment at the
+end the generic CPAP picture.
+
+**Root cause:** `Machine::Load()` sets the progress window's picture for every device. A device whose loader has no
+picture for its series (an oximeter, for example) gets the generic one from `MachineLoader::getPixmap()`, and it
+loads after the CPAP device.
+
+**Fix:** `Machine::Load()` uses the generic picture only when the window shows no picture yet
+(`ProgressDialog::hasPixmap()`).
+
+**Non-obvious:**
+- The Journal device has no loader, so it never set a picture; only devices with a loader but no series picture did.
+- Checked by reading the code; the window closes too quickly to capture.
