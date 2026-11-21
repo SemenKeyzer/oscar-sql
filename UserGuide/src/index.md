@@ -51,6 +51,29 @@ OSCAR 2 keeps its data in its own folder, `OSCAR20_Data`, separate from the `OSC
 - **Wondering what a term means?** See the [Glossary](glossary.md).
 - Menu paths are written like *File → Profiles → Backup Profile*. On macOS, *Preferences* and *About OSCAR* are under the **OSCAR** application menu rather than *File* and *Help*.
 
+## Reading this manual in your language
+
+[[idx:Languages!reading the manual in]] [[idx:Translating this manual]]
+This manual is written in English, but your web browser can translate it into many other languages as you read. The **🌐 Other languages** link at the top of every page brings you back here.
+
+| Browser | How to translate a page |
+|---|---|
+| Chrome | Right-click the page and choose **Translate to** your language, or click the translate icon in the address bar. |
+| Edge | Right-click the page and choose **Translate to** your language, or click the translate icon in the address bar. |
+| Firefox | Click the translate icon in the address bar, or open the **☰** menu and choose **Translate page**. Firefox translates on your own computer. |
+| Safari on a Mac | Click the translate button in the address bar, or choose **View → Translation**. Safari offers fewer languages than the others. |
+| Chrome on Android | Open the **⋮** menu and choose **Translate**. |
+| Safari on iPhone or iPad | Tap the page menu button in the address bar and choose **Translate to** your language. |
+
+Once you choose a language, most browsers keep translating as you move from page to page.
+
+Good to know:
+
+- Commands, file names, keys and settings shown like `OSCAR20_Data` or <kbd>Ctrl</kbd> are left in English, because that is how you type or see them.
+- If you use OSCAR itself in another language, its menus and buttons use OSCAR's own translation, which may not match the words the browser chooses. *Help → Change Language* switches OSCAR's language.
+- Some browsers translate only pages from the website, not a copy of the manual opened from your computer.
+- A machine translation can get words wrong. If something is unclear, or before you change your therapy, check the English text.
+
 ## Getting help
 
 - *Help → Online Users Guide* and *Help → Frequently Asked Questions* open the OSCAR pages on the Apnea Board wiki.

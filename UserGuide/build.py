@@ -129,6 +129,8 @@ def build(out):
         content = md.convert(body)
         # Links between pages are written as page.md in the source; the site uses page.html.
         content = re.sub(r'href="([\w-]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', content)
+        # Commands, file names, keys and code stay as they are when a browser translates the page.
+        content = re.sub(r"<(code|kbd|pre)(?=[\s>])", r'<\1 translate="no"', content)
         page["content"] = content
         page["toc"] = md.toc_tokens
 

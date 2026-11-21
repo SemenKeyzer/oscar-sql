@@ -54,6 +54,11 @@ a { color: var(--accent); }
   width: 36px; height: 34px; font-size: 1.1rem; cursor: pointer;
 }
 .menu-toggle { display: none; }
+.lang-link {
+  flex: none; color: var(--fg); text-decoration: none; font-size: .9rem; white-space: nowrap;
+  padding: 6px 8px; border-radius: 6px;
+}
+.lang-link:hover { background: var(--accent-soft); }
 
 .layout { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w); }
 .sidebar {
@@ -140,6 +145,10 @@ mark { background: var(--mark); color: inherit; padding: 0 1px; }
 @media (max-width: 760px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .menu-toggle { display: inline-block; }
+  .lang-text { display: none; }   /* the globe alone on narrow screens */
+  .topbar { gap: 8px; }
+  .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .search-box { min-width: 96px; }
   .sidebar { display: none; position: fixed; top: 56px; left: 0; width: 85%; max-width: 320px; background: var(--bg); z-index: 30; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
   body.nav-open .sidebar { display: block; }
   .content { padding: 16px 16px 48px; }
