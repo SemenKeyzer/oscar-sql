@@ -64,7 +64,7 @@ In Modern design, click a card's header to close or open it. OSCAR remembers whi
 | A row of statistics for the days shown, each compared with the same number of days before | |
 | Each graph is an outlined card with a menu button; one shared date axis below the graphs | Rotated titles at the left; each graph has its own date axis |
 
-The [Daily](daily.md) and [Overview](overview.md) pages of this manual describe what each page shows; [Working with graphs](graphs.md) explains zooming, moving and pinning, which work the same way in both designs.
+The [Daily](daily.md) and [Overview](overview.md) pages of this guide describe what each page shows; [Working with graphs](graphs.md) explains zooming, moving and pinning, which work the same way in both designs.
 
 The Profiles and Statistics pages, the menus and the dialogs are the same in both designs. The right sidebar shows Bookmarks and Records as square boxes with the Classic pages and as rounded cards with the Modern pages.
 

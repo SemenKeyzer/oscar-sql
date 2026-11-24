@@ -7,7 +7,7 @@ index: OSCAR!what it is; OSCAR 2!what's new; Medical disclaimer
 
 <p class="lead">OSCAR, the Open Source CPAP Analysis Reporter, is free software for Windows, macOS and Linux. It reads the data your CPAP, bilevel or ASV machine records, together with data from pulse oximeters and some sleep trackers, and shows it as graphs and statistics you can study night by night.</p>
 
-This manual explains how to install OSCAR 2, bring your data into it, and use each view, menu and setting. Every option is described where it appears.
+This guide explains how to install OSCAR 2, bring your data into it, and use each view, menu and setting. Every option is described where it appears.
 
 ## What OSCAR does {.noindex}
 
@@ -44,17 +44,17 @@ OSCAR 2 replaces OSCAR 1.x. It looks and works much like OSCAR 1.7, but stores e
 
 OSCAR 2 keeps its data in its own folder, `OSCAR20_Data`, separate from the `OSCAR_Data` folder OSCAR 1.x uses. Both versions can be installed side by side. Keep OSCAR 1.x until you are happy with OSCAR 2.
 
-## How to use this manual {.noindex}
+## How to use this guide {.noindex}
 
 - **New to OSCAR?** Read the pages under *Getting started* in order: [Installing OSCAR 2](installing.md), [Profiles](profiles.md) and [Importing CPAP data](importing-cpap.md).
 - **Looking for an option or a menu item?** Use the **Search** box at the top of every page, or the A–Z [Index](genindex.html).
 - **Wondering what a term means?** See the [Glossary](glossary.md).
 - Menu paths are written like *File → Profiles → Backup Profile*. On macOS, *Preferences* and *About OSCAR* are under the **OSCAR** application menu rather than *File* and *Help*.
 
-## Reading this manual in your language
+## Reading this guide in your language
 
-[[idx:Languages!reading the manual in]] [[idx:Translating this manual]]
-This manual is written in English, but your web browser can translate it into many other languages as you read. The **🌐 Other languages** link at the top of every page brings you back here.
+[[idx:Languages!reading the guide in]] [[idx:Translating this guide]]
+This guide is written in English, but your web browser can translate it into many other languages as you read. The **🌐 Other languages** link at the top of every page brings you back here.
 
 | Browser | How to translate a page |
 |---|---|
@@ -71,7 +71,7 @@ Good to know:
 
 - Commands, file names, keys and settings shown like `OSCAR20_Data` or <kbd>Ctrl</kbd> are left in English, because that is how you type or see them.
 - If you use OSCAR itself in another language, its menus and buttons use OSCAR's own translation, which may not match the words the browser chooses. *Help → Change Language* switches OSCAR's language.
-- Some browsers translate only pages from the website, not a copy of the manual opened from your computer.
+- Some browsers translate only pages from the website, not a copy of the guide opened from your computer.
 - A machine translation can get words wrong. If something is unclear, or before you change your therapy, check the English text.
 
 ## Getting help
