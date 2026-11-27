@@ -37,7 +37,7 @@ The Daily view and the Overview use the same kind of graphs, and they work the s
 [[idx:Reset graph heights]] [[idx:Graph order]]
 To start again:
 
-- *View → Reset Graph Heights* sets all graphs to the same height (the *Graph Height* in [Preferences](preferences.md#graph-settings)).
+- *View → Reset Graph Heights* sets all graphs on the page you are viewing to the same height (the *Daily Graph Height* or *Overview Graph Height* in [Preferences](preferences.md#graph-settings)).
 - *View → Reset Graphs → Standard - CPAP, APAP* puts the graphs in an order that suits CPAP, APAP and basic bilevel therapy.
 - *View → Reset Graphs → Advanced - BPAP, ASV* puts them in an order that suits bilevel with backup rate, ASV, AVAPS and iVAPS.
 
@@ -62,7 +62,7 @@ Pin / Unpin Graph
 :   See above.
 
 Reset Graph Heights
-:   Resets all graphs to a uniform height.
+:   Resets all graphs on the page to a uniform height.
 
 ## Y axis
 

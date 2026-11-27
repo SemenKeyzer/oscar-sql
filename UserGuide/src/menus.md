@@ -36,11 +36,12 @@ Every menu item in OSCAR, with what it does and where to read more. On macOS, *P
 | View Daily | The Daily view. <kbd>F5</kbd>. [More](daily.md) |
 | View Overview | The Overview. <kbd>F6</kbd>. [More](overview.md) |
 | View Statistics | The Statistics page. <kbd>F4</kbd>. [More](statistics.md) |
+| View Insights | The Insights page (experimental). Hidden when *Show Insights page* is off in Preferences. [More](insights.md) |
 | Maximize Toggle | Fills the screen with OSCAR, or restores it. <kbd>F11</kbd> |
 | Take Screenshot | Saves a picture of the window. <kbd>F12</kbd>. [More](graphs.md#screenshots) |
 | Reset Graphs → Standard - CPAP, APAP | Graph order for CPAP, APAP and basic bilevel. [More](graphs.md#arranging-graphs) |
 | Reset Graphs → Advanced - BPAP, ASV | Graph order for bilevel with backup rate, ASV, AVAPS and iVAPS. |
-| Reset Graph Heights | Sets all graphs to the same height. |
+| Reset Graph Heights | Sets all graphs on the current page to the same height. |
 | Show Line Cursor | A vertical line with values across all graphs. <kbd>Ctrl</kbd>+<kbd>L</kbd>. [More](graphs.md#line-cursor) |
 | Show Pie Chart | The event breakdown pie chart on the Daily view. <kbd>F3</kbd> |
 | Daily Sidebar | Shows or hides the Daily view's left sidebar. <kbd>F8</kbd> |

@@ -15,7 +15,7 @@ Neither changes your data or any figure OSCAR calculates.
 ## Switching quickly
 
 [[idx:Moon button]] [[idx:Sun button]]
-Two small buttons sit at the right-hand end of the row of tabs (Profile, Welcome, Daily, Overview, Statistics) at the top of the main window:
+Two small buttons sit at the right-hand end of the row of tabs (Profile, Welcome, Daily, Overview, Statistics, Insights) at the top of the main window:
 
 | Button | What it does |
 |---|---|
@@ -38,7 +38,7 @@ Everything you can see or do on a Classic page has a place on the Modern one. Wh
 [[idx:Welcome page]]
 The Classic Welcome page has the earlier buttons and a summary of your last night. The Modern Welcome page has:
 
-- large buttons with icons for **Import CPAP data**, **Oximetry wizard**, **Daily view**, **Overview** and **Statistics**;
+- large buttons with icons for **Import CPAP data**, **Oximetry wizard**, **Daily view**, **Overview**, **Statistics** and **Insights** (no Insights button when the page is [turned off](preferences.md#general-settings));
 - a strip for your most recent night: the machine and its picture, the date, and the therapy mode;
 - cards for that night's figures (time used, AHI, events, pressure, leak rate, large leaks, flow limitation, sessions, and oximetry when the night has it), each compared with your averages for the 7 and 30 nights before, with arrows showing whether it went up or down;
 - a gear button to choose which cards are shown.
@@ -66,7 +66,7 @@ In Modern design, click a card's header to close or open it. OSCAR remembers whi
 
 The [Daily](daily.md) and [Overview](overview.md) pages of this guide describe what each page shows; [Working with graphs](graphs.md) explains zooming, moving and pinning, which work the same way in both designs.
 
-The Profiles and Statistics pages, the menus and the dialogs are the same in both designs. The right sidebar shows Bookmarks and Records as square boxes with the Classic pages and as rounded cards with the Modern pages.
+The Profiles, Statistics and Insights pages, the menus and the dialogs are the same in both designs. The right sidebar shows Bookmarks and Records as square boxes with the Classic pages and as rounded cards with the Modern pages.
 
 ## Light and dark mode
 

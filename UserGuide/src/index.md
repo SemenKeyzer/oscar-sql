@@ -14,7 +14,7 @@ This guide explains how to install OSCAR 2, bring your data into it, and use eac
 [[idx:OSCAR!what it is]]
 - **Reads your therapy data** from the SD card (or USB stick) of a supported machine: usage, pressure, leaks, events such as apneas and hypopneas, and for most machines the full breath-by-breath flow waveform.
 - **Adds oximetry** from a pulse oximeter, so you can see oxygen saturation (SpO2) and pulse next to your breathing.
-- **Shows each night in detail** on the [Daily view](daily.md), trends over weeks or months on the [Overview](overview.md), and summary tables on the [Statistics](statistics.md) page.
+- **Shows each night in detail** on the [Daily view](daily.md), trends over weeks or months on the [Overview](overview.md), summary tables on the [Statistics](statistics.md) page, and patterns across many nights on the [Insights](insights.md) page.
 - **Keeps a journal**: notes, how you felt, your weight, and bookmarks to interesting moments.
 - **Exports, backs up and shares** your data, so you can keep it safe or ask someone experienced to look at it.
 
@@ -38,6 +38,9 @@ OSCAR 2 replaces OSCAR 1.x. It looks and works much like OSCAR 1.7, but stores e
 | A new Oximetry Wizard with USB, Bluetooth and file imports | *Data → Oximetry Wizard* | [Oximeters](oximetry.md) |
 | Device time corrections and clock-drift analysis | *Data → Time Corrections*, *Drift Analysis* | [Data tools](data-tools.md) |
 | Modern design for the Welcome, Daily and Overview pages, with the Classic pages still available | Button at the right end of the tabs, or *Preferences → Appearance* | [Modern and Classic design](appearance.md#modern-and-classic-design) |
+| Insights page (experimental): patterns across many nights, such as how AHI changed with each settings change | **Insights** tab, or *View → View Insights* | [Insights](insights.md) |
+| 90-day report: the last 30, 60 and 90 days side by side | **Report Mode** on the Statistics page | [Statistics](statistics.md#report-modes) |
+| Separate graph heights for the Daily and Overview pages | *Preferences → Appearance* | [Graph settings](preferences.md#graph-settings) |
 | Light and dark mode | Moon/sun button at the right end of the tabs, or *Preferences → Appearance* | [Light and dark mode](appearance.md#light-and-dark-mode) |
 | Imports from the command line, without opening OSCAR's window, for scripts and scheduled tasks | `--import` option | [Unattended imports](command-line.md) |
 | More machines: Yuwell, BMC/React Health G3 and G3X, Sefam, Apex, Löwenstein prisma VENT and more | — | [Supported CPAP devices](supported-cpap.md) |

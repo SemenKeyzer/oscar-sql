@@ -1,6 +1,6 @@
 ---
 title: Statistics
-index: Statistics; Reports!Statistics page; Report mode; Device settings changes; Printing!Statistics; F4
+index: Statistics; Reports!Statistics page; Report mode; 90-day report; Reports!90-day; Device settings changes; Printing!Statistics; F4
 ---
 
 # Statistics
@@ -19,6 +19,9 @@ Standard
 
 Monthly
 :   One column per month.
+
+90 Days
+:   [[idx:90-day report]] [[idx:Reports!90-day]] Three columns: the last 30, 60 and 90 days, each ending on the report date.
 
 Date Range
 :   A range you choose.

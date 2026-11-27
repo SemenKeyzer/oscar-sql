@@ -1,6 +1,6 @@
 ---
 title: Preferences
-index: Preferences; Settings, see Preferences; Session splitting; Day split time; Compliance; Clinical Mode; Permissive Mode; AHI!or RDI; RDI; Unintentional leak!calculating; Leak redline; Percentile!preferred; Median; Custom event flagging; Steady Breathing; SpO2!baseline; SpO2!drop thresholds; Pulse!thresholds; Graphics engine; Fusion theme; Fonts; Updates!automatic
+index: Preferences; Settings, see Preferences; Session splitting; Day split time; Compliance; Clinical Mode; Permissive Mode; AHI!or RDI; RDI; Unintentional leak!calculating; Leak redline; Percentile!preferred; Median; Custom event flagging; Steady Breathing; SpO2!baseline; SpO2!drop thresholds; Pulse!thresholds; Graphics engine; Graph height; Fusion theme; Fonts; Updates!automatic
 ---
 
 # Preferences
@@ -243,6 +243,9 @@ Always save screenshots in the OSCAR Data folder
 Add database menu items
 :   Adds *New*, *Open*, *Recent* and *Delete* to *File → Database*. Intended for support staff and developers (see [Database menu](database.md#the-database-menu)).
 
+Show Insights page
+:   [[idx:Insights!hiding]] Shows the [Insights](insights.md) page: its tab, its tile on the Welcome page and *View → View Insights*. Untick to hide Insights. On by default.
+
 ### Graphics Engine (Requires Restart)
 
 Choose **Desktop OpenGL** (the default) or **Software Engine**. Try the software engine if graphs draw incorrectly on your computer.
@@ -270,8 +273,8 @@ On Opening
 Switch Tabs After Import
 :   Which page to show after an import, or **No change**.
 
-Graph Height
-:   The default height of graphs, in pixels.
+Daily Graph Height / Overview Graph Height
+:   The default height of graphs, in pixels, on the Daily page and on the Overview page. Each page has its own setting; the default is 150. Changing one resets the graph heights on that page only.
 
 Overlay Flags
 :   **Standard Bars** or **Top Markers** for events on the flow waveform.
