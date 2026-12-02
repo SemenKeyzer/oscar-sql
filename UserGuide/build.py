@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build the OSCAR 2 Reference Guide: turns the Markdown pages in src/ into a static HTML site in html/.
+"""Build the OSCAR 2 Reference Guide: turns the Markdown pages in src/ into a static HTML site.
 
-Usage:  python3 build.py            (writes html/)
+Usage:  python3 build.py            (writes ~/QtProjects/OSCAR2-Guide)
         python3 build.py --out DIR  (writes DIR instead)
+
+The output folder is replaced on each build. To protect other files, an existing folder
+is only replaced when it is empty or holds an earlier build of the guide.
 
 Needs Python 3.8+ and the 'markdown' package (python3-markdown on Debian/Ubuntu,
 or 'pip install markdown').
@@ -44,6 +47,7 @@ except ImportError:
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 ASSETS = HERE / "assets"
+DEFAULT_OUT = Path.home() / "QtProjects" / "OSCAR2-Guide"   # where the site to upload is kept
 
 GUIDE_TITLE = "OSCAR 2 Reference Guide"
 
@@ -176,6 +180,11 @@ def build(out):
                                 "x": plain_text("".join(buf))})
 
     if out.exists():
+        # Replaced wholesale, so refuse a folder that isn't an earlier build of the guide
+        earlier_build = (out / "index.html").is_file() and (out / "assets" / "search-index.js").is_file()
+        if any(out.iterdir()) and not earlier_build:
+            sys.exit(f"{out} exists and is not an earlier build of the guide; not replacing it. "
+                     "Choose another folder with --out.")
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(ASSETS, out / "assets", ignore=shutil.ignore_patterns("template.html"))
@@ -301,5 +310,5 @@ def build(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, default=HERE / "html")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     build(ap.parse_args().out.resolve())

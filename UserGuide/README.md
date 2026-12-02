@@ -9,7 +9,8 @@ with a contents sidebar, an A–Z index and full-text search.
 python3 UserGuide/build.py
 ```
 
-The site is written to `UserGuide/html/` (ignored by git). Open `html/index.html`
+The site is written to `~/QtProjects/OSCAR2-Guide/` (use `--out DIR` for another folder;
+an existing folder is only replaced if it is empty or holds an earlier build). Open its `index.html`
 in a browser, either straight from disk or from a web server. Search works in both
 cases, because the search index is a plain JavaScript file.
 
@@ -22,7 +23,7 @@ or `pip install markdown`).
 |---|---|
 | `src/nav.txt` | Page order and sidebar section headings (`# Heading`). A page line ending in ` +` (for example `preferences.md +`) also lists that page's `##` sections under it in the sidebar |
 | `src/*.md` | The pages |
-| `src/images/` | Screenshots (copied to `html/images/`); reference them as `images/name.png` |
+| `src/images/` | Screenshots (copied to `images/` in the built site); reference them as `images/name.png` |
 | `../oscar/icons/` | Device pictures: reference an app icon as `icons/name.png` and the build copies it (for example `![EMAY EMO-80](icons/emay.png){.device}`) |
 | `assets/` | Page template, styles and the search/index script |
 | `build.py` | The builder |

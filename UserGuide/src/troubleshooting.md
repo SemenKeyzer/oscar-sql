@@ -25,7 +25,7 @@ index: Troubleshooting; Reporting a problem; Logs; Debug pane; System Informatio
 ### Oximetry does not line up with CPAP data {.noindex}
 
 - Use **Match to CPAP** in the [Oximetry Wizard](oximetry.md#step-4-match-to-cpap) to sync the recording to a CPAP session.
-- Let OSCAR set the oximeter's clock when it connects (Viatom/Wellue and newer Contec models).
+- Let OSCAR set the oximeter's clock when it connects (Viatom/Wellue, EMAY, and the Contec CMS50 Series, Current Models card).
 - If the CPAP machine's clock is the one that is wrong, use [Time corrections](data-tools.md#time-corrections).
 
 ### The oximeter will not connect {.noindex}
