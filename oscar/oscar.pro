@@ -450,6 +450,16 @@ SOURCES += \
     SleepLib/loader_plugins/icon_loader.cpp \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
+    SleepLib/analysis/analysis_params.cpp \
+    SleepLib/analysis/signal_utils.cpp \
+    SleepLib/analysis/signal_filter.cpp \
+    SleepLib/analysis/apnea_classifier.cpp \
+    SleepLib/analysis/event_matcher.cpp \
+    SleepLib/analysis/flow_analyzer.cpp \
+    SleepLib/analysis/oxi_analyzer.cpp \
+    SleepLib/analysis/glasgow_index.cpp \
+    SleepLib/analysis/day_scorer.cpp \
+    SleepLib/analysis/device_event_conventions.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -719,6 +729,17 @@ HEADERS  += \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
+    SleepLib/analysis/analysis_params.h \
+    SleepLib/analysis/signal_utils.h \
+    SleepLib/analysis/signal_filter.h \
+    SleepLib/analysis/apnea_classifier.h \
+    SleepLib/analysis/event_matcher.h \
+    SleepLib/analysis/flow_analyzer.h \
+    SleepLib/analysis/oxi_analyzer.h \
+    SleepLib/analysis/glasgow_index.h \
+    SleepLib/analysis/day_scorer.h \
+    SleepLib/analysis/device_event_conventions.h \
+    SleepLib/analysis/glasgow_counts.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1080,6 +1101,11 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/analysis_synth.cpp \
+        tests/analysissignaltests.cpp \
+        tests/flowanalyzertests.cpp \
+        tests/oxianalyzertests.cpp \
+        tests/glasgowindextests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1154,6 +1180,11 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/analysis_synth.h \
+        tests/analysissignaltests.h \
+        tests/flowanalyzertests.h \
+        tests/oxianalyzertests.h \
+        tests/glasgowindextests.h \
         tests/daytests.h
 }
 
