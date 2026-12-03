@@ -182,6 +182,7 @@ class MainWindow : public QMainWindow
     //! \return Number of sessions imported on success, 0 if up to date, or -1 on error.
     int importCPAP(ImportPath import, const QString &message = QString(), bool silent = false);
     void finishCPAPImport();
+    void updatePendingAnalysis();
 
     //! \brief Import CPAP data directly from a specified directory path.
     //! Automatically detects which CPAP loader handles the directory.

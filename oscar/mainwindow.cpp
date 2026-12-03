@@ -788,6 +788,7 @@ bool MainWindow::OpenProfile(QString profileName)
     }
 
     p_profile = prof;
+    analysis::AnalysisService().reloadSettings();
     Statistics::resetReportDate();  // force updateReportDate() to refresh on first GenerateStatistics() for this profile
     ProgressDialog * progress = new ProgressDialog(this);
 
@@ -819,6 +820,7 @@ bool MainWindow::OpenProfile(QString profileName)
             p_profile->UnloadMachineData();
             p_profile->removeLock();
             p_profile = nullptr;
+            analysis::AnalysisService().reloadSettings();
         }
         resetNoProfileUi();     // SelectProfile() marked the profile open in the list
 
@@ -1010,6 +1012,7 @@ void MainWindow::CloseProfile()
         p_profile->Save();
         p_profile->removeLock();
         p_profile = nullptr;
+        analysis::AnalysisService().reloadSettings();
     }
 
     // Reset the title bar to its no-profile state. OpenProfile() overwrites this
@@ -1372,12 +1375,34 @@ void MainWindow::updateOverview()
     if (overview)
         overview->ReloadGraphs();
 }
+void MainWindow::updatePendingAnalysis()
+{
+    if (!p_profile) return;
+    analysis::AnalysisService service;
+    service.reloadSettings();
+    const QList<QDate> dates = service.pendingDays();
+    if (dates.isEmpty()) return;
+    if (m_batchMode || dates.size() <= 10) {
+        service.updateDays(dates);
+    } else {
+        Profile *const profile = p_profile;
+        QProgressDialog progress(tr("Analysing imported recordings…"), tr("Cancel"), 0, int(dates.size()), this);
+        progress.setWindowModality(Qt::WindowModal);
+        service.updateDays(dates, [&](int done, int total) {
+            progress.setMaximum(total);
+            progress.setValue(done);
+            return p_profile == profile && !progress.wasCanceled();
+        });
+    }
+}
+
 void MainWindow::finishCPAPImport()
 {
     qDebug() << "MainWindow::finishCPAPImport(): entered";
 
     if (daily)
         daily->Unload(daily->getDate());
+    updatePendingAnalysis();
 
     qDebug() << "MainWindow::finishCPAPImport(): calling GenerateStatistics";
     GenerateStatistics();
@@ -2362,6 +2387,7 @@ void MainWindow::on_action_Preferences_triggered()
     const bool oldShowInsights = AppSetting->showInsights();
 
     if (pd.exec() == PreferencesDialog::Accepted) {
+        analysis::AnalysisService().reloadSettings();
         // Apply any updates from preference changes (notably fonts)
 
         setApplicationFont();
@@ -2434,7 +2460,9 @@ void MainWindow::on_actionTime_Corrections_triggered()
         // Both go through the current Daily page: it is replaced when the pages are rebuilt
         // (a theme change, for one), and a connection to the old page would be lost.
         connect(m_correctionDialog, &DeviceTimeCorrectionDialog::correctionsChanged, this, [this]() {
+            updatePendingAnalysis();
             if (daily) daily->redrawWithZoom();
+            if (overview) overview->ReloadGraphs();
         });
         connect(m_correctionDialog, &DeviceTimeCorrectionDialog::dateRequested, this, [this](const QDate& date) {
             if (daily) daily->LoadDate(date);
@@ -2512,6 +2540,7 @@ void MainWindow::runOximetryWizard(bool viatom)
             oxiimp.showViatomImport();
         }
         oxiimp.exec();
+        if (oxiimp.importedAny()) updatePendingAnalysis();
         PopulatePurgeMenu();
         if (overview) overview->ReloadGraphs();
         if (welcome) welcome->refreshPage();
@@ -4644,6 +4673,7 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
         // Refresh daily_summaries for the newly imported days so that
         // oximetry stats (spo2_avg, pulse_avg/min/max, has_oximetry) appear.
         p_profile->calculateDailySummaries();
+        if (!silent) updatePendingAnalysis();
     }
     if (!silent && !failed) {
         PopulatePurgeMenu();
@@ -4890,6 +4920,10 @@ ImportHandover::Reply MainWindow::importOnRequest(const ImportHandover::Request 
     // Show the new data, also when a later import failed: earlier ones may have added some.
     progress.setMessage(QObject::tr("Finishing up..."));
     QApplication::processEvents();
+    {
+        QScopedValueRollback<bool> unattended(m_batchMode, true);
+        updatePendingAnalysis();
+    }
     PopulatePurgeMenu();
     GenerateStatistics();
     profileSelector->updateProfileList();

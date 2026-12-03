@@ -772,8 +772,9 @@ bool Daily::rejectToggleSessionEnable( Session*sess) {
 void Daily::doToggleSession(Session * sess)
 {
     if (rejectToggleSessionEnable( sess) ) return;
+    if (mainwin) mainwin->updatePendingAnalysis();
     LoadDate(previous_date);
-    mainwin->getOverview()->graphView()->dataChanged();
+    if (mainwin && mainwin->getOverview()) mainwin->getOverview()->ReloadGraphs();
     mainwin->GenerateStatistics();
 }
 
@@ -789,19 +790,21 @@ void Daily::Link_clicked(const QUrl &url)
         if (!day) return;
         Session *sess=day->find(sid, MT_CPAP);
         if (rejectToggleSessionEnable( sess) ) return;
+        if (mainwin) mainwin->updatePendingAnalysis();
 
         // Reload day
         LoadDate(previous_date);
-        mainwin->getOverview()->graphView()->dataChanged();
+        if (mainwin && mainwin->getOverview()) mainwin->getOverview()->ReloadGraphs();
     } else  if (code=="toggleoxisession") { // Enable/Disable Oximetry session
         day=p_profile->GetDay(previous_date,MT_OXIMETER);
         if (!day) return;
         Session *sess=day->find(sid, MT_OXIMETER);
         if (rejectToggleSessionEnable( sess) ) return;
+        if (mainwin) mainwin->updatePendingAnalysis();
 
         // Reload day
         LoadDate(previous_date);
-        mainwin->getOverview()->graphView()->dataChanged();
+        if (mainwin && mainwin->getOverview()) mainwin->getOverview()->ReloadGraphs();
     } else  if (code=="togglestagesession") { // Enable/Disable Sleep Stage session
         day=p_profile->GetDay(previous_date,MT_SLEEPSTAGE);
         if (!day) return;

@@ -30,7 +30,11 @@ namespace analysis {
 namespace {
 
 QMutex s_paramsMutex;
-AnalysisParams s_params;
+AnalysisParams s_params = [] {
+    AnalysisParams params;
+    params.enabled = false;
+    return params;
+}();
 
 // Apple Health spot checks are far too sparse to analyse (as for calcSPO2Drop()).
 const QString kAppleHealthLoader = QStringLiteral("AppleHealth");
