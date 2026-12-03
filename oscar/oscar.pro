@@ -453,6 +453,7 @@ SOURCES += \
     SleepLib/analysis/analysis_params.cpp \
     SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/session_analysis.cpp \
+    SleepLib/manual_scoring.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -529,6 +530,7 @@ SOURCES += \
     database/channel_options_repository.cpp \
     database/daily_summary_repository.cpp \
     database/analysis_daily_repository.cpp \
+    database/manual_scoring_repository.cpp \
     database/event_list_repository.cpp \
     database/event_data_repository.cpp \
     database/respiratory_events_repository.cpp \
@@ -735,6 +737,7 @@ HEADERS  += \
     SleepLib/analysis/analysis_params.h \
     SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/session_analysis.h \
+    SleepLib/manual_scoring.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \
@@ -809,6 +812,7 @@ HEADERS  += \
     database/channel_options_repository.h \
     database/daily_summary_repository.h \
     database/analysis_daily_repository.h \
+    database/manual_scoring_repository.h \
     database/event_list_repository.h \
     database/event_data_repository.h \
     database/respiratory_events_repository.h \
@@ -1112,6 +1116,7 @@ test {
         tests/analysissignaltests.cpp \
         tests/flowanalyzertests.cpp \
         tests/sessionanalysistests.cpp \
+        tests/manualscoringtests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/daytests.cpp
@@ -1193,6 +1198,7 @@ test {
         tests/analysissignaltests.h \
         tests/flowanalyzertests.h \
         tests/sessionanalysistests.h \
+        tests/manualscoringtests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/daytests.h

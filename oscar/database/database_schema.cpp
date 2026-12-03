@@ -14,6 +14,7 @@
 #include "database_manager.h"
 #include "reports_initializer.h"
 #include <QSqlQuery>
+#include <QSqlRecord>
 #include <QSqlError>
 #include <QDebug>
 #include <QSettings>
@@ -173,6 +174,10 @@ bool DatabaseSchema::createSchema(QSqlDatabase& db)
         return false;
     }
 
+    if (!createManualScoringTables(db)) {
+        return false;
+    }
+
     // Create indexes
     if (!createIndexes(db)) {
         qCritical() << "DatabaseSchema: Failed to create indexes";
@@ -259,6 +264,8 @@ bool DatabaseSchema::upgradeSchema(QSqlDatabase& db, int fromVersion,
         { 18, &migrateV18ToV19 },
         { 19, &migrateV19ToV20 },
         { 20, &migrateV20ToV21 },
+        { 21, &migrateV21ToV22 },
+        { 22, &migrateV22ToV23 },
     };
     const int stepsAvailable = int(sizeof(steps) / sizeof(steps[0]));
 
@@ -2249,5 +2256,94 @@ bool DatabaseSchema::migrateV20ToV21(QSqlDatabase& db)
         db.rollback();
         return false;
     }
+    return true;
+}
+
+bool DatabaseSchema::createManualScoringTables(QSqlDatabase& db)
+{
+    QSqlQuery q(db);
+    const QStringList statements = {
+        QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS manual_scoring ("
+            "    id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "    profile_id INTEGER NOT NULL,"
+            "    machine_serial TEXT NOT NULL,"
+            "    session_id INTEGER NOT NULL,"
+            "    kind TEXT NOT NULL,"
+            "    channel INTEGER NOT NULL DEFAULT 0,"
+            "    new_channel INTEGER NOT NULL DEFAULT 0,"
+            "    start_ms INTEGER NOT NULL,"
+            "    end_ms INTEGER NOT NULL,"
+            "    note TEXT,"
+            "    created_at TEXT NOT NULL,"
+            "    match_end_ms INTEGER,"
+            "    FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE"
+            ")"),
+        QStringLiteral("CREATE INDEX IF NOT EXISTS idx_manual_scoring_session ON manual_scoring(profile_id, machine_serial, session_id)"),
+        QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS manual_scoring_summary ("
+            "    profile_id INTEGER NOT NULL,"
+            "    machine_serial TEXT NOT NULL,"
+            "    session_id INTEGER NOT NULL,"
+            "    deltas TEXT NOT NULL DEFAULT '',"
+            "    excluded_ms INTEGER NOT NULL DEFAULT 0,"
+            "    not_found INTEGER NOT NULL DEFAULT 0,"
+            "    PRIMARY KEY (profile_id, machine_serial, session_id),"
+            "    FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE"
+            ")"),
+    };
+    for (const QString &sql : statements) {
+        if (!q.exec(sql)) {
+            qCritical() << "DatabaseSchema: createManualScoringTables failed:" << q.lastError().text();
+            return false;
+        }
+    }
+    return true;
+}
+
+bool DatabaseSchema::migrateV21ToV22(QSqlDatabase& db)
+{
+    qDebug() << "DatabaseSchema: Migrating v21 -> v22";
+    if (!db.transaction()) {
+        qCritical() << "DatabaseSchema: migrateV21ToV22: failed to start transaction";
+        return false;
+    }
+    if (!createManualScoringTables(db) || !setSchemaVersion(db, 22)) {
+        db.rollback();
+        return false;
+    }
+    if (!db.commit()) {
+        qCritical() << "DatabaseSchema: migrateV21ToV22: commit failed";
+        db.rollback();
+        return false;
+    }
+    qDebug() << "DatabaseSchema: Migration v21->v22 complete";
+    return true;
+}
+
+bool DatabaseSchema::migrateV22ToV23(QSqlDatabase& db)
+{
+    qDebug() << "DatabaseSchema: Migrating v22 -> v23";
+    if (!db.transaction()) {
+        qCritical() << "DatabaseSchema: migrateV22ToV23: failed to start transaction";
+        return false;
+    }
+    // a Resize edit names the device event by its own end; tables made at schema 23 have it already
+    bool ok = true;
+    if (!db.record(QStringLiteral("manual_scoring")).contains(QStringLiteral("match_end_ms"))) {
+        QSqlQuery q(db);
+        ok = q.exec(QStringLiteral("ALTER TABLE manual_scoring ADD COLUMN match_end_ms INTEGER"));
+        if (!ok) qCritical() << "DatabaseSchema: migrateV22ToV23 failed:" << q.lastError().text();
+    }
+    if (!ok || !setSchemaVersion(db, 23)) {
+        db.rollback();
+        return false;
+    }
+    if (!db.commit()) {
+        qCritical() << "DatabaseSchema: migrateV22ToV23: commit failed";
+        db.rollback();
+        return false;
+    }
+    qDebug() << "DatabaseSchema: Migration v22->v23 complete";
     return true;
 }
