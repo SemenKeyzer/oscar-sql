@@ -344,6 +344,7 @@ SOURCES += \
     overview.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
+    quickaccessbar.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -593,6 +594,7 @@ HEADERS  += \
     mainwindow.h \
     newprofile.h \
     preferencesdialog.h \
+    quickaccessbar.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -1080,6 +1082,7 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/quickaccesstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1154,6 +1157,7 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/quickaccesstests.h \
         tests/daytests.h
 }
 
