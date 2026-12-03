@@ -399,7 +399,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     }
 
     const ChannelID oximetercodes[] = {
-        OXI_Pulse, OXI_SPO2, OXI_Perf, OXI_Plethy, AW_RespRate, AW_HRV
+        OXI_Pulse, OXI_SPO2, OXI_Perf, OXI_Plethy, OXI_NasalFlow, AW_RespRate, AW_HRV
     };
 
     // Add graphs from the Oximeter code list
@@ -602,6 +602,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     }
     if (auto *g = graphlist.value(schema::channel[OXI_Perf].code())) g->AddLayer(new gLineChart(OXI_Perf, false));
     if (auto *g = graphlist.value(schema::channel[OXI_Plethy].code())) g->AddLayer(new gLineChart(OXI_Plethy, false));
+    if (auto *g = graphlist.value(schema::channel[OXI_NasalFlow].code())) g->AddLayer(new gLineChart(OXI_NasalFlow, false));
     if (auto *g = graphlist.value(schema::channel[AW_RespRate].code())) g->AddLayer(new gLineChart(AW_RespRate, square));
     if (auto *g = graphlist.value(schema::channel[AW_HRV].code())) g->AddLayer(new gLineChart(AW_HRV, square));
 
