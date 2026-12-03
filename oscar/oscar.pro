@@ -345,6 +345,11 @@ SOURCES += \
     oximeterimport.cpp \
     preferencesdialog.cpp \
     analysisprefs.cpp \
+    glossary.cpp \
+    uiglossary.cpp \
+    helppanel.cpp \
+    helptips.cpp \
+    helpstrip.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -610,6 +615,11 @@ HEADERS  += \
     newprofile.h \
     preferencesdialog.h \
     analysisprefs.h \
+    glossary.h \
+    uiglossary.h \
+    helppanel.h \
+    helptips.h \
+    helpstrip.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -1121,6 +1131,8 @@ test {
         tests/nightlyanalysistests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
+        tests/glossarytests.cpp \
+        tests/helppaneltests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1203,6 +1215,8 @@ test {
         tests/nightlyanalysistests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
+        tests/glossarytests.h \
+        tests/helppaneltests.h \
         tests/daytests.h
 }
 

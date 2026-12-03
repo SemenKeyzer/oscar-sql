@@ -37,6 +37,8 @@
 #include <QVBoxLayout>
 
 #include "oximeterimport.h"
+#include "helptips.h"
+#include "helpstrip.h"
 #include "translation.h"
 #include "ui_oximeterimport.h"
 #include "SleepLib/calcs.h"
@@ -172,7 +174,9 @@ OximeterImport::OximeterImport(QWidget *parent) :
     m_pageScroll->setWidget(ui->stackedWidget);
     layout->insertWidget(at, m_pageScroll, 1);
     layout->insertWidget(0, buildStepBar());
-    layout->addWidget(buildFooter());
+    auto *footer = buildFooter();
+    layout->addWidget(footer);
+    HelpStrip::placeAbove(layout, footer, new HelpStrip({QStringLiteral("ui.oximport.")}, this));
 
     m_devicePage = buildDevicePage();
     m_methodPage = buildMethodPage();
@@ -230,6 +234,7 @@ OximeterImport::OximeterImport(QWidget *parent) :
         size = size.boundedTo(QSize(free.width() * 95 / 100, free.height() * 90 / 100));
     }
     resize(size);
+    HelpTips::attachAll(this, QStringLiteral("oximport"));
 }
 
 OximeterImport::~OximeterImport()

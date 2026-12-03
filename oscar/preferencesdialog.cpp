@@ -33,6 +33,7 @@
 #include "preferencesdialog.h"
 #include "analysisprefs.h"
 #include "SleepLib/analysis/analysis_service.h"
+#include "helptips.h"
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
@@ -912,6 +913,7 @@ void PreferencesDialog::InitWaveInfo()
 
     ui->waveView->expandAll();
     ui->waveView->setSortingEnabled(true);
+    HelpTips::attachAll(this, QStringLiteral("prefs"));
 }
 
 

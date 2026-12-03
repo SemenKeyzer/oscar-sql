@@ -22306,4 +22306,7214 @@ Click and drag to reorder graphs</source>
         <translation type="unfinished">Подробности</translation>
     </message>
 </context>
+<context>
+    <name>Glossary</name>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="324"/>
+        <location filename="../oscar/tests/glossarytests.cpp" line="67"/>
+        <source>Experimental measure of OSCAR&apos;s analysis, not a medical norm.</source>
+        <translation>Экспериментальная мера анализа OSCAR, не медицинская норма.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="31"/>
+        <source>Usage</source>
+        <translation>Использование</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="31"/>
+        <source>hours with the mask on</source>
+        <translation>часы с надетой маской</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="32"/>
+        <source>How long the device ran with the mask on that night.</source>
+        <translation>Сколько времени аппарат работал с надетой маской за ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="33"/>
+        <source>Counted from the sessions the device recorded; short breaks with the mask off are not included. Several sessions in a night are added up.</source>
+        <translation>Считается по сеансам, которые записал аппарат; короткие перерывы со снятой маской не входят. Несколько сеансов за ночь складываются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="34"/>
+        <source>4 hours or more a night is the usual compliance target; 7 hours or more gives the most benefit.</source>
+        <translation>Обычная цель — от 4 часов за ночь; больше всего пользы от 7 часов и больше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="35"/>
+        <source>Compliance</source>
+        <translation>Соблюдение режима</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="35"/>
+        <source>nights with enough usage</source>
+        <translation>ночи с достаточным использованием</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="36"/>
+        <source>Whether the night reached the usage target set in the profile (4 hours by default).</source>
+        <translation>Достигнута ли за ночь цель по использованию из профиля (по умолчанию 4 часа).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="37"/>
+        <source>Insurers and doctors often count compliance as the share of nights with at least 4 hours of use, for example over any 30 days.</source>
+        <translation>Страховые компании и врачи часто считают соблюдение режима как долю ночей с использованием не меньше 4 часов, например за любые 30 дней.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="38"/>
+        <source>At least 70% of nights with 4 hours or more is the common requirement.</source>
+        <translation>Обычное требование — не меньше 70% ночей по 4 часа и больше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="39"/>
+        <source>Session</source>
+        <translation>Сеанс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="39"/>
+        <source>one stretch of therapy</source>
+        <translation>один непрерывный отрезок терапии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="40"/>
+        <source>A continuous stretch from switching the device on (or putting the mask on) to switching it off.</source>
+        <translation>Непрерывный отрезок от включения аппарата (или надевания маски) до выключения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="41"/>
+        <source>Taking the mask off at night usually starts a new session. Many short sessions can mean sleep is broken or the mask is uncomfortable.</source>
+        <translation>Если ночью снять маску, обычно начинается новый сеанс. Много коротких сеансов может означать прерывистый сон или неудобную маску.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="43"/>
+        <source>Mask off</source>
+        <translation>Маска снята</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="43"/>
+        <source>time without the mask</source>
+        <translation>время без маски</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="44"/>
+        <source>Breaks during the night when the device detected no mask on the face.</source>
+        <translation>Перерывы за ночь, когда аппарат не обнаруживал маску на лице.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="45"/>
+        <source>These breaks are not therapy time and are not counted as usage or in the indices.</source>
+        <translation>Эти перерывы не считаются временем терапии и не входят ни в использование, ни в индексы.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="47"/>
+        <source>AHI</source>
+        <translation>AHI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="47"/>
+        <source>Apnea-Hypopnea Index</source>
+        <translation>индекс апноэ-гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="48"/>
+        <source>Apneas and hypopneas per hour of sleep with the device, as the device counted them.</source>
+        <translation>Число апноэ и гипопноэ за час сна с аппаратом, как их подсчитал аппарат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="49"/>
+        <source>The main measure of how well therapy keeps the airway open. The device counts events from the flow; its rules differ from a sleep lab&apos;s, and without an oximeter it cannot confirm hypopneas by a drop in oxygen.</source>
+        <translation>Главный показатель того, насколько терапия держит дыхательные пути открытыми. Аппарат считает события по потоку; его правила отличаются от сомнологической лаборатории, и без оксиметра он не может подтвердить гипопноэ падением кислорода.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="50"/>
+        <source>Below 5 an hour is good; 5–15 mild, 15–30 moderate, over 30 severe (for an untreated person).</source>
+        <translation>Меньше 5 в час — хорошо; 5–15 — лёгкая степень, 15–30 — средняя, больше 30 — тяжёлая (для нелеченого человека).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="51"/>
+        <source>Manual scoring</source>
+        <translation>Ручная разметка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="51"/>
+        <source>events corrected by hand</source>
+        <translation>события, исправленные вручную</translation>
+    </message>
+    <message>
+        <source>The night&apos;s apneas and hypopneas as corrected by hand: events added, removed or retyped, and stretches left out (noise, awake).</source>
+        <translation type="vanished">Апноэ и гипопноэ ночи после ручной правки: добавленные, убранные или с изменённым типом события и исключённые участки (шум, бодрствование).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="52"/>
+        <source>The night&apos;s apneas and hypopneas as corrected by hand: events added, removed, retyped or given new bounds, and stretches left out (noise, awake).</source>
+        <translation>Апноэ и гипопноэ ночи после ручной правки: добавленные, убранные, с изменённым типом или границами события и исключённые участки (шум, бодрствование).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="53"/>
+        <source>The device&apos;s own events stay stored; the corrections are kept apart and can be undone. The AHI then counts the corrected events over the hours less the stretches left out, on every page and in the PDF; usage and compliance keep the full hours. OSCAR&apos;s own analysis is not changed by it.</source>
+        <translation>События аппарата остаются сохранёнными; правки хранятся отдельно и их можно отменить. AHI тогда считает исправленные события за время без исключённых участков — на всех страницах и в PDF; использование и соблюдение режима считаются по полному времени. Собственный анализ OSCAR от разметки не меняется.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="55"/>
+        <source>RDI</source>
+        <translation>RDI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="55"/>
+        <source>Respiratory Disturbance Index</source>
+        <translation>индекс дыхательных нарушений</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="56"/>
+        <source>Like AHI, but also counts RERAs: events of extra breathing effort that do not reach a hypopnea.</source>
+        <translation>Как AHI, но учитывает ещё и RERA: эпизоды повышенного дыхательного усилия, не доходящие до гипопноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="57"/>
+        <source>RDI is AHI plus RERA per hour. Some devices do not record RERAs, then RDI equals AHI.</source>
+        <translation>RDI — это AHI плюс RERA за час. Некоторые аппараты RERA не записывают, тогда RDI равен AHI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="58"/>
+        <source>Below 5 an hour is a good result on therapy.</source>
+        <translation>Меньше 5 в час — хороший результат на терапии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="59"/>
+        <source>OAI</source>
+        <translation>OAI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="59"/>
+        <source>Obstructive Apnea Index</source>
+        <translation>индекс обструктивных апноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="60"/>
+        <source>Obstructive apneas per hour: the airway closed while the breathing effort went on.</source>
+        <translation>Обструктивные апноэ за час: дыхательные пути закрылись, а дыхательное усилие продолжалось.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="61"/>
+        <source>An obstructive apnea is a stop of airflow of 10 seconds or more with effort to breathe. Many of them on therapy usually mean the pressure is too low or the mask leaks.</source>
+        <translation>Обструктивное апноэ — остановка потока воздуха на 10 секунд и больше при попытках дышать. Если их много на терапии, обычно давление мало или маска пропускает воздух.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="62"/>
+        <source>Close to 0 on good therapy.</source>
+        <translation>Около 0 при хорошей терапии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="63"/>
+        <source>CAI</source>
+        <translation>CAI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="63"/>
+        <source>Central (clear airway) Apnea Index</source>
+        <translation>индекс центральных апноэ (с открытыми путями)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="64"/>
+        <source>Central apneas per hour: breathing stopped with the airway open, without effort.</source>
+        <translation>Центральные апноэ за час: дыхание остановилось при открытых дыхательных путях, без усилия.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="65"/>
+        <source>The device tells them apart by small pressure pulses. A few are normal, for example while falling asleep; many may be caused by too much pressure or need a doctor&apos;s attention.</source>
+        <translation>Аппарат отличает их небольшими толчками давления. Несколько штук — норма, например при засыпании; если их много, причиной может быть слишком высокое давление, и стоит показать врачу.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="66"/>
+        <source>Below 5 an hour is usually fine.</source>
+        <translation>Меньше 5 в час обычно в порядке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="67"/>
+        <source>UAI</source>
+        <translation>UAI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="67"/>
+        <source>Unclassified Apnea Index</source>
+        <translation>индекс неклассифицированных апноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="68"/>
+        <source>Apneas the device could not tell as obstructive or central.</source>
+        <translation>Апноэ, которые аппарат не смог отнести ни к обструктивным, ни к центральным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="69"/>
+        <source>Counted in AHI. Some devices record them when the airway test was not possible, for example with a large leak.</source>
+        <translation>Входят в AHI. Некоторые аппараты записывают их, когда проверка дыхательных путей была невозможна, например при большой утечке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="71"/>
+        <source>All apneas</source>
+        <translation>Все апноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="71"/>
+        <source>apneas of any kind</source>
+        <translation>апноэ любого вида</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="72"/>
+        <source>All apneas the device recorded, without telling their kind.</source>
+        <translation>Все апноэ, записанные аппаратом, без разделения на виды.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="73"/>
+        <source>Some devices record only this total.</source>
+        <translation>Некоторые аппараты записывают только эту сумму.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="74"/>
+        <source>HI</source>
+        <translation>HI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="74"/>
+        <source>Hypopnea Index</source>
+        <translation>индекс гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="75"/>
+        <source>Hypopneas per hour: breathing shallower by at least 30% for 10 seconds or more.</source>
+        <translation>Гипопноэ за час: дыхание поверхностнее не меньше чем на 30% в течение 10 секунд и больше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="76"/>
+        <source>In a sleep lab a hypopnea also needs an oxygen drop of 3% (or 4%) or an arousal. A device sees only the flow, so its count may differ.</source>
+        <translation>В лаборатории для гипопноэ нужно ещё падение кислорода на 3% (или 4%) или микропробуждение. Аппарат видит только поток, поэтому его подсчёт может отличаться.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="77"/>
+        <source>Together with apneas below 5 an hour.</source>
+        <translation>Вместе с апноэ — меньше 5 в час.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="78"/>
+        <source>OH</source>
+        <translation>OH</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="78"/>
+        <source>obstructive hypopnea</source>
+        <translation>обструктивное гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="79"/>
+        <source>A hypopnea with signs of a narrowed airway.</source>
+        <translation>Гипопноэ с признаками сужения дыхательных путей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="79"/>
+        <location filename="../oscar/glossary.cpp" line="82"/>
+        <source>Recorded by devices that classify hypopneas (and by OSCAR&apos;s analysis).</source>
+        <translation>Записывается аппаратами, которые различают гипопноэ (и анализом OSCAR).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="81"/>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="81"/>
+        <source>central hypopnea</source>
+        <translation>центральное гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="82"/>
+        <source>A hypopnea from reduced breathing effort with an open airway.</source>
+        <translation>Гипопноэ из-за ослабленного дыхательного усилия при открытых дыхательных путях.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="84"/>
+        <source>RERA</source>
+        <translation>RERA</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="84"/>
+        <source>Respiratory Effort Related Arousal</source>
+        <translation>пробуждение, связанное с дыхательным усилием</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="85"/>
+        <source>Breaths getting harder and flatter until the sleeper partly wakes, without a full apnea or hypopnea.</source>
+        <translation>Вдохи становятся тяжелее и площе, пока спящий частично не проснётся, без полного апноэ или гипопноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="86"/>
+        <source>A sign of a partly narrowed airway. Many RERAs with a low AHI can still leave you tired.</source>
+        <translation>Признак частично суженных дыхательных путей. Даже при низком AHI много RERA может оставлять ощущение усталости.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="87"/>
+        <source>A few an hour are common; many may need more pressure.</source>
+        <translation>Несколько в час — обычно; если их много, может понадобиться больше давления.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="88"/>
+        <source>FL</source>
+        <translation>FL</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="88"/>
+        <source>flow limitation event (device)</source>
+        <translation>событие ограничения потока (аппарат)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="89"/>
+        <source>A stretch where the device saw flattened inspirations: the airway partly narrowed.</source>
+        <translation>Отрезок, где аппарат видел сплющенные вдохи: дыхательные пути частично сузились.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="90"/>
+        <source>Devices mark it differently; it is not counted in AHI.</source>
+        <translation>Аппараты отмечают его по-разному; в AHI не входит.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="91"/>
+        <source>Flow limitation</source>
+        <translation>Ограничение потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="91"/>
+        <source>the device&apos;s flow limitation level</source>
+        <translation>уровень ограничения потока по аппарату</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="92"/>
+        <source>How flattened the inspirations look to the device, from 0 (normal) to 1 (strongly limited).</source>
+        <translation>Насколько сплющенными аппарату кажутся вдохи: от 0 (норма) до 1 (сильное ограничение).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="93"/>
+        <source>Shown by ResMed and some other devices about twice a second. Short peaks are common; long stretches above 0.3–0.5 suggest the airway is not fully held open.</source>
+        <translation>Показывают ResMed и некоторые другие аппараты примерно дважды в секунду. Короткие пики обычны; долгие отрезки выше 0,3–0,5 говорят, что дыхательные пути открыты не полностью.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="94"/>
+        <source>Mostly 0; the 95th percentile ideally below about 0.3 (guide).</source>
+        <translation>В основном 0; 95-й перцентиль желательно ниже примерно 0,3 (ориентир).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="95"/>
+        <source>CSR / PB</source>
+        <translation>CSR / PB</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="95"/>
+        <source>Cheyne-Stokes respiration, periodic breathing</source>
+        <translation>дыхание Чейна-Стокса, периодическое дыхание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="96"/>
+        <source>Breathing that waxes and wanes in regular cycles of about a minute.</source>
+        <translation>Дыхание, которое усиливается и ослабевает правильными циклами примерно по минуте.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="97"/>
+        <source>Shown as % of the night. More than a little is worth showing to a doctor: it can come with heart problems, high altitude or some medicines.</source>
+        <translation>Показывается в % ночи. Если его больше чуть-чуть, стоит показать врачу: оно бывает при болезнях сердца, на высоте или от некоторых лекарств.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="98"/>
+        <location filename="../oscar/glossary.cpp" line="101"/>
+        <source>Close to 0% of the night.</source>
+        <translation>Около 0% ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="99"/>
+        <source>Large leak</source>
+        <translation>Большая утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="99"/>
+        <source>leak above the device&apos;s limit</source>
+        <translation>утечка выше предела аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="100"/>
+        <source>Time when the leak was so high that the device could not keep the pressure or score events reliably.</source>
+        <translation>Время, когда утечка была так велика, что аппарат не мог держать давление или надёжно отмечать события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="101"/>
+        <source>Usually an ill-fitting mask, an open mouth with a nasal mask, or a moved mask.</source>
+        <translation>Обычно это плохо подогнанная маска, открытый рот при носовой маске или сдвинувшаяся маска.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="102"/>
+        <source>Leak</source>
+        <translation>Утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="102"/>
+        <source>unintended leak</source>
+        <translation>непреднамеренная утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="103"/>
+        <source>Air escaping past the mask or the mouth, over the vent the mask is meant to have.</source>
+        <translation>Воздух, уходящий мимо маски или через рот, сверх штатного выдоха маски.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="104"/>
+        <source>Devices report leak differently: ResMed shows unintended leak, Philips and some others total leak including the vent. Compare a device only with itself.</source>
+        <translation>Аппараты сообщают утечку по-разному: ResMed — непреднамеренную, Philips и некоторые другие — полную, вместе с выдохом маски. Сравнивайте аппарат только с самим собой.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="105"/>
+        <source>ResMed: below 24 L/min; Prisma/Resvent: compare with the red line set in the profile.</source>
+        <translation>ResMed: ниже 24 л/мин; Prisma/Resvent: сравнивайте с красной линией в профиле.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="106"/>
+        <source>Total leak</source>
+        <translation>Полная утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="106"/>
+        <source>vent and unintended leak together</source>
+        <translation>штатный выдох и непреднамеренная утечка вместе</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="107"/>
+        <source>All air leaving the circuit: the mask&apos;s own vent plus any unintended leak.</source>
+        <translation>Весь воздух, уходящий из контура: штатный выдох маски плюс непреднамеренная утечка.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="108"/>
+        <source>The vent flow depends on the mask and pressure, so only rises above the usual level matter.</source>
+        <translation>Штатный выдох зависит от маски и давления, поэтому важны только подъёмы выше обычного уровня.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="109"/>
+        <location filename="../oscar/uiglossary.cpp" line="1025"/>
+        <source>Leak red line</source>
+        <translation>Красная линия утечки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="109"/>
+        <source>the leak threshold set in the profile</source>
+        <translation>порог утечки из профиля</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="110"/>
+        <source>The leak level above which OSCAR counts the time as &apos;large leak&apos; and marks it red.</source>
+        <translation>Уровень утечки, выше которого OSCAR считает время «большой утечкой» и отмечает красным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="111"/>
+        <source>Set it in Preferences for your device and mask; the default suits ResMed.</source>
+        <translation>Задайте его в настройках для своего аппарата и маски; значение по умолчанию подходит для ResMed.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="112"/>
+        <source>Pressure</source>
+        <translation>Давление</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="112"/>
+        <source>treatment pressure</source>
+        <translation>лечебное давление</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="113"/>
+        <source>The air pressure the device delivered, in cm H2O.</source>
+        <translation>Давление воздуха, которое подавал аппарат, в см вод. ст.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="114"/>
+        <source>With an auto device (APAP) it changes during the night. The 95% figure is the pressure that was not exceeded 95% of the time, often used to choose a fixed pressure.</source>
+        <translation>У автоматического аппарата (APAP) оно меняется за ночь. Значение «95%» — давление, которое не превышалось 95% времени; по нему часто выбирают постоянное давление.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="116"/>
+        <source>Set pressure</source>
+        <translation>Заданное давление</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="116"/>
+        <source>pressure the device aimed for</source>
+        <translation>давление, к которому стремился аппарат</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="117"/>
+        <source>The pressure the device was trying to deliver, as opposed to the measured one.</source>
+        <translation>Давление, которое аппарат пытался подать, в отличие от измеренного.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="117"/>
+        <source>Small differences from the measured pressure are normal.</source>
+        <translation>Небольшие отличия от измеренного давления — норма.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="118"/>
+        <source>EPAP</source>
+        <translation>EPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="118"/>
+        <source>Expiratory pressure</source>
+        <translation>давление на выдохе</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="119"/>
+        <source>The pressure while breathing out.</source>
+        <translation>Давление во время выдоха.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="119"/>
+        <source>Lower than on inspiration with bilevel devices or pressure relief; it keeps the airway open at the end of the breath.</source>
+        <translation>Ниже, чем на вдохе, у двухуровневых аппаратов или при облегчении выдоха; держит дыхательные пути открытыми в конце дыхания.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="120"/>
+        <source>IPAP</source>
+        <translation>IPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="120"/>
+        <source>Inspiratory pressure</source>
+        <translation>давление на вдохе</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="121"/>
+        <source>The pressure while breathing in.</source>
+        <translation>Давление во время вдоха.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="121"/>
+        <source>With bilevel devices IPAP is higher than EPAP; the difference helps ventilation.</source>
+        <translation>У двухуровневых аппаратов IPAP выше EPAP; разница помогает вентиляции.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="122"/>
+        <source>PS</source>
+        <translation>PS</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="122"/>
+        <source>Pressure support</source>
+        <translation>поддержка давлением</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="123"/>
+        <source>The difference between IPAP and EPAP.</source>
+        <translation>Разница между IPAP и EPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="123"/>
+        <source>Bigger support helps breathe deeper; set by the doctor.</source>
+        <translation>Бо́льшая поддержка помогает дышать глубже; задаётся врачом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="124"/>
+        <source>Time at maximum</source>
+        <translation>Время на максимуме</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="124"/>
+        <source>time at the APAP&apos;s upper limit</source>
+        <translation>время на верхней границе APAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="125"/>
+        <source>How long the auto device stayed at its upper pressure limit.</source>
+        <translation>Сколько времени автоматический аппарат держался на верхней границе давления.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="126"/>
+        <source>A lot of time at the maximum may mean the device would go higher if allowed: worth discussing the limit with the doctor.</source>
+        <translation>Если на максимуме много времени, аппарат, возможно, поднял бы давление выше, если бы ему разрешили: стоит обсудить границу с врачом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="126"/>
+        <source>A few % of the night at most (guide).</source>
+        <translation>Не больше нескольких % ночи (ориентир).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="127"/>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="127"/>
+        <source>CPAP, APAP or bilevel</source>
+        <translation>CPAP, APAP или двухуровневый</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="128"/>
+        <source>How the device chooses the pressure: fixed (CPAP), automatic (APAP) or two levels (BiPAP/bilevel).</source>
+        <translation>Как аппарат выбирает давление: постоянное (CPAP), автоматическое (APAP) или два уровня (BiPAP).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="128"/>
+        <source>Set by the doctor or in the device menu.</source>
+        <translation>Задаётся врачом или в меню аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="129"/>
+        <source>Pressure relief</source>
+        <translation>Облегчение выдоха</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="129"/>
+        <source>EPR, softPAP, C-Flex, IPR</source>
+        <translation>EPR, softPAP, C-Flex, IPR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="130"/>
+        <source>A short drop of pressure at the start of breathing out, for comfort.</source>
+        <translation>Небольшое снижение давления в начале выдоха — для удобства.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="131"/>
+        <source>EPR (ResMed), softPAP (Löwenstein), C-Flex (Philips), IPR (Resvent): the level says how much the pressure drops. It does not change the treatment pressure itself.</source>
+        <translation>EPR (ResMed), softPAP (Löwenstein), C-Flex (Philips), IPR (Resvent): уровень показывает, насколько падает давление. Само лечебное давление при этом не меняется.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="132"/>
+        <source>Ramp</source>
+        <translation>Рамп</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="132"/>
+        <source>slow start</source>
+        <translation>плавный старт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="133"/>
+        <source>The pressure starts low and rises over the first minutes to help fall asleep.</source>
+        <translation>Давление начинается с низкого и растёт в первые минуты, чтобы легче заснуть.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="133"/>
+        <source>Events during the ramp may be counted at low pressure.</source>
+        <translation>События во время рампа могут приходиться на низкое давление.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="134"/>
+        <source>Min / max pressure</source>
+        <translation>Мин / макс давление</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="134"/>
+        <source>the APAP&apos;s range</source>
+        <translation>диапазон APAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="135"/>
+        <source>The lowest and highest pressure the auto device may use.</source>
+        <translation>Самое низкое и самое высокое давление, которое может использовать автоматический аппарат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="135"/>
+        <source>Set by the doctor. Too low a minimum lets events through at the start; too low a maximum shows as time at the maximum.</source>
+        <translation>Задаётся врачом. Слишком низкий минимум пропускает события в начале ночи; слишком низкий максимум виден как время на максимуме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="136"/>
+        <source>Respiratory rate</source>
+        <translation>Частота дыхания</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="136"/>
+        <source>breaths per minute</source>
+        <translation>вдохов в минуту</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="137"/>
+        <source>How many breaths a minute.</source>
+        <translation>Сколько вдохов в минуту.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="137"/>
+        <location filename="../oscar/glossary.cpp" line="139"/>
+        <source>Calculated from the flow.</source>
+        <translation>Рассчитывается по потоку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="137"/>
+        <source>Usually 12–20 a minute in sleep.</source>
+        <translation>Обычно 12–20 в минуту во сне.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="138"/>
+        <source>Tidal volume</source>
+        <translation>Дыхательный объём</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="138"/>
+        <source>air per breath</source>
+        <translation>воздух за один вдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="139"/>
+        <source>How much air is breathed in with one breath, in mL.</source>
+        <translation>Сколько воздуха вдыхается за один вдох, в мл.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="139"/>
+        <source>Roughly 6–8 mL per kg of ideal body weight.</source>
+        <translation>Примерно 6–8 мл на кг идеального веса.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="140"/>
+        <source>Minute ventilation</source>
+        <translation>Минутная вентиляция</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="140"/>
+        <source>air per minute</source>
+        <translation>воздух за минуту</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="141"/>
+        <source>How much air is breathed in a minute: rate times volume.</source>
+        <translation>Сколько воздуха вдыхается за минуту: частота, умноженная на объём.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="141"/>
+        <source>Drops in it can show shallow breathing.</source>
+        <translation>Её провалы могут указывать на поверхностное дыхание.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="141"/>
+        <source>Roughly 5–8 L/min at rest.</source>
+        <translation>Примерно 5–8 л/мин в покое.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="142"/>
+        <source>Ti / Te</source>
+        <translation>Ti / Te</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="142"/>
+        <source>inspiration and expiration time</source>
+        <translation>время вдоха и выдоха</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="143"/>
+        <source>How long each breath in (Ti) and out (Te) lasts, in seconds.</source>
+        <translation>Сколько длится каждый вдох (Ti) и выдох (Te), в секундах.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="143"/>
+        <source>Matters mostly for bilevel settings.</source>
+        <translation>Важно в основном для настроек двухуровневых аппаратов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="144"/>
+        <source>I:E</source>
+        <translation>I:E</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="144"/>
+        <source>inspiration to expiration ratio</source>
+        <translation>соотношение вдоха и выдоха</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="145"/>
+        <source>How long breathing in takes compared with breathing out.</source>
+        <translation>Сколько длится вдох по сравнению с выдохом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="145"/>
+        <source>Usually breathing out is longer.</source>
+        <translation>Обычно выдох длиннее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="145"/>
+        <source>About 1:1.5 to 1:2.</source>
+        <translation>Около 1:1,5 — 1:2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="146"/>
+        <source>Snore</source>
+        <translation>Храп</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="146"/>
+        <source>snoring detected by the device</source>
+        <translation>храп, обнаруженный аппаратом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="147"/>
+        <source>Vibration in the flow the device reads as snoring.</source>
+        <translation>Вибрация в потоке, которую аппарат считает храпом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="147"/>
+        <source>Snoring on therapy can mean the pressure is a little low or the mouth opens.</source>
+        <translation>Храп на терапии может означать, что давление немного мало или открывается рот.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="147"/>
+        <source>Close to 0.</source>
+        <translation>Около 0.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="148"/>
+        <source>Flow</source>
+        <translation>Поток</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="148"/>
+        <source>air flow, the breathing curve</source>
+        <translation>поток воздуха, кривая дыхания</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="149"/>
+        <source>The air going in (above zero) and out (below zero), recorded many times a second.</source>
+        <translation>Воздух на вдохе (выше нуля) и на выдохе (ниже нуля), записанный много раз в секунду.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="150"/>
+        <source>All of OSCAR&apos;s own analysis is computed from this curve. Flat or double-peaked tops of the inspirations suggest a partly narrowed airway.</source>
+        <translation>Весь собственный анализ OSCAR считается по этой кривой. Плоские или двугорбые вершины вдохов говорят о частично суженных дыхательных путях.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="151"/>
+        <source>Mask pressure</source>
+        <translation>Давление в маске</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="151"/>
+        <source>pressure measured at the mask</source>
+        <translation>давление, измеренное в маске</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="152"/>
+        <source>The pressure measured in the mask, recorded many times a second.</source>
+        <translation>Давление, измеренное в маске, записанное много раз в секунду.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="152"/>
+        <source>Follows the set pressure; dips can show leaks.</source>
+        <translation>Повторяет заданное давление; провалы могут указывать на утечки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="153"/>
+        <source>Event flags</source>
+        <translation>Флаги событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="153"/>
+        <source>events marked by the device</source>
+        <translation>события, отмеченные аппаратом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="154"/>
+        <source>The events the device recorded during the night, each kind on its own line.</source>
+        <translation>События, которые аппарат записал за ночь, каждый вид на своей строке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="154"/>
+        <source>Hover a flag to see what it is; click a line in the list on the left to jump to it.</source>
+        <translation>Наведите мышь на флаг, чтобы узнать, что это; нажмите строку в списке слева, чтобы перейти к событию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="155"/>
+        <source>SensAwake</source>
+        <translation>SensAwake</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="155"/>
+        <source>wake detected by the device</source>
+        <translation>пробуждение, обнаруженное аппаратом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="156"/>
+        <source>Moments the device judged the sleeper awake and lowered the pressure.</source>
+        <translation>Моменты, когда аппарат решил, что человек проснулся, и снизил давление.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="156"/>
+        <source>ResMed feature.</source>
+        <translation>Функция ResMed.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="157"/>
+        <source>User flags</source>
+        <translation>Пользовательские флаги</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="157"/>
+        <source>events marked by OSCAR&apos;s flow rules</source>
+        <translation>события по правилам потока OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="158"/>
+        <source>Events OSCAR marks on the flow by your own rules in Preferences.</source>
+        <translation>События, которые OSCAR отмечает на потоке по вашим правилам из настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="158"/>
+        <source>Not counted in AHI.</source>
+        <translation>В AHI не входят.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="161"/>
+        <source>Median</source>
+        <translation>Медиана</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="161"/>
+        <source>the middle value</source>
+        <translation>срединное значение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="162"/>
+        <source>Half of the time (or of the nights) the value was below it, half above.</source>
+        <translation>Половину времени (или ночей) значение было ниже неё, половину — выше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="162"/>
+        <source>Unlike the average it is not pulled by a few extreme values.</source>
+        <translation>В отличие от среднего, её не сдвигают несколько крайних значений.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="163"/>
+        <source>95%</source>
+        <translation>95%</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="163"/>
+        <source>the 95th percentile</source>
+        <translation>95-й перцентиль</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="164"/>
+        <source>The value not exceeded 95% of the time; only the highest 5% are above it.</source>
+        <translation>Значение, не превышенное 95% времени; выше него только самые высокие 5%.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="165"/>
+        <source>Good for pressure and leak: it ignores short spikes but shows the usual high level.</source>
+        <translation>Удобен для давления и утечки: не замечает коротких скачков, но показывает обычный высокий уровень.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="166"/>
+        <location filename="../oscar/uiglossary.cpp" line="1050"/>
+        <source>Maximum</source>
+        <translation>Максимум</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="166"/>
+        <source>the highest value</source>
+        <translation>наибольшее значение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="167"/>
+        <source>The highest value recorded.</source>
+        <translation>Самое большое записанное значение.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="167"/>
+        <source>Often a short spike; the 95% figure is usually more useful.</source>
+        <translation>Часто это короткий скачок; значение «95%» обычно полезнее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="168"/>
+        <source>Average</source>
+        <translation>Среднее</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="168"/>
+        <source>time-weighted average</source>
+        <translation>среднее, взвешенное по времени</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="169"/>
+        <source>The average over the time, longer stretches counting more.</source>
+        <translation>Среднее за время: более длинные отрезки весят больше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="169"/>
+        <source>Used for pressure and leak: a short spike moves it little, a long high stretch moves it a lot.</source>
+        <translation>Используется для давления и утечки: короткий скачок сдвигает его мало, долгий высокий отрезок — сильно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="170"/>
+        <source>Nights with data</source>
+        <translation>Ночи с данными</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="170"/>
+        <source>nights the device was used</source>
+        <translation>ночи, когда аппарат использовался</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="171"/>
+        <source>Nights with at least one session in the period.</source>
+        <translation>Ночи периода хотя бы с одним сеансом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="171"/>
+        <source>Days without data are counted as not used.</source>
+        <translation>Дни без данных считаются неиспользованными.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="172"/>
+        <source>% of nights</source>
+        <translation>% ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="172"/>
+        <source>share of nights meeting the usage target</source>
+        <translation>доля ночей, выполнивших цель по использованию</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="173"/>
+        <source>The share of days in the period with at least the target hours of use.</source>
+        <translation>Доля дней периода с использованием не меньше целевого числа часов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="173"/>
+        <source>The target (4 h by default) is set in the profile.</source>
+        <translation>Цель (по умолчанию 4 ч) задаётся в профиле.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="173"/>
+        <source>70% of nights or more.</source>
+        <translation>70% ночей и больше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="174"/>
+        <location filename="../oscar/uiglossary.cpp" line="847"/>
+        <source>Period</source>
+        <translation>Период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="174"/>
+        <source>the columns of Statistics</source>
+        <translation>столбцы «Статистики»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="175"/>
+        <source>Each column summarises a time span: the last night, the last week, month, half year, year or all data.</source>
+        <translation>Каждый столбец подводит итог за отрезок времени: последнюю ночь, неделю, месяц, полгода, год или все данные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="175"/>
+        <source>Compare columns to see whether a change of settings helped.</source>
+        <translation>Сравните столбцы, чтобы увидеть, помогла ли смена настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="178"/>
+        <source>SpO2</source>
+        <translation>SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="178"/>
+        <source>blood oxygen saturation</source>
+        <translation>насыщение крови кислородом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="179"/>
+        <source>How much of the blood&apos;s haemoglobin carries oxygen, measured by the finger oximeter.</source>
+        <translation>Какая доля гемоглобина крови несёт кислород; измеряется пальцевым оксиметром.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="180"/>
+        <source>Short drops follow apneas and hypopneas. A poor finger signal can show false drops.</source>
+        <translation>Короткие падения идут за апноэ и гипопноэ. Плохой сигнал с пальца может давать ложные падения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="180"/>
+        <source>95–100% awake; in sleep mostly above 90–92%.</source>
+        <translation>95–100% в бодрствовании; во сне в основном выше 90–92%.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="181"/>
+        <source>Time below 90%</source>
+        <translation>Время ниже 90%</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="181"/>
+        <source>SpO2 below a threshold</source>
+        <translation>SpO2 ниже порога</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="182"/>
+        <source>The share of the recorded time with SpO2 below the threshold (90% unless chosen otherwise).</source>
+        <translation>Доля записанного времени с SpO2 ниже порога (90%, если не выбран другой).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="182"/>
+        <source>Long time below 90% is a reason to see a doctor even if AHI is low.</source>
+        <translation>Долгое время ниже 90% — повод обратиться к врачу, даже если AHI низкий.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="182"/>
+        <source>Close to 0%; more than 5% is worth attention.</source>
+        <translation>Около 0%; больше 5% стоит внимания.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="183"/>
+        <source>ODI 3%</source>
+        <translation>ODI 3%</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="183"/>
+        <source>Oxygen Desaturation Index</source>
+        <translation>индекс десатураций</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="184"/>
+        <source>Drops of SpO2 by 3% or more per hour.</source>
+        <translation>Падения SpO2 на 3% и больше за час.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="186"/>
+        <source>A stricter count than ODI 3%; used by some guidelines. Braebon&apos;s MediOX report scores this one, and OSCAR grades it on MediOX&apos;s scale.</source>
+        <translation>Более строгий подсчёт, чем ODI 3%; используется в некоторых рекомендациях. Именно его считает отчёт Braebon MediOX, и OSCAR оценивает его по шкале MediOX.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="186"/>
+        <source>Below 5 an hour; MediOX: mild 5–15, moderate 15–30, severe over 30.</source>
+        <translation>Меньше 5 в час; MediOX: лёгкая 5–15, средняя 15–30, тяжёлая больше 30.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="207"/>
+        <source>REI · analysis</source>
+        <translation>REI · анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="207"/>
+        <source>respiratory event index of a sleep screener</source>
+        <translation>индекс респираторных событий по данным скринера сна</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="208"/>
+        <source>Apneas and hypopneas per hour of recording, scored by OSCAR&apos;s analysis from a sleep screener&apos;s nasal flow (Contec RS01). The hours are of recording, not of sleep, so it is an REI, not an AHI.</source>
+        <translation>Апноэ и гипопноэ в час записи по анализу OSCAR носового потока скринера сна (Contec RS01). Часы — это часы записи, а не сна, поэтому это REI, а не AHI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="209"/>
+        <source>Tends to be lower than a sleep lab&apos;s AHI; apneas are not split into obstructive and central. Breathing through the mouth leaves the nasal cannula without flow and can look like an apnea; check such events on the graph. Not a diagnosis.</source>
+        <translation>Обычно ниже AHI полисомнографии; апноэ не делятся на обструктивные и центральные. При дыхании ртом носовая канюля не видит потока, и это может выглядеть как апноэ — проверяйте такие события на графике. Это не диагноз.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="209"/>
+        <source>Below 5 an hour; 5–15 mild, 15–30 moderate, over 30 severe.</source>
+        <translation>Меньше 5 в час; 5–15 лёгкая, 15–30 средняя, больше 30 тяжёлая степень.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="215"/>
+        <source>Hypoxic load (Linz)</source>
+        <translation>Гипоксическая нагрузка (Linz)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="215"/>
+        <source>the area between SpO2 and 100%</source>
+        <translation>площадь между SpO2 и 100%</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="216"/>
+        <source>How far SpO2 stayed below 100% over the whole recording, per hour (%·min/h): every second counts, no drops to find.</source>
+        <translation>Насколько SpO2 была ниже 100% за всю запись, в час (%·мин/ч): считается каждая секунда, падения искать не нужно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="217"/>
+        <source>An hour at 96% adds 240 %·min/h; divided by 60 it is the average shortfall from 100%. It needs no desaturation rules, so it compares nights and oximeters fairly, but it mixes the baseline level with the drops. Proposed by Linz et al. (reviewed by Parekh 2024).</source>
+        <translation>Час при 96% даёт 240 %·мин/ч; делённое на 60 — это средняя нехватка до 100%. Правила поиска десатураций не нужны, поэтому ночи и оксиметры сравниваются честно, но в цифре смешаны исходный уровень и падения. Предложено Linz и соавт. (обзор Parekh 2024).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="218"/>
+        <source>No accepted norm; compare your own nights.</source>
+        <translation>Общепринятой нормы нет; сравнивайте свои ночи между собой.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="219"/>
+        <source>Hypoxic Burden Index (HBI): oxygen lost in SpO2 drops</source>
+        <translation>индекс гипоксической нагрузки (HBI): потеря кислорода в провалах SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="220"/>
+        <source>How much oxygen the night&apos;s SpO2 drops took away: their depth and length together, per hour (%·min/h).</source>
+        <translation>Сколько кислорода «отняли» провалы SpO2 за ночь: их глубина и длительность вместе, в пересчёте на час (%·мин/ч).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="221"/>
+        <source>ODI counts the drops but treats a 4% dip of 10 seconds like a 12% dip of a minute. The burden adds up the area of each drop instead: how far SpO2 fell below the level just before it, multiplied by how long it stayed down (within a minute around its deepest point), summed over the night and divided by the hours of SpO2 recording. A drop of 10% that lasts 30 seconds adds up to 5 %·min. An oximeter alone is enough; with CPAP data OSCAR also shows the part that fell during breathing events. Research (Azarbarzin 2019, Esmaeili 2023) links a high burden with heart and vessel risk better than AHI alone. OSCAR&apos;s figure is an approximation and can differ from other software&apos;s.</source>
+        <translation>ODI только считает провалы: падение на 4 % на 10 секунд для него то же, что падение на 12 % на минуту. Гипоксическая нагрузка складывает площадь каждого провала — насколько SpO2 опустилась ниже уровня перед провалом и как долго держалась внизу (в пределах минуты вокруг самой глубокой точки), — суммирует за ночь и делит на часы записи SpO2. Провал на 10 % длительностью 30 секунд даёт до 5 %·мин. Достаточно одного пульсоксиметра; при данных CPAP OSCAR дополнительно показывает часть, пришедшуюся на события дыхания. Исследования (Azarbarzin 2019, Esmaeili 2023) связывают высокую нагрузку с сердечно-сосудистым риском сильнее, чем один AHI. Значение OSCAR приблизительное и может отличаться от других программ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="222"/>
+        <source>No accepted norm. Braebon grades its MediOX oximeter&apos;s index, counted from the drops of 4% or more (as OSCAR&apos;s graded figure is): normal below 13, mild 13 to 32, moderate 32 to 71, severe above 71 %·min/h. OSCAR also shows the burden of every drop.</source>
+        <translation>Общепринятой нормы нет. Braebon оценивает индекс своего оксиметра MediOX, посчитанный по падениям на 4% и больше (так же считается оцениваемая цифра OSCAR): норма — меньше 13, лёгкая — 13–32, средняя — 32–71, тяжёлая — больше 71 %·мин/ч. OSCAR показывает и нагрузку по всем падениям.</translation>
+    </message>
+    <message>
+        <source>ODI counts the drops but treats a 4% dip of 10 seconds like a 12% dip of a minute. The burden adds up the area of each drop instead: how far SpO2 fell below the level just before it, multiplied by how long it stayed down, summed over the night and divided by the hours of SpO2 recording. A drop of 10% that lasts 30 seconds adds 5 %·min. An oximeter alone is enough; with CPAP data OSCAR also shows the part that fell during breathing events. Research (Azarbarzin 2019, Esmaeili 2023) links a high burden with heart and vessel risk better than AHI alone. OSCAR&apos;s figure is an approximation and can differ from other software&apos;s.</source>
+        <translation type="vanished">ODI только считает провалы: падение на 4 % на 10 секунд для него то же, что падение на 12 % на минуту. Гипоксическая нагрузка складывает площадь каждого провала — насколько SpO2 опустилась ниже уровня перед провалом и как долго держалась внизу, — суммирует за ночь и делит на часы записи SpO2. Провал на 10 % длительностью 30 секунд даёт до 5 %·мин. Достаточно одного пульсоксиметра; при данных CPAP OSCAR дополнительно показывает часть, пришедшуюся на события дыхания. Исследования (Azarbarzin 2019, Esmaeili 2023) связывают высокую нагрузку с сердечно-сосудистым риском сильнее, чем один AHI. Значение OSCAR приблизительное и может отличаться от других программ.</translation>
+    </message>
+    <message>
+        <source>No accepted norm. Braebon grades its MediOX oximeter&apos;s index: normal below 13, mild 13 to 32, moderate 32 to 71, severe above 71 %·min/h.</source>
+        <translation type="vanished">Общепринятой нормы нет. Градация Braebon для оксиметра MediOX: норма — меньше 13, лёгкая — 13–32, средняя — 32–71, тяжёлая — больше 71 %·мин/ч.</translation>
+    </message>
+    <message>
+        <source>Often rises together with AHI; a high ODI with a low AHI may mean events the device misses.</source>
+        <translation type="vanished">Часто растёт вместе с AHI; высокий ODI при низком AHI может означать события, которые аппарат пропускает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="206"/>
+        <source>Below 5 an hour.</source>
+        <translation>Меньше 5 в час.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="185"/>
+        <source>ODI 4%</source>
+        <translation>ODI 4%</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="184"/>
+        <source>Each fall of SpO2 by at least 3% below the level just before it counts once, however deep or long; the count is divided by the hours of SpO2 recording. Often rises together with AHI; a high ODI with a low AHI may mean events the device misses.</source>
+        <translation>Каждое падение SpO2 не меньше чем на 3 % ниже уровня перед ним считается один раз, независимо от глубины и длительности; число делится на часы записи SpO2. Обычно растёт вместе с AHI; высокий ODI при низком AHI может означать события, которые аппарат пропускает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="184"/>
+        <source>Below 5 an hour. Grades as on Braebon&apos;s MediOX report: normal below 5, mild 5 to 15, moderate 15 to 30, severe above 30.</source>
+        <translation>Меньше 5 в час. Градация, как в отчёте Braebon MediOX: норма — меньше 5, лёгкая — 5–15, средняя — 15–30, тяжёлая — больше 30.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="185"/>
+        <source>desaturations of 4% or more</source>
+        <translation>десатурации на 4% и больше</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="186"/>
+        <source>Drops of SpO2 by 4% or more per hour.</source>
+        <translation>Падения SpO2 на 4% и больше за час.</translation>
+    </message>
+    <message>
+        <source>A stricter count than ODI 3%; used by some guidelines.</source>
+        <translation type="vanished">Более строгий подсчёт, чем ODI 3%; используется в некоторых рекомендациях.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="187"/>
+        <source>SpO2 nadir</source>
+        <translation>Надир SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="187"/>
+        <source>the lowest SpO2</source>
+        <translation>самое низкое SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="188"/>
+        <source>The lowest saturation of the night.</source>
+        <translation>Самое низкое насыщение за ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="188"/>
+        <source>Single low values can be artefacts of a moved oximeter; look at how long it stayed low.</source>
+        <translation>Отдельные низкие значения бывают помехой от сдвинувшегося оксиметра; смотрите, сколько времени оно держалось низким.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="188"/>
+        <source>Ideally not below 88–90%.</source>
+        <translation>В идеале не ниже 88–90%.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="189"/>
+        <source>Pulse</source>
+        <translation>Пульс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="189"/>
+        <source>heart rate</source>
+        <translation>частота сердечных сокращений</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="190"/>
+        <source>Beats per minute from the oximeter.</source>
+        <translation>Ударов в минуту по оксиметру.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="190"/>
+        <source>Rises after events show the body reacting to them.</source>
+        <translation>Подъёмы после событий показывают, как организм на них реагирует.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="190"/>
+        <source>Roughly 50–90 in sleep.</source>
+        <translation>Примерно 50–90 во сне.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="191"/>
+        <location filename="../oscar/uiglossary.cpp" line="1180"/>
+        <source>Pulse change</source>
+        <translation>Изменение пульса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="191"/>
+        <source>sudden pulse rises</source>
+        <translation>резкие подъёмы пульса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="192"/>
+        <source>Moments the pulse rose quickly, often after an event or an arousal.</source>
+        <translation>Моменты, когда пульс быстро поднимался, часто после события или микропробуждения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="192"/>
+        <source>Marked by the oximeter software or OSCAR. Many of them can mean disturbed sleep even with a good AHI.</source>
+        <translation>Отмечаются программой оксиметра или OSCAR. Если их много, сон может быть беспокойным даже при хорошем AHI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="193"/>
+        <source>Perfusion index</source>
+        <translation>Индекс перфузии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="193"/>
+        <source>strength of the finger signal</source>
+        <translation>сила сигнала с пальца</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="194"/>
+        <source>How strong the pulse signal is at the finger.</source>
+        <translation>Насколько сильный пульсовой сигнал на пальце.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="194"/>
+        <source>A low index makes SpO2 less reliable.</source>
+        <translation>При низком индексе SpO2 менее надёжно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="195"/>
+        <source>Plethysmogram</source>
+        <translation>Плетизмограмма</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="195"/>
+        <source>the pulse wave</source>
+        <translation>пульсовая волна</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="196"/>
+        <source>The oximeter&apos;s pulse wave curve.</source>
+        <translation>Кривая пульсовой волны оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="196"/>
+        <source>A smooth regular wave means a good signal.</source>
+        <translation>Ровная правильная волна означает хороший сигнал.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="197"/>
+        <location filename="../oscar/uiglossary.cpp" line="1170"/>
+        <source>SpO2 drop</source>
+        <translation>Падение SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="197"/>
+        <source>a desaturation</source>
+        <translation>десатурация</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="198"/>
+        <source>A drop of SpO2 marked by the oximeter software.</source>
+        <translation>Падение SpO2, отмеченное программой оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="198"/>
+        <source>OSCAR&apos;s ODI counts its own desaturations; these marks come from the oximeter&apos;s software.</source>
+        <translation>ODI в OSCAR считает собственные десатурации; эти отметки сделаны программой оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="201"/>
+        <source>Analysis (second opinion)</source>
+        <translation>Анализ (второе мнение)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="201"/>
+        <source>OSCAR&apos;s own scoring of the flow</source>
+        <translation>собственная разметка потока OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="202"/>
+        <source>OSCAR scores apneas, hypopneas and flow limitation from the recorded flow itself, independently of the device.</source>
+        <translation>OSCAR сам отмечает апноэ, гипопноэ и ограничение потока по записанному потоку, независимо от аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="203"/>
+        <source>Useful to check the device&apos;s figures and to see what it does not report. It is not a sleep-lab diagnosis.</source>
+        <translation>Помогает проверить цифры аппарата и увидеть то, о чём он не сообщает. Это не диагноз сомнологической лаборатории.</translation>
+    </message>
+    <message>
+        <source>oxygen lost in SpO2 drops</source>
+        <translation type="vanished">потеря кислорода в провалах SpO2</translation>
+    </message>
+    <message>
+        <source>The area of every SpO2 drop below the level just before it, per hour of SpO2 recording (%·min/h). An oximeter alone is enough; with CPAP data the part during breathing events is shown too.</source>
+        <translation type="vanished">Площадь всех провалов SpO2 ниже уровня перед провалом, на час записи SpO2 (%·мин/ч). Достаточно одного пульсоксиметра; при данных CPAP дополнительно показана часть, пришедшаяся на события дыхания.</translation>
+    </message>
+    <message>
+        <source>Research links a high burden with heart risk better than AHI alone; OSCAR&apos;s figure is an approximation and can differ from other software&apos;s.</source>
+        <translation type="vanished">Исследования связывают высокую нагрузку с сердечно-сосудистым риском сильнее, чем один AHI; значение OSCAR приблизительное и может отличаться от других программ.</translation>
+    </message>
+    <message>
+        <source>No accepted norm. Braebon grades its MediOX oximeter&apos;s index: normal below 13, mild 13 to 32, moderate 32 to 71, severe above 71.</source>
+        <translation type="vanished">Общепринятой нормы нет. Градация Braebon для оксиметра MediOX: норма — меньше 13, лёгкая — 13–32, средняя — 32–71, тяжёлая — больше 71.</translation>
+    </message>
+    <message>
+        <source>AHI (analysis)</source>
+        <translation type="vanished">AHI (анализ)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="204"/>
+        <source>OSCAR&apos;s own AHI</source>
+        <translation>собственный AHI OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="204"/>
+        <source>AHI · analysis</source>
+        <translation>AHI · анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="205"/>
+        <source>Apneas and hypopneas per hour as OSCAR&apos;s analysis scores them from the flow.</source>
+        <translation>Апноэ и гипопноэ за час, как их отмечает анализ OSCAR по потоку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="206"/>
+        <source>Can differ from the device&apos;s AHI; the agreement line shows by how much.</source>
+        <translation>Может отличаться от AHI аппарата; строка согласия показывает, насколько.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="210"/>
+        <location filename="../oscar/uiglossary.cpp" line="1515"/>
+        <source>Hypopnea rule</source>
+        <translation>Правило гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="210"/>
+        <source>AASM 3%, CMS 4%, flow only</source>
+        <translation>AASM 3%, CMS 4%, только поток</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="211"/>
+        <source>Which rule confirms a hypopnea: an oxygen drop of 3% (AASM) or 4% (CMS), or the flow alone.</source>
+        <translation>Каким правилом подтверждается гипопноэ: падением кислорода на 3% (AASM) или на 4% (CMS) либо только потоком.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="212"/>
+        <source>Without an oximeter only the flow rule is possible. Auto uses the oximeter where it covers the event.</source>
+        <translation>Без оксиметра возможно только правило по потоку. «Авто» использует оксиметр там, где он покрывает событие.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="213"/>
+        <source>Agreement with the device</source>
+        <translation>Согласие с аппаратом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="213"/>
+        <source>how far the analysis matches the device</source>
+        <translation>насколько анализ совпадает с аппаратом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="214"/>
+        <source>The share of events both the device and the analysis found.</source>
+        <translation>Доля событий, которые нашли и аппарат, и анализ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="214"/>
+        <source>Low agreement is worth a look at the differences list.</source>
+        <translation>При низком согласии стоит посмотреть список расхождений.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="219"/>
+        <source>Hypoxic burden</source>
+        <translation>Гипоксическая нагрузка</translation>
+    </message>
+    <message>
+        <source>oxygen lost to breathing events</source>
+        <translation type="vanished">кислород, потерянный из-за дыхательных событий</translation>
+    </message>
+    <message>
+        <source>The area of SpO2 drops linked to breathing events, per hour (%·min/h).</source>
+        <translation type="vanished">Площадь падений SpO2, связанных с дыхательными событиями, за час (%·мин/ч).</translation>
+    </message>
+    <message>
+        <source>Research links a high burden with heart risk better than AHI alone; OSCAR&apos;s figure is an approximation.</source>
+        <translation type="vanished">Исследования связывают высокую нагрузку с риском для сердца лучше, чем один AHI; цифра OSCAR приблизительная.</translation>
+    </message>
+    <message>
+        <source>No accepted norm; lower is better.</source>
+        <translation type="vanished">Принятой нормы нет; чем ниже, тем лучше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="223"/>
+        <source>Problem zones</source>
+        <translation>Проблемные зоны</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="223"/>
+        <source>long stretches of poor oxygenation</source>
+        <translation>долгие отрезки плохой оксигенации</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="224"/>
+        <source>Stretches where SpO2 stayed low or kept dropping.</source>
+        <translation>Отрезки, где SpO2 держалось низким или постоянно падало.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="224"/>
+        <source>Worth showing to a doctor if frequent.</source>
+        <translation>Если они частые, стоит показать врачу.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="225"/>
+        <source>Oximeter artifacts</source>
+        <translation>Артефакты оксиметра</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="225"/>
+        <source>SpO2 the analysis leaves out</source>
+        <translation>SpO2, которую анализ не учитывает</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="226"/>
+        <source>Stretches of SpO2 that are the probe, not the blood; ODI, T90, the hypoxic burden and the problem zones leave them out.</source>
+        <translation>Отрезки SpO2, в которых виноват датчик, а не кровь; ODI, T90, гипоксическая нагрузка и проблемные зоны их не учитывают.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="227"/>
+        <source>OSCAR leaves out values outside 50-100%, spikes of 10 points that come back within seconds, falls of 4 points or more within 2 s that come back within 30 s (blood does not change that fast), falls that start with a pulse jump of 30 bpm or a lost pulse (a moving finger), SpO2 and pulse frozen at exactly the same values for 3 min or more, the unsettled minutes of putting the probe on or taking it off (at most 5 min), and fragments too short to judge. In scoring mode, select a stretch and choose «Artifact» to leave it out yourself, or «Not an artifact» to take back OSCAR&apos;s own call there (also from the list in the OSCAR analysis tab); out-of-range values, spikes and short fragments always stay out.</source>
+        <translation>OSCAR не учитывает: значения вне 50–100 %; всплески на 10 пунктов, которые возвращаются за секунды; падения на 4 пункта и больше за 2 с с возвратом в течение 30 с (кровь так быстро не меняется); падения, которые начинаются со скачка пульса на 30 уд/мин или с пропажи пульса (палец шевельнулся); SpO2 и пульс, «замёрзшие» на одних и тех же значениях 3 мин и дольше; неустоявшиеся минуты надевания и снятия датчика (не больше 5 мин); слишком короткие обрывки записи. В режиме разметки выделите отрезок и выберите «Артефакт», чтобы исключить его самим, или «Не артефакт», чтобы отменить решение OSCAR на этом отрезке (это можно сделать и из списка на вкладке «Анализ OSCAR»); значения вне диапазона, всплески и короткие обрывки исключаются всегда.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="229"/>
+        <source>Unexplained desaturations</source>
+        <translation>Необъяснённые десатурации</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="229"/>
+        <source>oxygen drops without an event</source>
+        <translation>падения кислорода без события</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="230"/>
+        <source>SpO2 drops with no breathing event found around them.</source>
+        <translation>Падения SpO2, рядом с которыми не найдено дыхательного события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="230"/>
+        <source>Can be artefacts, or events the flow does not show.</source>
+        <translation>Это могут быть помехи или события, которых не видно по потоку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="231"/>
+        <source>Pulse response to events</source>
+        <translation>Реакция пульса на события</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="231"/>
+        <source>how much the pulse rises after events</source>
+        <translation>насколько поднимается пульс после событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="232"/>
+        <source>The average pulse rise after breathing events, in beats per minute.</source>
+        <translation>Средний подъём пульса после дыхательных событий, ударов в минуту.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="232"/>
+        <source>A strong rise means the body reacts to the events with arousals; it is one of the signs research links with heart strain.</source>
+        <translation>Сильный подъём означает, что организм отвечает на события микропробуждениями; исследования связывают это с нагрузкой на сердце.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="232"/>
+        <source>No accepted norm.</source>
+        <translation>Принятой нормы нет.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="233"/>
+        <source>Unscoreable time</source>
+        <translation>Неоценимое время</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="233"/>
+        <source>time the analysis could not score</source>
+        <translation>время, которое анализ не смог оценить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="234"/>
+        <source>Gaps, large leaks or a weak signal where the analysis did not score events.</source>
+        <translation>Пропуски, большие утечки или слабый сигнал, где анализ не отмечал события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="234"/>
+        <source>This time is left out of the analysis&apos; indices. A lot of it makes them less reliable.</source>
+        <translation>Это время не входит в индексы анализа. Если его много, индексы менее надёжны.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="235"/>
+        <source>Analysis flags</source>
+        <translation>Флаги анализа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="235"/>
+        <source>events found by OSCAR&apos;s analysis</source>
+        <translation>события, найденные анализом OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="236"/>
+        <source>The events and stretches OSCAR&apos;s analysis found, each kind on its own line.</source>
+        <translation>События и отрезки, найденные анализом OSCAR, каждый вид на своей строке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="236"/>
+        <source>Compare them with the device&apos;s event flags above; the Analysis tab lists where they differ.</source>
+        <translation>Сравните их с флагами событий аппарата выше; на вкладке «Анализ» перечислены расхождения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="237"/>
+        <source>FL score</source>
+        <translation>Оценка FL</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="237"/>
+        <source>how limited each inspiration looks</source>
+        <translation>насколько ограниченным выглядит каждый вдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="238"/>
+        <source>OSCAR&apos;s score of each inspiration&apos;s shape, from 0 (normal) to 1 (clearly limited).</source>
+        <translation>Оценка формы каждого вдоха в OSCAR: от 0 (норма) до 1 (явное ограничение).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="239"/>
+        <source>Computed from the flow curve when it is recorded at 10 Hz or more.</source>
+        <translation>Считается по кривой потока, если она записана с частотой 10 Гц и выше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="239"/>
+        <source>Mostly below 0.5.</source>
+        <translation>В основном ниже 0,5.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="240"/>
+        <source>Flow limitation time</source>
+        <translation>Время ограничения потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="240"/>
+        <source>time with limited breathing</source>
+        <translation>время с ограниченным дыханием</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="241"/>
+        <source>Time in runs of flow-limited breaths (3 or more in a row, or 10 seconds or more), as minutes and % of the night.</source>
+        <translation>Время в сериях вдохов с ограничением потока (3 подряд и больше или от 10 секунд), в минутах и % ночи.</translation>
+    </message>
+    <message>
+        <source>Flow limitation is a partly narrowed airway: the breath goes on but cannot get faster. A lot of it with a low AHI can still disturb sleep.</source>
+        <translation type="vanished">Ограничение потока — частично суженные дыхательные пути: вдох идёт, но не может стать быстрее. Если его много, даже при низком AHI сон может нарушаться.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="242"/>
+        <source>No accepted norm; a few % of the night is common (guide).</source>
+        <translation>Принятой нормы нет; несколько % ночи — обычно (ориентир).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="242"/>
+        <source>Flow limitation is a partly narrowed airway: the breath goes on but cannot get faster. A lot of it with a low AHI can still disturb sleep. Three figures show it: the % of the analysed time (the analysis panel: the time OSCAR could score, without leaks and gaps), the % in the index table (of the whole time with the mask on, so a little lower), and the % of single breaths that look limited (higher: lone limited breaths count too, not only runs).</source>
+        <translation>Ограничение потока — частично суженные дыхательные пути: вдох продолжается, но не может стать быстрее. Если его много, сон может нарушаться даже при низком AHI. Его показывают три числа: % анализируемого времени (в панели анализа — время, которое OSCAR смог оценить, без утечек и разрывов), % в таблице индексов (от всего времени в маске, поэтому чуть ниже) и % отдельных вдохов, выглядящих ограниченными (выше: считаются и одиночные вдохи, а не только участки).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="243"/>
+        <source>Longest run</source>
+        <translation>Самый длинный участок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="243"/>
+        <source>the longest stretch of flow limitation</source>
+        <translation>самый длинный отрезок ограничения потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="244"/>
+        <source>The longest uninterrupted run of flow-limited breaths that night.</source>
+        <translation>Самая длинная непрерывная серия вдохов с ограничением потока за ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="244"/>
+        <source>Long runs, minutes rather than seconds, point to stretches when the pressure was not enough, often in one sleep position or stage.</source>
+        <translation>Долгие серии — минуты, а не секунды — указывают на отрезки, когда давления не хватало, часто в одном положении тела или стадии сна.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="245"/>
+        <source>% of breaths</source>
+        <translation>% вдохов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="245"/>
+        <source>share of flow-limited breaths</source>
+        <translation>доля вдохов с ограничением</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="246"/>
+        <source>The share of scored breaths that looked flow-limited, single ones included.</source>
+        <translation>Доля оценённых вдохов, выглядевших ограниченными, включая одиночные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="246"/>
+        <source>Higher than the % of time because single breaths count too.</source>
+        <translation>Выше, чем % времени, потому что учитываются и одиночные вдохи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="247"/>
+        <location filename="../oscar/uiglossary.cpp" line="1535"/>
+        <source>Glasgow Index</source>
+        <translation>Glasgow Index</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="247"/>
+        <source>DaveSkvn&apos;s index of breath shapes</source>
+        <translation>индекс формы вдохов DaveSkvn</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="248"/>
+        <source>The sum of the shares of breaths with each of 8 unusual shape signs; 0 is clean breathing.</source>
+        <translation>Сумма долей вдохов с каждым из 8 необычных признаков формы; 0 — чистое дыхание.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="249"/>
+        <source>Made by DaveSkvn for ResMed recordings at 25 Hz. In practice it is driven mostly by &apos;no pause&apos; and &apos;variable amplitude&apos; and tells flow limitation apart weakly; rely on the flow limitation time first.</source>
+        <translation>Создан DaveSkvn для записей ResMed с частотой 25 Гц. На практике его в основном дают «нет паузы» и «изменчивость амплитуды», а ограничение потока он различает слабо; в первую очередь опирайтесь на время ограничения потока.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="250"/>
+        <source>Author&apos;s guide: 0–0.2 clean, about 3 serious problems. AirwayLab&apos;s: below 1.0 low, 1.0–2.0 moderate, above 2.0 significant flow limitation.</source>
+        <translation>Ориентир автора: 0–0,2 — чисто, около 3 — серьёзные проблемы. AirwayLab: ниже 1,0 — слабое, 1,0–2,0 — умеренное, выше 2,0 — значительное ограничение потока.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="251"/>
+        <source>Glasgow Index (adapted)</source>
+        <translation>Glasgow Index (адаптированный)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="251"/>
+        <source>thresholds relative to the breath</source>
+        <translation>пороги относительно вдоха</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="252"/>
+        <source>The same signs on OSCAR&apos;s own breaths, with thresholds relative to the breath&apos;s size.</source>
+        <translation>Те же признаки на собственных вдохах OSCAR, с порогами относительно силы вдоха.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="252"/>
+        <source>Fairer between devices and weak breaths than the original.</source>
+        <translation>Честнее для разных аппаратов и слабых вдохов, чем оригинал.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="252"/>
+        <source>As the original.</source>
+        <translation>Как у оригинала.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="253"/>
+        <source>Skew</source>
+        <translation>Перекос</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="253"/>
+        <source>lopsided inspiration</source>
+        <translation>несимметричный вдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="253"/>
+        <source>Most of the inspiration&apos;s volume falls before or after its middle.</source>
+        <translation>Большая часть объёма вдоха приходится на время до или после его середины.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="253"/>
+        <source>Flagged when less than 45% or more than 55% of the volume is in the first half.</source>
+        <translation>Отмечается, когда в первой половине меньше 45% или больше 55% объёма.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="254"/>
+        <source>Spike</source>
+        <translation>Пик</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="254"/>
+        <source>sharp peak</source>
+        <translation>острая вершина</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="254"/>
+        <source>The inspiration spends little time near its peak: a sharp, short top.</source>
+        <translation>Вдох мало времени проводит у своей вершины: острый короткий пик.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="254"/>
+        <source>Flagged when less than 20% of the inspiration is above 90% of its peak.</source>
+        <translation>Отмечается, когда меньше 20% вдоха выше 90% его пика.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="255"/>
+        <source>Flat top</source>
+        <translation>Плоская вершина</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="255"/>
+        <source>flattened inspiration</source>
+        <translation>сплющенный вдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="255"/>
+        <source>The middle of the inspiration is flat: the classic sign of flow limitation.</source>
+        <translation>Середина вдоха плоская: классический признак ограничения потока.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="255"/>
+        <source>Flagged when the flow in the middle half of the inspiration hardly varies.</source>
+        <translation>Отмечается, когда поток в средней половине вдоха почти не меняется.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="256"/>
+        <source>Top heavy</source>
+        <translation>Тяжёлая вершина</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="256"/>
+        <source>long time near the peak</source>
+        <translation>долго у вершины</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="256"/>
+        <source>The inspiration stays near its peak for long; not counted in the index.</source>
+        <translation>Вдох долго держится у вершины; в индекс не входит.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="256"/>
+        <source>Flagged when more than 40% of the inspiration is above 90% of its peak; the author leaves it out of the sum.</source>
+        <translation>Отмечается, когда больше 40% вдоха выше 90% его пика; автор не включает этот признак в сумму.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="257"/>
+        <source>Double peak</source>
+        <translation>Двойной пик</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="257"/>
+        <source>two humps</source>
+        <translation>два горба</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="257"/>
+        <source>The inspiration has two peaks with a dip between them.</source>
+        <translation>У вдоха две вершины с провалом между ними.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="257"/>
+        <source>A sign of an airway that narrows during the breath; a coarse recording can fake it, which OSCAR smooths away.</source>
+        <translation>Признак дыхательных путей, сужающихся во время вдоха; грубая запись может его имитировать, OSCAR это сглаживает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="258"/>
+        <source>No pause</source>
+        <translation>Нет паузы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="258"/>
+        <source>no rest before breathing in</source>
+        <translation>нет отдыха перед вдохом</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="258"/>
+        <source>The next breath starts without the short rest after breathing out.</source>
+        <translation>Следующий вдох начинается без короткой паузы после выдоха.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="258"/>
+        <source>Common on CPAP; also triggered by a small flow offset during the rest.</source>
+        <translation>Обычно на CPAP; также возникает из-за небольшого смещения потока во время паузы.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="259"/>
+        <source>Inspiration rate</source>
+        <translation>Частота вдохов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="259"/>
+        <source>fast breathing</source>
+        <translation>частое дыхание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="259"/>
+        <source>More than 20 inspirations a minute over the last 5 breaths.</source>
+        <translation>Больше 20 вдохов в минуту по последним 5 вдохам.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="259"/>
+        <source>Fast breathing in sleep can follow arousals or come with heart or lung problems.</source>
+        <translation>Частое дыхание во сне бывает после микропробуждений или при болезнях сердца и лёгких.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="260"/>
+        <source>Double inspiration</source>
+        <translation>Двойной вдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="260"/>
+        <source>two breaths for one exhale</source>
+        <translation>два вдоха на один выдох</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="260"/>
+        <source>A second inspiration before a real expiration.</source>
+        <translation>Второй вдох до настоящего выдоха.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="260"/>
+        <source>Two humps of inspiration with no breath out between them, as in a sigh or a broken breath.</source>
+        <translation>Два горба вдоха без выдоха между ними, как при вздохе или прерванном дыхании.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="261"/>
+        <source>Variable amplitude</source>
+        <translation>Изменчивость амплитуды</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="261"/>
+        <source>uneven breath strength</source>
+        <translation>неравномерная сила вдохов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="261"/>
+        <source>The peaks of the last 5 inspirations differ markedly.</source>
+        <translation>Вершины последних 5 вдохов заметно различаются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="261"/>
+        <source>Unsettled breathing: alternating deep and shallow breaths, as around events or arousals.</source>
+        <translation>Неспокойное дыхание: глубокие и поверхностные вдохи чередуются, как вокруг событий или микропробуждений.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="264"/>
+        <source>Best value</source>
+        <translation>Лучшее значение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="264"/>
+        <source>green in the comparison</source>
+        <translation>зелёное в сравнении</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="265"/>
+        <source>The best figure among settings used for at least 3 nights.</source>
+        <translation>Лучший показатель среди настроек, на которых было не меньше 3 ночей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="265"/>
+        <source>Fewer nights are too few to judge.</source>
+        <translation>Меньшего числа ночей недостаточно для выводов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="266"/>
+        <source>Few nights</source>
+        <translation>Мало ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="266"/>
+        <source>grey rows</source>
+        <translation>серые строки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="267"/>
+        <source>Settings used for fewer than 3 nights: too few to draw conclusions.</source>
+        <translation>Настройки, на которых было меньше 3 ночей: слишком мало для выводов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="267"/>
+        <source>Use the settings for a few more nights before comparing them.</source>
+        <translation>Поспите на этих настройках ещё несколько ночей, прежде чем сравнивать.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="409"/>
+        <source>What it does</source>
+        <translation>Что делает</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="411"/>
+        <source>Advice</source>
+        <translation>Совет</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="414"/>
+        <source>Caution</source>
+        <translation>Осторожно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="418"/>
+        <source>What it is</source>
+        <translation>Что это</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="421"/>
+        <source>How to read it</source>
+        <translation>Как понимать</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="424"/>
+        <source>Norm / guide</source>
+        <translation>Норма / ориентир</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="427"/>
+        <source>Caveat</source>
+        <translation>Оговорка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/glossary.cpp" line="436"/>
+        <source>See also</source>
+        <translation>См. также</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="25"/>
+        <source>New database</source>
+        <translation>Новая база данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="26"/>
+        <location filename="../oscar/uiglossary.cpp" line="31"/>
+        <location filename="../oscar/uiglossary.cpp" line="36"/>
+        <location filename="../oscar/uiglossary.cpp" line="387"/>
+        <source>File menu → Database</source>
+        <translation>Меню «Файл» → База данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="27"/>
+        <source>Creates an empty OSCAR database in a folder you choose and switches to it.</source>
+        <translation>Создаёт пустую базу данных OSCAR в выбранной папке и переключается на неё.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="28"/>
+        <source>Needed only to keep completely separate data, for example for another family member on another computer; one database holds several profiles anyway.</source>
+        <translation>Нужна, только чтобы хранить совсем отдельные данные, например для другого члена семьи на другом компьютере; в одной базе и так помещается несколько профилей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="29"/>
+        <source>OSCAR switches to the new, empty database; your current data stays in its old folder.</source>
+        <translation>OSCAR переключается на новую, пустую базу; ваши данные остаются в прежней папке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="30"/>
+        <source>Open database</source>
+        <translation>Открыть базу данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="32"/>
+        <source>Switches OSCAR to another existing database folder.</source>
+        <translation>Переключает OSCAR на другую существующую папку базы данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="33"/>
+        <source>Use it to return to a database you made earlier or copied from another computer.</source>
+        <translation>Чтобы вернуться к базе, созданной раньше или скопированной с другого компьютера.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="34"/>
+        <source>OSCAR closes the current database and shows only the data of the opened one.</source>
+        <translation>OSCAR закрывает текущую базу и показывает только данные открытой.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="35"/>
+        <source>Delete database</source>
+        <translation>Удалить базу данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="37"/>
+        <source>Deletes an OSCAR database that is not open now, with all its profiles and nights.</source>
+        <translation>Удаляет базу данных OSCAR, которая сейчас не открыта, со всеми её профилями и ночами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="38"/>
+        <source>Make a backup of the profile first if you may need the data again.</source>
+        <translation>Если данные могут понадобиться, сначала сделайте резервную копию профиля.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="39"/>
+        <source>The folder and everything in it are deleted for good.</source>
+        <translation>Папка и всё её содержимое удаляются безвозвратно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="40"/>
+        <source>Import CPAP card data</source>
+        <translation>Импорт данных с карты CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="41"/>
+        <location filename="../oscar/uiglossary.cpp" line="46"/>
+        <location filename="../oscar/uiglossary.cpp" line="51"/>
+        <location filename="../oscar/uiglossary.cpp" line="56"/>
+        <location filename="../oscar/uiglossary.cpp" line="61"/>
+        <location filename="../oscar/uiglossary.cpp" line="111"/>
+        <location filename="../oscar/uiglossary.cpp" line="382"/>
+        <location filename="../oscar/uiglossary.cpp" line="392"/>
+        <location filename="../oscar/uiglossary.cpp" line="397"/>
+        <location filename="../oscar/uiglossary.cpp" line="402"/>
+        <source>File menu</source>
+        <translation>Меню «Файл»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="42"/>
+        <source>Reads the new nights from the device&apos;s SD card or its copy on the computer.</source>
+        <translation>Считывает новые ночи с SD-карты аппарата или с её копии на компьютере.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="43"/>
+        <source>Insert the card and choose it. Nights already in OSCAR are skipped, so importing the same card again is safe.</source>
+        <translation>Вставьте карту и выберите её. Ночи, которые уже есть в OSCAR, пропускаются, поэтому повторный импорт той же карты безопасен.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="45"/>
+        <location filename="../oscar/uiglossary.cpp" line="936"/>
+        <source>Preferences</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="47"/>
+        <source>Opens the settings of OSCAR and of the current profile: import, graphs, oximetry, analysis and more.</source>
+        <translation>Открывает настройки OSCAR и текущего профиля: импорт, графики, оксиметрия, анализ и другое.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="48"/>
+        <source>Each setting explains itself in the strip at the bottom of the window when you hover it.</source>
+        <translation>Каждая настройка поясняет себя в полосе внизу окна, когда на неё наводишь мышь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="50"/>
+        <source>Edit profile</source>
+        <translation>Изменить профиль</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="52"/>
+        <source>Changes the profile&apos;s name, date of birth, height, doctor&apos;s details and the device data.</source>
+        <translation>Меняет имя профиля, дату рождения, рост, данные врача и сведения об аппарате.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="53"/>
+        <source>Height is used for BMI on the Daily page when you enter your weight.</source>
+        <translation>Рост нужен для ИМТ на странице «День», если вводить вес.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="55"/>
+        <source>Print report</source>
+        <translation>Печать отчёта</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="57"/>
+        <source>Prints the page you are looking at: the selected day, the Overview graphs or the Statistics.</source>
+        <translation>Печатает открытую страницу: выбранный день, графики «Сводки» или «Статистику».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="58"/>
+        <source>For the doctor, &quot;Create PDF Report&quot; gives one file with all the main figures.</source>
+        <translation>Для врача удобнее «Создать PDF-отчёт»: один файл со всеми главными цифрами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="60"/>
+        <source>Create PDF report</source>
+        <translation>Создать PDF-отчёт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="62"/>
+        <source>Makes one PDF for the doctor: a summary of the period, the statistics, chosen nights and graphs.</source>
+        <translation>Делает один PDF для врача: итог за период, статистику, выбранные ночи и графики.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="63"/>
+        <source>Choose the period and the parts in the window that opens; the settings are remembered for next time.</source>
+        <translation>Выберите период и части в открывшемся окне; выбор запоминается на следующий раз.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="65"/>
+        <source>CSV export wizard</source>
+        <translation>Мастер экспорта CSV</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="66"/>
+        <location filename="../oscar/uiglossary.cpp" line="71"/>
+        <location filename="../oscar/uiglossary.cpp" line="76"/>
+        <source>File menu → Export Data</source>
+        <translation>Меню «Файл» → Экспортировать данные</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="67"/>
+        <source>Saves the data as CSV tables for a spreadsheet: summaries by day or session, or every event.</source>
+        <translation>Сохраняет данные таблицами CSV для электронных таблиц: сводки по дням или сеансам либо все события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="68"/>
+        <source>Open the file in Excel or Numbers. For the doctor a PDF report is usually easier.</source>
+        <translation>Откройте файл в Excel или Numbers. Врачу обычно удобнее PDF-отчёт.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="70"/>
+        <source>Version 1 CSV reports</source>
+        <translation>Отчёты CSV версии 1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="72"/>
+        <source>Saves CSV files in the format of the old OSCAR 1.7.</source>
+        <translation>Сохраняет файлы CSV в формате старого OSCAR 1.7.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="73"/>
+        <source>Only for tools that read that old format.</source>
+        <translation>Только для программ, которые читают этот старый формат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="75"/>
+        <source>Export journal notes</source>
+        <translation>Экспорт заметок дневника</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="77"/>
+        <source>Saves the notes of a range of days as an HTML or Markdown file.</source>
+        <translation>Сохраняет заметки за диапазон дней в файл HTML или Markdown.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="80"/>
+        <source>Import from OSCAR</source>
+        <translation>Импорт из OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="81"/>
+        <location filename="../oscar/uiglossary.cpp" line="86"/>
+        <location filename="../oscar/uiglossary.cpp" line="91"/>
+        <location filename="../oscar/uiglossary.cpp" line="96"/>
+        <source>File menu → Profiles</source>
+        <translation>Меню «Файл» → Профили</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="82"/>
+        <source>Brings in a profile from the older OSCAR that kept its data in files instead of a database.</source>
+        <translation>Переносит профиль из старого OSCAR, который хранил данные в файлах, а не в базе данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="83"/>
+        <source>Needed once, when you move from the old OSCAR to this one.</source>
+        <translation>Нужно один раз, при переходе со старого OSCAR на этот.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="85"/>
+        <source>Back up profile</source>
+        <translation>Резервная копия профиля</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="87"/>
+        <source>Saves the whole current profile to one .oscar file.</source>
+        <translation>Сохраняет весь текущий профиль в один файл .oscar.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="88"/>
+        <source>Make a backup before big changes and keep a copy outside the computer.</source>
+        <translation>Делайте копию перед большими изменениями и храните её не только на этом компьютере.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="90"/>
+        <source>Restore profile</source>
+        <translation>Восстановить профиль</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="92"/>
+        <source>Loads a profile from a .oscar backup file.</source>
+        <translation>Загружает профиль из резервной копии .oscar.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="93"/>
+        <source>Check the date of the backup before restoring.</source>
+        <translation>Перед восстановлением проверьте дату копии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="94"/>
+        <source>Restoring over an existing profile replaces its data with the backup&apos;s.</source>
+        <translation>Восстановление поверх существующего профиля заменяет его данные данными копии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="95"/>
+        <source>Share profile</source>
+        <translation>Поделиться профилем</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="97"/>
+        <source>Prepares a copy of the profile&apos;s data to give to another OSCAR user, for example a helper on a forum.</source>
+        <translation>Готовит копию данных профиля для другого пользователя OSCAR, например помощника на форуме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="98"/>
+        <source>You choose what to leave out, such as personal details.</source>
+        <translation>Вы сами выбираете, что не включать, например личные данные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="100"/>
+        <source>Export journal</source>
+        <translation>Экспорт дневника</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="101"/>
+        <location filename="../oscar/uiglossary.cpp" line="106"/>
+        <source>File menu → Journals</source>
+        <translation>Меню «Файл» → Дневник</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="102"/>
+        <source>Saves the journal (notes, weight, feelings, bookmarks) to a file.</source>
+        <translation>Сохраняет дневник (заметки, вес, самочувствие, закладки) в файл.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="105"/>
+        <source>Import journal</source>
+        <translation>Импорт дневника</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="107"/>
+        <source>Loads a journal file saved by &quot;Export Journal&quot;.</source>
+        <translation>Загружает файл дневника, сохранённый командой «Экспорт дневника».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="110"/>
+        <source>Exit</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="112"/>
+        <source>Closes OSCAR. Everything is already saved in the database.</source>
+        <translation>Закрывает OSCAR. Всё уже сохранено в базе данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="115"/>
+        <location filename="../oscar/uiglossary.cpp" line="917"/>
+        <source>Daily view</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="116"/>
+        <location filename="../oscar/uiglossary.cpp" line="121"/>
+        <location filename="../oscar/uiglossary.cpp" line="126"/>
+        <location filename="../oscar/uiglossary.cpp" line="131"/>
+        <location filename="../oscar/uiglossary.cpp" line="136"/>
+        <location filename="../oscar/uiglossary.cpp" line="151"/>
+        <location filename="../oscar/uiglossary.cpp" line="156"/>
+        <location filename="../oscar/uiglossary.cpp" line="161"/>
+        <location filename="../oscar/uiglossary.cpp" line="166"/>
+        <location filename="../oscar/uiglossary.cpp" line="171"/>
+        <location filename="../oscar/uiglossary.cpp" line="176"/>
+        <location filename="../oscar/uiglossary.cpp" line="181"/>
+        <location filename="../oscar/uiglossary.cpp" line="186"/>
+        <location filename="../oscar/uiglossary.cpp" line="191"/>
+        <location filename="../oscar/uiglossary.cpp" line="196"/>
+        <location filename="../oscar/uiglossary.cpp" line="201"/>
+        <location filename="../oscar/uiglossary.cpp" line="407"/>
+        <source>View menu</source>
+        <translation>Меню «Вид»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="117"/>
+        <source>Opens the Daily page: one night in detail, with graphs and events.</source>
+        <translation>Открывает страницу «День»: одна ночь подробно, с графиками и событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="120"/>
+        <location filename="../oscar/uiglossary.cpp" line="461"/>
+        <location filename="../oscar/uiglossary.cpp" line="922"/>
+        <location filename="../oscar/uiglossary.cpp" line="1235"/>
+        <location filename="../oscar/uiglossary.cpp" line="1245"/>
+        <source>Overview</source>
+        <translation>Сводка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="122"/>
+        <source>Opens the Overview page: one bar per night for a chosen period.</source>
+        <translation>Открывает «Сводку»: по столбику на каждую ночь выбранного периода.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="125"/>
+        <location filename="../oscar/uiglossary.cpp" line="451"/>
+        <location filename="../oscar/uiglossary.cpp" line="492"/>
+        <location filename="../oscar/uiglossary.cpp" line="497"/>
+        <location filename="../oscar/uiglossary.cpp" line="502"/>
+        <location filename="../oscar/uiglossary.cpp" line="507"/>
+        <location filename="../oscar/uiglossary.cpp" line="927"/>
+        <source>Statistics</source>
+        <translation>Статистика</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="127"/>
+        <source>Opens the Statistics page: tables of the figures for the last night, week, month and longer.</source>
+        <translation>Открывает «Статистику»: таблицы цифр за последнюю ночь, неделю, месяц и дольше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="130"/>
+        <source>Maximize</source>
+        <translation>Развернуть</translation>
+    </message>
+    <message>
+        <source>Switches the window between full screen and its normal size.</source>
+        <translation type="vanished">Переключает окно между полным экраном и обычным размером.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="135"/>
+        <source>Take screenshot</source>
+        <translation>Снимок экрана</translation>
+    </message>
+    <message>
+        <source>Saves a picture of the OSCAR window to the screenshots folder.</source>
+        <translation type="vanished">Сохраняет картинку окна OSCAR в папку снимков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="138"/>
+        <source>Handy for asking for advice on a forum.</source>
+        <translation>Удобно, чтобы попросить совета на форуме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="140"/>
+        <source>Standard graph order</source>
+        <translation>Стандартный порядок графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="141"/>
+        <location filename="../oscar/uiglossary.cpp" line="146"/>
+        <source>View menu → Reset Graphs</source>
+        <translation>Меню «Вид» → Сбросить графики</translation>
+    </message>
+    <message>
+        <source>Puts the Daily graphs back in the order suited to CPAP and APAP devices.</source>
+        <translation type="vanished">Возвращает графики «Дня» в порядок для аппаратов CPAP и APAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="143"/>
+        <source>Use it for Prisma 20A, Resvent and other CPAP/APAP devices.</source>
+        <translation>Подходит для Prisma 20A, Resvent и других CPAP/APAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="144"/>
+        <location filename="../oscar/uiglossary.cpp" line="149"/>
+        <source>Your own order of the graphs is replaced.</source>
+        <translation>Ваш собственный порядок графиков будет заменён.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="145"/>
+        <source>Advanced graph order</source>
+        <translation>Расширенный порядок графиков</translation>
+    </message>
+    <message>
+        <source>Puts the Daily graphs in the order suited to bilevel and ASV devices.</source>
+        <translation type="vanished">Ставит графики «Дня» в порядок для двухуровневых аппаратов и ASV.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="148"/>
+        <source>Only for BPAP with a backup rate, ASV, AVAPS and similar devices.</source>
+        <translation>Только для BPAP с резервной частотой, ASV, AVAPS и похожих аппаратов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="150"/>
+        <source>Reset graph heights</source>
+        <translation>Сбросить высоту графиков</translation>
+    </message>
+    <message>
+        <source>Makes all graphs their standard height again.</source>
+        <translation type="vanished">Возвращает всем графикам стандартную высоту.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="154"/>
+        <source>The heights you set by dragging are lost.</source>
+        <translation>Высота, которую вы задали перетаскиванием, пропадёт.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="155"/>
+        <source>Line cursor</source>
+        <translation>Линия-курсор</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="157"/>
+        <source>Shows a vertical line across all Daily graphs at the mouse position.</source>
+        <translation>Показывает вертикальную линию через все графики «Дня» в месте указателя мыши.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="158"/>
+        <source>Helps to see what every channel did at the same moment, for example at an apnea.</source>
+        <translation>Помогает увидеть, что делали все каналы в один момент, например во время апноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="170"/>
+        <source>Pie chart</source>
+        <translation>Круговая диаграмма</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="172"/>
+        <source>Shows a pie of the event types on the Daily page.</source>
+        <translation>Показывает круговую диаграмму типов событий на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="175"/>
+        <source>Daily sidebar</source>
+        <translation>Боковая панель «Дня»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="177"/>
+        <source>Shows or hides the left panel of the Daily page with the night&apos;s details.</source>
+        <translation>Показывает или скрывает левую панель «Дня» со сведениями о ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="180"/>
+        <source>Daily calendar</source>
+        <translation>Календарь «Дня»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="182"/>
+        <source>Shows or hides the calendar on the Daily page.</source>
+        <translation>Показывает или скрывает календарь на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="185"/>
+        <source>Right sidebar</source>
+        <translation>Правая боковая панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="187"/>
+        <source>Shows or hides the right sidebar with the profile and bookmarks.</source>
+        <translation>Показывает или скрывает правую панель с профилем и закладками.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="190"/>
+        <source>Show personal data</source>
+        <translation>Показывать личные данные</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="192"/>
+        <source>Shows or hides the name and other personal details on the pages and reports.</source>
+        <translation>Показывает или скрывает имя и другие личные данные на страницах и в отчётах.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="193"/>
+        <source>Turn it off before taking screenshots for a forum.</source>
+        <translation>Выключите перед снимками экрана для форума.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="195"/>
+        <source>Hover explanations</source>
+        <translation>Пояснения при наведении</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="197"/>
+        <source>Turns on or off these explanations when the mouse rests on a figure, a term, a menu item or a setting.</source>
+        <translation>Включает или выключает эти пояснения, когда мышь задерживается на цифре, термине, пункте меню или настройке.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="198"/>
+        <source>If the pop-ups get in the way, turn them off here; the old short tooltips stay.</source>
+        <translation>Если всплывающие пояснения мешают, выключите их здесь; старые короткие подсказки останутся.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="200"/>
+        <location filename="../oscar/uiglossary.cpp" line="843"/>
+        <source>Help panel</source>
+        <translation>Панель справки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="202"/>
+        <source>Shows or hides the panel on the right with the full explanation of the last thing hovered and a search of all explanations.</source>
+        <translation>Показывает или скрывает панель справа с полным пояснением последнего наведённого элемента и поиском по всем пояснениям.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="205"/>
+        <location filename="../oscar/uiglossary.cpp" line="912"/>
+        <location filename="../oscar/uiglossary.cpp" line="1694"/>
+        <location filename="../oscar/uiglossary.cpp" line="1699"/>
+        <location filename="../oscar/uiglossary.cpp" line="1749"/>
+        <location filename="../oscar/uiglossary.cpp" line="1784"/>
+        <location filename="../oscar/uiglossary.cpp" line="1789"/>
+        <location filename="../oscar/uiglossary.cpp" line="1794"/>
+        <location filename="../oscar/uiglossary.cpp" line="1799"/>
+        <location filename="../oscar/uiglossary.cpp" line="1804"/>
+        <location filename="../oscar/uiglossary.cpp" line="1809"/>
+        <source>Oximetry wizard</source>
+        <translation>Мастер оксиметрии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="206"/>
+        <location filename="../oscar/uiglossary.cpp" line="211"/>
+        <location filename="../oscar/uiglossary.cpp" line="216"/>
+        <location filename="../oscar/uiglossary.cpp" line="221"/>
+        <location filename="../oscar/uiglossary.cpp" line="226"/>
+        <location filename="../oscar/uiglossary.cpp" line="231"/>
+        <location filename="../oscar/uiglossary.cpp" line="236"/>
+        <location filename="../oscar/uiglossary.cpp" line="241"/>
+        <location filename="../oscar/uiglossary.cpp" line="246"/>
+        <location filename="../oscar/uiglossary.cpp" line="251"/>
+        <location filename="../oscar/uiglossary.cpp" line="256"/>
+        <location filename="../oscar/uiglossary.cpp" line="417"/>
+        <location filename="../oscar/uiglossary.cpp" line="437"/>
+        <source>Data menu</source>
+        <translation>Меню «Данные»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="207"/>
+        <source>Imports the recording of a pulse oximeter: over Bluetooth, by cable or from a file.</source>
+        <translation>Импортирует запись пульсоксиметра: по Bluetooth, по кабелю или из файла.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="208"/>
+        <source>Contec CMS50 over Bluetooth: close the phone app and turn on Bluetooth in the oximeter&apos;s menu first.</source>
+        <translation>Contec CMS50 по Bluetooth: сначала закройте приложение на телефоне и включите Bluetooth в меню оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="210"/>
+        <source>Import ZEO data</source>
+        <translation>Импорт данных ZEO</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="212"/>
+        <source>Imports sleep stages from a ZEO sleep monitor&apos;s CSV file.</source>
+        <translation>Импортирует стадии сна из CSV-файла монитора сна ZEO.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="215"/>
+        <source>Import Dreem data</source>
+        <translation>Импорт данных Dreem</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="217"/>
+        <source>Imports sleep data from a Dreem headband&apos;s export file.</source>
+        <translation>Импортирует данные сна из файла экспорта повязки Dreem.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="220"/>
+        <source>Import Apple Health data</source>
+        <translation>Импорт данных Apple Health</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="222"/>
+        <source>Imports oxygen, pulse and sleep from an Apple Health export, for example from an Apple Watch.</source>
+        <translation>Импортирует кислород, пульс и сон из экспорта Apple Health, например с Apple Watch.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="225"/>
+        <source>Import Somnopose data</source>
+        <translation>Импорт данных Somnopose</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="227"/>
+        <source>Imports sleeping position from the Somnopose phone app&apos;s file.</source>
+        <translation>Импортирует положение тела во сне из файла приложения Somnopose.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="230"/>
+        <source>Import Viatom/Wellue data</source>
+        <translation>Импорт данных Viatom/Wellue</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="232"/>
+        <source>Imports the recordings of Viatom or Wellue oximeters (O2Ring and others) from their files.</source>
+        <translation>Импортирует записи оксиметров Viatom или Wellue (O2Ring и другие) из их файлов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="235"/>
+        <source>Import RemStar M-Series data</source>
+        <translation>Импорт данных RemStar M-Series</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="237"/>
+        <source>Imports data of the old Philips RemStar M-Series devices.</source>
+        <translation>Импортирует данные старых аппаратов Philips RemStar M-Series.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="240"/>
+        <source>Time corrections</source>
+        <translation>Коррекция времени</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="242"/>
+        <source>Fixes the time of nights recorded with a wrong device clock: time zone, travel, summer time or a clock reset.</source>
+        <translation>Исправляет время ночей, записанных с неверными часами аппарата: часовой пояс, поездка, летнее время или сброс часов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="243"/>
+        <source>Use it when nights show up at the wrong hour or on the wrong day.</source>
+        <translation>Нужна, когда ночи оказываются не в тот час или не в тот день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="245"/>
+        <source>Drift analysis</source>
+        <translation>Анализ дрейфа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="247"/>
+        <source>Measures how the device clock drifted over time and suggests a correction.</source>
+        <translation>Измеряет, как уходили часы аппарата со временем, и предлагает поправку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="250"/>
+        <source>Automatic oximetry cleanup</source>
+        <translation>Автоматическая очистка оксиметрии</translation>
+    </message>
+    <message>
+        <source>Goes through the oximetry recordings and removes the obviously wrong values at their start and end.</source>
+        <translation type="vanished">Проходит по записям оксиметрии и убирает явно неверные значения в их начале и конце.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="254"/>
+        <source>It changes the stored oximetry of every night it cleans.</source>
+        <translation>Меняет сохранённую оксиметрию каждой очищенной ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="255"/>
+        <source>Recalculate analysis</source>
+        <translation>Пересчитать анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="257"/>
+        <source>Runs OSCAR&apos;s own analysis of all nights again, for example after changing its settings.</source>
+        <translation>Заново выполняет собственный анализ OSCAR для всех ночей, например после смены его настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="258"/>
+        <source>Needed only after changing the analysis settings; new nights are analysed on import.</source>
+        <translation>Нужно только после смены настроек анализа; новые ночи анализируются при импорте.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="259"/>
+        <source>It takes a while and replaces the earlier analysis results.</source>
+        <translation>Это занимает время и заменяет прежние результаты анализа.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="260"/>
+        <source>Purge CPAP of this day</source>
+        <translation>Очистить CPAP за этот день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="261"/>
+        <location filename="../oscar/uiglossary.cpp" line="266"/>
+        <location filename="../oscar/uiglossary.cpp" line="271"/>
+        <location filename="../oscar/uiglossary.cpp" line="276"/>
+        <location filename="../oscar/uiglossary.cpp" line="281"/>
+        <location filename="../oscar/uiglossary.cpp" line="286"/>
+        <source>Data menu → Advanced → Purge Current Selected Day</source>
+        <translation>Меню «Данные» → Дополнительно → Очистить выбранный день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="262"/>
+        <source>Removes the device data of the selected day; notes and oximetry stay.</source>
+        <translation>Удаляет данные аппарата за выбранный день; заметки и оксиметрия остаются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="263"/>
+        <source>Use it to load a night again after a faulty import.</source>
+        <translation>Чтобы заново загрузить ночь после неудачного импорта.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="264"/>
+        <location filename="../oscar/uiglossary.cpp" line="284"/>
+        <location filename="../oscar/uiglossary.cpp" line="294"/>
+        <source>Comes back only by importing the card again, if the card still holds that night.</source>
+        <translation>Вернуть можно только повторным импортом карты, если ночь ещё есть на карте.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="265"/>
+        <source>Purge oximetry of this day</source>
+        <translation>Очистить оксиметрию за этот день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="267"/>
+        <source>Removes the oximetry of the selected day.</source>
+        <translation>Удаляет оксиметрию за выбранный день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="269"/>
+        <source>Comes back only by importing the oximeter recording again.</source>
+        <translation>Вернуть можно только повторным импортом записи оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="270"/>
+        <source>Purge sleep stages of this day</source>
+        <translation>Очистить стадии сна за этот день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="272"/>
+        <source>Removes the sleep stage data of the selected day.</source>
+        <translation>Удаляет данные стадий сна за выбранный день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="274"/>
+        <location filename="../oscar/uiglossary.cpp" line="279"/>
+        <source>Comes back only by importing it again.</source>
+        <translation>Вернуть можно только повторным импортом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="275"/>
+        <source>Purge position of this day</source>
+        <translation>Очистить положение тела за этот день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="277"/>
+        <source>Removes the sleeping position data of the selected day.</source>
+        <translation>Удаляет данные о положении тела за выбранный день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="280"/>
+        <source>Purge all but notes</source>
+        <translation>Очистить всё, кроме заметок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="282"/>
+        <source>Removes all data of the selected day except the notes and bookmarks.</source>
+        <translation>Удаляет все данные выбранного дня, кроме заметок и закладок.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="285"/>
+        <source>Purge all including notes</source>
+        <translation>Очистить всё, включая заметки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="287"/>
+        <source>Removes everything recorded for the selected day: device data, oximetry, notes and bookmarks.</source>
+        <translation>Удаляет всё, что записано за выбранный день: данные аппарата, оксиметрию, заметки и закладки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="288"/>
+        <source>To load a night again, choose &quot;CPAP&quot; in the same menu instead: it keeps the notes.</source>
+        <translation>Чтобы заново загрузить ночь, выберите в этом же меню «CPAP»: заметки сохранятся.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="289"/>
+        <source>Notes and bookmarks are lost for good; device data comes back only by importing the card again.</source>
+        <translation>Заметки и закладки пропадут безвозвратно; данные аппарата вернутся только повторным импортом карты.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="290"/>
+        <source>Purge range of days</source>
+        <translation>Очистить диапазон дней</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="291"/>
+        <location filename="../oscar/uiglossary.cpp" line="301"/>
+        <location filename="../oscar/uiglossary.cpp" line="422"/>
+        <location filename="../oscar/uiglossary.cpp" line="427"/>
+        <location filename="../oscar/uiglossary.cpp" line="432"/>
+        <source>Data menu → Advanced</source>
+        <translation>Меню «Данные» → Дополнительно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="292"/>
+        <source>Removes the data of several days at once; you choose the dates and the kinds of data.</source>
+        <translation>Удаляет данные нескольких дней сразу; даты и виды данных вы выбираете сами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="295"/>
+        <source>Purge oximetry of the shown days</source>
+        <translation>Очистить оксиметрию показанных дней</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="296"/>
+        <source>Data menu → Advanced → Purge Oximetry Data</source>
+        <translation>Меню «Данные» → Дополнительно → Очистить данные оксиметрии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="297"/>
+        <source>Removes the oximetry of the days now shown.</source>
+        <translation>Удаляет оксиметрию дней, показанных сейчас.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="299"/>
+        <location filename="../oscar/uiglossary.cpp" line="430"/>
+        <source>Comes back only by importing the oximeter recordings again.</source>
+        <translation>Вернуть можно только повторным импортом записей оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="300"/>
+        <source>Purge all time corrections</source>
+        <translation>Очистить все коррекции времени</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="302"/>
+        <source>Removes every time correction made in &quot;Time Corrections&quot;; the nights return to the device&apos;s own clock.</source>
+        <translation>Удаляет все поправки из «Коррекции времени»; ночи возвращаются к собственным часам аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="304"/>
+        <source>The corrections cannot be brought back; you would have to make them again.</source>
+        <translation>Поправки не вернуть: их придётся сделать заново.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="305"/>
+        <location filename="../oscar/uiglossary.cpp" line="1490"/>
+        <source>Check for updates</source>
+        <translation>Проверить обновления</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="306"/>
+        <location filename="../oscar/uiglossary.cpp" line="311"/>
+        <location filename="../oscar/uiglossary.cpp" line="316"/>
+        <location filename="../oscar/uiglossary.cpp" line="321"/>
+        <location filename="../oscar/uiglossary.cpp" line="326"/>
+        <location filename="../oscar/uiglossary.cpp" line="376"/>
+        <location filename="../oscar/uiglossary.cpp" line="412"/>
+        <source>Help menu</source>
+        <translation>Меню «Помощь»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="307"/>
+        <source>Looks for a newer OSCAR version on the internet.</source>
+        <translation>Ищет в интернете более новую версию OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="310"/>
+        <source>Online user&apos;s guide</source>
+        <translation>Руководство пользователя</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="312"/>
+        <source>Opens the OSCAR guide in the web browser.</source>
+        <translation>Открывает руководство OSCAR в браузере.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="315"/>
+        <source>Frequently asked questions</source>
+        <translation>Частые вопросы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="317"/>
+        <source>Opens the OSCAR FAQ in the web browser.</source>
+        <translation>Открывает ответы на частые вопросы об OSCAR в браузере.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="320"/>
+        <source>Sleep disorder terms glossary</source>
+        <translation>Словарь терминов о нарушениях сна</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="322"/>
+        <source>Opens a list of sleep and CPAP terms in the web browser.</source>
+        <translation>Открывает в браузере список терминов о сне и CPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="323"/>
+        <source>The help panel (View menu) explains OSCAR&apos;s own figures in place.</source>
+        <translation>Собственные цифры OSCAR поясняет на месте панель справки (меню «Вид»).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="325"/>
+        <source>Change language</source>
+        <translation>Сменить язык</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="327"/>
+        <source>Chooses the language of OSCAR&apos;s menus and pages.</source>
+        <translation>Выбирает язык меню и страниц OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="328"/>
+        <source>OSCAR restarts to apply it.</source>
+        <translation>Для применения OSCAR перезапускается.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="330"/>
+        <source>Debug pane</source>
+        <translation>Панель отладки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="331"/>
+        <location filename="../oscar/uiglossary.cpp" line="336"/>
+        <location filename="../oscar/uiglossary.cpp" line="341"/>
+        <location filename="../oscar/uiglossary.cpp" line="346"/>
+        <location filename="../oscar/uiglossary.cpp" line="351"/>
+        <location filename="../oscar/uiglossary.cpp" line="356"/>
+        <location filename="../oscar/uiglossary.cpp" line="361"/>
+        <location filename="../oscar/uiglossary.cpp" line="366"/>
+        <location filename="../oscar/uiglossary.cpp" line="371"/>
+        <source>Help menu → Troubleshooting</source>
+        <translation>Меню «Помощь» → Решение проблем</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="332"/>
+        <source>Shows a panel with OSCAR&apos;s technical messages.</source>
+        <translation>Показывает панель с техническими сообщениями OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="333"/>
+        <source>Useful only when reporting a problem.</source>
+        <translation>Нужна только при сообщении о проблеме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="335"/>
+        <source>Performance information</source>
+        <translation>Сведения о быстродействии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="337"/>
+        <source>Shows how long OSCAR spent loading and drawing.</source>
+        <translation>Показывает, сколько времени OSCAR тратил на загрузку и рисование.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="338"/>
+        <source>Only for troubleshooting slowness.</source>
+        <translation>Только для поиска причин медленной работы.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="340"/>
+        <source>Check database integrity</source>
+        <translation>Проверить целостность базы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="342"/>
+        <source>Checks the OSCAR database file for damage.</source>
+        <translation>Проверяет файл базы данных OSCAR на повреждения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="343"/>
+        <source>Run it if OSCAR behaves oddly after a crash or a power cut.</source>
+        <translation>Запустите, если OSCAR ведёт себя странно после сбоя или отключения питания.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="345"/>
+        <source>Compress database</source>
+        <translation>Сжать базу данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="347"/>
+        <source>Rewrites the database file to free unused space.</source>
+        <translation>Перезаписывает файл базы, освобождая неиспользуемое место.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="348"/>
+        <source>Rarely needed: only after deleting a lot of data.</source>
+        <translation>Нужно редко: только после удаления большого объёма данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="349"/>
+        <source>It can take several minutes; do not close OSCAR meanwhile.</source>
+        <translation>Это может занять несколько минут; не закрывайте OSCAR, пока идёт сжатие.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="350"/>
+        <source>Zip of the CPAP card</source>
+        <translation>Архив карты CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="352"/>
+        <source>Packs the contents of the device card into one zip file.</source>
+        <translation>Упаковывает содержимое карты аппарата в один zip-файл.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="353"/>
+        <source>Helps developers when a device&apos;s data does not import correctly.</source>
+        <translation>Помогает разработчикам, когда данные аппарата импортируются неправильно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="355"/>
+        <source>Zip of diagnostic logs</source>
+        <translation>Архив журналов диагностики</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="357"/>
+        <source>Packs OSCAR&apos;s log files into one zip file to attach to a problem report.</source>
+        <translation>Упаковывает журналы OSCAR в один zip-файл, чтобы приложить к сообщению о проблеме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="360"/>
+        <source>Zip of the database</source>
+        <translation>Архив базы данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="362"/>
+        <source>Packs the whole OSCAR database into one zip file.</source>
+        <translation>Упаковывает всю базу данных OSCAR в один zip-файл.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="363"/>
+        <source>For a full copy of everything; a profile backup is smaller and usually enough.</source>
+        <translation>Полная копия всего; резервная копия профиля меньше и обычно её достаточно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="365"/>
+        <source>Report an issue</source>
+        <translation>Сообщить о проблеме</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="367"/>
+        <source>Opens the page for reporting a problem with OSCAR.</source>
+        <translation>Открывает страницу для сообщения о проблеме в OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="370"/>
+        <source>System information</source>
+        <translation>Сведения о системе</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="372"/>
+        <source>Shows the OSCAR version and computer details to copy into a problem report.</source>
+        <translation>Показывает версию OSCAR и сведения о компьютере для сообщения о проблеме.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="375"/>
+        <source>About OSCAR</source>
+        <translation>О программе OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="377"/>
+        <source>Shows the version, the authors and the licence.</source>
+        <translation>Показывает версию, авторов и лицензию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="381"/>
+        <source>Database</source>
+        <translation>База данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="383"/>
+        <source>Commands for whole OSCAR databases: create, open, recent and delete.</source>
+        <translation>Команды для целых баз данных OSCAR: создать, открыть, недавние и удалить.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="384"/>
+        <source>Shown only when &quot;Add database menu items&quot; is on in the settings.</source>
+        <translation>Видно, только если в настройках включено «Добавить пункты меню базы данных».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="386"/>
+        <source>Recent databases</source>
+        <translation>Недавние базы данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="388"/>
+        <source>Opens one of the database folders used recently.</source>
+        <translation>Открывает одну из недавно использованных папок баз данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="390"/>
+        <source>OSCAR switches to the chosen database.</source>
+        <translation>OSCAR переключается на выбранную базу данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="391"/>
+        <source>Export data</source>
+        <translation>Экспортировать данные</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="393"/>
+        <source>Saves data to files for other programs: CSV tables or journal notes.</source>
+        <translation>Сохраняет данные в файлы для других программ: таблицы CSV или заметки дневника.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="396"/>
+        <location filename="../oscar/uiglossary.cpp" line="446"/>
+        <source>Profiles</source>
+        <translation>Профили</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="398"/>
+        <source>Backs up, restores, shares and imports whole profiles.</source>
+        <translation>Резервное копирование, восстановление, передача и импорт целых профилей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="401"/>
+        <source>Journals</source>
+        <translation>Дневник</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="403"/>
+        <source>Saves the journal to a file or loads it back.</source>
+        <translation>Сохраняет дневник в файл или загружает его обратно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="406"/>
+        <source>Reset graphs</source>
+        <translation>Сбросить графики</translation>
+    </message>
+    <message>
+        <source>Puts the Daily graphs in a standard order for your kind of device.</source>
+        <translation type="vanished">Ставит графики «Дня» в стандартный порядок для вашего типа аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="411"/>
+        <source>Troubleshooting</source>
+        <translation>Решение проблем</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="413"/>
+        <source>Tools for finding and reporting problems: logs, checks and zip files for the developers.</source>
+        <translation>Средства для поиска проблем и сообщений о них: журналы, проверки и архивы для разработчиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="416"/>
+        <source>Advanced</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="418"/>
+        <source>Commands that remove data: one day, a range of days, a device or the time corrections.</source>
+        <translation>Команды, удаляющие данные: один день, диапазон дней, аппарат или коррекции времени.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="419"/>
+        <source>Make a profile backup before using them.</source>
+        <translation>Перед их использованием сделайте резервную копию профиля.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="420"/>
+        <source>Everything in this menu deletes data.</source>
+        <translation>Всё в этом меню удаляет данные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="421"/>
+        <source>Purge current selected day</source>
+        <translation>Очистить выбранный день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="423"/>
+        <source>Removes the chosen kind of data of the day shown on the Daily page.</source>
+        <translation>Удаляет выбранный вид данных за день, открытый на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="424"/>
+        <source>Choose &quot;CPAP&quot; to load a faulty night again: it keeps the notes.</source>
+        <translation>Чтобы заново загрузить неудачную ночь, выберите «CPAP»: заметки сохранятся.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="425"/>
+        <source>The removed data comes back only by importing it again.</source>
+        <translation>Удалённые данные вернутся только повторным импортом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="426"/>
+        <source>Purge oximetry data</source>
+        <translation>Очистить данные оксиметрии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="428"/>
+        <source>Removes oximetry recordings.</source>
+        <translation>Удаляет записи оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="431"/>
+        <source>Purge all device data</source>
+        <translation>Очистить все данные аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="433"/>
+        <source>Removes all nights of the device you choose from the profile.</source>
+        <translation>Удаляет из профиля все ночи выбранного аппарата.</translation>
+    </message>
+    <message>
+        <source>Only to start that device over; the card backup lets OSCAR import it again.</source>
+        <translation type="vanished">Только чтобы начать этот аппарат заново; резервная копия карты позволит импортировать его снова.</translation>
+    </message>
+    <message>
+        <source>Every night of that device is removed from the profile.</source>
+        <translation type="vanished">Из профиля удаляются все ночи этого аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="132"/>
+        <source>Switches the window between maximized and its normal size.</source>
+        <translation>Переключает окно между развёрнутым и обычным размером.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="137"/>
+        <source>Saves a picture of the OSCAR window; asks where to save it unless &quot;Screenshots without asking&quot; is on in Preferences.</source>
+        <translation>Сохраняет снимок окна OSCAR; спрашивает, куда сохранить, если в настройках не включено «Снимки без вопроса».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="142"/>
+        <source>Puts the graphs of the open page (Daily or Overview) back in the order suited to CPAP and APAP devices.</source>
+        <translation>Возвращает графики открытой страницы («День» или «Сводка») в порядок, удобный для аппаратов CPAP и APAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="147"/>
+        <source>Puts the graphs of the open page (Daily or Overview) in the order suited to bilevel and ASV devices.</source>
+        <translation>Ставит графики открытой страницы («День» или «Сводка») в порядок, удобный для двухуровневых аппаратов и ASV.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="152"/>
+        <source>Makes the graphs of the open page (Daily or Overview) their standard height again.</source>
+        <translation>Возвращает графикам открытой страницы («День» или «Сводка») стандартную высоту.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="160"/>
+        <location filename="../oscar/uiglossary.cpp" line="586"/>
+        <location filename="../oscar/uiglossary.cpp" line="611"/>
+        <source>OSCAR analysis</source>
+        <translation>Анализ OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="162"/>
+        <source>Shows or hides OSCAR&apos;s own analysis (the second opinion) on every page, like the button on the Daily page.</source>
+        <translation>Показывает или прячет собственный анализ OSCAR (второе мнение) на всех страницах, как кнопка на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="167"/>
+        <source>Switches manual scoring on or off on the Daily page, like the Scoring button there: select a stretch on a graph to add an event, mark flow limitation or an artifact.</source>
+        <translation>Включает и выключает ручную разметку на странице «День», как кнопка «Разметка» там: выделите участок на графике, чтобы добавить событие, отметить ограничение потока или артефакт.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="252"/>
+        <source>Throws away oximetry pieces shorter than the &quot;Discard short pieces&quot; setting (Preferences → Oximetry) and removes the SpO2 drop and pulse change flags of every oximetry session.</source>
+        <translation>Отбрасывает куски оксиметрии короче настройки «Отбрасывать короткие куски» (Настройки → Оксиметрия) и удаляет отметки падений SpO2 и изменений пульса во всех сеансах оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="408"/>
+        <source>Puts the graphs of the open page (Daily or Overview) in a standard order for your kind of device.</source>
+        <translation>Ставит графики открытой страницы («День» или «Сводка») в стандартный порядок для вашего типа аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="434"/>
+        <source>Only to start that device over.</source>
+        <translation>Только чтобы начать этот аппарат заново.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="435"/>
+        <source>The nights are lost for good unless the card or OSCAR&apos;s card backup still holds them; oximeters and other devices have no backup.</source>
+        <translation>Ночи пропадут безвозвратно, если их нет на карте или в резервной копии карты OSCAR; у оксиметров и других приборов резервной копии нет.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="436"/>
+        <source>Rebuild CPAP data</source>
+        <translation>Перестроить данные CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="438"/>
+        <source>Removes the nights of the chosen device and imports them again from OSCAR&apos;s card backups.</source>
+        <translation>Удаляет ночи выбранного аппарата и заново импортирует их из резервных копий карты OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="439"/>
+        <source>Use it after an OSCAR update that reads the device better, or when nights look wrong.</source>
+        <translation>После обновления OSCAR, которое лучше читает аппарат, или когда ночи выглядят неправильно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="440"/>
+        <source>Nights the backups do not hold are lost; it takes a while.</source>
+        <translation>Ночи, которых нет в резервных копиях, пропадут; это занимает время.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="441"/>
+        <source>Quick access panel</source>
+        <translation>Панель быстрого доступа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="442"/>
+        <source>Main window → the tab row</source>
+        <translation>Главное окно → строка вкладок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="443"/>
+        <source>The commands used most, one click away. The gear says which are shown; tick as many as you like.</source>
+        <translation>Самые нужные команды — в один щелчок. Шестерёнка задаёт, какие показывать; можно отметить сколько угодно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="444"/>
+        <source>«Delete data» lists the devices. It asks first; «Do not ask again» is not offered for a device without backups, and a tick in the gear&apos;s menu brings the question back.</source>
+        <translation>«Удалить данные» показывает список приборов и сначала спрашивает. Для прибора без резервных копий «Больше не спрашивать» не предлагается, а галочка в меню шестерёнки возвращает вопрос.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="447"/>
+        <location filename="../oscar/uiglossary.cpp" line="452"/>
+        <location filename="../oscar/uiglossary.cpp" line="457"/>
+        <location filename="../oscar/uiglossary.cpp" line="462"/>
+        <location filename="../oscar/uiglossary.cpp" line="467"/>
+        <location filename="../oscar/uiglossary.cpp" line="472"/>
+        <location filename="../oscar/uiglossary.cpp" line="477"/>
+        <source>Left toolbar</source>
+        <translation>Левая панель инструментов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="448"/>
+        <source>Shows the list of profiles to switch between people or devices.</source>
+        <translation>Показывает список профилей, чтобы переключаться между людьми или аппаратами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="453"/>
+        <source>Opens the Statistics page: tables of the figures for several periods.</source>
+        <translation>Открывает «Статистику»: таблицы цифр за несколько периодов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="456"/>
+        <location filename="../oscar/uiglossary.cpp" line="542"/>
+        <source>Daily</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="458"/>
+        <location filename="../oscar/uiglossary.cpp" line="919"/>
+        <source>Opens the Daily page: one night in detail.</source>
+        <translation>Открывает страницу «День»: одна ночь подробно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="463"/>
+        <location filename="../oscar/uiglossary.cpp" line="924"/>
+        <source>Opens the Overview page: one bar per night.</source>
+        <translation>Открывает «Сводку»: по столбику на каждую ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="466"/>
+        <source>Oximetry</source>
+        <translation>Оксиметрия</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="468"/>
+        <source>Opens the oximetry import wizard.</source>
+        <translation>Открывает мастер импорта оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="471"/>
+        <source>Import</source>
+        <translation>Импорт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="473"/>
+        <location filename="../oscar/uiglossary.cpp" line="909"/>
+        <source>Imports new nights from the device&apos;s SD card.</source>
+        <translation>Импортирует новые ночи с SD-карты аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="474"/>
+        <source>Nights already in OSCAR are skipped.</source>
+        <translation>Ночи, которые уже есть в OSCAR, пропускаются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="476"/>
+        <source>Help</source>
+        <translation>Помощь</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="478"/>
+        <source>Opens OSCAR&apos;s help pages.</source>
+        <translation>Открывает страницы справки OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="481"/>
+        <source>Bookmark filter</source>
+        <translation>Фильтр закладок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="482"/>
+        <location filename="../oscar/uiglossary.cpp" line="487"/>
+        <source>Right sidebar → Bookmarks</source>
+        <translation>Правая панель → Закладки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="483"/>
+        <source>Shows only the bookmarks whose text contains what you type.</source>
+        <translation>Показывает только закладки, в тексте которых есть набранное.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="486"/>
+        <source>Clear filter</source>
+        <translation>Сбросить фильтр</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="488"/>
+        <source>Clears the bookmark filter and shows all bookmarks.</source>
+        <translation>Очищает фильтр закладок и показывает все закладки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="491"/>
+        <source>Standard report</source>
+        <translation>Стандартный отчёт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="493"/>
+        <source>Shows the figures for the last night, week, month, six months and year side by side.</source>
+        <translation>Показывает рядом цифры за последнюю ночь, неделю, месяц, полгода и год.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="494"/>
+        <source>The usual choice to see how therapy goes.</source>
+        <translation>Обычный выбор, чтобы видеть, как идёт терапия.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="496"/>
+        <source>Monthly report</source>
+        <translation>Месячный отчёт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="498"/>
+        <source>Shows one column per calendar month.</source>
+        <translation>Показывает по столбцу на каждый календарный месяц.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="499"/>
+        <source>Good for seeing slow changes over a year.</source>
+        <translation>Хорош, чтобы видеть медленные изменения за год.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="501"/>
+        <source>Date range report</source>
+        <translation>Отчёт за период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="503"/>
+        <source>Shows the figures for the dates you choose below.</source>
+        <translation>Показывает цифры за даты, выбранные ниже.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="504"/>
+        <source>Use it to compare the time before and after a change of mask or settings.</source>
+        <translation>Чтобы сравнить время до и после смены маски или настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="506"/>
+        <source>Settings comparison</source>
+        <translation>Сравнение настроек</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="508"/>
+        <source>Groups the nights by device settings and compares how each set of settings worked.</source>
+        <translation>Группирует ночи по настройкам аппарата и сравнивает, как работал каждый набор настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="509"/>
+        <source>Look at the column with more nights first: a few nights say little.</source>
+        <translation>Сначала смотрите на столбец, где больше ночей: несколько ночей говорят мало.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="511"/>
+        <location filename="../oscar/uiglossary.cpp" line="852"/>
+        <source>Start date</source>
+        <translation>Начальная дата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="512"/>
+        <location filename="../oscar/uiglossary.cpp" line="517"/>
+        <source>Statistics → Date Range</source>
+        <translation>Статистика → Период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="513"/>
+        <source>The first day of the date range report.</source>
+        <translation>Первый день отчёта за период.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="516"/>
+        <location filename="../oscar/uiglossary.cpp" line="857"/>
+        <source>End date</source>
+        <translation>Конечная дата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="518"/>
+        <source>The last day of the date range report.</source>
+        <translation>Последний день отчёта за период.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="521"/>
+        <source>Previous day</source>
+        <translation>Предыдущий день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="522"/>
+        <location filename="../oscar/uiglossary.cpp" line="527"/>
+        <location filename="../oscar/uiglossary.cpp" line="532"/>
+        <location filename="../oscar/uiglossary.cpp" line="537"/>
+        <source>Daily → top bar</source>
+        <translation>День → верхняя панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="523"/>
+        <source>Goes to the day before.</source>
+        <translation>Переходит к предыдущему дню.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="526"/>
+        <location filename="../oscar/uiglossary.cpp" line="541"/>
+        <source>Calendar</source>
+        <translation>Календарь</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="528"/>
+        <source>Shows or hides the calendar.</source>
+        <translation>Показывает или скрывает календарь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="531"/>
+        <source>Next day</source>
+        <translation>Следующий день</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="533"/>
+        <source>Goes to the day after.</source>
+        <translation>Переходит к следующему дню.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="536"/>
+        <source>Last day with data</source>
+        <translation>Последний день с данными</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="538"/>
+        <source>Goes to the most recent day that has data.</source>
+        <translation>Переходит к самому свежему дню, где есть данные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="543"/>
+        <source>Picks the day to show. Days with data are marked; the colour shows whether the night met the usage target.</source>
+        <translation>Выбирает день для показа. Дни с данными отмечены; цвет показывает, выполнена ли норма использования.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="546"/>
+        <source>Event view window</source>
+        <translation>Окно просмотра события</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="547"/>
+        <source>Daily → Events</source>
+        <translation>День → События</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="548"/>
+        <source>How many minutes around an event the graphs show when you click it in the event list.</source>
+        <translation>Сколько минут вокруг события показывают графики, когда вы щёлкаете его в списке событий.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="549"/>
+        <source>A few minutes show the breathing before and after the event.</source>
+        <translation>Несколько минут показывают дыхание до и после события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="551"/>
+        <source>Event types</source>
+        <translation>Типы событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="552"/>
+        <location filename="../oscar/uiglossary.cpp" line="557"/>
+        <location filename="../oscar/uiglossary.cpp" line="562"/>
+        <location filename="../oscar/uiglossary.cpp" line="567"/>
+        <location filename="../oscar/uiglossary.cpp" line="572"/>
+        <location filename="../oscar/uiglossary.cpp" line="612"/>
+        <location filename="../oscar/uiglossary.cpp" line="617"/>
+        <source>Daily → bottom bar</source>
+        <translation>День → нижняя панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="553"/>
+        <source>Chooses which event flags the Daily graphs show.</source>
+        <translation>Выбирает, какие отметки событий показывают графики «Дня».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="554"/>
+        <source>Hide the rare types to make the busy ones easier to see.</source>
+        <translation>Скройте редкие типы, чтобы частые было легче разглядеть.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="556"/>
+        <location filename="../oscar/uiglossary.cpp" line="867"/>
+        <location filename="../oscar/uiglossary.cpp" line="1240"/>
+        <source>Graphs</source>
+        <translation>Графики</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="558"/>
+        <source>Chooses which graphs the Daily page shows.</source>
+        <translation>Выбирает, какие графики показывает страница «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="561"/>
+        <location filename="../oscar/uiglossary.cpp" line="872"/>
+        <source>Graph hints</source>
+        <translation>Подсказки по графикам</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="563"/>
+        <source>Shows how to zoom, scroll and resize the graphs with the mouse and keys.</source>
+        <translation>Показывает, как увеличивать, прокручивать и менять размер графиков мышью и клавишами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="566"/>
+        <location filename="../oscar/uiglossary.cpp" line="877"/>
+        <source>Layout</source>
+        <translation>Раскладка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="568"/>
+        <source>Saves the current set, order and heights of the graphs under a name, or restores a saved one.</source>
+        <translation>Сохраняет текущий набор, порядок и высоту графиков под именем или восстанавливает сохранённый.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="571"/>
+        <source>Align</source>
+        <translation>Выровнять</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="573"/>
+        <source>Lines up an oximeter or another device with the CPAP data of this night when their clocks differ.</source>
+        <translation>Совмещает оксиметр или другой прибор с данными CPAP этой ночи, когда их часы расходятся.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="574"/>
+        <source>Use it when desaturations clearly lag or lead the apneas.</source>
+        <translation>Нужно, когда десатурации явно отстают от апноэ или опережают их.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="576"/>
+        <source>Details</source>
+        <translation>Подробности</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="577"/>
+        <location filename="../oscar/uiglossary.cpp" line="582"/>
+        <location filename="../oscar/uiglossary.cpp" line="587"/>
+        <location filename="../oscar/uiglossary.cpp" line="592"/>
+        <location filename="../oscar/uiglossary.cpp" line="597"/>
+        <location filename="../oscar/uiglossary.cpp" line="602"/>
+        <location filename="../oscar/uiglossary.cpp" line="607"/>
+        <source>Daily → left panel</source>
+        <translation>День → левая панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="578"/>
+        <source>The night at a glance: AHI, key figures, the device, the event indices.</source>
+        <translation>Ночь кратко: AHI, главные цифры, аппарат, индексы событий.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="581"/>
+        <location filename="../oscar/uiglossary.cpp" line="1230"/>
+        <source>Events</source>
+        <translation>События</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="583"/>
+        <source>Every event of the night by type; a click shows it on the graphs.</source>
+        <translation>Все события ночи по типам; щелчок показывает событие на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="588"/>
+        <source>Where OSCAR&apos;s own analysis differs from the device, step by step; shown while the analysis is switched on.</source>
+        <translation>Где собственный анализ OSCAR расходится с аппаратом, по шагам; видна, пока анализ включён.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="591"/>
+        <source>Manual analysis</source>
+        <translation>Ручной анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="593"/>
+        <source>The AHI after your manual scoring and the list of edits: a click jumps to one, the cross undoes it.</source>
+        <translation>AHI после вашей ручной разметки и список правок: щелчок переходит к правке, крестик отменяет её.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="596"/>
+        <source>Notes</source>
+        <translation>Примечания</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="598"/>
+        <source>Your notes for the night: journal, weight, mood.</source>
+        <translation>Ваши заметки о ночи: дневник, вес, самочувствие.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="601"/>
+        <source>Bookmarks</source>
+        <translation>Закладки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="603"/>
+        <source>Moments of the night you marked, to come back to.</source>
+        <translation>Отмеченные вами моменты ночи, чтобы к ним вернуться.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="606"/>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="608"/>
+        <source>Finds nights by events, settings or figures.</source>
+        <translation>Находит ночи по событиям, настройкам или цифрам.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="613"/>
+        <source>Shows or hides OSCAR&apos;s own analysis (the second opinion) on every page: flags, graphs, rows and figures.</source>
+        <translation>Показывает или прячет собственный анализ OSCAR (второе мнение) на всех страницах: флаги, графики, строки и цифры.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="614"/>
+        <source>Off, OSCAR shows only what the device recorded. The analysis is computed or not as set in Preferences → Analysis.</source>
+        <translation>Когда выключено, OSCAR показывает только то, что записал аппарат. Вычислять ли анализ, задаётся в Настройки → Анализ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="165"/>
+        <location filename="../oscar/uiglossary.cpp" line="616"/>
+        <source>Scoring</source>
+        <translation>Разметка</translation>
+    </message>
+    <message>
+        <source>Turns on manual scoring: drag across the flow graph to add an event or leave out a stretch, right-click an event to remove it or change its type.</source>
+        <translation type="vanished">Включает ручную разметку: протяните мышью по графику потока, чтобы добавить событие или исключить участок; щёлкните событие правой кнопкой, чтобы убрать его или сменить тип.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="619"/>
+        <source>Esc or the button again leaves the mode. Every change is listed in the sidebar and can be undone.</source>
+        <translation>Esc или повторное нажатие кнопки выключают режим. Каждая правка видна в боковой панели и отменяется.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="621"/>
+        <source>Events to step through</source>
+        <translation>События для перехода</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="622"/>
+        <location filename="../oscar/uiglossary.cpp" line="627"/>
+        <location filename="../oscar/uiglossary.cpp" line="632"/>
+        <location filename="../oscar/uiglossary.cpp" line="642"/>
+        <location filename="../oscar/uiglossary.cpp" line="647"/>
+        <source>Daily → scoring mode</source>
+        <translation>День → режим разметки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="623"/>
+        <source>Which events the back and forward buttons step through: all scored events or one type, with how many the night has.</source>
+        <translation>По каким событиям идут кнопки «назад» и «вперёд»: все размечаемые события или один тип, с их числом за ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="624"/>
+        <source>Review one type at a time, for example every central apnea, to check the device&apos;s scoring.</source>
+        <translation>Просматривайте по одному типу, например все центральные апноэ, чтобы проверить разметку аппарата.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="626"/>
+        <source>Previous event</source>
+        <translation>Предыдущее событие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="628"/>
+        <source>Shows the previous event of the chosen type, centred in the window.</source>
+        <translation>Показывает предыдущее событие выбранного типа по центру окна.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="631"/>
+        <source>Next event</source>
+        <translation>Следующее событие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="633"/>
+        <source>Shows the next event of the chosen type, centred in the window.</source>
+        <translation>Показывает следующее событие выбранного типа по центру окна.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="634"/>
+        <source>Removed events are stepped through too, so they can be checked again or restored.</source>
+        <translation>Убранные события тоже попадаются, чтобы их можно было перепроверить или вернуть.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="641"/>
+        <source>Do not repeat</source>
+        <translation>Не повторять</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="643"/>
+        <source>Off: after you choose a type for a selection, each new selection gets that type at once. On: the menu asks for every selection.</source>
+        <translation>Выключено: после выбора типа каждое новое выделение сразу получает этот тип. Включено: меню спрашивает при каждом выделении.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="646"/>
+        <source>Window</source>
+        <translation>Окно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="648"/>
+        <source>How much of the night each step shows around the event.</source>
+        <translation>Сколько ночи показывает каждый шаг вокруг события.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="649"/>
+        <source>3 minutes (six 30-second epochs) is usual for scoring breathing events.</source>
+        <translation>3 минуты (шесть эпох по 30 секунд) — обычное окно для разметки дыхательных событий.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="651"/>
+        <source>Add bookmark</source>
+        <translation>Добавить закладку</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="652"/>
+        <location filename="../oscar/uiglossary.cpp" line="657"/>
+        <source>Daily → Bookmarks</source>
+        <translation>День → Закладки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="653"/>
+        <source>Marks the part of the night shown in the graphs, with a note, to come back to it later.</source>
+        <translation>Отмечает часть ночи, показанную на графиках, с заметкой, чтобы вернуться к ней позже.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="656"/>
+        <source>Remove bookmark</source>
+        <translation>Удалить закладку</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="658"/>
+        <source>Removes the selected bookmark.</source>
+        <translation>Удаляет выбранную закладку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="661"/>
+        <source>Italic</source>
+        <translation>Курсив</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="662"/>
+        <location filename="../oscar/uiglossary.cpp" line="667"/>
+        <location filename="../oscar/uiglossary.cpp" line="672"/>
+        <location filename="../oscar/uiglossary.cpp" line="677"/>
+        <location filename="../oscar/uiglossary.cpp" line="682"/>
+        <location filename="../oscar/uiglossary.cpp" line="687"/>
+        <location filename="../oscar/uiglossary.cpp" line="692"/>
+        <location filename="../oscar/uiglossary.cpp" line="697"/>
+        <location filename="../oscar/uiglossary.cpp" line="702"/>
+        <source>Daily → Notes</source>
+        <translation>День → Заметки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="663"/>
+        <source>Makes the selected note text italic.</source>
+        <translation>Делает выделенный текст заметки курсивом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="666"/>
+        <source>Bold</source>
+        <translation>Жирный</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="668"/>
+        <source>Makes the selected note text bold.</source>
+        <translation>Делает выделенный текст заметки жирным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="671"/>
+        <source>Underline</source>
+        <translation>Подчёркнутый</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="673"/>
+        <source>Underlines the selected note text.</source>
+        <translation>Подчёркивает выделенный текст заметки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="676"/>
+        <source>Colour</source>
+        <translation>Цвет</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="678"/>
+        <source>Colours the selected note text.</source>
+        <translation>Окрашивает выделенный текст заметки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="681"/>
+        <source>Font size</source>
+        <translation>Размер шрифта</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="683"/>
+        <source>Changes the size of the selected note text.</source>
+        <translation>Меняет размер выделенного текста заметки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="686"/>
+        <location filename="../oscar/uiglossary.cpp" line="691"/>
+        <source>Feeling</source>
+        <translation>Самочувствие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="688"/>
+        <source>How you felt after the night, as a number; a dash means not set.</source>
+        <translation>Как вы себя чувствовали после ночи, числом; прочерк — не задано.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="689"/>
+        <source>Fill it in regularly to compare with AHI and usage over time.</source>
+        <translation>Заполняйте регулярно, чтобы сравнивать с AHI и использованием со временем.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="693"/>
+        <source>How you felt after the night, set with a slider.</source>
+        <translation>Как вы себя чувствовали после ночи, ползунком.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="696"/>
+        <source>Feeling range</source>
+        <translation>Шкала самочувствия</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="698"/>
+        <source>Switches the feeling scale between 0–10 and 0–100.</source>
+        <translation>Переключает шкалу самочувствия между 0–10 и 0–100.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="701"/>
+        <source>Weight</source>
+        <translation>Вес</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="703"/>
+        <source>Your weight on this day. With a height in the profile, OSCAR shows the BMI.</source>
+        <translation>Ваш вес в этот день. Если в профиле указан рост, OSCAR показывает ИМТ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="704"/>
+        <source>Weight changes can change the pressure needed, so it is worth noting.</source>
+        <translation>От изменения веса может меняться нужное давление, поэтому его стоит записывать.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="706"/>
+        <source>Search help</source>
+        <translation>Справка по поиску</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="707"/>
+        <location filename="../oscar/uiglossary.cpp" line="712"/>
+        <location filename="../oscar/uiglossary.cpp" line="717"/>
+        <location filename="../oscar/uiglossary.cpp" line="722"/>
+        <location filename="../oscar/uiglossary.cpp" line="727"/>
+        <location filename="../oscar/uiglossary.cpp" line="732"/>
+        <location filename="../oscar/uiglossary.cpp" line="737"/>
+        <location filename="../oscar/uiglossary.cpp" line="742"/>
+        <location filename="../oscar/uiglossary.cpp" line="747"/>
+        <location filename="../oscar/uiglossary.cpp" line="752"/>
+        <location filename="../oscar/uiglossary.cpp" line="757"/>
+        <location filename="../oscar/uiglossary.cpp" line="762"/>
+        <location filename="../oscar/uiglossary.cpp" line="767"/>
+        <location filename="../oscar/uiglossary.cpp" line="772"/>
+        <source>Daily → Search</source>
+        <translation>День → Поиск</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="708"/>
+        <source>Explains how to search the nights for a condition.</source>
+        <translation>Объясняет, как искать ночи по условию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="711"/>
+        <source>Condition</source>
+        <translation>Условие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="713"/>
+        <source>Chooses what to search for: an event type, a figure such as AHI or leak, notes, bookmarks and more.</source>
+        <translation>Выбирает, что искать: тип события, цифру вроде AHI или утечки, заметки, закладки и другое.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="716"/>
+        <source>Add condition</source>
+        <translation>Добавить условие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="718"/>
+        <source>Adds the condition to the search.</source>
+        <translation>Добавляет условие в поиск.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="721"/>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="723"/>
+        <source>Clears the search and its results.</source>
+        <translation>Очищает поиск и его результаты.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="726"/>
+        <source>Start search</source>
+        <translation>Начать поиск</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="728"/>
+        <source>Searches the nights for the condition; click a result to open that day.</source>
+        <translation>Ищет ночи по условию; щёлкните результат, чтобы открыть тот день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="731"/>
+        <source>Search for</source>
+        <translation>Искать</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="733"/>
+        <source>Shows the list of things you can search for.</source>
+        <translation>Показывает список того, что можно искать.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="736"/>
+        <location filename="../oscar/uiglossary.cpp" line="741"/>
+        <source>Comparison</source>
+        <translation>Сравнение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="738"/>
+        <source>How to compare: greater than, less than, equal and so on.</source>
+        <translation>Как сравнивать: больше, меньше, равно и так далее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="743"/>
+        <source>Changes how the value is compared.</source>
+        <translation>Меняет способ сравнения значения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="746"/>
+        <location filename="../oscar/uiglossary.cpp" line="751"/>
+        <source>Value</source>
+        <translation>Значение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="748"/>
+        <source>The number to compare with.</source>
+        <translation>Число для сравнения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="753"/>
+        <source>The whole number to compare with.</source>
+        <translation>Целое число для сравнения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="756"/>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="758"/>
+        <source>The text to look for in notes or bookmarks.</source>
+        <translation>Текст, который искать в заметках или закладках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="761"/>
+        <source>Progress</source>
+        <translation>Ход поиска</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="763"/>
+        <source>How far the search has gone through the nights.</source>
+        <translation>Сколько ночей поиск уже просмотрел.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="766"/>
+        <source>Found</source>
+        <translation>Найдено</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="768"/>
+        <source>How many days matched.</source>
+        <translation>Сколько дней подошло.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="771"/>
+        <source>Smallest and largest</source>
+        <translation>Наименьшее и наибольшее</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="773"/>
+        <source>The smallest and largest value among the days found.</source>
+        <translation>Наименьшее и наибольшее значение среди найденных дней.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="777"/>
+        <source>Device to align</source>
+        <translation>Выравниваемый прибор</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="778"/>
+        <location filename="../oscar/uiglossary.cpp" line="783"/>
+        <location filename="../oscar/uiglossary.cpp" line="788"/>
+        <location filename="../oscar/uiglossary.cpp" line="793"/>
+        <location filename="../oscar/uiglossary.cpp" line="798"/>
+        <location filename="../oscar/uiglossary.cpp" line="803"/>
+        <location filename="../oscar/uiglossary.cpp" line="808"/>
+        <location filename="../oscar/uiglossary.cpp" line="813"/>
+        <location filename="../oscar/uiglossary.cpp" line="818"/>
+        <location filename="../oscar/uiglossary.cpp" line="823"/>
+        <location filename="../oscar/uiglossary.cpp" line="828"/>
+        <location filename="../oscar/uiglossary.cpp" line="833"/>
+        <location filename="../oscar/uiglossary.cpp" line="838"/>
+        <source>Daily → Align bar</source>
+        <translation>День → панель выравнивания</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="779"/>
+        <source>The oximeter or other device whose time is shifted to match the CPAP data of this night.</source>
+        <translation>Оксиметр или другой прибор, время которого сдвигается под данные CPAP этой ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="782"/>
+        <source>Shift -1h</source>
+        <translation>Сдвиг -1 ч</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="784"/>
+        <source>Moves the device&apos;s data 1 hour earlier against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 1 час раньше относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="787"/>
+        <source>Shift -10m</source>
+        <translation>Сдвиг -10 мин</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="789"/>
+        <source>Moves the device&apos;s data 10 minutes earlier against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 10 минут раньше относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="792"/>
+        <source>Shift -1m</source>
+        <translation>Сдвиг -1 мин</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="794"/>
+        <source>Moves the device&apos;s data 1 minute earlier against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 1 минуту раньше относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="797"/>
+        <source>Shift -10s</source>
+        <translation>Сдвиг -10 с</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="799"/>
+        <source>Moves the device&apos;s data 10 seconds earlier against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 10 секунд раньше относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="802"/>
+        <source>Shift +10s</source>
+        <translation>Сдвиг +10 с</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="804"/>
+        <source>Moves the device&apos;s data 10 seconds later against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 10 секунд позже относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="807"/>
+        <source>Shift +1m</source>
+        <translation>Сдвиг +1 мин</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="809"/>
+        <source>Moves the device&apos;s data 1 minute later against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 1 минуту позже относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="812"/>
+        <source>Shift +10m</source>
+        <translation>Сдвиг +10 мин</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="814"/>
+        <source>Moves the device&apos;s data 10 minutes later against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 10 минут позже относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="817"/>
+        <source>Shift +1h</source>
+        <translation>Сдвиг +1 ч</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="819"/>
+        <source>Moves the device&apos;s data 1 hour later against the CPAP data; watch the desaturations line up with the events.</source>
+        <translation>Сдвигает данные прибора на 1 час позже относительно данных CPAP; следите, чтобы десатурации совпали с событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="822"/>
+        <source>Cancel alignment</source>
+        <translation>Отменить выравнивание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="824"/>
+        <source>Discards the shift and closes the bar (Esc).</source>
+        <translation>Отменяет сдвиг и закрывает панель (Esc).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="827"/>
+        <source>Save alignment</source>
+        <translation>Сохранить выравнивание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="829"/>
+        <source>Saves the shift for this night (Enter); the device&apos;s data is shown shifted from now on.</source>
+        <translation>Сохраняет сдвиг для этой ночи (Enter); дальше данные прибора показываются со сдвигом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="830"/>
+        <source>Saved shifts can be changed later in Data → Time Corrections.</source>
+        <translation>Сохранённые сдвиги можно потом изменить в «Данные → Коррекция времени».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="832"/>
+        <source>Same as last night</source>
+        <translation>Как в прошлую ночь</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="834"/>
+        <source>Uses the shift saved for the nearest earlier night.</source>
+        <translation>Берёт сдвиг, сохранённый для ближайшей предыдущей ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="835"/>
+        <source>Handy when the device clock is off by the same amount every night.</source>
+        <translation>Удобно, когда часы прибора каждую ночь врут на одну и ту же величину.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="837"/>
+        <source>More options</source>
+        <translation>Другие варианты</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="839"/>
+        <source>Opens Time Corrections for date ranges and other kinds of correction.</source>
+        <translation>Открывает «Коррекцию времени» для диапазонов дат и других видов поправок.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="842"/>
+        <source>Search the explanations</source>
+        <translation>Поиск по пояснениям</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="844"/>
+        <source>Finds explanations of figures, terms, menus and settings by a word; pick one from the list to read it.</source>
+        <translation>Находит пояснения цифр, терминов, меню и настроек по слову; выберите в списке, чтобы прочитать.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="848"/>
+        <location filename="../oscar/uiglossary.cpp" line="853"/>
+        <location filename="../oscar/uiglossary.cpp" line="858"/>
+        <location filename="../oscar/uiglossary.cpp" line="863"/>
+        <location filename="../oscar/uiglossary.cpp" line="883"/>
+        <location filename="../oscar/uiglossary.cpp" line="888"/>
+        <location filename="../oscar/uiglossary.cpp" line="893"/>
+        <location filename="../oscar/uiglossary.cpp" line="898"/>
+        <location filename="../oscar/uiglossary.cpp" line="903"/>
+        <source>Overview → top bar</source>
+        <translation>Сводка → верхняя панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="849"/>
+        <source>Chooses the period shown: last week, month, several months, everything or your own dates.</source>
+        <translation>Выбирает показываемый период: последняя неделя, месяц, несколько месяцев, всё время или свои даты.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="850"/>
+        <source>A month is a good start; longer periods show slow trends.</source>
+        <translation>Для начала хорош месяц; более длинные периоды показывают медленные тенденции.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="854"/>
+        <source>The first day shown.</source>
+        <translation>Первый показываемый день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="859"/>
+        <source>The last day shown.</source>
+        <translation>Последний показываемый день.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="862"/>
+        <source>Reset view</source>
+        <translation>Сбросить вид</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="864"/>
+        <source>Shows the whole chosen period again after zooming in.</source>
+        <translation>Снова показывает весь выбранный период после увеличения.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="868"/>
+        <location filename="../oscar/uiglossary.cpp" line="873"/>
+        <location filename="../oscar/uiglossary.cpp" line="878"/>
+        <source>Overview → bottom bar</source>
+        <translation>Сводка → нижняя панель</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="869"/>
+        <source>Chooses which graphs the Overview shows.</source>
+        <translation>Выбирает, какие графики показывает «Сводка».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="874"/>
+        <source>Shows how to zoom and scroll the graphs with the mouse and keys.</source>
+        <translation>Показывает, как увеличивать и прокручивать графики мышью и клавишами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="879"/>
+        <source>Saves the current set and heights of the graphs under a name, or restores a saved one.</source>
+        <translation>Сохраняет текущий набор и высоту графиков под именем или восстанавливает сохранённый.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="882"/>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="884"/>
+        <source>Shows your own choice of graphs from the graph list.</source>
+        <translation>Показывает ваш собственный выбор графиков из списка графиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="887"/>
+        <source>Therapy</source>
+        <translation>Терапия</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="889"/>
+        <source>Shows the main therapy graphs: usage, AHI, pressure and leak.</source>
+        <translation>Показывает главные графики терапии: использование, AHI, давление и утечку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="890"/>
+        <source>Start here to see whether therapy works.</source>
+        <translation>Начните отсюда, чтобы понять, работает ли терапия.</translation>
+    </message>
+    <message>
+        <source>Mask &amp; Leaks</source>
+        <translation type="vanished">Маска и утечки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="894"/>
+        <source>Shows the graphs that tell how well the mask fits: leaks and large leaks.</source>
+        <translation>Показывает графики о том, как сидит маска: утечки и большие утечки.</translation>
+    </message>
+    <message>
+        <source>Oxygen</source>
+        <translation type="vanished">Кислород</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="899"/>
+        <source>Shows the oximetry graphs: SpO2, its drops and time below the thresholds, ODI, problem zones, hypoxic burden and pulse.</source>
+        <translation>Показывает графики оксиметрии: SpO2, его падения и время ниже порогов, ODI, зоны проблем, гипоксическую нагрузку и пульс.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1198"/>
+        <source>Use it when the figures go to a doctor. It does not show or hide OSCAR analysis: that is the button on the Daily page.</source>
+        <translation>Используйте, когда цифры идут врачу. Анализ OSCAR этот режим не показывает и не прячет: для этого кнопка на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1203"/>
+        <source>It does not show or hide OSCAR analysis: that is the button on the Daily page.</source>
+        <translation>Анализ OSCAR этот режим не показывает и не прячет: для этого кнопка на странице «День».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1212"/>
+        <source>Would put the clinical settings back to OSCAR&apos;s defaults; not available yet, the button is greyed out.</source>
+        <translation>Должна возвращать клинические настройки к значениям OSCAR по умолчанию; пока недоступна, кнопка серая.</translation>
+    </message>
+    <message>
+        <source>Shows the oximetry graphs: SpO2, time below 90 % and pulse.</source>
+        <translation type="vanished">Показывает графики оксиметрии: SpO2, время ниже 90 % и пульс.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="618"/>
+        <source>Turns on manual scoring: drag across the flow graph to add an event or leave out a stretch, drag the edge of an event box or stretch to change its bounds, right-click an event to remove it or change its type.</source>
+        <translation>Включает ручную разметку: протяните мышью по графику потока, чтобы добавить событие или исключить участок; потяните за край рамки события или участка, чтобы изменить его границы; щёлкните событие правой кнопкой, чтобы убрать его или сменить тип.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="636"/>
+        <source>Position in the night</source>
+        <translation>Положение в ночи</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="637"/>
+        <source>Daily → above the graphs</source>
+        <translation>День → над графиками</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="638"/>
+        <source>Where the shown part of the night is. Drag it to move through the night; the width stays the same.</source>
+        <translation>Где находится показанная часть ночи. Перетащите, чтобы двигаться по ночи; ширина окна не меняется.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="639"/>
+        <source>It follows the graphs when you zoom or scroll them; with the whole night shown it is not needed.</source>
+        <translation>Следует за графиками при масштабировании и прокрутке; когда показана вся ночь, не нужен.</translation>
+    </message>
+    <message>
+        <source>Stop repeating</source>
+        <translation type="vanished">Не повторять</translation>
+    </message>
+    <message>
+        <source>After you choose a type for a selection, each new selection gets that type at once. This stops it: the menu asks again.</source>
+        <translation type="vanished">После выбора типа для выделения каждое новое выделение сразу получает этот тип. Кнопка выключает повтор: меню снова спрашивает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="644"/>
+        <source>To change a single event, right-click it or press T.</source>
+        <translation>Чтобы сменить тип одного события, щёлкните его правой кнопкой или нажмите T.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="892"/>
+        <source>Leaks</source>
+        <translation>Утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="897"/>
+        <source>Pulse oximetry</source>
+        <translation>Пульсоксиметрия</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="900"/>
+        <source>Useful only on nights with an oximeter.</source>
+        <translation>Полезно только в ночи с оксиметром.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="902"/>
+        <source>Analysis</source>
+        <translation>Анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="904"/>
+        <source>Shows the graphs of OSCAR&apos;s own analysis: its AHI, flow limitation and Glasgow Index.</source>
+        <translation>Показывает графики собственного анализа OSCAR: его AHI, ограничение потока и Glasgow Index.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="907"/>
+        <source>CPAP importer</source>
+        <translation>Импорт CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="908"/>
+        <location filename="../oscar/uiglossary.cpp" line="913"/>
+        <location filename="../oscar/uiglossary.cpp" line="918"/>
+        <location filename="../oscar/uiglossary.cpp" line="923"/>
+        <location filename="../oscar/uiglossary.cpp" line="928"/>
+        <source>Home page</source>
+        <translation>Стартовая страница</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="910"/>
+        <source>Nights already in OSCAR are skipped, so importing the same card again is safe.</source>
+        <translation>Ночи, которые уже есть в OSCAR, пропускаются, поэтому повторный импорт той же карты безопасен.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="914"/>
+        <source>Imports a pulse oximeter&apos;s recording.</source>
+        <translation>Импортирует запись пульсоксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="929"/>
+        <source>Opens the Statistics page.</source>
+        <translation>Открывает «Статистику».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="935"/>
+        <source>Search settings</source>
+        <translation>Поиск настроек</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="937"/>
+        <source>Finds a setting on any tab by a word from its name; pick it from the list to jump to it.</source>
+        <translation>Находит настройку на любой вкладке по слову из её названия; выберите её в списке, чтобы перейти к ней.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="940"/>
+        <source>Day split time</source>
+        <translation>Время завершения дня</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="941"/>
+        <location filename="../oscar/uiglossary.cpp" line="946"/>
+        <location filename="../oscar/uiglossary.cpp" line="951"/>
+        <location filename="../oscar/uiglossary.cpp" line="956"/>
+        <location filename="../oscar/uiglossary.cpp" line="961"/>
+        <location filename="../oscar/uiglossary.cpp" line="966"/>
+        <location filename="../oscar/uiglossary.cpp" line="971"/>
+        <location filename="../oscar/uiglossary.cpp" line="976"/>
+        <location filename="../oscar/uiglossary.cpp" line="981"/>
+        <location filename="../oscar/uiglossary.cpp" line="986"/>
+        <location filename="../oscar/uiglossary.cpp" line="991"/>
+        <location filename="../oscar/uiglossary.cpp" line="996"/>
+        <location filename="../oscar/uiglossary.cpp" line="1001"/>
+        <location filename="../oscar/uiglossary.cpp" line="1006"/>
+        <location filename="../oscar/uiglossary.cpp" line="1011"/>
+        <location filename="../oscar/uiglossary.cpp" line="1016"/>
+        <location filename="../oscar/uiglossary.cpp" line="1021"/>
+        <source>Preferences → Import</source>
+        <translation>Настройки → Импорт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="942"/>
+        <source>Sessions that start before this time are counted for the previous day.</source>
+        <translation>Сеансы, начавшиеся раньше этого времени, относятся к предыдущему дню.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="943"/>
+        <source>Midday (12:00) suits most people. Move it only if you sleep during the day.</source>
+        <translation>Полдень (12:00) подходит большинству. Меняйте, только если спите днём.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="945"/>
+        <source>Combine close sessions</source>
+        <translation>Объединять близкие сеансы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="947"/>
+        <source>Sessions closer together than this many minutes are kept on the same day.</source>
+        <translation>Сеансы, между которыми меньше стольких минут, остаются в одном дне.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="948"/>
+        <source>Usually leave it as it is. It matters only when a night is split across the day boundary.</source>
+        <translation>Обычно оставьте как есть. Это важно, только когда ночь разрезается границей дня.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="950"/>
+        <source>Ignore short sessions</source>
+        <translation>Пропускать короткие сеансы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="952"/>
+        <source>Sessions shorter than this many minutes are not shown or counted.</source>
+        <translation>Сеансы короче стольких минут не показываются и не учитываются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="953"/>
+        <source>A few minutes hide mask fitting at bedtime; 0 shows everything.</source>
+        <translation>Несколько минут скрывают примерку маски перед сном; 0 показывает всё.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="955"/>
+        <source>Don&apos;t split summary days</source>
+        <translation>Не делить дни только со сводкой</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="957"/>
+        <source>Keeps days that have only summary data (no detailed graphs) together as the device recorded them.</source>
+        <translation>Оставляет дни, где есть только сводные данные (без подробных графиков), такими, как записал аппарат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="958"/>
+        <source>Leave it on unless you know why to change it: summary-only days cannot be split correctly.</source>
+        <translation>Оставьте включённым, если не знаете, зачем менять: дни только со сводкой нельзя разделить правильно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="959"/>
+        <source>Switched off, figures of summary-only days become less accurate, especially for ResMed.</source>
+        <translation>Если выключить, цифры дней только со сводными данными становятся менее точными, особенно у ResMed.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="960"/>
+        <source>SD card backups</source>
+        <translation>Резервные копии SD-карты</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="962"/>
+        <source>Keeps a copy of the card&apos;s files in the OSCAR data folder at every import.</source>
+        <translation>При каждом импорте сохраняет копию файлов карты в папке данных OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="963"/>
+        <source>Leave it on: some devices delete old detailed data from the card, and the copy lets OSCAR import it again.</source>
+        <translation>Оставьте включённым: некоторые аппараты стирают старые подробные данные с карты, а копия позволяет импортировать их снова.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="964"/>
+        <source>Turned off, data the device has already deleted from the card cannot be imported again.</source>
+        <translation>Если выключить, данные, которые аппарат уже стёр с карты, импортировать заново будет нельзя.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="965"/>
+        <source>Compress SD card backups</source>
+        <translation>Сжимать копии SD-карты</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="967"/>
+        <source>Packs the card backups to take less disk space; the first import gets slower.</source>
+        <translation>Упаковывает копии карты, чтобы они занимали меньше места; первый импорт медленнее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="968"/>
+        <source>Worth it with a small disk; otherwise it makes no difference.</source>
+        <translation>Имеет смысл при маленьком диске; иначе разницы нет.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="970"/>
+        <source>Compress session data</source>
+        <translation>Сжимать данные сеансов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="972"/>
+        <source>Stores OSCAR&apos;s own data packed, about half the size, but opening a day gets slower.</source>
+        <translation>Хранит собственные данные OSCAR упакованными, примерно вдвое меньше, но день открывается медленнее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="973"/>
+        <source>Only for a small disk.</source>
+        <translation>Только для маленького диска.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="974"/>
+        <source>Changing it repacks all stored nights when you press OK; that takes a while.</source>
+        <translation>При изменении все сохранённые ночи перепаковываются после нажатия OK; это занимает время.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="975"/>
+        <source>Skip old sessions</source>
+        <translation>Пропускать старые сеансы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="977"/>
+        <source>Imports only sessions newer than the date beside it.</source>
+        <translation>Импортирует только сеансы новее даты рядом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="978"/>
+        <source>Useful when the card holds years of data you do not need.</source>
+        <translation>Полезно, когда на карте годы ненужных данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="980"/>
+        <source>Oldest date to import</source>
+        <translation>Самая ранняя дата импорта</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="982"/>
+        <source>Sessions before this date are not imported while the box beside it is ticked.</source>
+        <translation>Сеансы до этой даты не импортируются, пока отмечен флажок рядом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="985"/>
+        <source>Import on opening a profile</source>
+        <translation>Импорт при открытии профиля</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="987"/>
+        <source>Starts the card import right after the profile opens.</source>
+        <translation>Запускает импорт с карты сразу после открытия профиля.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="988"/>
+        <source>Handy when you open OSCAR mainly to load the new nights.</source>
+        <translation>Удобно, если OSCAR открывают в основном, чтобы загрузить новые ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="990"/>
+        <source>Keep graphs in memory</source>
+        <translation>Хранить графики в памяти</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="992"/>
+        <source>Keeps the graphs of days you have opened in memory to show them faster next time.</source>
+        <translation>Держит графики открытых дней в памяти, чтобы показать их быстрее в следующий раз.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="993"/>
+        <source>Not needed on most computers.</source>
+        <translation>На большинстве компьютеров не нужно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="995"/>
+        <source>Pre-load summaries</source>
+        <translation>Загружать сводки заранее</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="997"/>
+        <source>Loads the summaries of all nights when OSCAR starts, so the Overview opens faster later.</source>
+        <translation>Загружает сводки всех ночей при запуске OSCAR, чтобы потом «Сводка» открывалась быстрее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1000"/>
+        <source>Open the last profile</source>
+        <translation>Открывать последний профиль</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1002"/>
+        <source>Opens the profile used last time when OSCAR starts, without asking.</source>
+        <translation>При запуске OSCAR открывает последний профиль без вопроса.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1003"/>
+        <source>Turn it off if several people use OSCAR on this computer.</source>
+        <translation>Выключите, если OSCAR на этом компьютере пользуются несколько человек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1005"/>
+        <source>Import without confirmation</source>
+        <translation>Импорт без подтверждения</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1007"/>
+        <source>Skips the questions OSCAR asks during an import.</source>
+        <translation>Пропускает вопросы, которые OSCAR задаёт при импорте.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1010"/>
+        <source>Warn about untested devices</source>
+        <translation>Предупреждать о непроверенных аппаратах</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1012"/>
+        <source>Warns when the device model has not been tested by OSCAR&apos;s developers.</source>
+        <translation>Предупреждает, если модель аппарата не проверена разработчиками OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1013"/>
+        <source>Keep it on: the warning tells you the figures may be less reliable.</source>
+        <translation>Оставьте включённым: предупреждение говорит, что цифры могут быть менее надёжны.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1015"/>
+        <source>Warn about unseen data</source>
+        <translation>Предупреждать о незнакомых данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1017"/>
+        <source>Warns when the card holds data OSCAR has not seen before.</source>
+        <translation>Предупреждает, если на карте есть данные, которых OSCAR раньше не встречал.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1018"/>
+        <source>Keep it on and report such data so OSCAR can learn it.</source>
+        <translation>Оставьте включённым и сообщайте о таких данных, чтобы OSCAR их выучил.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1020"/>
+        <source>Warn about another device&apos;s card</source>
+        <translation>Предупреждать о карте другого аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1022"/>
+        <source>Warns when the card belongs to another device than the one imported into this profile before.</source>
+        <translation>Предупреждает, если карта от другого аппарата, чем тот, что импортировался в этот профиль раньше.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1023"/>
+        <source>Keep it on: it stops the nights of two people getting mixed. Turn it off only if one person uses two devices.</source>
+        <translation>Оставьте включённым: это не даёт смешать ночи двух людей. Выключайте, только если один человек пользуется двумя аппаратами.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1026"/>
+        <location filename="../oscar/uiglossary.cpp" line="1031"/>
+        <location filename="../oscar/uiglossary.cpp" line="1036"/>
+        <location filename="../oscar/uiglossary.cpp" line="1041"/>
+        <location filename="../oscar/uiglossary.cpp" line="1046"/>
+        <location filename="../oscar/uiglossary.cpp" line="1051"/>
+        <location filename="../oscar/uiglossary.cpp" line="1056"/>
+        <location filename="../oscar/uiglossary.cpp" line="1061"/>
+        <location filename="../oscar/uiglossary.cpp" line="1066"/>
+        <location filename="../oscar/uiglossary.cpp" line="1071"/>
+        <location filename="../oscar/uiglossary.cpp" line="1076"/>
+        <location filename="../oscar/uiglossary.cpp" line="1081"/>
+        <location filename="../oscar/uiglossary.cpp" line="1086"/>
+        <location filename="../oscar/uiglossary.cpp" line="1091"/>
+        <location filename="../oscar/uiglossary.cpp" line="1096"/>
+        <location filename="../oscar/uiglossary.cpp" line="1101"/>
+        <location filename="../oscar/uiglossary.cpp" line="1106"/>
+        <location filename="../oscar/uiglossary.cpp" line="1111"/>
+        <location filename="../oscar/uiglossary.cpp" line="1116"/>
+        <location filename="../oscar/uiglossary.cpp" line="1121"/>
+        <location filename="../oscar/uiglossary.cpp" line="1126"/>
+        <location filename="../oscar/uiglossary.cpp" line="1131"/>
+        <location filename="../oscar/uiglossary.cpp" line="1136"/>
+        <location filename="../oscar/uiglossary.cpp" line="1141"/>
+        <source>Preferences → CPAP</source>
+        <translation>Настройки → CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1027"/>
+        <source>Draws a red line on the leak graph at the threshold beside it.</source>
+        <translation>Рисует красную линию на графике утечки на уровне порога рядом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1030"/>
+        <source>Leak threshold</source>
+        <translation>Порог утечки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1032"/>
+        <source>The leak level drawn as the red line and counted as too high.</source>
+        <translation>Уровень утечки, на котором рисуется красная линия и который считается слишком высоким.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1033"/>
+        <source>24 L/min is OSCAR&apos;s usual value for ResMed. Prisma and Resvent report leak differently: compare it with the leak of your good nights.</source>
+        <translation>24 л/мин — обычное значение OSCAR для ResMed. Prisma и Resvent считают утечку по-своему: сравните с утечкой ваших хороших ночей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1035"/>
+        <source>Main event index</source>
+        <translation>Главный индекс событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1037"/>
+        <source>Whether OSCAR shows AHI or RDI as the main index.</source>
+        <translation>Показывает ли OSCAR главным индексом AHI или RDI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1038"/>
+        <source>AHI is what doctors usually ask for.</source>
+        <translation>Врачи обычно спрашивают AHI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1040"/>
+        <source>Upper percentile</source>
+        <translation>Верхний перцентиль</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1042"/>
+        <source>Which percentile OSCAR shows as the &quot;high&quot; value of pressure, leak and other figures.</source>
+        <translation>Какой перцентиль OSCAR показывает как «высокое» значение давления, утечки и других цифр.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1043"/>
+        <source>95 % is the usual value and matches what most devices report.</source>
+        <translation>95 % — обычное значение, оно совпадает с тем, что сообщает большинство аппаратов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1045"/>
+        <source>Middle value</source>
+        <translation>Среднее значение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1047"/>
+        <source>How OSCAR shows the typical value: median, weighted average or plain average.</source>
+        <translation>Как OSCAR показывает типичное значение: медиана, взвешенное среднее или простое среднее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1048"/>
+        <source>Median is recommended: it is not pulled by short spikes.</source>
+        <translation>Рекомендуется медиана: короткие всплески её не сдвигают.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1052"/>
+        <source>Whether the maximum is the very highest value or the 99th percentile, which ignores rare spikes.</source>
+        <translation>Максимум — это самое большое значение или 99-й перцентиль, который не учитывает редкие всплески.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1055"/>
+        <source>Combining indices</source>
+        <translation>Объединение индексов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1057"/>
+        <source>How an index such as AHI is combined over several nights.</source>
+        <translation>Как индекс вроде AHI объединяется за несколько ночей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1058"/>
+        <source>&quot;Combined count divided by total hours&quot; is the standard way and the default.</source>
+        <translation>«Общее число, делённое на общее время» — стандартный способ и значение по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1060"/>
+        <source>AHI graph window</source>
+        <translation>Окно графика AHI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1062"/>
+        <source>How many minutes of events each point of the AHI-per-hour graph covers.</source>
+        <translation>Сколько минут событий охватывает каждая точка графика AHI по часам.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1063"/>
+        <source>60 minutes is strongly recommended.</source>
+        <translation>Очень рекомендуется 60 минут.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1065"/>
+        <source>AHI graph zero reset</source>
+        <translation>Обнуление графика AHI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1067"/>
+        <source>Starts the count from zero at the beginning of each window of the AHI graph.</source>
+        <translation>Начинает счёт с нуля в начале каждого окна графика AHI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1068"/>
+        <location filename="../oscar/uiglossary.cpp" line="1168"/>
+        <source>Usually leave it as it is.</source>
+        <translation>Обычно оставьте как есть.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1069"/>
+        <location filename="../oscar/uiglossary.cpp" line="1074"/>
+        <location filename="../oscar/uiglossary.cpp" line="1079"/>
+        <location filename="../oscar/uiglossary.cpp" line="1084"/>
+        <location filename="../oscar/uiglossary.cpp" line="1089"/>
+        <location filename="../oscar/uiglossary.cpp" line="1094"/>
+        <location filename="../oscar/uiglossary.cpp" line="1099"/>
+        <location filename="../oscar/uiglossary.cpp" line="1104"/>
+        <location filename="../oscar/uiglossary.cpp" line="1109"/>
+        <location filename="../oscar/uiglossary.cpp" line="1114"/>
+        <source>Changing it makes OSCAR recalculate the events of all nights when you press OK; that takes a while.</source>
+        <translation>После изменения и нажатия OK OSCAR пересчитает события всех ночей; это занимает время.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1070"/>
+        <source>Calculate unintentional leak</source>
+        <translation>Рассчитывать непреднамеренную утечку</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1072"/>
+        <source>Works out the unintentional leak from the total leak and your mask&apos;s vent rate, for devices that record only the total.</source>
+        <translation>Вычисляет непреднамеренную утечку из общей утечки и сброса вашей маски — для аппаратов, которые пишут только общую утечку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1073"/>
+        <source>Not needed for devices that report the leak themselves.</source>
+        <translation>Не нужно для аппаратов, которые сами сообщают утечку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1075"/>
+        <source>Mask vent at 4 cmH2O</source>
+        <translation>Сброс маски при 4 смH2O</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1077"/>
+        <source>Your mask&apos;s vent flow at 4 cmH2O, from the mask&apos;s manual.</source>
+        <translation>Поток через клапан выдоха вашей маски при 4 смH2O, из инструкции к маске.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1080"/>
+        <source>Mask vent at 20 cmH2O</source>
+        <translation>Сброс маски при 20 смH2O</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1082"/>
+        <source>Your mask&apos;s vent flow at 20 cmH2O, from the mask&apos;s manual.</source>
+        <translation>Поток через клапан выдоха вашей маски при 20 смH2O, из инструкции к маске.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1085"/>
+        <source>Custom event flagging</source>
+        <translation>Собственная разметка событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1087"/>
+        <source>Lets OSCAR mark extra flow reductions the device may have missed, with the rules below.</source>
+        <translation>Позволяет OSCAR отмечать дополнительные снижения потока, которые аппарат мог пропустить, по правилам ниже.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1088"/>
+        <source>Experimental; OSCAR&apos;s own analysis (Analysis tab) does this more thoroughly.</source>
+        <translation>Экспериментально; собственный анализ OSCAR (вкладка «Анализ») делает это тщательнее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1090"/>
+        <source>Flow restriction</source>
+        <translation>Снижение потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1092"/>
+        <source>How far the flow must fall below its median to be flagged.</source>
+        <translation>Насколько поток должен упасть ниже своей медианы, чтобы его отметить.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1093"/>
+        <source>20 % works well.</source>
+        <translation>20 % работает хорошо.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1095"/>
+        <source>Duration</source>
+        <translation>Длительность</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1097"/>
+        <source>How long the flow must stay reduced to be flagged.</source>
+        <translation>Сколько поток должен оставаться сниженным, чтобы его отметить.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1100"/>
+        <source>Second flow restriction</source>
+        <translation>Второе снижение потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1102"/>
+        <source>A second, separate rule: how far the flow must fall.</source>
+        <translation>Второе, отдельное правило: насколько должен упасть поток.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1105"/>
+        <source>Second duration</source>
+        <translation>Вторая длительность</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1107"/>
+        <source>A second, separate rule: how long the flow must stay reduced.</source>
+        <translation>Второе, отдельное правило: сколько поток должен оставаться сниженным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1110"/>
+        <source>Allow duplicates</source>
+        <translation>Разрешить повторы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1112"/>
+        <source>Also flags reductions next to events the device already flagged.</source>
+        <translation>Отмечает снижения и рядом с событиями, которые аппарат уже отметил.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1115"/>
+        <source>Custom flags in the pie chart</source>
+        <translation>Свои отметки в круговой диаграмме</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1117"/>
+        <source>Includes the custom flags in the event pie chart.</source>
+        <translation>Включает собственные отметки в круговую диаграмму событий.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1120"/>
+        <source>Resync device events</source>
+        <translation>Пересинхронизировать события аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1122"/>
+        <source>Experimental: moves the device&apos;s event marks to where the flow shows them.</source>
+        <translation>Экспериментально: сдвигает отметки событий аппарата туда, где их показывает поток.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1123"/>
+        <source>Leave it off unless the device&apos;s marks clearly sit beside their events.</source>
+        <translation>Оставьте выключенным, если только отметки аппарата явно не стоят рядом со своими событиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1125"/>
+        <source>Unknown event channels</source>
+        <translation>Неизвестные каналы событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1127"/>
+        <source>Shows events the device records but OSCAR does not understand yet.</source>
+        <translation>Показывает события, которые аппарат записывает, но OSCAR пока не понимает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1128"/>
+        <source>Only for curiosity or reporting.</source>
+        <translation>Только из любопытства или для сообщений разработчикам.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1130"/>
+        <source>Steady breathing</source>
+        <translation>Ровное дыхание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1132"/>
+        <source>Marks stretches of steady, even breathing; needs Permissive Mode on the Clinical tab.</source>
+        <translation>Отмечает участки ровного, спокойного дыхания; нужен расширенный режим на вкладке «Клинический».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1135"/>
+        <source>Event context</source>
+        <translation>Контекст события</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1137"/>
+        <source>How many seconds after an event the Events tab shows.</source>
+        <translation>Сколько секунд после события показывает вкладка «События».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1140"/>
+        <source>Consolidate event types</source>
+        <translation>Объединять типы событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1142"/>
+        <source>Groups similar event types together in the Events tab tree.</source>
+        <translation>Группирует похожие типы событий в дереве вкладки «События».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1145"/>
+        <source>Baseline SpO2</source>
+        <translation>Базовый SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1146"/>
+        <location filename="../oscar/uiglossary.cpp" line="1151"/>
+        <location filename="../oscar/uiglossary.cpp" line="1156"/>
+        <location filename="../oscar/uiglossary.cpp" line="1161"/>
+        <location filename="../oscar/uiglossary.cpp" line="1166"/>
+        <location filename="../oscar/uiglossary.cpp" line="1171"/>
+        <location filename="../oscar/uiglossary.cpp" line="1176"/>
+        <location filename="../oscar/uiglossary.cpp" line="1181"/>
+        <location filename="../oscar/uiglossary.cpp" line="1186"/>
+        <location filename="../oscar/uiglossary.cpp" line="1191"/>
+        <source>Preferences → Oximetry</source>
+        <translation>Настройки → Оксиметрия</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1147"/>
+        <source>The normal SpO2 level that drops are measured from: worked out from the first hour or a fixed value.</source>
+        <translation>Обычный уровень SpO2, от которого отсчитываются падения: вычисляется по первому часу или задаётся числом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1148"/>
+        <source>Choose a fixed value if the first hour is not typical, for example when you were awake.</source>
+        <translation>Задайте число, если первый час нетипичен, например вы ещё не спали.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1150"/>
+        <source>Desaturation threshold</source>
+        <translation>Порог десатурации</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1152"/>
+        <source>The SpO2 level under which time is counted as low.</source>
+        <translation>Уровень SpO2, ниже которого время считается низким.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1155"/>
+        <location filename="../oscar/uiglossary.cpp" line="1625"/>
+        <source>Low pulse</source>
+        <translation>Низкий пульс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1157"/>
+        <source>A pulse below this is flagged.</source>
+        <translation>Пульс ниже этого отмечается.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1160"/>
+        <location filename="../oscar/uiglossary.cpp" line="1630"/>
+        <source>High pulse</source>
+        <translation>Высокий пульс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1162"/>
+        <source>A pulse above this is flagged.</source>
+        <translation>Пульс выше этого отмечается.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1165"/>
+        <source>Discard short pieces</source>
+        <translation>Отбрасывать короткие куски</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1167"/>
+        <source>Pieces of oximetry shorter than this are thrown away as noise.</source>
+        <translation>Куски оксиметрии короче этого отбрасываются как помехи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1172"/>
+        <source>How many percent SpO2 must fall to be flagged as a drop.</source>
+        <translation>На сколько процентов должен упасть SpO2, чтобы отметить падение.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1173"/>
+        <source>3 % matches the usual ODI rule.</source>
+        <translation>3 % соответствует обычному правилу ODI.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1175"/>
+        <source>SpO2 drop duration</source>
+        <translation>Длительность падения SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1177"/>
+        <source>How long the drop must last to be flagged.</source>
+        <translation>Сколько должно длиться падение, чтобы его отметить.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1182"/>
+        <source>How much the pulse must change suddenly to be flagged.</source>
+        <translation>Насколько резко должен измениться пульс, чтобы это отметить.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1185"/>
+        <source>Pulse change duration</source>
+        <translation>Длительность изменения пульса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1187"/>
+        <source>Within how many seconds the pulse change must happen.</source>
+        <translation>За сколько секунд должно произойти изменение пульса.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1190"/>
+        <source>Reset oximetry defaults</source>
+        <translation>Сбросить настройки оксиметрии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1192"/>
+        <source>Puts the oximetry settings back to OSCAR&apos;s defaults.</source>
+        <translation>Возвращает настройки оксиметрии к значениям OSCAR по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1194"/>
+        <source>Your own changes on this tab are replaced by the defaults.</source>
+        <translation>Ваши изменения на этой вкладке заменятся значениями по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1195"/>
+        <source>Clinical mode</source>
+        <translation>Стандартный режим</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1196"/>
+        <location filename="../oscar/uiglossary.cpp" line="1201"/>
+        <location filename="../oscar/uiglossary.cpp" line="1206"/>
+        <location filename="../oscar/uiglossary.cpp" line="1211"/>
+        <source>Preferences → Clinical</source>
+        <translation>Настройки → Клинический</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1197"/>
+        <source>Every session counts; you cannot switch sessions off. Figures match what a clinic would see.</source>
+        <translation>Учитываются все сеансы, отключать сеансы нельзя. Цифры совпадают с тем, что увидела бы клиника.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1232"/>
+        <source>Ticks every event in the Name column; cleared, none. A dash: only some are ticked.</source>
+        <translation>Отмечает все события в колонке «Название»; снятая галочка — ни одного. Чёрточка: отмечены не все.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1237"/>
+        <source>Ticks every event in the Overview column; cleared, none. A dash: only some are ticked.</source>
+        <translation>Отмечает все события в колонке «Сводка»; снятая галочка — ни одного. Чёрточка: отмечены не все.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1242"/>
+        <source>Ticks every signal in the Name column; cleared, none. A dash: only some are ticked.</source>
+        <translation>Отмечает все сигналы в колонке «Название»; снятая галочка — ни одного. Чёрточка: отмечены не все.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1247"/>
+        <source>Ticks every signal in the Overview column; cleared, none. A dash: only some are ticked.</source>
+        <translation>Отмечает все сигналы в колонке «Сводка»; снятая галочка — ни одного. Чёрточка: отмечены не все.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1365"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1367"/>
+        <source>Classic: as OSCAR always looked. Fusion: the same look on every system. Office: the menu and tab row in colour, the active tab contrasting, the steady panels of Daily and Overview tinted, the graphs on white. OSCAR restarts.</source>
+        <translation>Классическая: привычный вид OSCAR. Fusion: одинаковый вид на всех системах. Office: меню и строка вкладок в цвете, активная вкладка контрастная, постоянные панели «Дня» и «Сводки» подкрашены, графики на белом. OSCAR перезапустится.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1370"/>
+        <source>Tabs in the centre</source>
+        <translation>Вкладки по центру</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1372"/>
+        <source>Puts the main tabs in the middle of the window instead of at its left. OSCAR restarts.</source>
+        <translation>Располагает главные вкладки посередине окна, а не слева. OSCAR перезапустится.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1537"/>
+        <source>Shows the Glasgow Index: its block on the Daily page, its graphs on Daily and Overview, its figures in Statistics.</source>
+        <translation>Показывает Glasgow Index: блок на странице «День», графики в «Дне» и «Сводке», показатели в «Статистике».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1538"/>
+        <source>Off by default. The index is computed either way, so switching it on needs no recalculation.</source>
+        <translation>По умолчанию выключено. Индекс считается в любом случае, поэтому пересчёт при включении не нужен.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1540"/>
+        <source>Adapted Glasgow Index</source>
+        <translation>Адаптированный индекс Глазго</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1542"/>
+        <source>Shows the adapted Glasgow Index (thresholds relative to each breath&apos;s size) next to the original, on the Daily graph and in the analysis panel. Off by default: one index is easier to read.</source>
+        <translation>Показывает адаптированный индекс Глазго (пороги относительно размера каждого вдоха) рядом с исходным — на графике «Дня» и в панели анализа. По умолчанию выключено: один индекс читать проще.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1843"/>
+        <source>O2Ring (Bluetooth)</source>
+        <translation>O2Ring (Bluetooth)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1845"/>
+        <source>Downloads the night records from a Wellue / Viatom O2Ring ring over Bluetooth and imports them.</source>
+        <translation>Скачивает ночные записи с кольца Wellue / Viatom O2Ring по Bluetooth и импортирует их.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1846"/>
+        <source>Close the ViHealth app on the phone first: the ring keeps one connection at a time.</source>
+        <translation>Сначала закройте приложение ViHealth на телефоне: кольцо держит одно подключение.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1848"/>
+        <source>Contec CMS50 over a USB cable</source>
+        <translation>Contec CMS50 по кабелю USB</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1850"/>
+        <source>For a Contec CMS50 on its USB cable: the next page has the model, setting the clock and the device name, and the two ways to import — its recorded sessions, or connected to the computer all night.</source>
+        <translation>Для Contec CMS50 на USB-кабеле: на следующей странице — модель, установка часов и имени прибора и два способа импорта: записанные сеансы или подключение к компьютеру на всю ночь.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1853"/>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1854"/>
+        <source>Oximetry wizard → CMS50 over a cable</source>
+        <translation>Мастер оксиметрии → CMS50 по кабелю</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1855"/>
+        <source>Back to the choice of oximeter.</source>
+        <translation>Вернуться к выбору оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1858"/>
+        <source>Import Contec RS01 data</source>
+        <translation>Импорт данных Contec RS01</translation>
+    </message>
+    <message>
+        <source>Contec RS01 sleep screener</source>
+        <translation type="vanished">Скринер сна Contec RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1860"/>
+        <source>Imports the RS01&apos;s recordings (nasal flow, SpO2, pulse, pleth) from its USB disk &quot;SLEEP METER&quot; or a folder with a copy. OSCAR copies them first and never writes to the device.</source>
+        <translation>Импортирует записи RS01 (носовой поток, SpO2, пульс, плетизмограмма) с его USB-диска «SLEEP METER» или из папки с копией. OSCAR сначала копирует их и никогда ничего не пишет на прибор.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1861"/>
+        <source>Switch the RS01 on before plugging the cable in. On a Mac, mount it read-only: the device damages its recordings after the computer writes to it.</source>
+        <translation>Включите RS01 до подключения кабеля. На Mac подключайте его только для чтения: прибор портит свои записи, если компьютер что-то на него запишет.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1863"/>
+        <source>Rings found</source>
+        <translation>Найденные кольца</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1864"/>
+        <location filename="../oscar/uiglossary.cpp" line="1869"/>
+        <location filename="../oscar/uiglossary.cpp" line="1874"/>
+        <location filename="../oscar/uiglossary.cpp" line="1879"/>
+        <location filename="../oscar/uiglossary.cpp" line="1884"/>
+        <source>Oximetry wizard → O2Ring</source>
+        <translation>Мастер оксиметрии → O2Ring</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1865"/>
+        <source>The O2Rings OSCAR found nearby; choose yours.</source>
+        <translation>Кольца O2Ring, которые OSCAR нашёл рядом; выберите своё.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1866"/>
+        <source>If the list stays empty, close the ViHealth app and wear the ring so that it wakes up.</source>
+        <translation>Если список пуст, закройте приложение ViHealth и наденьте кольцо, чтобы оно проснулось.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1870"/>
+        <source>Connects to the chosen ring and reads its list of records.</source>
+        <translation>Подключается к выбранному кольцу и читает список его записей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1873"/>
+        <source>Set the ring&apos;s clock</source>
+        <translation>Установить часы кольца</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1875"/>
+        <source>Before the download, sets the ring&apos;s clock to the computer&apos;s time. OSCAR remembers this choice.</source>
+        <translation>Перед скачиванием ставит на кольце время компьютера. OSCAR запоминает этот выбор.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1876"/>
+        <source>Keep it on so the ring&apos;s nights line up with the CPAP nights.</source>
+        <translation>Оставьте включённым, чтобы ночи кольца совпадали с ночами CPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1878"/>
+        <source>Records on the ring</source>
+        <translation>Записи на кольце</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1880"/>
+        <source>Every record the ring keeps, by start time. New ones are downloaded as soon as the ring is connected; the ones already in OSCAR are left unticked, but you can tick them and press Download to read them again.</source>
+        <translation>Все записи кольца по времени начала. Новые скачиваются сразу после подключения; уже импортированные в OSCAR остаются без отметки, но их можно отметить и нажать «Скачать», чтобы прочитать снова.</translation>
+    </message>
+    <message>
+        <source>Every record the ring keeps, by start time. New ones are ticked; the ones already in OSCAR are not, but you can tick them to download them again.</source>
+        <translation type="vanished">Все записи кольца по времени начала. Новые отмечены; уже импортированные в OSCAR — нет, но их можно отметить и скачать снова.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1883"/>
+        <source>Download</source>
+        <translation>Скачать</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1885"/>
+        <source>Downloads the ticked records and imports them into OSCAR. The records stay on the ring.</source>
+        <translation>Скачивает отмеченные записи и импортирует их в OSCAR. На кольце записи остаются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1886"/>
+        <source>Keep the ring close to the computer until the import finishes.</source>
+        <translation>Держите кольцо рядом с компьютером до конца импорта.</translation>
+    </message>
+    <message>
+        <source>Use it when the figures go to a doctor.</source>
+        <translation type="vanished">Используйте, когда цифры идут врачу.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1200"/>
+        <source>Permissive mode</source>
+        <translation>Расширенный режим</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1202"/>
+        <source>Lets you switch off sessions (for example mask fitting) so they are left out of graphs and statistics.</source>
+        <translation>Позволяет отключать сеансы (например, примерку маски), чтобы они не попадали в графики и статистику.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1205"/>
+        <source>Compliance hours</source>
+        <translation>Часы для соблюдения режима</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1207"/>
+        <source>How many hours of use a night needs to count as compliant.</source>
+        <translation>Сколько часов использования нужно за ночь, чтобы она считалась выполненной.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1208"/>
+        <source>4 hours is the usual requirement.</source>
+        <translation>Обычное требование — 4 часа.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1210"/>
+        <source>Reset clinical defaults</source>
+        <translation>Сбросить клинические настройки</translation>
+    </message>
+    <message>
+        <source>Puts the clinical settings back to OSCAR&apos;s defaults.</source>
+        <translation type="vanished">Возвращает клинические настройки к значениям OSCAR по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1215"/>
+        <source>Search waveforms</source>
+        <translation>Поиск сигналов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1216"/>
+        <location filename="../oscar/uiglossary.cpp" line="1221"/>
+        <source>Preferences → Waveforms</source>
+        <translation>Настройки → Сигналы</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1217"/>
+        <source>Filters the list of waveform channels by name.</source>
+        <translation>Фильтрует список каналов сигналов по названию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1220"/>
+        <source>Reset waveform defaults</source>
+        <translation>Сбросить настройки сигналов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1222"/>
+        <source>Puts the colours and settings of all waveform channels back to OSCAR&apos;s defaults.</source>
+        <translation>Возвращает цвета и настройки всех каналов сигналов к значениям OSCAR по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1224"/>
+        <location filename="../oscar/uiglossary.cpp" line="1254"/>
+        <source>Resetting all channels takes effect at once; Cancel does not bring your colours and settings back.</source>
+        <translation>Сброс всех каналов срабатывает сразу; «Отмена» не вернёт ваши цвета и настройки.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1225"/>
+        <source>Search events</source>
+        <translation>Поиск событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1226"/>
+        <location filename="../oscar/uiglossary.cpp" line="1231"/>
+        <location filename="../oscar/uiglossary.cpp" line="1236"/>
+        <location filename="../oscar/uiglossary.cpp" line="1251"/>
+        <source>Preferences → Events</source>
+        <translation>Настройки → События</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1227"/>
+        <source>Filters the list of event channels by name.</source>
+        <translation>Фильтрует список каналов событий по названию.</translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation type="vanished">Показывать все</translation>
+    </message>
+    <message>
+        <source>Ticks every event in the Name column: all of them are shown.</source>
+        <translation type="vanished">Отмечает все события в колонке «Название»: показываются все.</translation>
+    </message>
+    <message>
+        <source>Show none</source>
+        <translation type="vanished">Скрыть все</translation>
+    </message>
+    <message>
+        <source>Clears every event in the Name column, to tick only the ones you want.</source>
+        <translation type="vanished">Снимает отметки со всех событий в колонке «Название», чтобы отметить только нужные.</translation>
+    </message>
+    <message>
+        <source>Overview: all</source>
+        <translation type="vanished">Сводка: все</translation>
+    </message>
+    <message>
+        <source>Ticks every event in the Overview column: each gets its own chart in Overview.</source>
+        <translation type="vanished">Отмечает все события в колонке «Сводка»: у каждого будет свой график в «Сводке».</translation>
+    </message>
+    <message>
+        <source>Overview: none</source>
+        <translation type="vanished">Сводка: ни одного</translation>
+    </message>
+    <message>
+        <source>Clears every event in the Overview column.</source>
+        <translation type="vanished">Снимает отметки со всех событий в колонке «Сводка».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1241"/>
+        <location filename="../oscar/uiglossary.cpp" line="1246"/>
+        <source>Preferences → Signals</source>
+        <translation>Настройки → Сигналы</translation>
+    </message>
+    <message>
+        <source>Ticks every signal in the Name column: all of them are shown.</source>
+        <translation type="vanished">Отмечает все сигналы в колонке «Название»: показываются все.</translation>
+    </message>
+    <message>
+        <source>Clears every signal in the Name column, to tick only the ones you want.</source>
+        <translation type="vanished">Снимает отметки со всех сигналов в колонке «Название», чтобы отметить только нужные.</translation>
+    </message>
+    <message>
+        <source>Ticks every signal in the Overview column: each gets its own chart in Overview.</source>
+        <translation type="vanished">Отмечает все сигналы в колонке «Сводка»: у каждого будет свой график в «Сводке».</translation>
+    </message>
+    <message>
+        <source>Clears every signal in the Overview column.</source>
+        <translation type="vanished">Снимает отметки со всех сигналов в колонке «Сводка».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1250"/>
+        <source>Reset event defaults</source>
+        <translation>Сбросить настройки событий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1252"/>
+        <source>Puts the colours and settings of all event channels back to OSCAR&apos;s defaults.</source>
+        <translation>Возвращает цвета и настройки всех каналов событий к значениям OSCAR по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1255"/>
+        <source>Opening tab</source>
+        <translation>Вкладка при открытии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1256"/>
+        <location filename="../oscar/uiglossary.cpp" line="1261"/>
+        <location filename="../oscar/uiglossary.cpp" line="1266"/>
+        <location filename="../oscar/uiglossary.cpp" line="1271"/>
+        <location filename="../oscar/uiglossary.cpp" line="1276"/>
+        <location filename="../oscar/uiglossary.cpp" line="1281"/>
+        <location filename="../oscar/uiglossary.cpp" line="1286"/>
+        <location filename="../oscar/uiglossary.cpp" line="1291"/>
+        <location filename="../oscar/uiglossary.cpp" line="1296"/>
+        <location filename="../oscar/uiglossary.cpp" line="1301"/>
+        <location filename="../oscar/uiglossary.cpp" line="1306"/>
+        <location filename="../oscar/uiglossary.cpp" line="1311"/>
+        <location filename="../oscar/uiglossary.cpp" line="1316"/>
+        <location filename="../oscar/uiglossary.cpp" line="1321"/>
+        <location filename="../oscar/uiglossary.cpp" line="1326"/>
+        <location filename="../oscar/uiglossary.cpp" line="1331"/>
+        <location filename="../oscar/uiglossary.cpp" line="1336"/>
+        <location filename="../oscar/uiglossary.cpp" line="1341"/>
+        <location filename="../oscar/uiglossary.cpp" line="1346"/>
+        <location filename="../oscar/uiglossary.cpp" line="1351"/>
+        <location filename="../oscar/uiglossary.cpp" line="1356"/>
+        <location filename="../oscar/uiglossary.cpp" line="1361"/>
+        <location filename="../oscar/uiglossary.cpp" line="1366"/>
+        <location filename="../oscar/uiglossary.cpp" line="1371"/>
+        <location filename="../oscar/uiglossary.cpp" line="1376"/>
+        <source>Preferences → Appearance</source>
+        <translation>Настройки → Внешний вид</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1257"/>
+        <source>Which page OSCAR shows when a profile opens.</source>
+        <translation>Какую страницу OSCAR показывает при открытии профиля.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1260"/>
+        <source>Tab after import</source>
+        <translation>Вкладка после импорта</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1262"/>
+        <source>Which page OSCAR switches to after an import.</source>
+        <translation>На какую страницу OSCAR переходит после импорта.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1263"/>
+        <source>&quot;Welcome&quot; shows last night&apos;s summary.</source>
+        <translation>«Начало» показывает итоги прошлой ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1265"/>
+        <source>Overlay flags</source>
+        <translation>Отметки поверх графика</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1267"/>
+        <source>How event flags are drawn over the flow graph: bars across the graph or marks at the top.</source>
+        <translation>Как рисуются отметки событий поверх графика потока: полосы через график или метки сверху.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1270"/>
+        <source>Overview chart style</source>
+        <translation>Вид диаграмм «Сводки»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1272"/>
+        <source>Whether the Overview draws bars or lines.</source>
+        <translation>Рисует ли «Сводка» столбики или линии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1275"/>
+        <source>Graph height</source>
+        <translation>Высота графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1277"/>
+        <source>The standard height of graphs, in pixels.</source>
+        <translation>Стандартная высота графиков в пикселях.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1280"/>
+        <source>Line thickness</source>
+        <translation>Толщина линий</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1282"/>
+        <source>How thick the lines of the graphs are.</source>
+        <translation>Насколько толстые линии на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1285"/>
+        <source>Tooltip time</source>
+        <translation>Время подсказок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1287"/>
+        <source>How long the graph tooltips stay visible.</source>
+        <translation>Сколько остаются видимыми подсказки графиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1290"/>
+        <source>Scroll dampening</source>
+        <translation>Замедление прокрутки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1292"/>
+        <source>Slows down scrolling of zoomed graphs on sensitive touchpads.</source>
+        <translation>Замедляет прокрутку увеличенных графиков на чувствительных тачпадах.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1293"/>
+        <source>50 ms is recommended.</source>
+        <translation>Рекомендуется 50 мс.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1295"/>
+        <source>Grid line darkness</source>
+        <translation>Тёмность линий сетки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1297"/>
+        <source>How dark the horizontal grid lines of the graphs are.</source>
+        <translation>Насколько тёмные горизонтальные линии сетки на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1300"/>
+        <source>Graph tooltips</source>
+        <translation>Подсказки на графиках</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1302"/>
+        <source>Shows the values under the mouse on the graphs.</source>
+        <translation>Показывает значения под мышью на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1305"/>
+        <source>Anti-aliasing</source>
+        <translation>Сглаживание</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1307"/>
+        <source>Smooths the lines of the graphs and printed reports.</source>
+        <translation>Сглаживает линии графиков и печатных отчётов.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1310"/>
+        <source>Square wave plots</source>
+        <translation>Ступенчатые графики</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1312"/>
+        <source>Draws settings such as pressure as steps instead of slopes.</source>
+        <translation>Рисует настройки вроде давления ступеньками, а не наклонными линиями.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1315"/>
+        <source>Pixmap caching</source>
+        <translation>Кэширование изображений</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1317"/>
+        <source>Speeds up drawing graph text; turn it off if the text looks broken.</source>
+        <translation>Ускоряет рисование текста графиков; выключите, если текст выглядит испорченным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1320"/>
+        <source>Animations</source>
+        <translation>Анимация</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1322"/>
+        <source>Animated page changes; currently they do nothing.</source>
+        <translation>Анимированная смена страниц; сейчас она ничего не делает.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1325"/>
+        <source>Skip empty days</source>
+        <translation>Пропускать пустые дни</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1327"/>
+        <source>The Daily previous/next buttons jump over days without data.</source>
+        <translation>Кнопки «предыдущий/следующий» на странице «День» перескакивают дни без данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1330"/>
+        <source>Y axis scaling</source>
+        <translation>Масштаб оси Y</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1332"/>
+        <source>Lets you change a graph&apos;s vertical scale by double-clicking its axis.</source>
+        <translation>Позволяет менять вертикальный масштаб графика двойным щелчком по оси.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1335"/>
+        <source>Combine similar devices</source>
+        <translation>Объединять похожие аппараты</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1337"/>
+        <source>Treats devices with the same features as one in the report of setting changes.</source>
+        <translation>Считает аппараты с одинаковыми возможностями одним в отчёте об изменении настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1340"/>
+        <source>Include serial number</source>
+        <translation>Включать серийный номер</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1342"/>
+        <source>Shows the device&apos;s serial number in the report of setting changes.</source>
+        <translation>Показывает серийный номер аппарата в отчёте об изменении настроек.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1343"/>
+        <source>Turn it off before sharing the report publicly.</source>
+        <translation>Выключите перед публикацией отчёта.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1345"/>
+        <source>Black and white printing</source>
+        <translation>Чёрно-белая печать</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1347"/>
+        <source>Prints reports without colour, clearer on black-and-white printers.</source>
+        <translation>Печатает отчёты без цвета, так понятнее на чёрно-белых принтерах.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1350"/>
+        <source>Session bar</source>
+        <translation>Полоса сеансов</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1352"/>
+        <source>With several sessions in a night, shows a thin bar for each above the event, SpO2 and pulse graphs.</source>
+        <translation>Если за ночь несколько сеансов, показывает над графиками событий, SpO2 и пульса тонкую полосу для каждого.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1355"/>
+        <source>Hide graph titles</source>
+        <translation>Скрыть заголовки графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1357"/>
+        <source>Hides the titles of the Daily graphs, which overlap the labels on some high-resolution screens.</source>
+        <translation>Скрывает заголовки графиков «Дня», которые на некоторых экранах высокого разрешения налезают на подписи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1360"/>
+        <source>Fusion theme</source>
+        <translation>Тема Fusion</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1362"/>
+        <source>Uses the same look on every system instead of the system&apos;s own; OSCAR restarts.</source>
+        <translation>Одинаковый вид на всех системах вместо системного; OSCAR перезапускается.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1375"/>
+        <source>Row shading</source>
+        <translation>Чередование строк</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1377"/>
+        <source>How often table rows get a shaded background.</source>
+        <translation>Как часто строки таблиц получают затенённый фон.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1380"/>
+        <source>Application text font</source>
+        <translation>Шрифт интерфейса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1381"/>
+        <location filename="../oscar/uiglossary.cpp" line="1386"/>
+        <location filename="../oscar/uiglossary.cpp" line="1391"/>
+        <location filename="../oscar/uiglossary.cpp" line="1396"/>
+        <location filename="../oscar/uiglossary.cpp" line="1401"/>
+        <location filename="../oscar/uiglossary.cpp" line="1406"/>
+        <location filename="../oscar/uiglossary.cpp" line="1411"/>
+        <location filename="../oscar/uiglossary.cpp" line="1416"/>
+        <location filename="../oscar/uiglossary.cpp" line="1421"/>
+        <location filename="../oscar/uiglossary.cpp" line="1426"/>
+        <location filename="../oscar/uiglossary.cpp" line="1431"/>
+        <location filename="../oscar/uiglossary.cpp" line="1436"/>
+        <location filename="../oscar/uiglossary.cpp" line="1441"/>
+        <location filename="../oscar/uiglossary.cpp" line="1446"/>
+        <location filename="../oscar/uiglossary.cpp" line="1451"/>
+        <location filename="../oscar/uiglossary.cpp" line="1456"/>
+        <source>Preferences → Appearance → Fonts</source>
+        <translation>Настройки → Внешний вид → Шрифты</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1382"/>
+        <source>The font of application text.</source>
+        <translation>Шрифт текста программы.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1385"/>
+        <source>Application text font size</source>
+        <translation>Размер шрифта интерфейса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1387"/>
+        <source>The size of application text.</source>
+        <translation>Размер текста программы.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1388"/>
+        <location filename="../oscar/uiglossary.cpp" line="1408"/>
+        <location filename="../oscar/uiglossary.cpp" line="1428"/>
+        <location filename="../oscar/uiglossary.cpp" line="1448"/>
+        <source>Make it bigger if the text is hard to read.</source>
+        <translation>Увеличьте, если текст трудно читать.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1390"/>
+        <source>Application text bold</source>
+        <translation>Жирный шрифт интерфейса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1392"/>
+        <source>Makes application text bold.</source>
+        <translation>Делает текст программы жирным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1395"/>
+        <source>Application text italic</source>
+        <translation>Курсив интерфейса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1397"/>
+        <source>Makes application text italic.</source>
+        <translation>Делает текст программы курсивом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1400"/>
+        <source>Graph text font</source>
+        <translation>Шрифт графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1402"/>
+        <source>The font of graph text.</source>
+        <translation>Шрифт текста на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1405"/>
+        <source>Graph text font size</source>
+        <translation>Размер шрифта графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1407"/>
+        <source>The size of graph text.</source>
+        <translation>Размер текста на графиках.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1410"/>
+        <source>Graph text bold</source>
+        <translation>Жирный шрифт графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1412"/>
+        <source>Makes graph text bold.</source>
+        <translation>Делает текст на графиках жирным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1415"/>
+        <source>Graph text italic</source>
+        <translation>Курсив графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1417"/>
+        <source>Makes graph text italic.</source>
+        <translation>Делает текст на графиках курсивом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1420"/>
+        <source>Graph titles font</source>
+        <translation>Шрифт заголовков графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1422"/>
+        <source>The font of graph titles.</source>
+        <translation>Шрифт заголовков графиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1425"/>
+        <source>Graph titles font size</source>
+        <translation>Размер заголовков графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1427"/>
+        <source>The size of graph titles.</source>
+        <translation>Размер заголовков графиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1430"/>
+        <source>Graph titles bold</source>
+        <translation>Жирные заголовки графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1432"/>
+        <source>Makes graph titles bold.</source>
+        <translation>Делает заголовки графиков жирными.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1435"/>
+        <source>Graph titles italic</source>
+        <translation>Курсивные заголовки графиков</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1437"/>
+        <source>Makes graph titles italic.</source>
+        <translation>Делает заголовки графиков курсивом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1440"/>
+        <source>Big text font</source>
+        <translation>Шрифт крупного текста</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1442"/>
+        <source>The font of big text.</source>
+        <translation>Шрифт крупного текста.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1445"/>
+        <source>Big text font size</source>
+        <translation>Размер крупного текста</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1447"/>
+        <source>The size of big text.</source>
+        <translation>Размер крупного текста.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1450"/>
+        <source>Big text bold</source>
+        <translation>Жирный крупный текст</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1452"/>
+        <source>Makes big text bold.</source>
+        <translation>Делает крупный текст жирным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1455"/>
+        <source>Big text italic</source>
+        <translation>Курсивный крупный текст</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1457"/>
+        <source>Makes big text italic.</source>
+        <translation>Делает крупный текст курсивом.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1460"/>
+        <source>Multithreading</source>
+        <translation>Многопоточность</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1461"/>
+        <location filename="../oscar/uiglossary.cpp" line="1466"/>
+        <location filename="../oscar/uiglossary.cpp" line="1471"/>
+        <location filename="../oscar/uiglossary.cpp" line="1476"/>
+        <location filename="../oscar/uiglossary.cpp" line="1481"/>
+        <location filename="../oscar/uiglossary.cpp" line="1486"/>
+        <location filename="../oscar/uiglossary.cpp" line="1491"/>
+        <location filename="../oscar/uiglossary.cpp" line="1496"/>
+        <location filename="../oscar/uiglossary.cpp" line="1501"/>
+        <source>Preferences → General</source>
+        <translation>Настройки → Общие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1462"/>
+        <source>Uses several processor cores, mainly to import faster.</source>
+        <translation>Использует несколько ядер процессора, в основном чтобы импорт шёл быстрее.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1463"/>
+        <source>Leave it on.</source>
+        <translation>Оставьте включённой.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1465"/>
+        <source>Put the card back reminder</source>
+        <translation>Напоминание вернуть карту</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1467"/>
+        <source>When OSCAR closes, reminds you to put the data card back into the CPAP device.</source>
+        <translation>При закрытии OSCAR напоминает вставить карту данных обратно в аппарат CPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1468"/>
+        <source>Useful so the device does not run a night without its card.</source>
+        <translation>Чтобы аппарат не проработал ночь без карты.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1510"/>
+        <source>Nights to recalculate</source>
+        <translation>Ночи для пересчёта</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1512"/>
+        <source>How many nights the settings on this tab would recalculate after OK; the same number OSCAR asks about then.</source>
+        <translation>Сколько ночей пересчитают настройки этой вкладки после OK; то же число OSCAR спросит после нажатия.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1513"/>
+        <source>It includes nights that were already waiting, such as new imports. A night is also recalculated when you open it.</source>
+        <translation>Сюда входят и ночи, которые уже ждали пересчёта, например после нового импорта. Ночь также пересчитывается, когда вы её открываете.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1517"/>
+        <source>Which rule OSCAR&apos;s analysis uses to count a hypopnea: AASM 3%, CMS 4%, flow only or chosen automatically.</source>
+        <translation>По какому правилу анализ OSCAR считает гипопноэ: AASM 3%, CMS 4%, только по потоку или автоматически.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1523"/>
+        <source>Off by default: the whole oximeter recording counts. Turn it on to count only the time with the mask on.</source>
+        <translation>По умолчанию выключено: учитывается вся запись оксиметра. Включите, чтобы считать только время в маске.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1548"/>
+        <source>90 and 88 are the usual ones. A change shows at once, no recalculation is needed.</source>
+        <translation>Обычные — 90 и 88. Изменение видно сразу, пересчёт не нужен.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1725"/>
+        <source>Meant to delete the imported recording from the oximeter after a cable import; in this OSCAR version it has no effect.</source>
+        <translation>Задумано для удаления импортированной записи из оксиметра после импорта по кабелю; в этой версии OSCAR ни на что не влияет.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1820"/>
+        <source>Finishes the Bluetooth import and closes the wizard; the imported nights appear on the Daily and Overview pages.</source>
+        <translation>Завершает импорт по Bluetooth и закрывает мастер; импортированные ночи появляются в «Дне» и «Сводке».</translation>
+    </message>
+    <message>
+        <source>Remove card reminder</source>
+        <translation type="vanished">Напоминание извлечь карту</translation>
+    </message>
+    <message>
+        <source>Reminds you to take the card out when OSCAR closes.</source>
+        <translation type="vanished">Напоминает вынуть карту при закрытии OSCAR.</translation>
+    </message>
+    <message>
+        <source>Useful so the device does not run without its card.</source>
+        <translation type="vanished">Чтобы не забыть вернуть карту в аппарат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1470"/>
+        <source>Notifications as windows</source>
+        <translation>Уведомления окнами</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1472"/>
+        <source>Shows OSCAR&apos;s notifications as message windows instead of system notifications.</source>
+        <translation>Показывает уведомления OSCAR окнами сообщений вместо системных уведомлений.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1475"/>
+        <source>Screenshots without asking</source>
+        <translation>Снимки без вопроса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1477"/>
+        <source>Saves screenshots straight into the OSCAR data folder.</source>
+        <translation>Сохраняет снимки экрана сразу в папку данных OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1480"/>
+        <source>Database menu</source>
+        <translation>Меню базы данных</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1482"/>
+        <source>Adds New, Open and Delete database to the File menu.</source>
+        <translation>Добавляет в меню «Файл» пункты «Новая», «Открыть» и «Удалить» базу данных.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1483"/>
+        <source>Meant for support and developers.</source>
+        <translation>Для поддержки и разработчиков.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1485"/>
+        <source>Graphics engine</source>
+        <translation>Графический движок</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1487"/>
+        <source>How OSCAR draws on the screen; OSCAR restarts after a change.</source>
+        <translation>Как OSCAR рисует на экране; после изменения OSCAR перезапускается.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1488"/>
+        <source>Change it only if the graphs draw wrongly.</source>
+        <translation>Меняйте, только если графики рисуются неправильно.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1492"/>
+        <source>Lets OSCAR look for new versions by itself.</source>
+        <translation>Разрешает OSCAR самому искать новые версии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1495"/>
+        <source>Update check interval</source>
+        <translation>Интервал проверки обновлений</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1497"/>
+        <source>How many days between checks for a new version.</source>
+        <translation>Через сколько дней проверять новую версию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1500"/>
+        <source>Test versions</source>
+        <translation>Тестовые версии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1502"/>
+        <source>Also tells you about test versions of OSCAR.</source>
+        <translation>Сообщает и о тестовых версиях OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1503"/>
+        <source>Only if you want to help test.</source>
+        <translation>Только если хотите помочь с тестированием.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1505"/>
+        <source>OSCAR&apos;s own analysis</source>
+        <translation>Собственный анализ OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1506"/>
+        <location filename="../oscar/uiglossary.cpp" line="1511"/>
+        <location filename="../oscar/uiglossary.cpp" line="1516"/>
+        <location filename="../oscar/uiglossary.cpp" line="1521"/>
+        <location filename="../oscar/uiglossary.cpp" line="1526"/>
+        <location filename="../oscar/uiglossary.cpp" line="1531"/>
+        <location filename="../oscar/uiglossary.cpp" line="1541"/>
+        <location filename="../oscar/uiglossary.cpp" line="1546"/>
+        <location filename="../oscar/uiglossary.cpp" line="1551"/>
+        <location filename="../oscar/uiglossary.cpp" line="1686"/>
+        <source>Preferences → Analysis</source>
+        <translation>Настройки → Анализ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1507"/>
+        <source>Lets OSCAR analyse the flow and oximetry of each night itself, next to what the device reports.</source>
+        <translation>Позволяет OSCAR самому анализировать поток и оксиметрию каждой ночи рядом с тем, что сообщает аппарат.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1508"/>
+        <source>Turn it on for a second opinion on AHI, flow limitation and desaturations.</source>
+        <translation>Включите, чтобы получить второе мнение об AHI, ограничении потока и десатурациях.</translation>
+    </message>
+    <message>
+        <source>Which rule OSCAR&apos;s analysis uses to count a hypopnea: AASM 3 %, CMS 4 %, flow only or chosen automatically.</source>
+        <translation type="vanished">По какому правилу анализ OSCAR считает гипопноэ: AASM 3 %, CMS 4 %, только по потоку или автоматически.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1518"/>
+        <source>&quot;Auto&quot; picks the right rule depending on whether there is an oximeter recording.</source>
+        <translation>«Авто» выбирает правило в зависимости от того, есть ли запись оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1519"/>
+        <source>Changing it makes OSCAR offer to recalculate all nights.</source>
+        <translation>После изменения OSCAR предложит пересчитать все ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1520"/>
+        <source>Oximetry within CPAP time</source>
+        <translation>Оксиметрия только во время CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1522"/>
+        <source>Counts the oximetry figures only while the CPAP ran, instead of the whole recording.</source>
+        <translation>Считает цифры оксиметрии только пока работал CPAP, а не по всей записи.</translation>
+    </message>
+    <message>
+        <source>On is usual: the time before and after the mask is not therapy.</source>
+        <translation type="vanished">Обычно включено: время до и после маски — не терапия.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1525"/>
+        <source>Pulse rise as arousal</source>
+        <translation>Рост пульса как микропробуждение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1527"/>
+        <source>Counts a pulse rise at the end of a flow reduction as an arousal that confirms a hypopnea.</source>
+        <translation>Считает рост пульса в конце снижения потока микропробуждением, которое подтверждает гипопноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1528"/>
+        <source>Not part of the AASM rules; leave it off for figures comparable with a sleep lab.</source>
+        <translation>Не входит в правила AASM; выключите, чтобы цифры были сравнимы с лабораторией сна.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1530"/>
+        <source>Classify apneas</source>
+        <translation>Классифицировать апноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1532"/>
+        <source>Experimental: OSCAR tries to tell obstructive from central apneas by the flow.</source>
+        <translation>Экспериментально: OSCAR пытается отличить обструктивные апноэ от центральных по потоку.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1545"/>
+        <source>SpO2 thresholds</source>
+        <translation>Пороги SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1547"/>
+        <source>The SpO2 levels for &quot;time below&quot;, separated by commas, up to six.</source>
+        <translation>Уровни SpO2 для «времени ниже» через запятую, до шести.</translation>
+    </message>
+    <message>
+        <source>90 and 88 are the usual ones.</source>
+        <translation type="vanished">Обычные — 90 и 88.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1550"/>
+        <source>Advanced analysis settings</source>
+        <translation>Дополнительные настройки анализа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1552"/>
+        <source>The detailed thresholds of OSCAR&apos;s analysis.</source>
+        <translation>Подробные пороги анализа OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1553"/>
+        <source>Leave them at the defaults unless you know why to change them.</source>
+        <translation>Оставьте значения по умолчанию, если не знаете, зачем их менять.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1554"/>
+        <source>Changing them makes OSCAR offer to recalculate all nights.</source>
+        <translation>После изменения OSCAR предложит пересчитать все ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1555"/>
+        <source>Apnea flow reduction</source>
+        <translation>Снижение потока для апноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1536"/>
+        <location filename="../oscar/uiglossary.cpp" line="1556"/>
+        <location filename="../oscar/uiglossary.cpp" line="1561"/>
+        <location filename="../oscar/uiglossary.cpp" line="1566"/>
+        <location filename="../oscar/uiglossary.cpp" line="1571"/>
+        <location filename="../oscar/uiglossary.cpp" line="1576"/>
+        <location filename="../oscar/uiglossary.cpp" line="1581"/>
+        <location filename="../oscar/uiglossary.cpp" line="1586"/>
+        <location filename="../oscar/uiglossary.cpp" line="1591"/>
+        <location filename="../oscar/uiglossary.cpp" line="1596"/>
+        <location filename="../oscar/uiglossary.cpp" line="1601"/>
+        <location filename="../oscar/uiglossary.cpp" line="1606"/>
+        <location filename="../oscar/uiglossary.cpp" line="1611"/>
+        <location filename="../oscar/uiglossary.cpp" line="1616"/>
+        <location filename="../oscar/uiglossary.cpp" line="1621"/>
+        <location filename="../oscar/uiglossary.cpp" line="1626"/>
+        <location filename="../oscar/uiglossary.cpp" line="1631"/>
+        <location filename="../oscar/uiglossary.cpp" line="1636"/>
+        <location filename="../oscar/uiglossary.cpp" line="1641"/>
+        <location filename="../oscar/uiglossary.cpp" line="1646"/>
+        <location filename="../oscar/uiglossary.cpp" line="1651"/>
+        <location filename="../oscar/uiglossary.cpp" line="1656"/>
+        <location filename="../oscar/uiglossary.cpp" line="1661"/>
+        <location filename="../oscar/uiglossary.cpp" line="1666"/>
+        <location filename="../oscar/uiglossary.cpp" line="1671"/>
+        <location filename="../oscar/uiglossary.cpp" line="1676"/>
+        <location filename="../oscar/uiglossary.cpp" line="1681"/>
+        <source>Preferences → Analysis → Advanced</source>
+        <translation>Настройки → Анализ → Дополнительно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="21"/>
+        <source>Delete all manual scoring</source>
+        <translation>Удалить всю ручную разметку</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="22"/>
+        <source>Menu → Data</source>
+        <translation>Меню → Данные</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="23"/>
+        <source>Deletes everything scored by hand, on all nights, after asking. The device&apos;s events and OSCAR&apos;s analysis stay.</source>
+        <translation>Удаляет всю ручную разметку всех ночей, после подтверждения. События аппарата и анализ OSCAR остаются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1557"/>
+        <source>How far the flow must fall to count as an apnea.</source>
+        <translation>Насколько должен упасть поток, чтобы считаться апноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1558"/>
+        <source>90 % follows the AASM rule.</source>
+        <translation>90 % — по правилу AASM.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1560"/>
+        <source>Hypopnea flow reduction</source>
+        <translation>Снижение потока для гипопноэ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1562"/>
+        <source>How far the flow must fall to be a hypopnea candidate.</source>
+        <translation>Насколько должен упасть поток, чтобы стать кандидатом в гипопноэ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1563"/>
+        <source>30 % follows the AASM rule.</source>
+        <translation>30 % — по правилу AASM.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1565"/>
+        <source>Flow-only hypopnea reduction</source>
+        <translation>Снижение для гипопноэ только по потоку</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1567"/>
+        <source>How far the flow must fall for a hypopnea under the flow-only rule, without oximetry.</source>
+        <translation>Насколько должен упасть поток для гипопноэ по правилу «только поток», без оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1570"/>
+        <source>Shortest event</source>
+        <translation>Самое короткое событие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1572"/>
+        <source>Events shorter than this many seconds are not counted.</source>
+        <translation>События короче стольких секунд не учитываются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1573"/>
+        <source>10 seconds is the standard.</source>
+        <translation>Стандарт — 10 секунд.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1575"/>
+        <source>Longest event</source>
+        <translation>Самое длинное событие</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1577"/>
+        <source>Reductions longer than this are treated as unscoreable, not as one huge event.</source>
+        <translation>Снижения длиннее этого считаются неоценимыми, а не одним огромным событием.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1580"/>
+        <source>Baseline window</source>
+        <translation>Окно базового уровня</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1582"/>
+        <source>How many seconds of breathing before an event form the normal level it is compared with.</source>
+        <translation>Сколько секунд дыхания перед событием образуют обычный уровень, с которым его сравнивают.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1585"/>
+        <source>Baseline percentile</source>
+        <translation>Перцентиль базового уровня</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1587"/>
+        <source>Which percentile of the breaths in the window is taken as the normal level.</source>
+        <translation>Какой перцентиль вдохов в окне принимается за обычный уровень.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1590"/>
+        <source>Flow limitation threshold</source>
+        <translation>Порог ограничения потока</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1592"/>
+        <source>The flow limitation score from which a breath counts as limited.</source>
+        <translation>Оценка ограничения потока, начиная с которой вдох считается ограниченным.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1595"/>
+        <source>Desaturation link window</source>
+        <translation>Окно связи десатурации</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1597"/>
+        <source>A desaturation is linked to an event that ended up to this many seconds before it.</source>
+        <translation>Десатурация связывается с событием, закончившимся не раньше стольких секунд до неё.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1600"/>
+        <source>Desaturation drop</source>
+        <translation>Падение при десатурации</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1602"/>
+        <source>How many percent SpO2 must fall to count as a desaturation.</source>
+        <translation>На сколько процентов должен упасть SpO2, чтобы это считалось десатурацией.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1603"/>
+        <source>3 % is the AASM rule, 4 % the CMS rule.</source>
+        <translation>3 % — правило AASM, 4 % — правило CMS.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1605"/>
+        <source>Shortest desaturation</source>
+        <translation>Самая короткая десатурация</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1607"/>
+        <source>A desaturation must last at least this many seconds.</source>
+        <translation>Десатурация должна длиться не меньше стольких секунд.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1610"/>
+        <source>Slowest fall</source>
+        <translation>Самое медленное падение</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1612"/>
+        <source>A fall slower than this is a drift, not a desaturation.</source>
+        <translation>Падение медленнее этого — дрейф, а не десатурация.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1615"/>
+        <source>Longest desaturation</source>
+        <translation>Самая длинная десатурация</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1617"/>
+        <source>A desaturation cannot last longer than this many seconds.</source>
+        <translation>Десатурация не может длиться дольше стольких секунд.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1620"/>
+        <source>Pulse rise</source>
+        <translation>Рост пульса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1622"/>
+        <source>How many beats per minute the pulse must rise to count.</source>
+        <translation>На сколько ударов в минуту должен вырасти пульс, чтобы это учитывалось.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1627"/>
+        <source>A pulse below this is counted as low.</source>
+        <translation>Пульс ниже этого считается низким.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1632"/>
+        <source>A pulse above this is counted as high.</source>
+        <translation>Пульс выше этого считается высоким.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1635"/>
+        <source>Low or high pulse duration</source>
+        <translation>Длительность низкого или высокого пульса</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1637"/>
+        <source>The low or high pulse must last at least this many seconds.</source>
+        <translation>Низкий или высокий пульс должен длиться не меньше стольких секунд.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1640"/>
+        <source>Problem zone: low SpO2</source>
+        <translation>Зона проблем: низкий SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1642"/>
+        <source>The SpO2 level under which time counts towards a problem zone.</source>
+        <translation>Уровень SpO2, время ниже которого идёт в зону проблем.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1645"/>
+        <source>Problem zone: critical SpO2</source>
+        <translation>Зона проблем: критический SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1647"/>
+        <source>The SpO2 level under which time counts as critical.</source>
+        <translation>Уровень SpO2, время ниже которого считается критическим.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1650"/>
+        <source>Problem zone window</source>
+        <translation>Окно зоны проблем</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1652"/>
+        <source>The length of the sliding window in which zones are looked for.</source>
+        <translation>Длина скользящего окна, в котором ищутся зоны.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1655"/>
+        <source>Problem zone step</source>
+        <translation>Шаг зоны проблем</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1657"/>
+        <source>How far the window moves at each step.</source>
+        <translation>На сколько сдвигается окно на каждом шаге.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1660"/>
+        <source>Seconds below low SpO2</source>
+        <translation>Секунд ниже низкого SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1662"/>
+        <source>How many seconds in the window below the low level make a zone.</source>
+        <translation>Сколько секунд в окне ниже низкого уровня образуют зону.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1665"/>
+        <source>Seconds below critical SpO2</source>
+        <translation>Секунд ниже критического SpO2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1667"/>
+        <source>How many seconds in the window below the critical level make a zone.</source>
+        <translation>Сколько секунд в окне ниже критического уровня образуют зону.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1670"/>
+        <source>Shortest zone</source>
+        <translation>Самая короткая зона</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1672"/>
+        <source>Zones shorter than this are dropped.</source>
+        <translation>Зоны короче этого отбрасываются.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1675"/>
+        <source>Merge zones</source>
+        <translation>Объединять зоны</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1677"/>
+        <source>Zones closer than this are joined into one.</source>
+        <translation>Зоны ближе этого соединяются в одну.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1680"/>
+        <source>Desaturations in a window</source>
+        <translation>Десатураций в окне</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1682"/>
+        <source>How many desaturations in the window also make a zone.</source>
+        <translation>Сколько десатураций в окне тоже образуют зону.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1685"/>
+        <source>Reset analysis defaults</source>
+        <translation>Сбросить настройки анализа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1687"/>
+        <source>Puts all analysis settings back to OSCAR&apos;s defaults.</source>
+        <translation>Возвращает все настройки анализа к значениям OSCAR по умолчанию.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1689"/>
+        <source>Your own analysis settings are replaced; OSCAR then offers to recalculate.</source>
+        <translation>Ваши настройки анализа заменятся; затем OSCAR предложит пересчёт.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1693"/>
+        <source>Skip this page</source>
+        <translation>Пропустить эту страницу</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1695"/>
+        <source>Opens the wizard straight at the choice of import method next time.</source>
+        <translation>В следующий раз мастер откроется сразу на выборе способа импорта.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1698"/>
+        <source>Information page</source>
+        <translation>Страница сведений</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1700"/>
+        <source>Shows the introduction page about oximeters again.</source>
+        <translation>Снова показывает вводную страницу об оксиметрах.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1703"/>
+        <source>Oximeter type</source>
+        <translation>Тип оксиметра</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1704"/>
+        <location filename="../oscar/uiglossary.cpp" line="1709"/>
+        <location filename="../oscar/uiglossary.cpp" line="1714"/>
+        <location filename="../oscar/uiglossary.cpp" line="1719"/>
+        <location filename="../oscar/uiglossary.cpp" line="1724"/>
+        <location filename="../oscar/uiglossary.cpp" line="1729"/>
+        <location filename="../oscar/uiglossary.cpp" line="1734"/>
+        <location filename="../oscar/uiglossary.cpp" line="1739"/>
+        <location filename="../oscar/uiglossary.cpp" line="1744"/>
+        <location filename="../oscar/uiglossary.cpp" line="1844"/>
+        <location filename="../oscar/uiglossary.cpp" line="1849"/>
+        <location filename="../oscar/uiglossary.cpp" line="1859"/>
+        <source>Oximetry wizard → start page</source>
+        <translation>Мастер оксиметрии → первая страница</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1705"/>
+        <source>Which model of pulse oximeter you import from; the models differ in how they talk to the computer.</source>
+        <translation>С какой моделью пульсоксиметра идёт импорт; модели по-разному общаются с компьютером.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1706"/>
+        <source>Choose your model exactly; for Contec CMS50 over Bluetooth use the Bluetooth button instead.</source>
+        <translation>Выберите точно свою модель; для Contec CMS50 по Bluetooth используйте кнопку Bluetooth.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1708"/>
+        <location filename="../oscar/uiglossary.cpp" line="1833"/>
+        <source>Set the oximeter&apos;s clock</source>
+        <translation>Установить часы оксиметра</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1710"/>
+        <source>Sets the oximeter&apos;s clock to the computer&apos;s time when importing by cable.</source>
+        <translation>При импорте по кабелю ставит часы оксиметра по времени компьютера.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1711"/>
+        <source>Keep it on: a right clock puts the oximetry at the right place in the night.</source>
+        <translation>Оставьте включённым: верные часы ставят оксиметрию на правильное место в ночи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1713"/>
+        <source>Set device name</source>
+        <translation>Задать имя прибора</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1715"/>
+        <source>Lets you give the oximeter a name at the next import, to tell several oximeters apart.</source>
+        <translation>Позволяет при следующем импорте дать оксиметру имя, чтобы различать несколько оксиметров.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1718"/>
+        <source>Device name</source>
+        <translation>Имя прибора</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1720"/>
+        <source>A name of up to 7 letters for this oximeter.</source>
+        <translation>Имя этого оксиметра длиной до 7 букв.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1723"/>
+        <location filename="../oscar/uiglossary.cpp" line="1838"/>
+        <source>Erase after import</source>
+        <translation>Стереть после импорта</translation>
+    </message>
+    <message>
+        <source>Deletes the imported recording from the oximeter after a successful cable import.</source>
+        <translation type="vanished">После успешного импорта по кабелю удаляет импортированную запись из оксиметра.</translation>
+    </message>
+    <message>
+        <source>Handy when the oximeter&apos;s memory is small.</source>
+        <translation type="vanished">Удобно, если у оксиметра мало памяти.</translation>
+    </message>
+    <message>
+        <source>The recording is gone from the oximeter; it stays only in OSCAR.</source>
+        <translation type="vanished">Запись исчезнет из оксиметра; она останется только в OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1728"/>
+        <source>Import from the device</source>
+        <translation>Импорт из прибора</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1730"/>
+        <source>Imports the recordings stored in the oximeter over a cable.</source>
+        <translation>Импортирует записи, хранящиеся в оксиметре, по кабелю.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1733"/>
+        <source>Import over Bluetooth</source>
+        <translation>Импорт по Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1735"/>
+        <source>Imports the recordings of a Contec oximeter (CMS50FW, CMS50D-BT and others) over Bluetooth.</source>
+        <translation>Импортирует записи оксиметра Contec (CMS50FW, CMS50D-BT и других) по Bluetooth.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1736"/>
+        <source>Close the Contec phone app and turn on Bluetooth in the oximeter&apos;s menu first.</source>
+        <translation>Сначала закройте приложение Contec на телефоне и включите Bluetooth в меню оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1738"/>
+        <source>Record overnight</source>
+        <translation>Запись ночью</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1740"/>
+        <source>Records live from an oximeter attached to the computer all night; this also gives the pulse waveform.</source>
+        <translation>Записывает всю ночь в реальном времени с оксиметра, подключённого к компьютеру; так получается и пульсовая волна.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1741"/>
+        <source>Only if the computer can stay on and connected all night.</source>
+        <translation>Только если компьютер может всю ночь оставаться включённым и подключённым.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1743"/>
+        <source>Import from a file</source>
+        <translation>Импорт из файла</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1745"/>
+        <source>Imports a file saved by another program, such as SpO2Review or the oximeter&apos;s own software.</source>
+        <translation>Импортирует файл, сохранённый другой программой, например SpO2Review или программой самого оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1748"/>
+        <source>Show live graphs</source>
+        <translation>Показывать графики в реальном времени</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1750"/>
+        <source>Shows the SpO2 and pulse graphs while recording live.</source>
+        <translation>Показывает графики SpO2 и пульса во время записи в реальном времени.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1753"/>
+        <source>Recording day</source>
+        <translation>День записи</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1754"/>
+        <location filename="../oscar/uiglossary.cpp" line="1759"/>
+        <location filename="../oscar/uiglossary.cpp" line="1764"/>
+        <location filename="../oscar/uiglossary.cpp" line="1769"/>
+        <location filename="../oscar/uiglossary.cpp" line="1774"/>
+        <location filename="../oscar/uiglossary.cpp" line="1779"/>
+        <source>Oximetry wizard → choosing the start time</source>
+        <translation>Мастер оксиметрии → выбор времени начала</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1755"/>
+        <source>The day the oximetry was recorded on, when the oximeter does not know its own time.</source>
+        <translation>День, когда записана оксиметрия, если оксиметр не знает своего времени.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1758"/>
+        <source>Start with the CPAP session</source>
+        <translation>Начало по сеансу CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1760"/>
+        <source>Puts the start of the oximetry at the start of the CPAP session you choose.</source>
+        <translation>Ставит начало оксиметрии на начало выбранного сеанса CPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1761"/>
+        <source>Best when you started the oximeter right when you put the mask on.</source>
+        <translation>Лучше всего, если оксиметр включали одновременно с надеванием маски.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1763"/>
+        <source>Oximeter&apos;s own time</source>
+        <translation>Собственное время оксиметра</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1765"/>
+        <source>Uses the start time the oximeter recorded.</source>
+        <translation>Использует время начала, записанное оксиметром.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1766"/>
+        <source>Best when the oximeter&apos;s clock is right.</source>
+        <translation>Лучше всего, если часы оксиметра верные.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1768"/>
+        <source>Previous session</source>
+        <translation>Предыдущий сеанс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1770"/>
+        <source>Chooses the previous CPAP session to start the oximetry with.</source>
+        <translation>Выбирает предыдущий сеанс CPAP как начало оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1773"/>
+        <source>Next session</source>
+        <translation>Следующий сеанс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1775"/>
+        <source>Chooses the next CPAP session to start the oximetry with.</source>
+        <translation>Выбирает следующий сеанс CPAP как начало оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1778"/>
+        <source>Start time</source>
+        <translation>Время начала</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1780"/>
+        <source>The date and time the oximetry recording started.</source>
+        <translation>Дата и время начала записи оксиметрии.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1781"/>
+        <source>Correct it if the oximeter&apos;s clock was wrong.</source>
+        <translation>Исправьте, если часы оксиметра были неверными.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1783"/>
+        <location filename="../oscar/uiglossary.cpp" line="1813"/>
+        <source>Retry</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1785"/>
+        <source>Tries the import again, for example after reconnecting the cable.</source>
+        <translation>Пробует импорт снова, например после переподключения кабеля.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1788"/>
+        <source>Choose session</source>
+        <translation>Выбрать сеанс</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1790"/>
+        <source>Picks one of several recordings stored in the oximeter.</source>
+        <translation>Выбирает одну из нескольких записей в оксиметре.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1793"/>
+        <source>End recording</source>
+        <translation>Завершить запись</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1795"/>
+        <source>Stops a live overnight recording.</source>
+        <translation>Останавливает запись в реальном времени.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1798"/>
+        <source>Sync and save</source>
+        <translation>Синхронизировать и сохранить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1800"/>
+        <source>Saves the recording with the start time chosen on this page.</source>
+        <translation>Сохраняет запись с выбранным на этой странице временем начала.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1803"/>
+        <source>Save and finish</source>
+        <translation>Сохранить и закончить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1805"/>
+        <source>Saves the imported oximetry and closes the wizard.</source>
+        <translation>Сохраняет импортированную оксиметрию и закрывает мастер.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1808"/>
+        <source>Next</source>
+        <translation>Далее</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1810"/>
+        <source>Goes to the next step of the wizard.</source>
+        <translation>Переходит к следующему шагу мастера.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1814"/>
+        <location filename="../oscar/uiglossary.cpp" line="1819"/>
+        <location filename="../oscar/uiglossary.cpp" line="1824"/>
+        <location filename="../oscar/uiglossary.cpp" line="1829"/>
+        <location filename="../oscar/uiglossary.cpp" line="1834"/>
+        <location filename="../oscar/uiglossary.cpp" line="1839"/>
+        <source>Oximetry wizard → Bluetooth</source>
+        <translation>Мастер оксиметрии → Bluetooth</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1815"/>
+        <source>Searches for the oximeter and tries the Bluetooth import again.</source>
+        <translation>Снова ищет оксиметр и повторяет импорт по Bluetooth.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1816"/>
+        <source>Make sure the phone app is closed and the oximeter&apos;s Bluetooth is on.</source>
+        <translation>Проверьте, что приложение на телефоне закрыто, а Bluetooth оксиметра включён.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1818"/>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Finishes the Bluetooth import and goes on to the start time of the recordings.</source>
+        <translation type="vanished">Завершает импорт по Bluetooth и переходит к времени начала записей.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1823"/>
+        <source>Oximeters found</source>
+        <translation>Найденные оксиметры</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1825"/>
+        <source>The Contec oximeters OSCAR found nearby; choose yours.</source>
+        <translation>Оксиметры Contec, которые OSCAR нашёл рядом; выберите свой.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1826"/>
+        <source>If the list stays empty, turn on Bluetooth in the oximeter&apos;s menu and close the phone app.</source>
+        <translation>Если список остаётся пустым, включите Bluetooth в меню оксиметра и закройте приложение на телефоне.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1828"/>
+        <location filename="../oscar/uiglossary.cpp" line="1868"/>
+        <source>Connect</source>
+        <translation>Подключиться</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1830"/>
+        <source>Connects to the chosen oximeter and reads its recordings.</source>
+        <translation>Подключается к выбранному оксиметру и считывает его записи.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1835"/>
+        <source>Sets the oximeter&apos;s clock to the computer&apos;s time while connected.</source>
+        <translation>Во время подключения ставит часы оксиметра по времени компьютера.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1836"/>
+        <source>Keep it on so the recordings line up with the CPAP nights.</source>
+        <translation>Оставьте включённым, чтобы записи совпали с ночами CPAP.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1840"/>
+        <source>Erases the recordings on the oximeter after a successful import; OSCAR erases only when every record is safely in OSCAR.</source>
+        <translation>После успешного импорта стирает записи в оксиметре; OSCAR стирает, только когда все записи надёжно сохранены в OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1841"/>
+        <source>Handy to free the oximeter&apos;s memory.</source>
+        <translation>Удобно, чтобы освободить память оксиметра.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/uiglossary.cpp" line="1842"/>
+        <source>The recordings are gone from the oximeter; they stay only in OSCAR.</source>
+        <translation>Записи исчезнут из оксиметра; они останутся только в OSCAR.</translation>
+    </message>
+</context>
+<context>
+    <name>HelpPanel</name>
+    <message>
+        <location filename="../oscar/helppanel.cpp" line="19"/>
+        <source>Help Panel</source>
+        <translation>Панель справки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/helppanel.cpp" line="27"/>
+        <source>Search the explanations</source>
+        <translation>Поиск по пояснениям</translation>
+    </message>
+    <message>
+        <location filename="../oscar/helppanel.cpp" line="86"/>
+        <source>Nothing found</source>
+        <translation>Ничего не найдено</translation>
+    </message>
+    <message>
+        <location filename="../oscar/helppanel.cpp" line="92"/>
+        <source>Hover over a figure or a term to see what it means.</source>
+        <translation>Наведите мышь на цифру или термин, чтобы увидеть, что это значит.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/helppanel.cpp" line="93"/>
+        <source>Or search the explanations above.</source>
+        <translation>Или найдите пояснение через поиск выше.</translation>
+    </message>
+</context>
+<context>
+    <name>HelpStrip</name>
+    <message>
+        <location filename="../oscar/helpstrip.cpp" line="50"/>
+        <source>Hover over a setting to see what it does.</source>
+        <translation>Наведите мышь на настройку, чтобы увидеть, что она делает.</translation>
+    </message>
+</context>
 </TS>
