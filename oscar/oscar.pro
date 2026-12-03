@@ -463,6 +463,8 @@ SOURCES += \
     SleepLib/analysis/day_scorer.cpp \
     SleepLib/analysis/device_event_conventions.cpp \
     SleepLib/loader_plugins/rs01_import.cpp \
+    SleepLib/loader_plugins/rs01_clock.cpp \
+    SleepLib/loader_plugins/rs01_hid.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -746,6 +748,8 @@ HEADERS  += \
     SleepLib/analysis/device_event_conventions.h \
     SleepLib/analysis/glasgow_counts.h \
     SleepLib/loader_plugins/rs01_import.h \
+    SleepLib/loader_plugins/rs01_clock.h \
+    SleepLib/loader_plugins/rs01_hid.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1115,6 +1119,7 @@ test {
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/rs01importtests.cpp \
+        tests/rs01clocktests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1192,6 +1197,7 @@ test {
         tests/flowparsertests.h \
         tests/rs01readertests.h \
         tests/rs01importtests.h \
+        tests/rs01clocktests.h \
         tests/rs01_synth.h \
         tests/analysis_synth.h \
         tests/analysissignaltests.h \
@@ -1219,4 +1225,16 @@ macx {
     QMAKE_EXTRA_TARGETS += dist-mac
     dist-mac.commands = QT_BIN=$$[QT_INSTALL_PREFIX]/bin $$_PRO_FILE_PWD_/../Building/MacOS/create_dmg $${TARGET} $${TARGET}.app $$_PRO_FILE_PWD_/../Building/MacOS/README.rtfd $$_PRO_FILE_PWD_/../Building/MacOS/background.png
     dist-mac.depends = $${TARGET}.app/Contents/MacOS/$${TARGET}
+}
+
+
+# HID transport for the Contec RS01 clock (vendored HIDAPI 0.15.0).
+macx|win32 {
+    DEFINES += OSCAR_HIDAPI
+    INCLUDEPATH += $$PWD/SleepLib/thirdparty/hidapi
+    macx {
+        SOURCES += SleepLib/thirdparty/hidapi/mac/hid.c
+        LIBS += -framework IOKit -framework CoreFoundation
+    }
+    win32: SOURCES += SleepLib/thirdparty/rs01_hidapi_win.c
 }
