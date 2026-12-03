@@ -19,5 +19,9 @@ private slots:
     void testReportedChannelsFromCounts();
     void testEmptyListDoesNotReport();
     void testAvailableChannelsAscending();
+    void testRowFromDataCopiesFields();
+    void testRowFromDataStripsLegacyDriftSentinel();
+    void testCorrectionMsSumsRowsInRange();
+    void testCorrectionMsAppliesDriftRow();
 };
 DECLARE_TEST(MachineTests)

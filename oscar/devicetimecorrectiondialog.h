@@ -52,6 +52,10 @@ public:
         Asks to save or discard an unsaved correction when the day changes, then refreshes
         the device list, the table and the editor. */
     void setDate(const QDate& date);
+    //! \brief Selects \a mach in the device list if it is listed for the current date.
+    void selectMachine(Machine* mach);
+    //! \brief True while a correction is being edited but not yet saved.
+    bool hasStagedChange() const { return m_hasStagedChange; }
 
     //! \brief Ends the dialog (Close button, Esc), first reverting an unsaved preview
     void done(int result) override;
