@@ -453,4 +453,15 @@ void SummaryStatisticsTests::testStatisticsPdf()
     QVERIFY(!writer.write(options, date, path, nullptr, &error));
     QVERIFY(file.open(QIODevice::ReadOnly));
     QCOMPARE(file.readAll(), pdf);
+    file.close();
+
+    options.from = date;
+    options.to = date;
+    options.statistics = false;
+    options.clinician = true;
+    const QString clinicianPath = m_tempDir->filePath(QStringLiteral("clinician.pdf"));
+    QVERIFY2(writer.write(options, date, clinicianPath, nullptr, &error), qPrintable(error));
+    QFile clinician(clinicianPath);
+    QVERIFY(clinician.open(QIODevice::ReadOnly));
+    QVERIFY(clinician.read(5) == "%PDF-");
 }

@@ -7,6 +7,7 @@
  * for more details. */
 
 #include "pdfreportwriter.h"
+#include "doctorreport.h"
 
 #include <QCoreApplication>
 #include <QFile>
@@ -104,7 +105,17 @@ bool PdfReportWriter::write(const PdfReportOptions &o, const QDate &lastNight, c
         anyPage = true;
     };
 
-    if (o.daily && m_daily && !m_cancelled) {
+    if (o.clinician && section(tr("Clinician summary..."))) {
+        StatisticsSections sections;
+        sections.personalData = o.personalData;
+        sections.serialNumbers = o.serialNumbers;
+        Statistics statistics;
+        const DoctorReport report = statistics.doctorReport(range.first, range.second, sections);
+        ok = DoctorReportPage::paintPage(painter, printer, report, false) > 0;
+        anyPage = ok;
+    }
+
+    if (ok && o.daily && m_daily && !m_cancelled) {
         DailyRestore restore(m_daily);
         const QList<QDate> nights = o.nightsToPrint(cpapNights);
         for (int i = 0; ok && i < nights.size() && section(tr("Night %1 of %2...").arg(i + 1).arg(nights.size())); ++i) {

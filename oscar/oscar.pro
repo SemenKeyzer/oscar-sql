@@ -372,6 +372,7 @@ SOURCES += \
     speedcheck.cpp \
     staticQMessageBox.cpp \
     statistics.cpp \
+    doctorreport.cpp \
     settingscomparison.cpp \
     tooltipcolors.cpp \
     overviewdetailspopup.cpp \
@@ -770,6 +771,7 @@ HEADERS  += \
     rawdata.h \
     translation.h \
     statistics.h \
+    doctorreport.h \
     settingscomparison.h \
     tooltipcolors.h \
     overviewdetailspopup.h \
@@ -1132,6 +1134,7 @@ test {
         tests/prismalinetests.cpp \
         tests/respiratoryeventstests.cpp \
         tests/summarystatisticstests.cpp \
+        tests/doctorreporttests.cpp \
         tests/settingscomparisontests.cpp \
         tests/bmcsessionendstests.cpp \
         tests/clockdriftmigrationtests.cpp \
@@ -1234,6 +1237,7 @@ test {
         tests/prismalinetests.h \
         tests/respiratoryeventstests.h \
         tests/summarystatisticstests.h \
+        tests/doctorreporttests.h \
         tests/settingscomparisontests.h \
         tests/bmcsessionendstests.h \
         tests/clockdriftmigrationtests.h \
