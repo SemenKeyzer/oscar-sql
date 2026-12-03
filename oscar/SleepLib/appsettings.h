@@ -100,6 +100,7 @@ const QString STR_US_NotifyMessagBoxOption = "NotifyMessagBoxOption";
 const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshots";
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
 const QString STR_AS_PressureUnit = "PressureUnit";
+const QString STR_AS_QuickAccess = "QuickAccess";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
 const QString STR_GEN_AutoOpenLastUsed = "AutoOpenLastUsed";
@@ -260,6 +261,8 @@ public:
   //! \brief Whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   bool showDatabaseMenu() const { QSettings s; return s.value("ShowDatabaseMenu", false).toBool(); }
   inline const QString & language() const { return m_language; }
+  QString quickAccessCommands() const { return getPref(STR_AS_QuickAccess).toString(); }
+  void setQuickAccessCommands(const QString &ids) { setPref(STR_AS_QuickAccess, ids); }
   bool showPersonalData() const { return getPref(STR_US_ShowPersonalData).toBool(); }
   PressureUnit pressureUnit() const { return (PressureUnit)getPref(STR_AS_PressureUnit).toInt(); }
 

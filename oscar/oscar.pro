@@ -347,6 +347,7 @@ SOURCES += \
     oximeterimport.cpp \
     rs01page.cpp \
     preferencesdialog.cpp \
+    quickaccessbar.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -614,6 +615,7 @@ HEADERS  += \
     mainwindow.h \
     newprofile.h \
     preferencesdialog.h \
+    quickaccessbar.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -1131,7 +1133,8 @@ test {
         tests/rs01importtests.cpp \
         tests/rs01clocktests.cpp \
         tests/daytests.cpp \
-        tests/timealignsessiontests.cpp
+        tests/timealignsessiontests.cpp \
+        tests/quickaccesstests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1218,7 +1221,8 @@ test {
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/daytests.h \
-        tests/timealignsessiontests.h
+        tests/timealignsessiontests.h \
+        tests/quickaccesstests.h
 }
 
 macx {
