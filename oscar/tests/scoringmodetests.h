@@ -24,6 +24,7 @@ private slots:
     void testDragZoomsOutsideScoringMode();
     void testRightClickRequestsMenu();
     void testOtherGraphsUnaffected();
+    void testNasalFlowScoring();
     void testLayerShowsItsOwnEvents();
     void testRangeFromPixels();
     void testLayerItems();

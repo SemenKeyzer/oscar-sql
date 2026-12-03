@@ -51,6 +51,7 @@ Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
 #include "Graphs/gManualScoringLayer.h"
 #include "scoringmenus.h"
+#include "SleepLib/analysis/analysis_service.h"
 #include "database/manual_scoring_repository.h"
 #include <QScopedPointer>
 #include "ui_daily.h"
@@ -697,21 +698,34 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     connect(scoring, &QPushButton::toggled, this, [this, scoring](bool enabled) {
         GraphView->setScoringMode(enabled);
         if (enabled) GraphView->setFocus();
-        refreshScoringOverlay(p_profile ? p_profile->GetDay(previous_date, MT_CPAP) : nullptr);
+        Day *day = p_profile ? p_profile->GetDay(previous_date) : nullptr;
+        if (enabled && day && std::any_of(day->sessions.cbegin(), day->sessions.cend(), ManualScoring::isScreenerSession)) {
+            analysis::AnalysisService service;
+            service.reloadSettings();
+            service.updateDay(previous_date);
+        }
+        refreshScoringOverlay(day);
         GraphView->redraw();
         scoring->setText(enabled ? tr("Finish manual scoring") : tr("Manual scoring"));
     });
     connect(GraphView, &gGraphView::scoringModeExitRequested, scoring, [scoring] { scoring->setChecked(false); });
     connect(GraphView, &gGraphView::scoringRangeSelected, this, &Daily::onScoringRange);
     connect(GraphView, &gGraphView::scoringContextRequested, this, &Daily::onScoringContext);
+    m_scoredRei = new QLabel(this);
+    m_scoredRei->hide();
+    ui->verticalLayout_3->insertWidget(ui->verticalLayout_3->indexOf(ui->graphMainArea), m_scoredRei);
     m_scoringResult = QSharedPointer<ManualScoring::Result>::create();
     GraphView->setScoringResult(m_scoringResult);
     GraphView->setScoringLimits([this](const ScoringResize::Target &target) { return scoringLimits(target); });
     connect(GraphView, &gGraphView::scoringResized, this, &Daily::onScoringResized);
     for (int i = 0; i < GraphView->size(); ++i) {
         gGraph *graph = (*GraphView)[i];
-        const bool markers = graph->name() == STR_GRAPH_FlowRate || graph->name() == STR_GRAPH_SleepFlags;
-        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers, graph->name() == STR_GRAPH_FlowRate));
+        const bool nasal = graph->name() == schema::channel[OXI_NasalFlow].code();
+        const bool flow = graph->name() == STR_GRAPH_FlowRate;
+        const bool markers = nasal || flow || graph->name() == STR_GRAPH_SleepFlags;
+        using Source = gManualScoringLayer::Source;
+        const auto source = nasal ? Source::Screener : flow ? Source::Cpap : Source::Any;
+        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers, nasal || flow, source));
     }
 
     // Watch for focusOut events on the JournalNotes widget
@@ -3738,9 +3752,16 @@ void Daily::refreshScoringOverlay(Day *day)
 {
     if (!m_scoringResult) return;
     *m_scoringResult = {};
-    if (!day || (!day->hasScoredCpapSessions() && !GraphView->scoringMode())) return;
+    if (m_scoredRei) {
+        const auto rei = day && ManualScoring::hasBreathingEdits(day)
+            ? ManualScoring::screenerIndex(day) : ManualScoring::ScreenerIndex();
+        m_scoredRei->setVisible(rei.valid);
+        if (rei.valid) m_scoredRei->setText(tr("REI after manual scoring: %1 events/h (analysis: %2)")
+            .arg(QLocale().toString(rei.rei, 'f', 2), QLocale().toString(rei.analysisRei, 'f', 2)));
+    }
+    if (!day) return;
     for (Session *session : day->sessions) {
-        if (!session->enabled() || session->type() != MT_CPAP || (!session->hasManualScoring() && !GraphView->scoringMode())) continue;
+        if (!session->enabled() || (session->type() != MT_CPAP && !ManualScoring::isScreenerSession(session)) || (!session->hasManualScoring() && !GraphView->scoringMode())) continue;
         const auto result = ManualScoring::resultFor(session);
         m_scoringResult->events += result.events;
         m_scoringResult->excludedSpans += result.excludedSpans;
@@ -3749,10 +3770,10 @@ void Daily::refreshScoringOverlay(Day *day)
 }
 
 namespace {
-Session *cpapSessionAt(Day *day, qint64 time)
+Session *scoringSessionAt(Day *day, qint64 time, bool nasal)
 {
     for (Session *session : day->sessions) {
-        if (session->enabled() && session->type() == MT_CPAP && session->first() <= time && session->last() >= time) {
+        if (session->enabled() && (nasal ? ManualScoring::isScreenerSession(session) : session->type() == MT_CPAP) && session->first() <= time && session->last() >= time) {
             return session;
         }
     }
@@ -3763,10 +3784,11 @@ Session *cpapSessionAt(Day *day, qint64 time)
 void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs)
 {
     if (!p_profile) return;
-    Day *day = p_profile->GetDay(previous_date, MT_CPAP);
+    Day *day = p_profile->GetDay(previous_date);
     if (!day) return;
 
     using ManualScoring::Kind;
+    const bool nasal = choice.value(QStringLiteral("nasal")).toBool();
     const QString action = choice.value(QStringLiteral("action")).toString();
     ManualScoring::Edit edit;
     edit.channel = choice.value(QStringLiteral("channel")).toUInt();
@@ -3782,13 +3804,13 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
         edit.startMs = startMs;
         edit.endMs = endMs;
         for (Session *session : day->sessions) {
-            if (session->enabled() && session->type() == MT_CPAP
+            if (session->enabled() && (nasal ? ManualScoring::isScreenerSession(session) : session->type() == MT_CPAP)
                 && session->first() < endMs && session->last() > startMs) {
                 changed = ManualScoring::addEdit(session, edit) || changed;
             }
         }
     } else if (action == QLatin1String("add")) {
-        if (Session *session = cpapSessionAt(day, endMs)) {
+        if (Session *session = scoringSessionAt(day, endMs, nasal)) {
             edit.kind = Kind::Add;
             edit.startMs = qMax(startMs, session->first());
             edit.endMs = endMs;
@@ -3796,7 +3818,7 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
         }
     } else if (action == QLatin1String("remove") || action == QLatin1String("retype")) {
         const qint64 time = choice.value(QStringLiteral("timeMs")).toLongLong();
-        if (Session *session = cpapSessionAt(day, time)) {
+        if (Session *session = scoringSessionAt(day, time, nasal)) {
             edit.kind = action == QLatin1String("remove") ? Kind::Remove : Kind::Retype;
             edit.startMs = edit.endMs = time;
             changed = ManualScoring::addEdit(session, edit);
@@ -3818,12 +3840,14 @@ void Daily::refreshScoringDay()
     });
 }
 
-void Daily::onScoringRange(gGraph *, qint64 startMs, qint64 endMs, QPoint position)
+void Daily::onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position)
 {
     const QDate date = previous_date;
     QScopedPointer<QMenu> menu(ScoringMenus::forRange(endMs - startMs, this));
     if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
-        applyScoring(chosen->data().toMap(), startMs, endMs);
+        QVariantMap choice = chosen->data().toMap();
+        choice.insert(QStringLiteral("nasal"), graph && graph->name() == schema::channel[OXI_NasalFlow].code());
+        applyScoring(choice, startMs, endMs);
     }
 }
 
@@ -3831,11 +3855,12 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
 {
     if (!graph || !p_profile) return;
     const QDate date = previous_date;
-    Day *day = p_profile->GetDay(date, MT_CPAP);
+    Day *day = p_profile->GetDay(date);
     if (!day) return;
     const int plotWidth = qMax(1, graph->rect().width() - graph->left - graph->right);
     const qint64 slack = qint64(8.0 * double(graph->max_x - graph->min_x) / plotWidth);
-    auto *session = cpapSessionAt(day, timeMs);
+    const bool nasal = graph->name() == schema::channel[OXI_NasalFlow].code();
+    auto *session = scoringSessionAt(day, timeMs, nasal);
     if (!session) return;
     const auto result = ManualScoring::resultFor(session);
     const ManualScoring::EffectiveEvent *best = nullptr;
@@ -3864,7 +3889,11 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
         }
     }
     if (menu) {
-        if (QAction *chosen = menu->exec(position); chosen && previous_date == date) applyScoring(chosen->data().toMap(), 0, 0);
+        if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
+            QVariantMap choice = chosen->data().toMap();
+            choice.insert(QStringLiteral("nasal"), nasal);
+            applyScoring(choice, 0, 0);
+        }
     }
 }
 
