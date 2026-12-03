@@ -464,6 +464,7 @@ SOURCES += \
     SleepLib/loader_plugins/rs01_reader.cpp \
     SleepLib/analysis/analysis_params.cpp \
     SleepLib/analysis/analysis_channels.cpp \
+    SleepLib/analysis/session_analysis.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -759,6 +760,7 @@ HEADERS  += \
     SleepLib/loader_plugins/rs01_reader.h \
     SleepLib/analysis/analysis_params.h \
     SleepLib/analysis/analysis_channels.h \
+    SleepLib/analysis/session_analysis.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \
@@ -1142,6 +1144,7 @@ test {
         tests/analysis_synth.cpp \
         tests/analysissignaltests.cpp \
         tests/flowanalyzertests.cpp \
+        tests/sessionanalysistests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/rs01importtests.cpp \
@@ -1236,6 +1239,7 @@ test {
         tests/analysis_synth.h \
         tests/analysissignaltests.h \
         tests/flowanalyzertests.h \
+        tests/sessionanalysistests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/daytests.h \
