@@ -528,6 +528,7 @@ SOURCES += \
     database/channel_repository.cpp \
     database/channel_options_repository.cpp \
     database/daily_summary_repository.cpp \
+    database/analysis_daily_repository.cpp \
     database/event_list_repository.cpp \
     database/event_data_repository.cpp \
     database/respiratory_events_repository.cpp \
@@ -807,6 +808,7 @@ HEADERS  += \
     database/channel_repository.h \
     database/channel_options_repository.h \
     database/daily_summary_repository.h \
+    database/analysis_daily_repository.h \
     database/event_list_repository.h \
     database/event_data_repository.h \
     database/respiratory_events_repository.h \
@@ -1105,6 +1107,7 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/analysisdailyrepositorytests.cpp \
         tests/analysis_synth.cpp \
         tests/analysissignaltests.cpp \
         tests/flowanalyzertests.cpp \
@@ -1185,6 +1188,7 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/analysisdailyrepositorytests.h \
         tests/analysis_synth.h \
         tests/analysissignaltests.h \
         tests/flowanalyzertests.h \
