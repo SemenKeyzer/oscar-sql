@@ -479,8 +479,11 @@ void SummaryStatisticsTests::testManualScoringInClinicianReport()
     const DoctorReport original = statistics.doctorReport(date, date, StatisticsSections());
     m_session->setManualScoring({ { CPAP_Obstructive, 4 } }, 900000, 0, true);
     const DoctorReport adjusted = statistics.doctorReport(date, date, StatisticsSections());
+    const QString manual = statistics.periodHtml(date, date, StatisticsSections());
     m_session->setManualScoring({}, 0, 0, false);
 
+    QVERIFY(manual.contains(Statistics::tr("Manual scoring by night")));
+    QVERIFY(manual.contains(Statistics::tr("Average AHI (%n night(s))", nullptr, 1)));
     QCOMPARE(adjusted.correctedNights, 1);
     QCOMPARE(adjusted.meanHours, originalHours);
     QCOMPARE(adjusted.deviceAhiUncorrected, original.deviceAhi);

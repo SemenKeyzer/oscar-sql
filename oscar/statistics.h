@@ -261,6 +261,7 @@ class Statistics : public QObject
 
     QString GenerateMachineList();
     QString GenerateRXChanges();
+    QString manualScoringTable(const QDate &from, const QDate &to);
     QList<SettingsComparison::Row> settingsComparisonRows(const QDate &from, const QDate &to, bool *showDevice);
     QString GenerateSettingsComparison(const QDate &from, const QDate &to, bool helpLinks);
     QString GenerateCPAPUsage();
