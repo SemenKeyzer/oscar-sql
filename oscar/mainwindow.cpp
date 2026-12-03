@@ -91,6 +91,8 @@
 
 #include "mainwindow.h"
 #include "quickaccessbar.h"
+#include "SleepLib/analysis/analysis_service.h"
+#include <QProgressDialog>
 #include "helppanel.h"
 #include "helptips.h"
 #include "SleepLib/analysis/analysis_service.h"
