@@ -134,3 +134,19 @@ void ScoringMenusTests::testExcludedMenu()
     QCOMPARE(m->actions().first()->data().toMap().value(QStringLiteral("editId")).toLongLong(), qint64(7));
     QCOMPARE(m->actions().first()->data().toMap().value(QStringLiteral("action")).toString(), QStringLiteral("undo"));
 }
+
+void ScoringMenusTests::testBulkActionsAndFlowMark()
+{
+    QScopedPointer<QMenu> flow(ScoringMenus::forRange(15000, nullptr, true));
+    QScopedPointer<QMenu> nasal(ScoringMenus::forRange(15000, nullptr, false));
+    QVERIFY(find(flow.data(), QStringLiteral("Mark flow limitation")));
+    QVERIFY(!find(nasal.data(), QStringLiteral("Mark flow limitation")));
+    QScopedPointer<QMenu> event(ScoringMenus::forEvent(scoredEvent(Origin::Device, CPAP_Obstructive, CPAP_Obstructive, 0), nullptr, 3));
+    QAction *remove = find(event.data(), QStringLiteral("Remove all 3 events of this type"));
+    QVERIFY(remove);
+    QCOMPARE(remove->data().toMap().value(QStringLiteral("action")).toString(), QStringLiteral("remove-all"));
+    QMenu *types = find(event.data(), QStringLiteral("Change all 3 events of this type"))->menu();
+    QAction *central = find(types, QStringLiteral("Central apnea"));
+    QVERIFY(central);
+    QCOMPARE(central->data().toMap().value(QStringLiteral("newChannel")).toUInt(), CPAP_ClearAirway);
+}
