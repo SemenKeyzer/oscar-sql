@@ -17630,6 +17630,10 @@ Displayname</extracomment>
         <source>Humidifier setting</source>
         <translation type="unfinished">Настройка увлажнителя</translation>
     </message>
+    <message>
+        <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
+        <translation>дата на компьютере вне лет, которые хранит RS01 (2000–2127)</translation>
+    </message>
 </context>
 <context>
     <name>ReportExporter</name>
@@ -20572,6 +20576,22 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/statistics.cpp" line="1319"/>
         <source>Last Use</source>
         <translation>Последнее использование</translation>
+    </message>
+    <message numerus="yes">
+        <source>Average AHI (%n night(s))</source>
+        <translation>
+            <numerusform>Среднее AHI (%n ночь)</numerusform>
+            <numerusform>Среднее AHI (%n ночи)</numerusform>
+            <numerusform>Среднее AHI (%n ночей)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Average REI (%n night(s))</source>
+        <translation>
+            <numerusform>Среднее REI (%n ночь)</numerusform>
+            <numerusform>Среднее REI (%n ночи)</numerusform>
+            <numerusform>Среднее REI (%n ночей)</numerusform>
+        </translation>
     </message>
 </context>
 <context>
