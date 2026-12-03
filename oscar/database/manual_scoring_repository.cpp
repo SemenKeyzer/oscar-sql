@@ -37,6 +37,7 @@ QString kindName(Kind k)
     case Kind::Mark: return QStringLiteral("mark");
     case Kind::Keep: return QStringLiteral("keep");
     case Kind::Desat: return QStringLiteral("desat");
+    case Kind::OxiExclude: return QStringLiteral("oxi-exclude");
     case Kind::RemoveDesat: return QStringLiteral("removedesat");
     }
     return QString();
@@ -46,7 +47,7 @@ QString kindName(Kind k)
 bool kindOf(const QString &name, Kind *kind)
 {
     for (Kind k : { Kind::Add, Kind::Remove, Kind::Retype, Kind::Exclude, Kind::Resize, Kind::Mark, Kind::Keep,
-                    Kind::Desat, Kind::RemoveDesat }) {
+                    Kind::Desat, Kind::RemoveDesat, Kind::OxiExclude }) {
         if (name == kindName(k)) {
             *kind = k;
             return true;

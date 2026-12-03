@@ -33,6 +33,8 @@ class ScoringMenus
     //! The name of a scored channel in the menus: "Obstructive apnea", …
     struct EditRow { qint64 editId; qint64 timeMs; QString text; };
     static QList<EditRow> editRows(Day *day);
+    static QMenu *forOximetryRange(QWidget *parent);
+    static QMenu *forDesaturation(qint64 end, qint64 editId, QWidget *parent);
     static QString typeName(ChannelID channel);
 };
 

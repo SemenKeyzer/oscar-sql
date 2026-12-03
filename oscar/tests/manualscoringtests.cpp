@@ -683,3 +683,22 @@ void ManualScoringTests::testOverridesFromEdits()
     const analysis::OxiOverrides twice = ManualScoring::oximetryOverrides({ { cpap, 0 }, { cpap, 0 } });
     QCOMPARE(twice.exclude.size(), 1);
 }
+
+void ManualScoringTests::testOximetryExclusionKeepsBreathingEvents()
+{
+    const Edit artifact = edit(1, Kind::OxiExclude, 0, 100 * kSec, 300 * kSec);
+    const Result scored = apply(deviceEvents(), {artifact}, oneSession());
+    QCOMPARE(total(scored.delta), 0);
+    QCOMPARE(scored.excludedMs, qint64(0));
+    const auto overrides = oximetryOverrides({{{artifact}, 500}});
+    QCOMPARE(overrides.exclude.size(), 1);
+    QCOMPARE(overrides.exclude.first().start, artifact.startMs + 500);
+    Edit saved = artifact;
+    saved.key = key(120);
+    const auto id = ManualScoringRepository::add(saved);
+    QVERIFY(id > 0);
+    const auto stored = ManualScoringRepository::editsForSession(saved.key);
+    QCOMPARE(stored.size(), 1);
+    QCOMPARE(stored.first().kind, Kind::OxiExclude);
+    QVERIFY(ManualScoringRepository::remove(id));
+}

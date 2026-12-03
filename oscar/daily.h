@@ -51,6 +51,7 @@ class DailyTimeAxis;
 class DailyToolbar;
 class DailyDetailsPanel;
 namespace ManualScoring { struct Result; }
+namespace analysis { struct Desaturation; }
 
 
 /*! \class Daily
@@ -473,6 +474,7 @@ private:
     void refreshScoringDay();
     void populateScoringHistory(Day *day);
     QTreeWidget *m_scoringHistory = nullptr;
+    QSharedPointer<QVector<analysis::Desaturation>> m_scoringDesaturations;
     QLabel *m_scoredRei = nullptr;
     void refreshScoringOverlay(Day *day);
     void onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position);

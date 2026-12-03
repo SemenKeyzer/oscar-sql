@@ -15,8 +15,8 @@ namespace ScoringGesture {
 Action actionFor(bool scoringMode, const QString &graphName, Qt::MouseButton button, bool dragged)
 {
     if (!scoringMode) return Action::None;
-    if (button == Qt::LeftButton && dragged && (graphName == STR_GRAPH_FlowRate || graphName == QStringLiteral("NasalFlow"))) return Action::SelectRange;
-    if (button == Qt::RightButton && !dragged && ((graphName == STR_GRAPH_FlowRate || graphName == QStringLiteral("NasalFlow")) || graphName == STR_GRAPH_SleepFlags)) {
+    if (button == Qt::LeftButton && dragged && (graphName == STR_GRAPH_FlowRate || graphName == QStringLiteral("NasalFlow") || graphName == STR_GRAPH_Oxi_SPO2)) return Action::SelectRange;
+    if (button == Qt::RightButton && !dragged && ((graphName == STR_GRAPH_FlowRate || graphName == QStringLiteral("NasalFlow") || graphName == STR_GRAPH_Oxi_SPO2) || graphName == STR_GRAPH_SleepFlags)) {
         return Action::ContextMenu;
     }
     return Action::None;
