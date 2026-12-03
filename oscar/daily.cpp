@@ -696,16 +696,21 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     connect(scoring, &QPushButton::toggled, this, [this, scoring](bool enabled) {
         GraphView->setScoringMode(enabled);
         if (enabled) GraphView->setFocus();
+        refreshScoringOverlay(p_profile ? p_profile->GetDay(previous_date, MT_CPAP) : nullptr);
+        GraphView->redraw();
         scoring->setText(enabled ? tr("Finish manual scoring") : tr("Manual scoring"));
     });
     connect(GraphView, &gGraphView::scoringModeExitRequested, scoring, [scoring] { scoring->setChecked(false); });
     connect(GraphView, &gGraphView::scoringRangeSelected, this, &Daily::onScoringRange);
     connect(GraphView, &gGraphView::scoringContextRequested, this, &Daily::onScoringContext);
     m_scoringResult = QSharedPointer<ManualScoring::Result>::create();
+    GraphView->setScoringResult(m_scoringResult);
+    GraphView->setScoringLimits([this](const ScoringResize::Target &target) { return scoringLimits(target); });
+    connect(GraphView, &gGraphView::scoringResized, this, &Daily::onScoringResized);
     for (int i = 0; i < GraphView->size(); ++i) {
         gGraph *graph = (*GraphView)[i];
         const bool markers = graph->name() == STR_GRAPH_FlowRate || graph->name() == STR_GRAPH_SleepFlags;
-        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers));
+        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers, graph->name() == STR_GRAPH_FlowRate));
     }
 
     // Watch for focusOut events on the JournalNotes widget
@@ -3732,12 +3737,13 @@ void Daily::refreshScoringOverlay(Day *day)
 {
     if (!m_scoringResult) return;
     *m_scoringResult = {};
-    if (!day || !day->hasScoredCpapSessions()) return;
+    if (!day || (!day->hasScoredCpapSessions() && !GraphView->scoringMode())) return;
     for (Session *session : day->sessions) {
-        if (!session->enabled() || session->type() != MT_CPAP || !session->hasManualScoring()) continue;
+        if (!session->enabled() || session->type() != MT_CPAP || (!session->hasManualScoring() && !GraphView->scoringMode())) continue;
         const auto result = ManualScoring::resultFor(session);
         m_scoringResult->events += result.events;
         m_scoringResult->excludedSpans += result.excludedSpans;
+        m_scoringResult->excludeEdits += result.excludeEdits;
     }
 }
 
@@ -3795,8 +3801,11 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
             changed = ManualScoring::addEdit(session, edit);
         }
     }
-    if (!changed) return;
+    if (changed) refreshScoringDay();
+}
 
+void Daily::refreshScoringDay()
+{
     qint64 minTime = 0, maxTime = 0;
     GraphView->GetXBounds(minTime, maxTime);
     const QDate date = previous_date;
@@ -3856,4 +3865,46 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
     if (menu) {
         if (QAction *chosen = menu->exec(position); chosen && previous_date == date) applyScoring(chosen->data().toMap(), 0, 0);
     }
+}
+
+QPair<qint64, qint64> Daily::scoringLimits(const ScoringResize::Target &t)
+{
+    Day *day = p_profile ? p_profile->GetDay(previous_date) : nullptr;   // stretches on an oximeter-only night too
+    QPair<qint64, qint64> out(std::numeric_limits<qint64>::min() / 2, std::numeric_limits<qint64>::max() / 2);
+    if (!day || !m_scoringResult) return out;
+    // on the graphs' clock: the device time plus its correction
+    auto span = [](Session *s) { return qMakePair(s->first(), s->last()); };
+    if (t.kind == ScoringResize::Target::Event && t.eventIndex >= 0 && t.eventIndex < m_scoringResult->events.size()) {
+        const ManualScoring::EffectiveEvent &ev = m_scoringResult->events.at(t.eventIndex);
+        if (Session *s = ManualScoring::sessionOfKind(day, ev.originalEndMs, ev.screener)) return span(s);
+        return out;
+    }
+    bool any = false;
+    for (Session *s : day->sessions) {   // a stretch: within the night's sessions
+        if (s->type() != MT_CPAP || !s->enabled()) continue;
+        const auto sp = span(s);
+        out = any ? qMakePair(qMin(out.first, sp.first), qMax(out.second, sp.second)) : sp;
+        any = true;
+    }
+    return out;
+}
+
+void Daily::onScoringResized(const ScoringResize::Target &t, qint64 startMs, qint64 endMs)
+{
+    Day *day = p_profile ? p_profile->GetDay(previous_date) : nullptr;   // stretches on an oximeter-only night too
+    if (!day || !m_scoringResult) return;
+    if (!ScoringResize::stillTargets(*m_scoringResult, t)) return;   // the night was rebuilt during the drag
+    if (t.kind == ScoringResize::Target::Excluded || t.kind == ScoringResize::Target::Marked) {
+        ManualScoring::updateEdit(day, t.editId, startMs, endMs);
+    } else if (t.kind == ScoringResize::Target::Event && t.eventIndex >= 0 && t.eventIndex < m_scoringResult->events.size()) {
+        const ManualScoring::EffectiveEvent ev = m_scoringResult->events.at(t.eventIndex);
+        if (ev.origin == ManualScoring::Origin::Added) {
+            ManualScoring::updateEdit(day, ev.editId, startMs, endMs);
+        } else if (Session *s = ManualScoring::sessionOfKind(day, ev.originalEndMs, ev.screener)) {
+            ManualScoring::resizeEvent(s, ev, startMs, endMs);
+        }
+    } else {
+        return;
+    }
+    refreshScoringDay();
 }

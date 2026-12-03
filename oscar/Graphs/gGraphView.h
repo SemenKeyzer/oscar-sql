@@ -1,3 +1,4 @@
+#include "Graphs/scoringresize.h"
 /* gGraphView Header
  *
  * Copyright (c) 2019-2026 The OSCAR Team
@@ -398,6 +399,9 @@ class gGraphView
 
     //! \brief True when graphs are drawn as outlined cards with a header
     void setScoringMode(bool enabled) { m_scoringMode = enabled; m_scoringEscapePressed = false; }
+    void setScoringResult(const QSharedPointer<ManualScoring::Result> &result) { m_scoringResult = result; }
+    void setScoringLimits(std::function<QPair<qint64, qint64>(const ScoringResize::Target &)> limits) { m_scoringLimits = limits; }
+    bool scoringDragPreview(ScoringResize::Target *target, QPair<qint64, qint64> *live) const;
     bool scoringMode() const { return m_scoringMode; }
     bool cardLook() const { return m_look == GraphLook::Card; }
 
@@ -901,6 +905,14 @@ public:
     bool m_sharedXAxis = false;             //!< See setSharedXAxis()
 
     // Full-height screenshot (beginTallCapture() .. endTallCapture())
+    QSharedPointer<ManualScoring::Result> m_scoringResult;
+    std::function<QPair<qint64, qint64>(const ScoringResize::Target &)> m_scoringLimits;
+    ScoringResize::Target m_scoringTarget;
+    QPair<qint64, qint64> m_scoringBounds, m_scoringLive;
+    QPointer<gGraph> m_scoringGraph;
+    bool m_scoringDragging = false;
+    bool m_scoringCursor = false;
+    ScoringResize::Target scoringEdgeAt(const QPoint &pos, gGraph **graph);
     bool m_scoringMode = false;
     bool m_scoringEscapePressed = false;
     bool m_tallCapture = false;             //!< Between beginTallCapture() and endTallCapture()
@@ -923,6 +935,7 @@ public:
     void scoringRangeSelected(gGraph *graph, qint64 from, qint64 to, QPoint position);
     void scoringContextRequested(gGraph *graph, qint64 time, QPoint position);
     void scoringModeExitRequested();
+    void scoringResized(const ScoringResize::Target &target, qint64 startMs, qint64 endMs);
     //! \brief The user switched a summary chart's dotted line on or off
     void summaryLinesChanged();
     void updateCurrentTime(double);
