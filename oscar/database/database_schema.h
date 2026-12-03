@@ -107,7 +107,7 @@ public:
      * - Added type field to channels
      * - Removed events_file and summary_file from sessions (no longer needed)
      */
-    static const int CURRENT_SCHEMA_VERSION = 21;
+    static const int CURRENT_SCHEMA_VERSION = 23;
 
     /*!
      * \brief Oldest schema version that can be restored into the current database.
@@ -260,6 +260,9 @@ private:
     //! creates channel_defaults, profile_channel_overrides and the channels view.
     static bool migrateV19ToV20(QSqlDatabase& db);
     static bool migrateV20ToV21(QSqlDatabase& db);
+    static bool migrateV21ToV22(QSqlDatabase& db);
+    static bool migrateV22ToV23(QSqlDatabase& db);
+    static bool createManualScoringTables(QSqlDatabase& db);
     static bool createAnalysisDailyTable(QSqlDatabase& db);
 
     static bool createIndexes(QSqlDatabase& db);
