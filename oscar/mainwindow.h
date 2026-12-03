@@ -330,6 +330,7 @@ class MainWindow : public QMainWindow
 
     //! \brief a slot that calls the real Oximetry tab selector
     void on_actionView_Oximetry_triggered();
+    void on_actionImport_RS01_Data_triggered();
 
     //! \brief Passes the Daily, Overview & Oximetry object to Print Report, based on current tab
     void on_actionPrint_Report_triggered();
