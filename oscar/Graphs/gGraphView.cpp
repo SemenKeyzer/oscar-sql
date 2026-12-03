@@ -1,3 +1,4 @@
+#include <QActionGroup>
 #include "Graphs/gManualScoringLayer.h"
 #include "common_gui.h"
 /* gGraphView Implementation
@@ -473,6 +474,19 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 #endif
 
     context_menu = new QMenu(this);
+    m_nasalSmoothing = context_menu->addMenu(tr("Nasal flow smoothing"));
+    auto *smoothing = new QActionGroup(m_nasalSmoothing);
+    for (const auto &option : QList<QPair<double, QString>>{{0, tr("None")}, {5, tr("5 Hz")}, {1, tr("1 Hz")}}) {
+        auto *action = m_nasalSmoothing->addAction(option.second);
+        action->setCheckable(true);
+        action->setData(option.first);
+        smoothing->addAction(action);
+    }
+    connect(smoothing, &QActionGroup::triggered, this, [this](QAction *action) {
+        if (AppSetting) AppSetting->setNasalFlowFilterHz(action->data().toDouble());
+        timedRedraw(0);
+    });
+
     pin_action = context_menu->addAction(QString(), this, SLOT(togglePin()));
     pin_icon = QPixmap(":/icons/pushpin.png");
 
@@ -2670,6 +2684,9 @@ void gGraphView::populateMenu(gGraph * graph)
     font.setPointSize(font.pointSize() + 3);
 
     gLineChart * lc = dynamic_cast<gLineChart *>(findLayer(graph,LT_LineChart));
+    m_nasalSmoothing->menuAction()->setVisible(graph->name() == QStringLiteral("NasalFlow"));
+    const double hz = AppSetting ? AppSetting->nasalFlowFilterHz() : 0;
+    for (QAction *action : m_nasalSmoothing->actions()) action->setChecked(action->data().toDouble() == hz);
     #ifndef REMOVE_FITNESS
     gOverviewGraph * sc = dynamic_cast<gOverviewGraph *>(findLayer(graph,LT_SummaryChart));
     #endif

@@ -135,6 +135,9 @@ enum ColorSchemeChoice {
 class AppWideSetting: public PrefSettings
 {
 public:
+    double nasalFlowFilterHz() const { return getPref(QStringLiteral("NasalFlowFilterHz")).toDouble(); }
+    void setNasalFlowFilterHz(double hz) { setPref(QStringLiteral("NasalFlowFilterHz"), hz); }
+
   AppWideSetting(Preferences *pref);
 
   bool m_usePixmapCaching, m_antiAliasing, m_squareWavePlots,m_graphTooltips, m_lineCursorMode, m_animations, m_useFusionTheme, m_useSystemTooltipColors;

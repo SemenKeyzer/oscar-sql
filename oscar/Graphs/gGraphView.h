@@ -896,6 +896,7 @@ public:
 
     QElapsedTimer horizScrollTime, vertScrollTime;
     QMenu * context_menu;
+    QMenu *m_nasalSmoothing = nullptr;
     QAction * pin_action;
     QAction * popout_action;
     QPixmap pin_icon;

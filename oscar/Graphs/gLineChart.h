@@ -136,6 +136,9 @@ class gLineChart: public Layer
     void addDotLine(DottedLine dot) { m_dotlines.append(dot); }
     QVector<DottedLine> m_dotlines;
     QHash<ChannelID, bool> m_flags_enabled;
+    QHash<const EventList *, QVector<EventStoreType>> m_smoothed;
+    double m_smoothedHz = 0;
+    const EventStoreType *displaySamples(EventList &events, double hz);
     QHash<ChannelID, QHash<quint32, bool> > m_dot_enabled;
 
     virtual Layer * Clone() {

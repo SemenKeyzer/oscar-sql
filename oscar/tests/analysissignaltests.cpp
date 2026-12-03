@@ -6,6 +6,7 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include "SleepLib/analysis/signal_filter.h"
 #include "analysissignaltests.h"
 
 #include <QRandomGenerator>
@@ -157,4 +158,16 @@ void AnalysisSignalTests::testHashesAreStableAndPerStage()
     AnalysisParams off = base;
     off.enabled = false;   // switching the analysis off is not a parameter change
     QCOMPARE(off.oxiHash(), base.oxiHash());
+}
+
+void AnalysisSignalTests::testDisplayLowPassPreservesSamples()
+{
+    QVector<float> signal(101, 0.0f);
+    signal[50] = 100.0f;
+    const auto filtered = analysis::lowPass(signal, 25.0, 1.0);
+    QCOMPARE(filtered.size(), signal.size());
+    QCOMPARE(signal.at(50), 100.0f);
+    QVERIFY(filtered.at(50) < signal.at(50));
+    QVERIFY(qAbs(filtered.at(49) - filtered.at(51)) < 0.01f);
+    QCOMPARE(analysis::lowPass(signal, 25.0, 0), signal);
 }

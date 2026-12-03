@@ -9,6 +9,7 @@
 
 
 #define TEST_MACROS_ENABLEDoff
+#include "SleepLib/analysis/signal_filter.h"
 #include "test_macros.h"
 
 #include "Graphs/gLineChart.h"
@@ -91,8 +92,27 @@ bool gLineChart::isEmpty()
 }
 
 
+const EventStoreType *gLineChart::displaySamples(EventList &events, double hz)
+{
+    if (hz <= 0 || events.type() != EVL_Waveform || events.rate() <= 0) return events.rawData();
+    if (hz != m_smoothedHz) {
+        m_smoothed.clear();
+        m_smoothedHz = hz;
+    }
+    auto &samples = m_smoothed[&events];
+    if (samples.size() != events.count()) {
+        QVector<float> signal(events.count());
+        for (qsizetype i = 0; i < signal.size(); ++i) signal[i] = events.rawData()[i];
+        const auto filtered = analysis::lowPass(signal, 1000.0 / events.rate(), hz);
+        samples.resize(filtered.size());
+        for (qsizetype i = 0; i < samples.size(); ++i) samples[i] = qRound(filtered[i]);
+    }
+    return samples.constData();
+}
+
 void gLineChart::SetDay(Day *d)
 {
+    m_smoothed.clear();
     m_day = d;
 
     m_minx = 0, m_maxx = 0;
@@ -785,7 +805,9 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
 
                     time = el.time(idx) + drift;
                     double rate = double(sr) * double(sam);
-                    EventStoreType *ptr = el.rawData() + idx;
+                    const bool nasal = code == schema::channel[QStringLiteral("NasalFlow")].id();
+                    const double filterHz = nasal && AppSetting ? AppSetting->nasalFlowFilterHz() : 0;
+                    const EventStoreType *ptr = displaySamples(el, filterHz) + idx;
                     if ((unsigned) siz > el.count())
                         siz = el.count();
 
