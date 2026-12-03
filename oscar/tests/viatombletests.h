@@ -16,6 +16,7 @@ class ViatomBleTests : public QObject
     Q_OBJECT
 
   private slots:
+    void testLeDiscoveryAllowsUnknownFlagsForKnownOximeters();
     void initTestCase();
     void cleanupTestCase();
 
