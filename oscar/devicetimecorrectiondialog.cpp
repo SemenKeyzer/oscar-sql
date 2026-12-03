@@ -29,6 +29,7 @@
 #include <QVBoxLayout>
 #include <QtMath>
 #include <algorithm>
+#include <QTreeWidgetItemIterator>
 
 //! \brief An Offset larger than this draws the "use a different correction type" hint
 static const qint64 kLargeOffsetThresholdMs = 15LL * 60 * 1000;
@@ -349,6 +350,19 @@ Machine* DeviceTimeCorrectionDialog::currentMachine() const
 {
     // Not the list's current item: that can be a group heading, which is not a device.
     return p_profile ? m_machine : nullptr;
+}
+
+void DeviceTimeCorrectionDialog::selectMachine(Machine* mach)
+{
+    if (!mach) return;
+    const quintptr wanted = reinterpret_cast<quintptr>(mach);
+    for (QTreeWidgetItemIterator it(ui->deviceSidebar); *it; ++it) {
+        const QVariant v = (*it)->data(0, Qt::UserRole);
+        if (v.isValid() && v.value<quintptr>() == wanted) {
+            ui->deviceSidebar->setCurrentItem(*it);
+            return;
+        }
+    }
 }
 
 void DeviceTimeCorrectionDialog::refreshTitleArea(Machine* mach)
@@ -784,16 +798,8 @@ void DeviceTimeCorrectionDialog::previewStaged(Machine* mach)
                d.dateFrom == previewFrom &&
                (previewTo.isEmpty() ? d.dateTo.isEmpty() : d.dateTo == previewTo));
         if (exclude) continue;
-        TimeCorrectionRow r;
-        r.dateFrom = QDate::fromString(d.dateFrom, Qt::ISODate);
-        r.dateTo   = d.dateTo.isEmpty() ? QDate() : QDate::fromString(d.dateTo, Qt::ISODate);
-        // The type must be carried over: Machine::correctionMs() tells a drift model from a
-        // constant correction by it. Same conversion as Machine::reloadCorrectionsFromDb().
-        r.type     = d.type;
-        r.offsetMs = d.offsetMs;
-        r.c0Ms     = d.c0Ms;
-        r.c1       = (d.type == "drift" && d.c1 >= 1.0) ? d.c1 - 1.0 : d.c1;
-        rows.append(r);
+        // Shared conversion: keeps the row type, so drift rows preview as drift, not as offsets.
+        rows.append(Machine::rowFromData(d));
     }
 
     if (m_staged.offsetMs != 0) {

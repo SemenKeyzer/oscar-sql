@@ -324,6 +324,8 @@ SOURCES += \
     devicetimecorrectiondialog.cpp \
     timealignmentwelcomedialog.cpp \
     driftanalysisdialog.cpp \
+    timealignsession.cpp \
+    timealignbar.cpp \
     driftplotwidget.cpp \
     backupdialog.cpp \
     restoredialog.cpp \
@@ -579,6 +581,8 @@ HEADERS  += \
     devicetimecorrectiondialog.h \
     timealignmentwelcomedialog.h \
     driftanalysisdialog.h \
+    timealignsession.h \
+    timealignbar.h \
     driftplotwidget.h \
     backupdialog.h \
     restoredialog.h \
@@ -1080,7 +1084,8 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
-        tests/daytests.cpp
+        tests/daytests.cpp \
+        tests/timealignsessiontests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1154,7 +1159,8 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
-        tests/daytests.h
+        tests/daytests.h \
+        tests/timealignsessiontests.h
 }
 
 macx {
