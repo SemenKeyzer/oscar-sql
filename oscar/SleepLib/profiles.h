@@ -381,6 +381,7 @@ int CleanupProfile(Profile *prof);
 Profile *Create(QString name, const QString* in_path=nullptr);
 Profile *Get(QString name);
 Profile *Get();
+QString nameProblem(const QString &name);
 
 //! \brief Outcome of Profiles::Rename()
 enum RenameResult {
