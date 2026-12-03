@@ -2977,7 +2977,10 @@ void MainWindow::on_actionRecalculate_Analysis_triggered()
         progress.setValue(done);
         return p_profile == profile && !progress.wasCanceled();
     }, force);
-    if (p_profile == profile && daily) daily->LoadDate(daily->getDate());
+    if (p_profile == profile) {
+        if (daily) daily->LoadDate(daily->getDate());
+        if (overview) overview->ReloadGraphs();
+    }
 }
 
 void MainWindow::on_actionView_Oximetry_triggered()

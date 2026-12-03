@@ -218,7 +218,7 @@ static int secondsBelow(const QVector<int> &hist, double threshold)
     return s;
 }
 
-static QString spo2RangeLabel(double lower, double upper)
+QString spo2RangeLabel(double lower, double upper)
 {
     if (lower < 0) return QStringLiteral("< %1 %").arg(upper);
     if (upper > 100) return QStringLiteral("%1 %2 %").arg(QChar(0x2265)).arg(lower);   // ≥

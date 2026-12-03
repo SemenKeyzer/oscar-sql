@@ -27,6 +27,7 @@
 
 #include "SleepLib/profiles.h"
 #include "overview.h"
+#include "Graphs/gAnalysisCharts.h"
 #include "overviewdetailspopup.h"
 
 #include <QScopedValueRollback>
@@ -93,7 +94,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     auto *presetRow = new QHBoxLayout;
     presetRow->setContentsMargins(8, 0, 8, 0);
     ui->verticalLayout->insertLayout(ui->verticalLayout->indexOf(ui->frame) + 1, presetRow);
-    for (OverviewPresets::Preset preset : OverviewPresets::presets(false)) {
+    for (OverviewPresets::Preset preset : OverviewPresets::presets(true)) {
         QToolButton *button = new QToolButton(this);
         button->setText(OverviewPresets::title(preset));
         button->setCheckable(true);
@@ -107,6 +108,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
                            : tr("Only the graphs on this topic; \"All\" brings your own choice back"));
         m_presetButtons->addButton(button, preset);
         presetRow->addWidget(button);
+        if (preset == OverviewPresets::Analysis) button->setVisible(analysis::analysisShown());
     }
     presetRow->addStretch(1);
     // toggled rather than clicked: the accessibility press (VoiceOver) only toggles the button
@@ -225,7 +227,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     GraphView->resetLayout();
     GraphView->SaveDefaultSettings();
     GraphView->LoadSettings("Overview"); //no trans
-    showPreset(OverviewPresets::shownPreset(OverviewPresets::fromKey(p_profile->general->lastOverviewPreset()), false));
+    showPreset(OverviewPresets::shownPreset(OverviewPresets::fromKey(p_profile->general->lastOverviewPreset()), analysis::analysisShown()));
 
     GraphView->setEmptyImage(QPixmap(":/icons/logo-md.png"));
 	dateErrorDisplay = new DateErrorDisplay(this);
@@ -442,6 +444,14 @@ void Overview::CreateAllGraphs() {
     ZOMBIE->setTitleColor(schema::channel[Journal_ZombieMeter].defaultColor());
     #endif
 
+    if (analysis::analysisShown()) {
+        for (auto kind : gAnalysisChart::kinds()) {
+            gGraph *graph = createGraph(gAnalysisChart::code(kind), gAnalysisChart::title(kind), gAnalysisChart::units(kind));
+            auto *chart = new gAnalysisChart(kind, &m_analysis);
+            graph->AddLayer(chart);
+            chartsToBeMonitored.insert(chart, graph);
+        }
+    }
     addSettingsChangeLines();
     connectgSummaryCharts();
     loadDottedLines();
@@ -732,6 +742,8 @@ void Overview::RebuildGraphs(bool reset)
     disconnectgSummaryCharts() ;
     GraphView->trashGraphs(true);       // Remove all existing graphs
     CreateAllGraphs();
+    m_presetButtons->button(OverviewPresets::Analysis)->setVisible(analysis::analysisShown());
+    if (m_presets.preset() == OverviewPresets::Analysis && !analysis::analysisShown()) showPreset(OverviewPresets::All);
 
     if (reset) {
         GraphView->resetLayout();
@@ -767,6 +779,7 @@ void Overview::SaveGraphSettings()
 
 void Overview::showPreset(OverviewPresets::Preset preset)
 {
+    preset = OverviewPresets::shownPreset(preset, analysis::analysisShown());
     setGraphVisibility(m_presets.switchTo(preset, graphVisibility()));
     p_profile->general->setLastOverviewPreset(OverviewPresets::key(preset));
     if (QAbstractButton *button = m_presetButtons->button(preset)) {
@@ -930,6 +943,7 @@ void Overview::on_RangeUpdate(double minx, double /* maxx */)
 
 void Overview::ReloadGraphs()
 {
+    m_analysis.reset();
     GraphView->setDay(nullptr);
     updateCube();
 

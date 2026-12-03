@@ -427,6 +427,7 @@ SOURCES += \
     Graphs/gspacer.cpp \
     Graphs/gStatsLine.cpp \
     Graphs/gSummaryChart.cpp \
+    Graphs/gAnalysisCharts.cpp \
     Graphs/gTTIAChart.cpp \
     Graphs/gUsageChart.cpp \
     Graphs/gXAxis.cpp \
@@ -662,6 +663,7 @@ HEADERS  += \
     Graphs/gspacer.h \
     Graphs/gStatsLine.h \
     Graphs/gSummaryChart.h \
+    Graphs/gAnalysisCharts.h \
     Graphs/gAHIChart.h \
     Graphs/gTTIAChart.h \
     Graphs/gUsageChart.h \
@@ -1144,6 +1146,7 @@ test {
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
         tests/overviewpresetstests.cpp \
+        tests/analysischarttests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1231,6 +1234,7 @@ test {
         tests/glossarytests.h \
         tests/helppaneltests.h \
         tests/overviewpresetstests.h \
+        tests/analysischarttests.h \
         tests/daytests.h
 }
 

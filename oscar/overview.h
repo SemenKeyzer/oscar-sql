@@ -28,6 +28,7 @@
 #endif
 #include "Graphs/gSummaryChart.h"
 #include "overviewpresets.h"
+#include "SleepLib/analysis/analysis_service.h"
 
 #include <QRegularExpression>
 #include <QListWidget>
@@ -173,6 +174,7 @@ class Overview : public QWidget
   private:
     class QButtonGroup *m_presetButtons = nullptr;
     OverviewPresets::State m_presets;
+    analysis::AnalysisService m_analysis;
     //! Shows the graphs of \a preset and remembers it for the next start.
     void showPreset(OverviewPresets::Preset preset);
     OverviewPresets::Visibility graphVisibility() const;
