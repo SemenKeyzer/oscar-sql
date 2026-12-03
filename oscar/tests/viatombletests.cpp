@@ -22,6 +22,7 @@
 #include "SleepLib/viatomble/viatomble_dialect.h"
 #include "SleepLib/viatomble/viatomble_downloader.h"
 #include "SleepLib/viatomble/viatomble_o2rings.h"
+#include "SleepLib/viatomble/viatomble_scanner.h"
 #include "SleepLib/viatomble/viatomble_link.h"
 #include "SleepLib/viatomble/viatomble_protocol.h"
 #include "SleepLib/viatomble/viatomble_usb.h"
@@ -1272,3 +1273,14 @@ void ViatomBleTests::testDeviceFamilyFromName()
     QCOMPARE(deviceFamilyFromName(""), DeviceFamily::NotViatom);
 }
 #endif
+
+void ViatomBleTests::testLeDiscoveryAllowsUnknownFlagsForKnownOximeters()
+{
+    using Info = QBluetoothDeviceInfo;
+    QVERIFY(isLeDiscoveryCandidate(Info::UnknownCoreConfiguration, DeviceFamily::Contec));
+    QVERIFY(isLeDiscoveryCandidate(Info::UnknownCoreConfiguration, DeviceFamily::Classic));
+    QVERIFY(!isLeDiscoveryCandidate(Info::UnknownCoreConfiguration, DeviceFamily::NotViatom));
+    QVERIFY(!isLeDiscoveryCandidate(Info::UnknownCoreConfiguration, DeviceFamily::Unsupported));
+    QVERIFY(!isLeDiscoveryCandidate(Info::BaseRateCoreConfiguration, DeviceFamily::Contec));
+    QVERIFY(isLeDiscoveryCandidate(Info::LowEnergyCoreConfiguration, DeviceFamily::Contec));
+}

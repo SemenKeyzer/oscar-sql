@@ -29,6 +29,9 @@ DeviceFamily deviceFamilyFromName(const QString &name);
 //! The brand to show for a device: "Viatom/Wellue", "EMAY" or "Contec".
 QString brandName(const QString &name, DeviceFamily family);
 
+//! Filter results from the LE discovery agent, including known oximeters with unknown transport flags.
+bool isLeDiscoveryCandidate(QBluetoothDeviceInfo::CoreConfigurations configuration, DeviceFamily family);
+
 //! Searches for oximeters over Bluetooth LE: Viatom/Wellue, EMAY, Contec.
 class Scanner : public QObject
 {

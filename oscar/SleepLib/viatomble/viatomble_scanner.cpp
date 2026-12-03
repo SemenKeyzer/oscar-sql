@@ -198,12 +198,17 @@ void Scanner::stop()
     m_agent.stop();
 }
 
+bool isLeDiscoveryCandidate(QBluetoothDeviceInfo::CoreConfigurations configuration, DeviceFamily family)
+{
+    if (configuration.testFlag(QBluetoothDeviceInfo::LowEnergyCoreConfiguration)) return true;
+    return configuration == QBluetoothDeviceInfo::UnknownCoreConfiguration
+        && family != DeviceFamily::NotViatom && family != DeviceFamily::Unsupported;
+}
+
 void Scanner::consider(const QBluetoothDeviceInfo &info)
 {
-    if (!(info.coreConfigurations() & QBluetoothDeviceInfo::LowEnergyCoreConfiguration)) {
-        return;
-    }
     const DeviceFamily family = deviceFamily(info);
+    if (!isLeDiscoveryCandidate(info.coreConfigurations(), family)) return;
 
     // Each device once, and again when its name changes: a Bluetooth stack can report a
     // device before its name, which OSCAR needs to recognise most Viatom devices.
