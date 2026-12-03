@@ -11,7 +11,6 @@
 #include <QMenu>
 #include <QScopedPointer>
 #include <algorithm>
-#include <tuple>
 
 #include "SleepLib/day.h"
 #include "database/manual_scoring_repository.h"
@@ -121,7 +120,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
     using ManualScoring::Kind;
     QList<EditRow> rows;
     if (!day) return rows;
-    QSet<std::tuple<Kind, qint64, qint64>> stretches;
+    QSet<QPair<int, QPair<qint64, qint64>>> stretches;
     for (Session *s : day->sessions) {
         if (!ManualScoring::isStretchSession(s)) continue;   // a switched-off session's edits do not count
         const qint64 c = s->correctionMs();   // stored in device time, listed in graph time
@@ -144,7 +143,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
             }
             case Kind::OxiExclude:
             case Kind::Exclude: {   // one row however many sessions it is on (each copy in its device time)
-                const auto span = std::make_tuple(e.kind, e.startMs + c, e.endMs + c);
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -153,7 +152,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 break;
             }
             case Kind::Keep: {   // «Не артефакт», one row however many sessions it is on
-                const auto span = std::make_tuple(e.kind, e.startMs + c, e.endMs + c);   // apart from the other stretches
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the other stretches
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -161,7 +160,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 break;
             }
             case Kind::Desat: {   // one row however many sessions it is on
-                const auto span = std::make_tuple(e.kind, e.startMs + c, e.endMs + c);   // apart from the other stretches
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the other stretches
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -172,7 +171,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 text = tr("desaturation removed");
                 break;
             case Kind::Mark: {   // a stretch across sessions is one row
-                const auto span = std::make_tuple(e.kind, e.startMs + c, e.endMs + c);   // apart from the excluded ones
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the excluded ones
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
