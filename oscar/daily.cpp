@@ -715,6 +715,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     m_scoredRei->hide();
     ui->verticalLayout_3->insertWidget(ui->verticalLayout_3->indexOf(ui->graphMainArea), m_scoredRei);
     m_scoringResult = QSharedPointer<ManualScoring::Result>::create();
+    m_scoringDesaturations = QSharedPointer<QVector<analysis::Desaturation>>::create();
     GraphView->setScoringResult(m_scoringResult);
     GraphView->setScoringLimits([this](const ScoringResize::Target &target) { return scoringLimits(target); });
     connect(GraphView, &gGraphView::scoringResized, this, &Daily::onScoringResized);
@@ -725,7 +726,9 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
         const bool markers = nasal || flow || graph->name() == STR_GRAPH_SleepFlags;
         using Source = gManualScoringLayer::Source;
         const auto source = nasal ? Source::Screener : flow ? Source::Cpap : Source::Any;
-        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers, nasal || flow, source));
+        auto *layer = new gManualScoringLayer(m_scoringResult, markers, nasal || flow, source);
+        if (graph->name() == STR_GRAPH_Oxi_SPO2) layer->setDesaturations(m_scoringDesaturations);
+        graph->AddLayer(layer);
     }
 
     // Watch for focusOut events on the JournalNotes widget
@@ -3752,6 +3755,15 @@ void Daily::refreshScoringOverlay(Day *day)
 {
     if (!m_scoringResult) return;
     *m_scoringResult = {};
+    if (m_scoringDesaturations) {
+        m_scoringDesaturations->clear();
+        if (day && GraphView->scoringMode() && analysis::analysisShown()
+            && day->channelHasData(OXI_SPO2)) {
+            analysis::AnalysisService service;
+            service.reloadSettings();
+            *m_scoringDesaturations = service.dayResult(day).oxi.desaturations;
+        }
+    }
     if (m_scoredRei) {
         const auto rei = day && ManualScoring::hasBreathingEdits(day)
             ? ManualScoring::screenerIndex(day) : ManualScoring::ScreenerIndex();
@@ -3770,6 +3782,12 @@ void Daily::refreshScoringOverlay(Day *day)
 }
 
 namespace {
+bool carriesOximetry(Session *session)
+{
+    return ManualScoring::isStretchSession(session)
+        && (session->m_availableChannels.contains(OXI_SPO2) || session->eventlist.contains(OXI_SPO2));
+}
+
 Session *scoringSessionAt(Day *day, qint64 time, bool nasal)
 {
     for (Session *session : day->sessions) {
@@ -3797,6 +3815,18 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
 
     if (action == QLatin1String("undo")) {
         changed = ManualScoring::undoEdit(day, choice.value(QStringLiteral("editId")).toLongLong());
+    } else if (action == QLatin1String("desat") || action == QLatin1String("oxi-exclude")
+               || action == QLatin1String("oxi-keep") || action == QLatin1String("remove-desat")) {
+        edit.kind = action == QLatin1String("desat") ? Kind::Desat
+                    : action == QLatin1String("oxi-exclude") ? Kind::OxiExclude
+                    : action == QLatin1String("oxi-keep") ? Kind::Keep : Kind::RemoveDesat;
+        edit.startMs = edit.kind == Kind::RemoveDesat ? choice.value(QStringLiteral("timeMs")).toLongLong() : startMs;
+        edit.endMs = edit.kind == Kind::RemoveDesat ? edit.startMs : endMs;
+        for (Session *session : day->sessions) {
+            if (carriesOximetry(session) && session->first() <= edit.endMs && session->last() >= edit.startMs) {
+                changed = ManualScoring::addEdit(session, edit) || changed;
+            }
+        }
     } else if (action == QLatin1String("retype-added")) {
         changed = ManualScoring::retypeEdit(day, choice.value(QStringLiteral("editId")).toLongLong(), edit.newChannel);
     } else if (action == QLatin1String("exclude")) {
@@ -3835,6 +3865,9 @@ void Daily::refreshScoringDay()
     Profile *const profile = p_profile;
     QTimer::singleShot(0, this, [this, profile, date, minTime, maxTime] {
         if (profile != p_profile || date != previous_date) return;
+        analysis::AnalysisService service;
+        service.reloadSettings();
+        service.updateDay(date);
         Load(date);
         if (maxTime > minTime) GraphView->SetXBounds(minTime, maxTime);
     });
@@ -3843,7 +3876,9 @@ void Daily::refreshScoringDay()
 void Daily::onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position)
 {
     const QDate date = previous_date;
-    QScopedPointer<QMenu> menu(ScoringMenus::forRange(endMs - startMs, this));
+    const bool spo2 = graph && graph->name() == STR_GRAPH_Oxi_SPO2;
+    if (spo2 && !analysis::analysisShown()) return;
+    QScopedPointer<QMenu> menu(spo2 ? ScoringMenus::forOximetryRange(this) : ScoringMenus::forRange(endMs - startMs, this));
     if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
         QVariantMap choice = chosen->data().toMap();
         choice.insert(QStringLiteral("nasal"), graph && graph->name() == schema::channel[OXI_NasalFlow].code());
@@ -3859,6 +3894,36 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
     if (!day) return;
     const int plotWidth = qMax(1, graph->rect().width() - graph->left - graph->right);
     const qint64 slack = qint64(8.0 * double(graph->max_x - graph->min_x) / plotWidth);
+    if (graph->name() == STR_GRAPH_Oxi_SPO2) {
+        if (!analysis::analysisShown()) return;
+        QScopedPointer<QMenu> menu;
+        for (const auto &desat : std::as_const(*m_scoringDesaturations)) {
+            if (timeMs < desat.start - slack || timeMs > desat.end + slack) continue;
+            const qint64 id = desat.manual ? ManualScoring::desatEditFor(day, desat.start, desat.end) : 0;
+            menu.reset(ScoringMenus::forDesaturation(desat.end, id, this));
+            break;
+        }
+        if (!menu) {
+            for (Session *session : day->sessions) {
+                if (!carriesOximetry(session)) continue;
+                for (const auto &edit : ManualScoringRepository::editsForSession(ManualScoring::keyOf(session))) {
+                    if (edit.kind != ManualScoring::Kind::OxiExclude && edit.kind != ManualScoring::Kind::Keep) continue;
+                    const qint64 correction = session->correctionMs();
+                    if (edit.startMs + correction <= timeMs && timeMs <= edit.endMs + correction) {
+                        menu.reset(ScoringMenus::forExcluded(edit.id, this));
+                        break;
+                    }
+                }
+                if (menu) break;
+            }
+        }
+        if (menu) {
+            if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
+                applyScoring(chosen->data().toMap(), 0, 0);
+            }
+        }
+        return;
+    }
     const bool nasal = graph->name() == schema::channel[OXI_NasalFlow].code();
     auto *session = scoringSessionAt(day, timeMs, nasal);
     if (!session) return;

@@ -41,6 +41,7 @@ class gManualScoringLayer : public Layer
     enum class Source { Any, Cpap, Screener };
     gManualScoringLayer(QSharedPointer<ManualScoring::Result> result, bool drawsMarkers, bool drawsBoxes = false, Source source = Source::Any);
     //! \a result with only the events of \a source.
+    void setDesaturations(const QSharedPointer<QVector<analysis::Desaturation>> &desaturations) { m_desaturations = desaturations; }
     static ManualScoring::Result forSource(const ManualScoring::Result &result, Source source);
     static constexpr qint64 kBoxRangeMs = 20 * 60000;
     //! Whether a layer that draws boxes shows them now.
@@ -62,6 +63,7 @@ class gManualScoringLayer : public Layer
 
   private:
     QSharedPointer<ManualScoring::Result> m_result;
+    QSharedPointer<QVector<analysis::Desaturation>> m_desaturations;
     bool m_markers;
     bool m_boxes;
     Source m_source = Source::Any;

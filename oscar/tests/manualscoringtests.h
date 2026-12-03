@@ -22,6 +22,7 @@ private slots:
     void testMarksLessArtifact();
     void testKeepRoundTrip();
     void testOverridesFromEdits();
+    void testOximetryExclusionKeepsBreathingEvents();
     void testMarkStored();
     void initTestCase();
     // the calculation

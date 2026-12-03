@@ -30,6 +30,8 @@ class ScoringMenus
     //! For an excluded stretch right-clicked on the graphs.
     static QMenu *forExcluded(qint64 editId, QWidget *parent);
     //! The name of a scored channel in the menus: "Obstructive apnea", …
+    static QMenu *forOximetryRange(QWidget *parent);
+    static QMenu *forDesaturation(qint64 end, qint64 editId, QWidget *parent);
     static QString typeName(ChannelID channel);
 };
 

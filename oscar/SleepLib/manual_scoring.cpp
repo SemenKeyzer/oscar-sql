@@ -121,6 +121,7 @@ Result apply(const QList<DeviceEvent> &device, const QList<Edit> &edits, const Q
         case Kind::Mark:
             r.markEdits.append({ e.id, e.channel, e.startMs, e.endMs });
             break;
+        case Kind::OxiExclude:
         case Kind::Keep:   // for the oximetry analysis; only drawn here
             r.keptSpans.append({ e.startMs, e.endMs });
             break;
@@ -356,7 +357,7 @@ void refresh(Session *s)
     bool counts = false;
     if ((s->type() == MT_CPAP || isScreenerSession(s)) && ManualScoringRepository::hasScoring(key)) {
         for (const Edit &e : ManualScoringRepository::editsForSession(key)) {
-            counts = counts || (e.kind != Kind::Mark && e.kind != Kind::Keep && e.kind != Kind::Desat && e.kind != Kind::RemoveDesat);
+            counts = counts || (e.kind != Kind::Mark && e.kind != Kind::Keep && e.kind != Kind::Desat && e.kind != Kind::RemoveDesat && e.kind != Kind::OxiExclude);
         }
     }
     if (!counts) {
@@ -542,7 +543,7 @@ bool undoEdit(Day *day, qint64 id)
         for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
             // a stretch (excluded, marked, «не артефакт») is stored once per session it touches, each in
             // its own device time: all copies go
-            const bool stretch = target.kind == Kind::Exclude || target.kind == Kind::Mark || target.kind == Kind::Keep
+            const bool stretch = target.kind == Kind::Exclude || target.kind == Kind::Mark || target.kind == Kind::Keep || target.kind == Kind::OxiExclude
                                  || target.kind == Kind::Desat;
             const bool same = e.id == id
                               || (stretch && e.kind == target.kind && e.startMs + c == target.startMs + targetC
@@ -709,7 +710,7 @@ bool hasBreathingEdits(Day *day)
     for (Session *s : day ? day->sessions : QList<Session *>()) {
         if (!s->enabled() || !isScreenerSession(s)) continue;
         for (const Edit &e : ManualScoringRepository::editsForSession(keyOf(s))) {
-            if (e.kind != Kind::Keep && e.kind != Kind::Desat && e.kind != Kind::RemoveDesat && e.kind != Kind::Mark) return true;
+            if (e.kind != Kind::Keep && e.kind != Kind::Desat && e.kind != Kind::RemoveDesat && e.kind != Kind::OxiExclude && e.kind != Kind::Mark) return true;
         }
     }
     return false;
@@ -821,12 +822,12 @@ analysis::OxiOverrides oximetryOverrides(const QList<QPair<QList<Edit>, qint64>>
                 }
                 continue;
             }
-            if (e.kind != Kind::Exclude && e.kind != Kind::Keep) continue;
+            if (e.kind != Kind::Exclude && e.kind != Kind::OxiExclude && e.kind != Kind::Keep) continue;
             const QPair<qint64, qint64> span(e.startMs + s.second, e.endMs + s.second);
-            QSet<QPair<qint64, qint64>> &seen = e.kind == Kind::Exclude ? excluded : kept;
+            QSet<QPair<qint64, qint64>> &seen = e.kind == Kind::Keep ? kept : excluded;
             if (seen.contains(span)) continue;
             seen.insert(span);
-            (e.kind == Kind::Exclude ? o.exclude : o.keep).append(analysis::Span { span.first, span.second, 0 });
+            (e.kind == Kind::Keep ? o.keep : o.exclude).append(analysis::Span { span.first, span.second, 0 });
         }
     }
     return o;

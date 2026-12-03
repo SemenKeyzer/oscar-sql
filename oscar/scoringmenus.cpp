@@ -83,3 +83,20 @@ QMenu *ScoringMenus::forExcluded(qint64 editId, QWidget *parent)
     menu->addAction(tr("Cancel exclusion"))->setData(data("undo", 0, 0, 0, editId));
     return menu;
 }
+
+QMenu *ScoringMenus::forOximetryRange(QWidget *parent)
+{
+    auto *menu = new QMenu(parent);
+    menu->addAction(tr("Score a desaturation"))->setData(data("desat"));
+    menu->addAction(tr("Mark as oximetry artefact"))->setData(data("oxi-exclude"));
+    menu->addAction(tr("Mark as valid oximetry"))->setData(data("oxi-keep"));
+    return menu;
+}
+
+QMenu *ScoringMenus::forDesaturation(qint64 end, qint64 editId, QWidget *parent)
+{
+    auto *menu = new QMenu(parent);
+    if (editId > 0) menu->addAction(tr("Undo this desaturation"))->setData(data("undo", 0, 0, end, editId));
+    else menu->addAction(tr("Remove this desaturation"))->setData(data("remove-desat", 0, 0, end));
+    return menu;
+}

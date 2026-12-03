@@ -1,3 +1,4 @@
+#include "SleepLib/manual_scoring.h"
 /* Sleep Analysis of One Day
  *
  * Copyright (c) 2026 The OSCAR Team
@@ -302,6 +303,11 @@ QString dayInputsHash(Day *day, const AnalysisParams &params)
                      .arg(s->realFirst()).arg(s->realLast()).arg(s->correctionMs())
                      .arg(counts.join(QLatin1Char('/')), SessionStamp::read(s).toJson());
     }
+    const OxiOverrides overrides = ManualScoring::oximetryOverrides(day);
+    for (const Span &span : overrides.exclude) parts << QStringLiteral("x=%1-%2").arg(span.start).arg(span.end);
+    for (const Span &span : overrides.keep) parts << QStringLiteral("k=%1-%2").arg(span.start).arg(span.end);
+    for (const Span &span : overrides.addDesat) parts << QStringLiteral("d=%1-%2").arg(span.start).arg(span.end);
+    for (qint64 end : overrides.removeDesat) parts << QStringLiteral("rd=%1").arg(end);
     const QByteArray text = parts.join(QLatin1Char(';')).toUtf8();
     return QString::fromLatin1(QCryptographicHash::hash(text, QCryptographicHash::Sha1).toHex().left(16));
 }
@@ -532,6 +538,7 @@ DayAnalysis analyzeDay(Day *day, const AnalysisParams &params, bool onlyIfOutdat
     const QSet<ChannelID> needed = dayScoringChannels();
     for (Session *s : sessions) s->LoadEventsFromDatabase(needed);
     DayInput in = buildDayInput(sessions, &out.oxiSource);
+    in.oxiOverrides = ManualScoring::oximetryOverrides(day);
     out.result = scoreDay(in, params);
     out.scored = true;
 
@@ -568,6 +575,7 @@ DayResult scoreStoredDay(Day *day, const AnalysisParams &params, QString *oxiSou
     const QSet<ChannelID> needed = dayScoringChannels();
     for (Session *s : sessions) s->LoadEventsFromDatabase(needed);
     DayInput in = buildDayInput(sessions, oxiSource);
+    in.oxiOverrides = ManualScoring::oximetryOverrides(day);
     return scoreDay(in, params);
 }
 
