@@ -476,7 +476,6 @@ SOURCES += \
     SleepLib/loader_plugins/icon_loader.cpp \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
-    SleepLib/loader_plugins/rs01_reader.cpp \
     SleepLib/analysis/analysis_params.cpp \
     SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/session_analysis.cpp \
@@ -794,7 +793,6 @@ HEADERS  += \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
-    SleepLib/loader_plugins/rs01_reader.h \
     SleepLib/analysis/analysis_params.h \
     SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/session_analysis.h \
@@ -1204,7 +1202,6 @@ test {
         tests/rs01importtests.cpp \
         tests/rs01clocktests.cpp \
         tests/timealignsessiontests.cpp \
-        tests/quickaccesstests.cpp \
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
         tests/loaderrobustnesstests.cpp \
@@ -1313,7 +1310,6 @@ test {
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/timealignsessiontests.h \
-        tests/quickaccesstests.h \
         tests/glossarytests.h \
         tests/helppaneltests.h \
         tests/loaderrobustnesstests.h \
