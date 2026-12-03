@@ -247,8 +247,13 @@ bool EDFInfo::Parse() {
     for (auto & sig : edfsignals) { 
         sig.prefiltering = ReadBytes(80); 
     }
-    for (auto & sig : edfsignals) { 
-        sig.sampleCnt = ReadBytes(8).toLong(&ok); 
+    for (auto &sig : edfsignals) {
+        sig.sampleCnt = ReadBytes(8).toLong(&ok);
+        if (!ok || sig.sampleCnt < 0) {
+            qWarning() << "EDFInfo::Parse() invalid sample count in" << filename;
+            fileData.clear();
+            return false;
+        }
     }
     for (auto & sig : edfsignals) { 
         sig.reserved = ReadBytes(32); 
@@ -267,24 +272,17 @@ bool EDFInfo::Parse() {
 
 bool EDFInfo::ParseSignalData() {
     // Now check the file isn't truncated before allocating space for the values.
-    // The sizes are worked out in qint64: long is 32 bits on Windows, where a damaged header's
-    // record or sample count used to overflow this check, pass it, and then crash in new[] or
-    // write past the end of a short array. Both header fields are at most 8 ASCII digits, so
-    // the qint64 products cannot overflow. A negative sample count is never valid.
-    qint64 allocsize = 0;
-    for (auto & sig : edfsignals) {
-        if (sig.sampleCnt < 0) {
-            qWarning() << "EDFInfo::Parse(): " << filename << " has a negative sample count for" << sig.label;
-            fileData.clear();
-            return false;
+    const qint64 records = edfHdr.num_data_records;
+    qint64 remaining = qint64(datasize) - qint64(pos);
+    bool invalidSize = remaining < 0;
+    for (const auto &signal : edfsignals) {
+        if (signal.sampleCnt < 0 || (records > 0 && signal.sampleCnt > remaining / 2 / records)) {
+            invalidSize = true;
+            break;
         }
-        if (edfHdr.num_data_records > 0) {
-            allocsize += qint64(sig.sampleCnt) * qint64(edfHdr.num_data_records) * 2;
-        }
+        if (records > 0) remaining -= qint64(signal.sampleCnt) * records * 2;
     }
-    // After this check every array below holds no more samples than the file has bytes, so
-    // sample counts and indexes fit in a 32-bit long as well.
-    if (allocsize > qint64(datasize - pos)) {
+    if (invalidSize) {
         // Space required more than the remainder left to read,
         // so abort and let the user clean up the corrupted file themselves
         qWarning() << "EDFInfo::Parse(): " << filename << " is too short!";
@@ -293,15 +291,15 @@ bool EDFInfo::ParseSignalData() {
     }
     // allocate the arrays for the signal values
     for (auto & sig : edfsignals) {
-        long samples = sig.sampleCnt * edfHdr.num_data_records;
-        if (edfHdr.num_data_records <= 0) {
+        const qint64 samples = qint64(sig.sampleCnt) * records;
+        if (records <= 0) {
             sig.dataArray = nullptr;
             continue;
         }
         sig.dataArray = new qint16 [samples];
     }
 
-    for (int recNo = 0; recNo < edfHdr.num_data_records; recNo++) {
+    for (qint64 recNo = 0; recNo < records; recNo++) {
         for (auto & sig : edfsignals) {
             if ( sig.label.contains("Annotations") ) {
                 annotations.push_back(ReadAnnotations( (char *)&signalPtr[pos], sig.sampleCnt*2));
@@ -309,6 +307,7 @@ bool EDFInfo::ParseSignalData() {
             } else {    // it's got genuine 16-bit values
                 for (int j=0;j<sig.sampleCnt;j++) { // Big endian safe
                     qint16 t=Read16();
+                    if (eof) return false;
                     sig.dataArray[recNo*sig.sampleCnt+j]=t;
                     #ifdef TEST_MACROS_ENABLED
                       if (
@@ -391,6 +390,7 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
         if ((c != '+') && (c != '-'))       // Annotaion must start with a +/- sign
             break;
         sign = (data[pos++] == '+');
+        if (pos >= charLen) break;
 
         text = "";
         c = data[pos];
@@ -398,8 +398,10 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
         do {            // collect the offset 
             text += c;
             pos++;
+            if (pos >= charLen) break;      // damaged record: no separator
             c = data[pos];
         } while ((c != AnnoSep) && (c != AnnoDurMark)); // a duration is optional
+        if (pos >= charLen) break;
 
         offset = text.toDouble(&ok);
         if (!ok) {
@@ -416,12 +418,13 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
         // First entry
         if (data[pos] == AnnoDurMark) { // get duration.(preceded by decimal 21 byte)
             pos++;
+            if (pos >= charLen) break;
             text = "";
 
             do {        // collect the duration
                 text += data[pos];
                 pos++;
-            } while ((data[pos] != AnnoSep) && (pos < charLen)); // separator code
+            } while ((pos < charLen) && (data[pos] != AnnoSep)); // separator code
 
             duration = text.toDouble(&ok);
             if (!ok) {
@@ -432,9 +435,11 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
             }
         }
 
-        while ((data[pos] == AnnoSep) && (pos < charLen)) {
+        while ((pos < charLen) && (data[pos] == AnnoSep)) {
             int textLen = 0;
             pos++;
+            if (pos >= charLen)
+                break;
             const char * textStart = &data[pos];
             if (data[pos] == AnnoEnd)
                 break;
@@ -445,7 +450,7 @@ QVector<Annotation> EDFInfo::ReadAnnotations(const char * data, int charLen)
             do {            // collect the annotation text
                 pos++;      // officially UTF-8 is allowed here, so don't mangle it
                 textLen++;
-            } while ((data[pos] != AnnoSep) && (pos < charLen)); // separator code
+            } while ((pos < charLen) && (data[pos] != AnnoSep)); // separator code
             text = QString::fromUtf8(textStart, textLen);
             annoVec.push_back( Annotation( offset, duration, text) );
             if (pos >= charLen) {

@@ -1148,7 +1148,8 @@ test {
         tests/timealignsessiontests.cpp \
         tests/quickaccesstests.cpp \
         tests/glossarytests.cpp \
-        tests/helppaneltests.cpp
+        tests/helppaneltests.cpp \
+        tests/loaderrobustnesstests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1238,7 +1239,8 @@ test {
         tests/timealignsessiontests.h \
         tests/quickaccesstests.h \
         tests/glossarytests.h \
-        tests/helppaneltests.h
+        tests/helppaneltests.h \
+        tests/loaderrobustnesstests.h
 }
 
 macx {
