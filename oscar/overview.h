@@ -27,6 +27,7 @@
 #include "Graphs/gOverviewGraph.h"
 #endif
 #include "Graphs/gSummaryChart.h"
+#include "overviewpresets.h"
 
 #include <QRegularExpression>
 #include <QListWidget>
@@ -106,6 +107,10 @@ class Overview : public QWidget
 
     //! \brief Sets the currently selected date range of the overview display
     void setRange(QDate& start, QDate& end,bool updateGraphs=true);
+    QDate displayedStart() const { return displayStartDate; }
+    QDate displayedEnd() const { return displayEndDate; }
+    OverviewPresets::Preset currentPreset() const { return m_presets.preset(); }
+    void showPreset(OverviewPresets::Preset preset);
 
     /*! \brief Create an overview graph, adding it to the overview gGraphView object
         \param QString name  The title of the graph
@@ -121,6 +126,9 @@ class Overview : public QWidget
     gSummaryChart * stg, *uc, *ahi, * pres, *lk, *npb, *rr, *mv, *tv, *nll, *sn, *ttia;
 
     void RebuildGraphs(bool reset = true);
+
+    //! Saves the graph layout with the user's own choice of graphs, not what a preset shows.
+    void SaveGraphSettings();
 
   public slots:
     void onRebuildGraphs() { RebuildGraphs(true); }
@@ -167,6 +175,11 @@ class Overview : public QWidget
     bool eventFilter(QObject *watched, QEvent *event) override;
 
   private:
+    class QButtonGroup *m_presetButtons = nullptr;
+    OverviewPresets::State m_presets;
+    //! Shows the graphs of \a preset and remembers it for the next start.
+    OverviewPresets::Visibility graphVisibility() const;
+    void setGraphVisibility(const OverviewPresets::Visibility &visibility);
     void CreateAllGraphs();
 
     /*! \brief Redesigned page: moves the selection bar to the top of the page, replaces the

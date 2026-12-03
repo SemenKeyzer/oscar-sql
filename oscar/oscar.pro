@@ -342,6 +342,7 @@ SOURCES += \
     newprofile.cpp \
     notifyMessageBox.cpp \
     overview.cpp \
+    overviewpresets.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
     analysisprefs.cpp \
@@ -358,6 +359,10 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    pdfreportdialog.cpp \
+    pdfreportoptions.cpp \
+    pdfreportwriter.cpp \
+    htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
     speedcheck.cpp \
@@ -597,6 +602,7 @@ HEADERS  += \
     combocheckdelegate.h \
     saveGraphLayoutSettings.h \
     overview.h \
+    overviewpresets.h \
     common_gui.h \
     cprogressbar.h \
     borrowingtimeedit.h \
@@ -627,6 +633,10 @@ HEADERS  += \
     helpstrip.h \
 #    psettings.h \
     reports.h \
+    pdfreportdialog.h \
+    pdfreportoptions.h \
+    pdfreportwriter.h \
+    htmlpages.h \
     sessionbar.h \
     speedcheck.h \
     treecheckdelegate.h \
@@ -1141,6 +1151,9 @@ test {
         tests/glasgowindextests.cpp \
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
+        tests/overviewpresetstests.cpp \
+        tests/htmlpagestests.cpp \
+        tests/pdfreportoptionstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1227,6 +1240,9 @@ test {
         tests/glasgowindextests.h \
         tests/glossarytests.h \
         tests/helppaneltests.h \
+        tests/overviewpresetstests.h \
+        tests/htmlpagestests.h \
+        tests/pdfreportoptionstests.h \
         tests/daytests.h
 }
 
