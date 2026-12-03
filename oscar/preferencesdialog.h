@@ -218,6 +218,7 @@ private:
     class QLineEdit *m_search = nullptr;
     class QListWidget *m_searchResults = nullptr;
     QList<PreferencesSearch::Entry> m_searchFound;
+    class AnalysisPreferencesPage *m_analysisPage = nullptr;
     Profile *profile;
     QHash<ChannelID, QColor> m_new_colors;
 

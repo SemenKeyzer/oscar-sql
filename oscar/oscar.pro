@@ -353,6 +353,7 @@ SOURCES += \
     helppanel.cpp \
     helptips.cpp \
     helpstrip.cpp \
+    analysisprefs.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -467,6 +468,7 @@ SOURCES += \
     SleepLib/analysis/session_analysis.cpp \
     SleepLib/analysis/day_analysis.cpp \
     SleepLib/manual_scoring.cpp \
+    SleepLib/analysis/analysis_service.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -632,6 +634,7 @@ HEADERS  += \
     helppanel.h \
     helptips.h \
     helpstrip.h \
+    analysisprefs.h \
 #    psettings.h \
     reports.h \
     htmlpages.h \
@@ -766,6 +769,7 @@ HEADERS  += \
     SleepLib/analysis/session_analysis.h \
     SleepLib/analysis/day_analysis.h \
     SleepLib/manual_scoring.h \
+    SleepLib/analysis/analysis_service.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \

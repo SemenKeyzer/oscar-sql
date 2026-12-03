@@ -16,6 +16,7 @@ class NightlyAnalysisTests : public QObject
 private slots:
     void initTestCase();
     void testDayAnalysisScoresAndStores();
+    void testAnalysisSettingsRoundTrip();
     void cleanupTestCase();
 
 private:

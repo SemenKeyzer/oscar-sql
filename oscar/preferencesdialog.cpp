@@ -36,6 +36,8 @@
 
 #include "preferencesdialog.h"
 #include "helptips.h"
+#include "analysisprefs.h"
+#include "SleepLib/analysis/analysis_service.h"
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
@@ -227,6 +229,22 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     m_search->installEventFilter(this);
     m_searchResults->installEventFilter(this);
     QTimer::singleShot(0, m_search, [this]() { m_search->setFocus(); });
+    auto *analysisScroll = new QScrollArea(ui->tabWidget);
+    analysisScroll->setWidgetResizable(true);
+    analysisScroll->setFrameShape(QFrame::NoFrame);
+    m_analysisPage = new AnalysisPreferencesPage(analysisScroll);
+    analysisScroll->setWidget(m_analysisPage);
+    ui->tabWidget->addTab(analysisScroll, tr("Analysis"));
+    m_analysisPage->load(profile->analysis->params(), profile->analysis->spo2Thresholds());
+    m_analysisPage->setShowGlasgow(profile->analysis->showGlasgow());
+    m_analysisPage->setShowGlasgowAdapted(profile->analysis->showGlasgowAdapted());
+    m_analysisPage->setRecalculationCounter([this](const analysis::AnalysisParams &parameters) {
+        if (p_profile != profile) return 0;
+        analysis::AnalysisService service;
+        return service.outdatedCountFor(parameters);
+    }, profile->analysis->enabled());
+
+
 
     ui->showLeakRedline->setChecked(profile->cpap->showLeakRedline());
     ui->leakRedlineSpinbox->setValue(profile->cpap->leakRedline());
@@ -1306,6 +1324,10 @@ bool PreferencesDialog::Save()
     profile->saveChannels();
 
     p_pref->Save();
+    profile->analysis->setParams(m_analysisPage->params());
+    profile->analysis->setSpo2Thresholds(m_analysisPage->spo2Thresholds());
+    profile->analysis->setShowGlasgow(m_analysisPage->showGlasgow());
+    profile->analysis->setShowGlasgowAdapted(m_analysisPage->showGlasgowAdapted());
     profile->Save();
     profile->resetOxiChannelPref();
 
