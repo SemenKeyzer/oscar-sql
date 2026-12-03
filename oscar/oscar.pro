@@ -451,6 +451,7 @@ SOURCES += \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
     SleepLib/analysis/analysis_params.cpp \
+    SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -730,6 +731,7 @@ HEADERS  += \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
     SleepLib/analysis/analysis_params.h \
+    SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \

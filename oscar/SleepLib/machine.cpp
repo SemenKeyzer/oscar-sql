@@ -1104,11 +1104,11 @@ void Machine::noteReportedChannels(Session * sess)
     // A session loaded from the database carries its counts in m_cnt, and so does one
     // whose events have already been trashed after UpdateSummaries() ...
     for (auto it = sess->m_cnt.cbegin(); it != sess->m_cnt.cend(); ++it) {
-        if (it.value() > 0) m_reportedChannels.insert(it.key());
+        if (it.value() > 0 && !schema::channel[it.key()].isComputed()) m_reportedChannels.insert(it.key());
     }
     // ... while one freshly built by a loader still has its events in the EventLists.
     for (auto it = sess->eventlist.cbegin(); it != sess->eventlist.cend(); ++it) {
-        if (m_reportedChannels.contains(it.key())) continue;
+        if (m_reportedChannels.contains(it.key()) || schema::channel[it.key()].isComputed()) continue;
         for (EventList * el : it.value()) {
             if (el && el->count() > 0) {
                 m_reportedChannels.insert(it.key());

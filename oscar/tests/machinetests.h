@@ -14,6 +14,8 @@ class MachineTests : public QObject
 {
     Q_OBJECT
 private slots:
+    void testComputedChannelsAreNotReportedByDevice();
+    void testAnalysisChannelsAreNotInAhi();
     void initTestCase();
     void testReportedChannelsFromEventLists();
     void testReportedChannelsFromCounts();

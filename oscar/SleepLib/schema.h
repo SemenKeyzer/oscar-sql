@@ -174,6 +174,11 @@ class Channel
 
     void setShowInOverview(bool b) { m_showInOverview = b; }
 
+    //! A derived channel does not describe a capability of the device.
+    bool isComputed() const { return m_computed; }
+    void setComputed(bool b) { m_computed = b; }
+
+
     //! \brief Retrieves options that may have been set for the channel.  Used for CPAP Mode, EPR level.
     QString option(int i) {
         if (m_options.contains(i)) {
@@ -245,6 +250,7 @@ class Channel
     short m_order;
 
     bool m_showInOverview;
+    bool m_computed = false;
 
     ChannelDefaults m_defaults;
     bool m_hasDefaults = false;

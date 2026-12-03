@@ -7,6 +7,7 @@
  * for more details. */
 
 #include "machinetests.h"
+#include "SleepLib/analysis/analysis_channels.h"
 #include "SleepLib/machine.h"
 #include "SleepLib/session.h"
 #include "SleepLib/schema.h"
@@ -80,5 +81,26 @@ void MachineTests::testAvailableChannelsAscending()
     QVERIFY(std::is_sorted(got.cbegin(), got.cend()));
     for (ChannelID code : flags) {
         QVERIFY(got.contains(code));
+    }
+}
+
+void MachineTests::testComputedChannelsAreNotReportedByDevice()
+{
+    Machine mach(nullptr, 21);
+    Session sess(&mach, 1);
+    sess.AddEventList(AN_ObstructiveHypopnea, EVL_Event)->AddEvent(1000, 12);
+    sess.AddEventList(AN_CentralHypopnea, EVL_Event)->AddEvent(2000, 12);
+    sess.m_cnt[AN_ObstructiveApnea] = 4;
+    mach.noteReportedChannels(&sess);
+    QVERIFY(!mach.hasReportedEvents(AN_ObstructiveHypopnea));
+    QVERIFY(!mach.hasReportedEvents(AN_ObstructiveApnea));
+    QVERIFY(!mach.reportsHypopneaMechanism());
+}
+
+void MachineTests::testAnalysisChannelsAreNotInAhi()
+{
+    for (ChannelID code : analysis::flowChannels() + analysis::hypopneaChannels()) {
+        QVERIFY(!ahiChannels.contains(code));
+        QVERIFY(!cahiChannels.contains(code));
     }
 }
