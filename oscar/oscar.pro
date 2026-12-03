@@ -342,6 +342,7 @@ SOURCES += \
     newprofile.cpp \
     notifyMessageBox.cpp \
     overview.cpp \
+    overviewpresets.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
     profileselector.cpp \
@@ -573,6 +574,7 @@ HEADERS  += \
     combocheckdelegate.h \
     saveGraphLayoutSettings.h \
     overview.h \
+    overviewpresets.h \
     common_gui.h \
     cprogressbar.h \
     borrowingtimeedit.h \
@@ -1080,6 +1082,7 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/overviewpresetstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1154,6 +1157,7 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/overviewpresetstests.h \
         tests/daytests.h
 }
 
