@@ -671,6 +671,7 @@ HEADERS  += \
     Graphs/gSessionGapLayer.h \
     Graphs/gFooBar.h \
     Graphs/gGraph.h \
+    Graphs/stayopenmenu.h \
     Graphs/scoringresize.h \
     Graphs/scoringgesture.h \
     Graphs/gGraphView.h \
@@ -1197,6 +1198,7 @@ test {
         tests/manualscoringtests.cpp \
         tests/scoringmenustests.cpp \
         tests/scoringmodetests.cpp \
+        tests/graphmenustests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/rs01importtests.cpp \
@@ -1308,6 +1310,7 @@ test {
         tests/manualscoringtests.h \
         tests/scoringmenustests.h \
         tests/scoringmodetests.h \
+        tests/graphmenustests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/daytests.h \

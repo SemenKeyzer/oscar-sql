@@ -751,6 +751,9 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
         GraphView->redraw();
         scoring->setText(enabled ? tr("Finish manual scoring") : tr("Manual scoring"));
     });
+    connect(GraphView, &gGraphView::eventTypesChanged, this, [this] {
+        if (p_profile) updateEventsCombo(p_profile->GetDay(previous_date));
+    });
     connect(GraphView, &gGraphView::scoringModeExitRequested, scoring, [scoring] { scoring->setChecked(false); });
     connect(GraphView, &gGraphView::scoringRangeSelected, this, &Daily::onScoringRange);
     connect(GraphView, &gGraphView::scoringContextRequested, this, &Daily::onScoringContext);

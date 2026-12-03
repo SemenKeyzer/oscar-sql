@@ -898,6 +898,8 @@ public:
     QMenu * context_menu;
     QMenu *m_nasalSmoothing = nullptr;
     QAction *m_showDesatFill = nullptr;
+    QAction *m_hideGraphAction = nullptr;
+    QMenu *m_eventTypes = nullptr;
     QAction * pin_action;
     QAction * popout_action;
     QPixmap pin_icon;
@@ -975,6 +977,7 @@ public:
     void updateCurrentTime(double);
     void updateRange(double,double);
     void GraphsChanged();
+    void eventTypesChanged();
     void XBoundsChanged(qint64 ,qint64);
     void alignDragStarted();
     void alignDragMoved(double rawDeltaMs, double msPerPx);

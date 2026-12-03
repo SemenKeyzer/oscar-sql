@@ -1,5 +1,7 @@
 #include <QActionGroup>
 #include "Graphs/gManualScoringLayer.h"
+#include "Graphs/stayopenmenu.h"
+#include "Graphs/gFlagsLine.h"
 #include "common_gui.h"
 /* gGraphView Implementation
  *
@@ -473,7 +475,28 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 #endif
 #endif
 
-    context_menu = new QMenu(this);
+    context_menu = new StayOpenMenu(this);
+    m_hideGraphAction = context_menu->addAction(tr("Hide graph"));
+    connect(m_hideGraphAction, &QAction::triggered, this, [this] {
+        if (!m_menuGraph || m_menuGraph->isSnapshot()) return;
+        m_menuGraph->setVisible(false);
+        updateScale();
+        emit GraphsChanged();
+        timedRedraw(0);
+    });
+    m_eventTypes = new StayOpenMenu(tr("Event types"), context_menu);
+    context_menu->addMenu(m_eventTypes);
+    connect(m_eventTypes, &QMenu::triggered, this, [this](QAction *row) {
+        auto *action = qobject_cast<QWidgetAction *>(row);
+        auto *box = action ? qobject_cast<QCheckBox *>(action->defaultWidget()) : nullptr;
+        if (!box || !m_menuGraph) return;
+        schema::channel[row->data().toUInt()].setEnabled(box->isChecked());
+        for (auto *layer : m_menuGraph->layers()) {
+            if (auto *flags = dynamic_cast<gFlagsGroup *>(layer)) flags->refreshConfiguration(m_menuGraph);
+        }
+        emit eventTypesChanged();
+        timedRedraw(0);
+    });
     m_showDesatFill = context_menu->addAction(tr("Shade desaturation area"));
     m_showDesatFill->setCheckable(true);
     connect(m_showDesatFill, &QAction::toggled, this, [this](bool show) {
@@ -528,17 +551,21 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
-    plots_menu = context_menu->addMenu(tr("Plots"));
+    plots_menu = new StayOpenMenu(tr("Plots"), context_menu);
+    context_menu->addMenu(plots_menu);
     connect(plots_menu, SIGNAL(triggered(QAction*)), this, SLOT(onPlotsClicked(QAction*)));
 
 
-    cpap_menu = context_menu->addMenu(tr("CPAP Overlays"));
+    cpap_menu = new StayOpenMenu(tr("CPAP Overlays"), context_menu);
+    context_menu->addMenu(cpap_menu);
     connect(cpap_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    oximeter_menu = context_menu->addMenu(tr("Oximeter Overlays"));
+    oximeter_menu = new StayOpenMenu(tr("Oximeter Overlays"), context_menu);
+    context_menu->addMenu(oximeter_menu);
     connect(oximeter_menu, SIGNAL(triggered(QAction*)), this, SLOT(onOverlaysClicked(QAction*)));
 
-    lines_menu = context_menu->addMenu(tr("Dotted Lines"));
+    lines_menu = new StayOpenMenu(tr("Dotted Lines"), context_menu);
+    context_menu->addMenu(lines_menu);
     connect(lines_menu, SIGNAL(triggered(QAction*)), this, SLOT(onLinesClicked(QAction*)));
 
     // The menu's colours are set each time it is shown (showGraphMenu), to follow light and dark
@@ -766,6 +793,10 @@ void gGraphView::arrangeCardMenu()
     context_menu->addAction(snap_action);
     context_menu->addAction(zoom100_action);
 
+    context_menu->addAction(m_hideGraphAction);
+    context_menu->addAction(m_showDesatFill);
+    context_menu->addMenu(m_nasalSmoothing);
+
     context_menu->addAction(m_headYAxis = menuHeading(tr("Y-axis")));
     m_autoScale = context_menu->addAction(tr("Auto scale"));
     m_autoScale->setCheckable(true);
@@ -793,6 +824,7 @@ void gGraphView::arrangeCardMenu()
     context_menu->addMenu(limits_menu);
 
     context_menu->addAction(m_headOverlays = menuHeading(tr("Overlays")));
+    context_menu->addMenu(m_eventTypes);
     context_menu->addMenu(plots_menu);
     context_menu->addMenu(cpap_menu);
     context_menu->addMenu(oximeter_menu);
@@ -2672,6 +2704,27 @@ void gGraphView::paintAlignFrames(QPainter &painter)
 void gGraphView::populateMenu(gGraph * graph)
 {
     QAction * action;
+    m_hideGraphAction->setVisible(!graph->isSnapshot());
+    m_eventTypes->clear();
+    for (Layer *layer : graph->layers()) {
+        auto *flags = dynamic_cast<gFlagsGroup *>(layer);
+        if (!flags) continue;
+        for (gFlagsLine *line : flags->visibleLayers()) {
+            const ChannelID code = line->code();
+            auto &channel = schema::channel[code];
+            auto *row = new QWidgetAction(m_eventTypes);
+            auto *box = new QCheckBox(channel.fullname(), m_eventTypes);
+            row->setData(code);
+            row->setCheckable(true);
+            row->setDefaultWidget(box);
+            box->setChecked(channel.enabled());
+            box->setToolTip(channel.description());
+            StayOpenMenu::reportClicks(box, row, m_eventTypes);
+            m_eventTypes->addAction(row);
+        }
+        break;
+    }
+    m_eventTypes->menuAction()->setVisible(!m_eventTypes->actions().isEmpty());
 
     m_alignMenuGraph = graph;
     align_action->setVisible(m_alignMenuPredicate && !graph->isSnapshot() && m_alignMenuPredicate(graph));
@@ -2761,7 +2814,7 @@ void gGraphView::populateMenu(gGraph * graph)
                 widget->setData(QString("%1|%2").arg(graph->name()).arg(i));
 
                 connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-                connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+                StayOpenMenu::reportClicks(chbox, widget, lines_menu);
 
                 bool b = lc->m_dot_enabled[dot.code][dot.type]; //chan.calc[dot.type].enabled;
                 chbox->setChecked(b);
@@ -2808,7 +2861,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, plots_menu);
 
             bool b = lc->m_enabled[code];
             chbox->setChecked(b);
@@ -2862,7 +2915,7 @@ void gGraphView::populateMenu(gGraph * graph)
             widget->setData(QString("%1|%2").arg(graph->name()).arg(code));
 
             connect(chbox, SIGNAL(toggled(bool)), widget, SLOT(setChecked(bool)));
-            connect(chbox, SIGNAL(clicked()), widget, SLOT(trigger()));
+            StayOpenMenu::reportClicks(chbox, widget, chan.machtype() == MT_OXIMETER ? oximeter_menu : cpap_menu);
 
             bool b = lc->m_flags_enabled[code];
             chbox->setChecked(b);
