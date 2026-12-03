@@ -34,6 +34,8 @@
 
 // Database repositories
 #include "../database/database_manager.h"
+#include "manual_scoring.h"
+#include "../database/manual_scoring_repository.h"
 #include "../database/session_repository.h"
 #include "../database/session_settings_repository.h"
 #include "../database/session_channels_repository.h"
@@ -3005,6 +3007,10 @@ bool Session::StoreToDatabase()
     // Now that m_database_id is set, we can store the calculated summary data
     // already done?
     StoreSummaryToDatabase();
+
+    if (ManualScoringRepository::hasScoring(ManualScoring::keyOf(this))) {
+        ManualScoring::refresh(this);
+    }
     PERF_TIMER_STOP("Session::StoreDB::Summaries");
 
 #ifdef DBDEBUG
@@ -3248,6 +3254,7 @@ bool Session::LoadFromDatabase()
 
     // Mark summary as loaded since we have the cached statistics
     s_summary_loaded = true;
+    ManualScoring::loadSummary(this);
     
 #ifdef DBDEBUG
     qDebug() << "Session::LoadFromDatabase(): Successfully loaded session" << s_session

@@ -51,6 +51,14 @@ Headline headline(Day *day)
         h.name = STR_TR_RDI;
     }
     h.fullName = schema::channel[ahichan].fullname();
+    if (h.present && day->hasScoredCpapSessions()) {
+        if (day->scoredHours() > 0) {
+            const double index = ahichan == CPAP_RDI ? day->scoredRdi() : day->scoredPerHour(AllAhiChannels);
+            h.scoredIndex = QObject::tr("%1 after manual scoring: %2").arg(h.name, QString::number(index, 'f', 2));
+        } else {
+            h.scoredIndex = QObject::tr("Manual scoring: no time left to calculate %1").arg(h.name);
+        }
+    }
 
     // Obstructive and central breakdown of the same index, only for a device that scores
     // hypopneas by mechanism — for any other device OAHI would just restate AHI (GitLab #261).
