@@ -8,6 +8,7 @@
  * for more details. */
 
 #define TEST_MACROS_ENABLEDoff
+#include "SleepLib/manual_scoring.h"
 #include <test_macros.h>
 
 #include <QFileDialog>
@@ -151,6 +152,21 @@ void ExportCSV::on_quickRangeCombo_activated(int index)
     }
 }
 
+namespace {
+
+double sessionScoredCount(Session *session, ChannelID channel)
+{
+    if (const auto *group = ahiChannelGroup(channel)) {
+        double count = 0;
+        for (ChannelID member : *group) count += sessionScoredCount(session, member);
+        return count;
+    }
+    const double count = session->count(channel);
+    return session->enabled() ? count + session->manualDelta().value(channel) : count;
+}
+
+} // namespace
+
 void ExportCSV::on_exportButton_clicked()
 {
     QFile file(ui->filenameEdit->text());
@@ -248,11 +264,14 @@ void ExportCSV::on_exportButton_clicked()
                 int s = int(time) % 60;
                 data += sep + QString::asprintf("%02i:%02i:%02i", h, m, s);
 
-                float ahi = day->calcAHI();
+                const double ahi = day->scoredPerHour(AllAhiChannels);
                 data += sep + QString::number(ahi, 'f', 3);
 
                 for (int i = 0; i < countlist.size(); i++) {
-                    data += sep + QString::number(day->count(countlist.at(i)));
+                    const ChannelID channel = countlist.at(i);
+                    const double count = ManualScoring::countedChannels().contains(channel)
+                        ? day->scoredCount(channel) : day->count(channel);
+                    data += sep + QString::number(count);
                 }
 
                 for (int i = 0; i < avglist.size(); i++) {
@@ -293,12 +312,13 @@ void ExportCSV::on_exportButton_clicked()
                     int s = int(time) % 60;
                     data += sep + QString::asprintf("%02i:%02i:%02i", h, m, s);
 
-                    const double sessHours = sess->hours();
-                    float ahi = (sessHours > 0) ? sess->count(AllAhiChannels) / sessHours : 0;
+                    const double excluded = sess->enabled() ? sess->manualExcludedMs() / 3600000.0 : 0;
+                    const double sessHours = sess->hours() - excluded;
+                    const double ahi = sessHours >= 1.0 / 3600.0 ? sessionScoredCount(sess, AllAhiChannels) / sessHours : 0;
                     data += sep + QString::number(ahi, 'f', 3);
 
                     for (int j = 0; j < countlist.size(); j++) {
-                        data += sep + QString::number(sess->count(countlist.at(j)));
+                        data += sep + QString::number(sessionScoredCount(sess, countlist.at(j)));
                     }
 
                     for (int j = 0; j < avglist.size(); j++) {
