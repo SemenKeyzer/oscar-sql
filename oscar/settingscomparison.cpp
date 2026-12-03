@@ -138,6 +138,7 @@ int decimals(Column column)
     case Nights:
         return 0;
     case Usage:
+    case ScoredAhi:
     case DeviceAhi:
     case DeviceOai:
     case DeviceCai:
@@ -157,7 +158,7 @@ int decimals(Column column)
 
 namespace {
 
-const QList<Column> kTableColumns { Nights, Usage, DeviceAhi, DeviceOai, DeviceCai, AnalysisAhi, Leak, Pressure, FlowLimitation, Glasgow, Odi3, Below90 };
+const QList<Column> kTableColumns { Nights, Usage, DeviceAhi, DeviceOai, DeviceCai, ScoredAhi, AnalysisAhi, Leak, Pressure, FlowLimitation, Glasgow, Odi3, Below90 };
 
 QString columnHelpKey(Column column)
 {
@@ -165,6 +166,7 @@ QString columnHelpKey(Column column)
     case Nights: return QStringLiteral("nights_with_data");
     case Usage: return QStringLiteral("usage");
     case DeviceAhi: return QStringLiteral("ahi");
+    case ScoredAhi: return QStringLiteral("manual_scoring");
     case DeviceOai: return QStringLiteral("oai");
     case DeviceCai: return QStringLiteral("cai");
     case AnalysisAhi: return QStringLiteral("an_ahi");
@@ -185,6 +187,7 @@ QString columnTitle(Column column, const Options &options)
     switch (column) {
     case Nights: return QCoreApplication::translate("SettingsComparison", "Nights");
     case Usage: return QCoreApplication::translate("SettingsComparison", "Usage, h");
+    case ScoredAhi: return QCoreApplication::translate("SettingsComparison", "%1 after manual scoring").arg(options.ahiName);
     case DeviceAhi: return QCoreApplication::translate("SettingsComparison", "Device %1").arg(options.ahiName);
     case DeviceOai: return QCoreApplication::translate("SettingsComparison", "OAI");
     case DeviceCai: return QCoreApplication::translate("SettingsComparison", "CAI");
@@ -224,6 +227,9 @@ QString html(const QList<Row> &rows, const Options &options)
         for (Column c : { AnalysisAhi, FlowLimitation, Glasgow, Odi3, Below90 }) columns.removeAll(c);
     }
     if (!options.glasgow) columns.removeAll(Glasgow);
+    if (std::none_of(rows.cbegin(), rows.cend(), [](const Row &row) { return std::isfinite(row.values[ScoredAhi]); })) {
+        columns.removeAll(ScoredAhi);
+    }
     QVector<QSet<int>> winners(ColumnCount);
     for (Column c : columns) winners[c] = best(rows, c);
 

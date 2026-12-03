@@ -14,6 +14,7 @@
 #include <QApplication>
 #include "statistics.h"
 #include "pdfreportwriter.h"
+#include "doctorreport.h"
 
 #include <QDateTime>
 #include <QFile>
@@ -464,4 +465,24 @@ void SummaryStatisticsTests::testStatisticsPdf()
     QFile clinician(clinicianPath);
     QVERIFY(clinician.open(QIODevice::ReadOnly));
     QVERIFY(clinician.read(5) == "%PDF-");
+}
+
+void SummaryStatisticsTests::testManualScoringInClinicianReport()
+{
+    const QDate date(2026, 10, 1);
+    const double originalHours = m_day->hours(MT_CPAP);
+    QVERIFY(originalHours > 0.25);
+    Statistics statistics;
+    const DoctorReport original = statistics.doctorReport(date, date, StatisticsSections());
+    m_session->setManualScoring({ { CPAP_Obstructive, 4 } }, 900000, 0, true);
+    const DoctorReport adjusted = statistics.doctorReport(date, date, StatisticsSections());
+    m_session->setManualScoring({}, 0, 0, false);
+
+    QCOMPARE(adjusted.correctedNights, 1);
+    QCOMPARE(adjusted.meanHours, originalHours);
+    QCOMPARE(adjusted.deviceAhiUncorrected, original.deviceAhi);
+    const double expected = (original.deviceAhi * originalHours + 4) / (originalHours - 0.25);
+    QCOMPARE(adjusted.deviceAhi, expected);
+    QVERIFY(!adjusted.comparison.isEmpty());
+    QCOMPARE(adjusted.comparison.first().values[SettingsComparison::ScoredAhi], expected);
 }

@@ -56,7 +56,7 @@ struct Group {
 //! Merges \a periods with equal settings and device; the group used last comes first.
 QList<Group> group(const QList<Period> &periods);
 
-enum Column { Nights, Usage, DeviceAhi, DeviceOai, DeviceCai, AnalysisAhi, Leak, Pressure, FlowLimitation, Glasgow, Odi3, Below90, ColumnCount };
+enum Column { Nights, Usage, DeviceAhi, DeviceOai, DeviceCai, ScoredAhi, AnalysisAhi, Leak, Pressure, FlowLimitation, Glasgow, Odi3, Below90, ColumnCount };
 //! The columns of the comparison table, in order.
 QList<Column> tableColumns();
 
