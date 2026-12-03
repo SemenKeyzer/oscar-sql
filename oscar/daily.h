@@ -445,6 +445,9 @@ private:
     QPair<qint64, qint64> scoringLimits(const ScoringResize::Target &target);
     void onScoringResized(const ScoringResize::Target &target, qint64 startMs, qint64 endMs);
     void refreshScoringDay();
+    void setRepeatedScoringType(ChannelID channel);
+    QCheckBox *m_repeatScoring = nullptr;
+    ChannelID m_repeatedScoringType = 0;
     QSharedPointer<QVector<analysis::Desaturation>> m_scoringDesaturations;
     gDesatFill *m_desatFill = nullptr;
     QLabel *m_scoredRei = nullptr;

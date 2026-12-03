@@ -696,8 +696,21 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     scoring->setToolTip(tr("Drag on the flow graph to select a range. Right-click a breathing event to edit it."));
     QLayout *scoringBar = m_toolbar ? m_toolbar->layout() : ui->frame->layout();
     scoringBar->addWidget(scoring);
+    m_repeatScoring = new QCheckBox(this);
+    m_repeatScoring->setVisible(false);
+    scoringBar->addWidget(m_repeatScoring);
+    setRepeatedScoringType(0);
+    connect(m_repeatScoring, &QCheckBox::toggled, this, [this](bool on) {
+        if (!on) setRepeatedScoringType(0);
+    });
+
     connect(scoring, &QPushButton::toggled, this, [this, scoring](bool enabled) {
         GraphView->setScoringMode(enabled);
+        m_repeatScoring->setVisible(enabled);
+        if (!enabled) {
+            m_repeatScoring->setChecked(false);
+            setRepeatedScoringType(0);
+        }
         if (enabled) GraphView->setFocus();
         Day *day = p_profile ? p_profile->GetDay(previous_date) : nullptr;
         if (enabled && day && std::any_of(day->sessions.cbegin(), day->sessions.cend(), ManualScoring::isScreenerSession)) {
@@ -2296,6 +2309,7 @@ void Daily::Load(QDate date)
     const QString dateText = date.toString(QLocale::system().dateFormat(QLocale::ShortFormat));
     // The status line draws plain text, so Modern leaves out the tags Classic shows
     dateDisplay->setText(m_modern ? dateText : "<i>" + dateText + "</i>");
+    if (date != previous_date) setRepeatedScoringType(0);
     previous_date=date;
 
     Day * day = p_profile->GetDay(date);
@@ -3912,15 +3926,35 @@ void Daily::refreshScoringDay()
     });
 }
 
+void Daily::setRepeatedScoringType(ChannelID channel)
+{
+    m_repeatedScoringType = channel;
+    if (m_repeatScoring) {
+        m_repeatScoring->setText(channel ? tr("Repeat: %1").arg(ScoringMenus::typeName(channel))
+                                        : tr("Repeat last event type"));
+    }
+}
+
 void Daily::onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position)
 {
     const QDate date = previous_date;
     const bool spo2 = graph && graph->name() == STR_GRAPH_Oxi_SPO2;
     if (spo2 && !analysis::analysisShown()) return;
+    const bool nasal = graph && graph->name() == schema::channel[OXI_NasalFlow].code();
+    if (!spo2 && m_repeatScoring->isChecked() && m_repeatedScoringType != 0) {
+        applyScoring({{QStringLiteral("action"), QStringLiteral("add")},
+                      {QStringLiteral("channel"), m_repeatedScoringType},
+                      {QStringLiteral("nasal"), nasal}}, startMs, endMs);
+        return;
+    }
     QScopedPointer<QMenu> menu(spo2 ? ScoringMenus::forOximetryRange(this) : ScoringMenus::forRange(endMs - startMs, this, graph && graph->name() == STR_GRAPH_FlowRate));
     if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
         QVariantMap choice = chosen->data().toMap();
-        choice.insert(QStringLiteral("nasal"), graph && graph->name() == schema::channel[OXI_NasalFlow].code());
+        choice.insert(QStringLiteral("nasal"), nasal);
+        if (!spo2 && m_repeatScoring->isChecked()) {
+            const bool add = choice.value(QStringLiteral("action")).toString() == QLatin1String("add");
+            setRepeatedScoringType(add ? choice.value(QStringLiteral("channel")).toUInt() : 0);
+        }
         applyScoring(choice, startMs, endMs);
     }
 }
