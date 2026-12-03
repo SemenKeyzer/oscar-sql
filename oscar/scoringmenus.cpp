@@ -98,12 +98,29 @@ QMenu *ScoringMenus::forExcluded(qint64 editId, QWidget *parent)
     return menu;
 }
 
+QMenu *ScoringMenus::forOximetryRange(QWidget *parent)
+{
+    auto *menu = new QMenu(parent);
+    menu->addAction(tr("Score a desaturation"))->setData(data("desat"));
+    menu->addAction(tr("Mark as oximetry artefact"))->setData(data("oxi-exclude"));
+    menu->addAction(tr("Mark as valid oximetry"))->setData(data("oxi-keep"));
+    return menu;
+}
+
+QMenu *ScoringMenus::forDesaturation(qint64 end, qint64 editId, QWidget *parent)
+{
+    auto *menu = new QMenu(parent);
+    if (editId > 0) menu->addAction(tr("Undo this desaturation"))->setData(data("undo", 0, 0, end, editId));
+    else menu->addAction(tr("Remove this desaturation"))->setData(data("remove-desat", 0, 0, end));
+    return menu;
+}
+
 QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
 {
     using ManualScoring::Kind;
     QList<EditRow> rows;
     if (!day) return rows;
-    QSet<QPair<qint64, qint64>> stretches;
+    QSet<QPair<int, QPair<qint64, qint64>>> stretches;
     for (Session *s : day->sessions) {
         if (!ManualScoring::isStretchSession(s)) continue;   // a switched-off session's edits do not count
         const qint64 c = s->correctionMs();   // stored in device time, listed in graph time
@@ -124,16 +141,18 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 text = tr("%1: %2 → %3 s").arg(schema::channel[e.channel].label(), before, after);
                 break;
             }
+            case Kind::OxiExclude:
             case Kind::Exclude: {   // one row however many sessions it is on (each copy in its device time)
-                const QPair<qint64, qint64> span(e.startMs + c, e.endMs + c);
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
-                text = tr("excluded %1 s").arg((e.endMs - e.startMs) / 1000);
+                text = (e.kind == Kind::OxiExclude ? tr("oximetry artefact, %1 s") : tr("excluded %1 s"))
+                    .arg((e.endMs - e.startMs) / 1000);
                 break;
             }
             case Kind::Keep: {   // «Не артефакт», one row however many sessions it is on
-                const QPair<qint64, qint64> span(e.startMs + c, -(e.endMs + c));   // apart from the other stretches
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the other stretches
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -141,7 +160,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 break;
             }
             case Kind::Desat: {   // one row however many sessions it is on
-                const QPair<qint64, qint64> span(e.startMs + c + 1, e.endMs + c + 1);   // apart from the other stretches
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the other stretches
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -152,7 +171,7 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
                 text = tr("desaturation removed");
                 break;
             case Kind::Mark: {   // a stretch across sessions is one row
-                const QPair<qint64, qint64> span(-e.startMs, -e.endMs);   // apart from the excluded ones
+                const auto span = qMakePair(int(e.kind), qMakePair(e.startMs + c, e.endMs + c));   // apart from the excluded ones
                 if (stretches.contains(span)) continue;
                 stretches.insert(span);
                 at = e.startMs + c;
@@ -165,21 +184,4 @@ QList<ScoringMenus::EditRow> ScoringMenus::editRows(Day *day)
     }
     std::sort(rows.begin(), rows.end(), [](const EditRow &a, const EditRow &b) { return a.timeMs < b.timeMs; });
     return rows;
-}
-
-QMenu *ScoringMenus::forOximetryRange(QWidget *parent)
-{
-    auto *menu = new QMenu(parent);
-    menu->addAction(tr("Score a desaturation"))->setData(data("desat"));
-    menu->addAction(tr("Mark as oximetry artefact"))->setData(data("oxi-exclude"));
-    menu->addAction(tr("Mark as valid oximetry"))->setData(data("oxi-keep"));
-    return menu;
-}
-
-QMenu *ScoringMenus::forDesaturation(qint64 end, qint64 editId, QWidget *parent)
-{
-    auto *menu = new QMenu(parent);
-    if (editId > 0) menu->addAction(tr("Undo this desaturation"))->setData(data("undo", 0, 0, end, editId));
-    else menu->addAction(tr("Remove this desaturation"))->setData(data("remove-desat", 0, 0, end));
-    return menu;
 }
