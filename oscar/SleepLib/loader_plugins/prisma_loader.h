@@ -224,6 +224,7 @@ class PrismaLoader : public CPAPLoader
     static bool initialized;
   public:
     PrismaLoader();
+    static bool backupCard(const QString &card, const QString &backup);
     virtual ~PrismaLoader();
 
     //! \brief Detect if the given path contains a valid Folder structure

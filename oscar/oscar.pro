@@ -1044,6 +1044,7 @@ test {
         tests/bmcarchivetests.cpp \
         tests/prismaventtests.cpp \
         tests/prismalinetests.cpp \
+        tests/prismabackuptests.cpp \
         tests/respiratoryeventstests.cpp \
         tests/summarystatisticstests.cpp \
         tests/bmcsessionendstests.cpp \
@@ -1118,6 +1119,7 @@ test {
         tests/bmcarchivetests.h \
         tests/prismaventtests.h \
         tests/prismalinetests.h \
+        tests/prismabackuptests.h \
         tests/respiratoryeventstests.h \
         tests/summarystatisticstests.h \
         tests/bmcsessionendstests.h \
