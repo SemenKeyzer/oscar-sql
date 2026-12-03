@@ -227,7 +227,8 @@ QString Welcome::GenerateCPAPHTML()
             QDate endtime = date.addDays(-1);
 
 
-            EventDataType ahi = (hours > 0) ? day->count(AllAhiChannels) / hours : 0;
+            const bool rdi = p_profile->general->calculateRDI();
+            const EventDataType ahi = rdi ? day->scoredRdi() : day->scoredPerHour(AllAhiChannels);
             EventDataType ahidays = calcAHI(starttime, endtime);
 
             const QString under = tr("under");
@@ -247,7 +248,14 @@ QString Welcome::GenerateCPAPHTML()
                 comp = equal;
             }
 
-            html += tr("You had an AHI of %1, which is %2 your %3 day average of %4.").arg(ahi,0,'f',2).arg(comp).arg(averagedays).arg(ahidays,0,'f',2);
+            const QString indexName = rdi ? STR_TR_RDI : STR_TR_AHI;
+            html += tr("Your %1 was %2, which is %3 your %4 day average of %5.")
+                .arg(indexName).arg(ahi, 0, 'f', 2).arg(comp).arg(averagedays).arg(ahidays, 0, 'f', 2);
+            if (day->hasScoredCpapSessions()) {
+                const double device = rdi ? day->calcRDI() : day->calcAHI();
+                html += QStringLiteral("<br/>") + tr("Includes manual scoring. Device %1: %2.")
+                    .arg(indexName).arg(device, 0, 'f', 2);
+            }
 
             html += "<br/>";
 

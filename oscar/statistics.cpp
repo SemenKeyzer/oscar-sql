@@ -1073,28 +1073,24 @@ bool isRERAenabled()
 // Add RERA if calculating RDI instead of just AHI
 enum class RDI_MODE {RM_RDI=1,RM_AHI=0};
 
-EventDataType calcAHIorRDI(QDate start, QDate end , RDI_MODE mode)
+static EventDataType scoredIndex(QDate start, QDate end, ChannelID group, bool rera)
 {
-    EventDataType cnt = 0;
-    EventDataType ahi = 0;
-
-    for (int i = 0; i < ahiChannels.size(); i++)
-    {
-        cnt += p_profile->calcCount(ahiChannels.at(i), MT_CPAP, start, end);
+    if (!start.isValid()) start = p_profile->LastGoodDay(MT_CPAP);
+    if (!end.isValid()) end = p_profile->LastGoodDay(MT_CPAP);
+    double events = 0, hours = 0;
+    for (QDate date = start; date.isValid() && date <= end; date = date.addDays(1)) {
+        Day *day = p_profile->GetGoodDay(date, MT_CPAP);
+        if (!day) continue;
+        hours += day->scoredHours();
+        events += day->scoredCount(group);
+        if (rera) events += day->scoredCount(CPAP_RERA);
     }
-    if (mode == RDI_MODE::RM_RDI) {
-        cnt += p_profile->calcCount(CPAP_RERA, MT_CPAP, start, end);
-    }
+    return hours > 0 ? events / hours : 0;
+}
 
-    EventDataType hours = p_profile->calcHours(MT_CPAP, start, end);
-
-    if (hours > 0) {
-        ahi = cnt / hours;
-    } else {
-        ahi = 0;
-    }
-
-    return ahi;
+EventDataType calcAHIorRDI(QDate start, QDate end, RDI_MODE mode)
+{
+    return scoredIndex(start, end, AllAhiChannels, mode == RDI_MODE::RM_RDI);
 }
 
 EventDataType calcAHI(QDate start, QDate end) {
@@ -1104,26 +1100,12 @@ EventDataType calcAHI(QDate start, QDate end) {
 // Index over one bucket of the AHI channels, as total # of events / total hours used.
 // RERA is never included: an arousal is neither obstructive nor central, so unlike
 // calcAHIorRDI() these do not vary with the RDI preference. calcOAHI + calcCAHI == AHI.
-static EventDataType calcAhiBucket(const QVector<ChannelID> & channels, QDate start, QDate end)
-{
-    EventDataType cnt = 0;
-
-    for (int i = 0; i < channels.size(); i++)
-    {
-        cnt += p_profile->calcCount(channels.at(i), MT_CPAP, start, end);
-    }
-
-    EventDataType hours = p_profile->calcHours(MT_CPAP, start, end);
-
-    return (hours > 0) ? (cnt / hours) : 0;
-}
-
 static EventDataType calcOAHI(QDate start, QDate end) {
-  return calcAhiBucket(oahiChannels, start, end);
+    return scoredIndex(start, end, AllOahiChannels, false);
 }
 
 static EventDataType calcCAHI(QDate start, QDate end) {
-  return calcAhiBucket(cahiChannels, start, end);
+    return scoredIndex(start, end, AllCahiChannels, false);
 }
 
 // How many CPAP days in [start, end] belong to a device that splits hypopneas by

@@ -101,8 +101,8 @@ bool rdiMode()
 //! \brief Every AHI event on \a day (plus RERA when the RDI preference is on)
 double eventTotal(Day *day)
 {
-    double c = day->count(AllAhiChannels);
-    if (rdiMode()) c += day->count(CPAP_RERA);
+    double c = day->scoredCount(AllAhiChannels);
+    if (rdiMode()) c += day->scoredCount(CPAP_RERA);
     return c;
 }
 
@@ -271,9 +271,13 @@ bool buildAhi(const CardContext &ctx, MetricData &m)
     m.better = UiKit::Better::Lower;
     m.unit = WelcomeMetrics::tr("events/hr");
     m.sub = rdi ? WelcomeMetrics::tr("Respiratory Disturbance Index") : WelcomeMetrics::tr("Apnea-Hypopnea Index");
+    if (ctx.day->hasScoredCpapSessions()) {
+        const double device = rdi ? ctx.day->calcRDI() : ctx.day->calcAHI();
+        m.sub = WelcomeMetrics::tr("Manual scoring · device %1").arg(number(device, 2));
+    }
     Series s = collect(ctx.night, [rdi](Day *d) {
-        if (std::isnan(usedHours(d))) return kNoData;
-        return double(rdi ? d->calcRDI() : d->calcAHI());
+        if (d->scoredHours() <= 0) return kNoData;
+        return rdi ? d->scoredRdi() : d->scoredPerHour(AllAhiChannels);
     });
     if (s.nights7) s.avg7 = calcAHI(ctx.start7, ctx.end);
     if (s.nights30) s.avg30 = calcAHI(ctx.start30, ctx.end);
@@ -299,7 +303,7 @@ bool buildEvents(const CardContext &ctx, MetricData &m)
     QVector<ChannelID> channels = ahiChannels;
     if (ctx.rdi) channels.append(CPAP_RERA);
     for (ChannelID ch : channels) {
-        int c = qRound(ctx.day->count(ch));
+        int c = qRound(ctx.day->scoredCount(ch));
         if (c > 0) {
             m.events.append({ schema::channel[ch].defaultColor(), c, schema::channel[ch].label() });
         }
