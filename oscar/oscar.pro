@@ -493,10 +493,10 @@ SOURCES += \
     SleepLib/analysis/glasgow_index.cpp \
     SleepLib/analysis/day_scorer.cpp \
     SleepLib/analysis/device_event_conventions.cpp \
-        SleepLib/loader_plugins/rs01_import.cpp \
-        SleepLib/loader_plugins/rs01_clock.cpp \
-        SleepLib/loader_plugins/rs01_hid.cpp \
-        SleepLib/loader_plugins/rs01_reader.cpp
+    SleepLib/loader_plugins/rs01_import.cpp \
+    SleepLib/loader_plugins/rs01_clock.cpp \
+    SleepLib/loader_plugins/rs01_hid.cpp \
+    SleepLib/loader_plugins/rs01_reader.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -812,10 +812,10 @@ HEADERS  += \
     SleepLib/analysis/day_scorer.h \
     SleepLib/analysis/device_event_conventions.h \
     SleepLib/analysis/glasgow_counts.h \
-        SleepLib/loader_plugins/rs01_import.h \
-        SleepLib/loader_plugins/rs01_clock.h \
-        SleepLib/loader_plugins/rs01_hid.h \
-        SleepLib/loader_plugins/rs01_reader.h
+    SleepLib/loader_plugins/rs01_import.h \
+    SleepLib/loader_plugins/rs01_clock.h \
+    SleepLib/loader_plugins/rs01_hid.h \
+    SleepLib/loader_plugins/rs01_reader.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
