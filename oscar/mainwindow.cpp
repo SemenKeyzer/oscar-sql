@@ -90,6 +90,8 @@
 #include <QScopedValueRollback>
 
 #include "mainwindow.h"
+#include "helppanel.h"
+#include "helptips.h"
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -195,9 +197,22 @@ MainWindow::MainWindow(QWidget *parent) :
     // Initialise oscar app registry stuff
     QSettings settings;
 
+    auto *helpPanel = new HelpPanel(this);
+    addDockWidget(Qt::RightDockWidgetArea, helpPanel);
+    helpPanel->hide();
+    ui->menu_View->addAction(helpPanel->toggleViewAction());
+
+    auto *hoverHelp = ui->menu_View->addAction(tr("Hover explanations"));
+    hoverHelp->setCheckable(true);
+    hoverHelp->setChecked(HelpTips::instance()->enabled());
+    connect(hoverHelp, &QAction::toggled, HelpTips::instance(), &HelpTips::setEnabled);
+    HelpTips::attachMenus(this);
+    HelpTips::attachAll(this, QStringLiteral("main"));
+
     // Load previous Window geometry (stored per database folder)
     settings.beginGroup(QFileInfo(GetAppData()).fileName());
     restoreGeometry(settings.value("MainWindow/geometry").toByteArray());
+    restoreState(settings.value("MainWindow/state").toByteArray());
     settings.endGroup();
 
     // Nifty Notification popups in System Tray (uses Growl on Mac)
@@ -528,6 +543,7 @@ void MainWindow::closeEvent(QCloseEvent * event)
         QSettings settings;
         settings.beginGroup(QFileInfo(GetAppData()).fileName());
         settings.setValue("MainWindow/geometry", saveGeometry());
+        settings.setValue("MainWindow/state", saveState());
         if (!(windowState() & Qt::WindowMaximized))
             settings.setValue("MainWindow/frameTopLeft", frameGeometry().topLeft());
         settings.endGroup();
@@ -3136,6 +3152,7 @@ void MainWindow::restartWithArguments(const QStringList &extraArgs)
         QSettings settings;
         settings.beginGroup(QFileInfo(GetAppData()).fileName());
         settings.setValue("MainWindow/geometry", saveGeometry());
+        settings.setValue("MainWindow/state", saveState());
         if (!(windowState() & Qt::WindowMaximized))
             settings.setValue("MainWindow/frameTopLeft", frameGeometry().topLeft());
         settings.endGroup();
@@ -5611,6 +5628,7 @@ void MainWindow::on_actionCompress_Database_triggered()
         QSettings settings;
         settings.beginGroup(QFileInfo(GetAppData()).fileName());
         settings.setValue("MainWindow/geometry", saveGeometry());
+        settings.setValue("MainWindow/state", saveState());
         if (!(windowState() & Qt::WindowMaximized))
             settings.setValue("MainWindow/frameTopLeft", frameGeometry().topLeft());
         settings.endGroup();
