@@ -475,6 +475,9 @@ private:
     void refreshScoringDay();
     void populateScoringHistory(Day *day);
     QTreeWidget *m_scoringHistory = nullptr;
+    void setRepeatedScoringType(ChannelID channel);
+    QCheckBox *m_repeatScoring = nullptr;
+    ChannelID m_repeatedScoringType = 0;
     QSharedPointer<QVector<analysis::Desaturation>> m_scoringDesaturations;
     gDesatFill *m_desatFill = nullptr;
     QLabel *m_scoredRei = nullptr;
