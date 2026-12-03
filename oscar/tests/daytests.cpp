@@ -58,6 +58,30 @@ static Session *addPlainSession(Day & day, Machine & mach, SessionID id)
     return sess;
 }
 
+void DayTests::testScopedManualScoring()
+{
+    if (CPAP_Obstructive == 0) schema::init();
+    ScopedProfile scoped;
+    CPAP cpap(&scoped.profile(), 1);
+    cpap.setType(MT_CPAP);
+    Day day;
+    Session *session = addPlainSession(day, cpap, 1000000);
+    session->m_cnt[CPAP_Obstructive] = 4;
+    session->m_cnt[CPAP_RERA] = 1;
+    session->setManualScoring({ { CPAP_Obstructive, -2 }, { CPAP_ClearAirway, 1 } }, 1800000, 0, true);
+    QCOMPARE(day.hours(MT_CPAP), 1.0);
+    QCOMPARE(day.scoredHours(), 0.5);
+    QCOMPARE(day.calcAHI(), 4.0);
+    QCOMPARE(day.scoredCount(AllAhiChannels), 3.0);
+    QCOMPARE(day.scoredPerHour(AllAhiChannels), 6.0);
+    QCOMPARE(day.scoredRdi(), 8.0);
+    QCOMPARE(day.scoredCount(CPAP_ClearAirway), 1.0);
+    session->setEnabled(false);
+    day.invalidate();  // This fixture is outside the profile day list.
+    QCOMPARE(day.scoredHours(), 0.0);
+    QCOMPARE(day.scoredPerHour(AllAhiChannels), 0.0);
+}
+
 // GitLab #436: a channel counts as recorded on a day when a session has samples for it, or
 // a summary that is not all zero. A channel stored with a zero count and zero summaries (a
 // list the loader created and never filled) and a channel the session does not have at all
