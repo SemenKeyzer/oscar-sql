@@ -27,6 +27,7 @@
 #include "Graphs/gOverviewGraph.h"
 #endif
 #include "Graphs/gSummaryChart.h"
+#include "overviewpresets.h"
 
 #include <QRegularExpression>
 #include <QListWidget>
@@ -122,6 +123,9 @@ class Overview : public QWidget
 
     void RebuildGraphs(bool reset = true);
 
+    //! Saves the graph layout with the user's own choice of graphs, not what a preset shows.
+    void SaveGraphSettings();
+
   public slots:
     void onRebuildGraphs() { RebuildGraphs(true); }
 
@@ -167,6 +171,12 @@ class Overview : public QWidget
     bool eventFilter(QObject *watched, QEvent *event) override;
 
   private:
+    class QButtonGroup *m_presetButtons = nullptr;
+    OverviewPresets::State m_presets;
+    //! Shows the graphs of \a preset and remembers it for the next start.
+    void showPreset(OverviewPresets::Preset preset);
+    OverviewPresets::Visibility graphVisibility() const;
+    void setGraphVisibility(const OverviewPresets::Visibility &visibility);
     void CreateAllGraphs();
 
     /*! \brief Redesigned page: moves the selection bar to the top of the page, replaces the

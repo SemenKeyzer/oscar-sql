@@ -342,6 +342,7 @@ SOURCES += \
     newprofile.cpp \
     notifyMessageBox.cpp \
     overview.cpp \
+    overviewpresets.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
     analysisprefs.cpp \
@@ -597,6 +598,7 @@ HEADERS  += \
     combocheckdelegate.h \
     saveGraphLayoutSettings.h \
     overview.h \
+    overviewpresets.h \
     common_gui.h \
     cprogressbar.h \
     borrowingtimeedit.h \
@@ -1141,6 +1143,7 @@ test {
         tests/glasgowindextests.cpp \
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
+        tests/overviewpresetstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1227,6 +1230,7 @@ test {
         tests/glasgowindextests.h \
         tests/glossarytests.h \
         tests/helppaneltests.h \
+        tests/overviewpresetstests.h \
         tests/daytests.h
 }
 
