@@ -3773,11 +3773,13 @@ void Daily::refreshScoringOverlay(Day *day)
     }
     if (!day) return;
     for (Session *session : day->sessions) {
-        if (!session->enabled() || (session->type() != MT_CPAP && !ManualScoring::isScreenerSession(session)) || (!session->hasManualScoring() && !GraphView->scoringMode())) continue;
+        if (!session->enabled() || (session->type() != MT_CPAP && !ManualScoring::isScreenerSession(session)) || (!ManualScoringRepository::hasScoring(ManualScoring::keyOf(session)) && !GraphView->scoringMode())) continue;
         const auto result = ManualScoring::resultFor(session);
         m_scoringResult->events += result.events;
         m_scoringResult->excludedSpans += result.excludedSpans;
         m_scoringResult->excludeEdits += result.excludeEdits;
+        m_scoringResult->markEdits += result.markEdits;
+        m_scoringResult->flowLimitedSpans += result.flowLimitedSpans;
     }
 }
 
@@ -3829,6 +3831,32 @@ void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs
         }
     } else if (action == QLatin1String("retype-added")) {
         changed = ManualScoring::retypeEdit(day, choice.value(QStringLiteral("editId")).toLongLong(), edit.newChannel);
+    } else if (action == QLatin1String("mark-flow")) {
+        edit.kind = Kind::Mark;
+        edit.startMs = startMs;
+        edit.endMs = endMs;
+        for (Session *session : day->sessions) {
+            if (session->enabled() && session->type() == MT_CPAP
+                && session->first() < endMs && session->last() > startMs) {
+                changed = ManualScoring::addEdit(session, edit) || changed;
+            }
+        }
+    } else if (action == QLatin1String("remove-all") || action == QLatin1String("retype-all")) {
+        QList<QPair<Session *, ManualScoring::BulkPlan>> plans;
+        int count = 0;
+        for (Session *session : day->sessions) {
+            if (!session->enabled() || !(nasal ? ManualScoring::isScreenerSession(session) : session->type() == MT_CPAP)) continue;
+            const auto plan = ManualScoring::bulkEdits(ManualScoring::resultFor(session), edit.channel, edit.newChannel);
+            if (plan.count > 0) plans.append({session, plan});
+            count += plan.count;
+        }
+        if (count == 0) return;
+        Profile *const profile = p_profile;
+        const QDate date = previous_date;
+        const auto answer = QMessageBox::question(this, tr("Manual scoring"),
+            tr("Apply this change to %n event(s)?", nullptr, count), QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        if (answer != QMessageBox::Yes || p_profile != profile || previous_date != date) return;
+        for (const auto &plan : plans) changed = ManualScoring::applyBulk(plan.first, plan.second) || changed;
     } else if (action == QLatin1String("exclude")) {
         edit.kind = Kind::Exclude;
         edit.startMs = startMs;
@@ -3878,7 +3906,7 @@ void Daily::onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint p
     const QDate date = previous_date;
     const bool spo2 = graph && graph->name() == STR_GRAPH_Oxi_SPO2;
     if (spo2 && !analysis::analysisShown()) return;
-    QScopedPointer<QMenu> menu(spo2 ? ScoringMenus::forOximetryRange(this) : ScoringMenus::forRange(endMs - startMs, this));
+    QScopedPointer<QMenu> menu(spo2 ? ScoringMenus::forOximetryRange(this) : ScoringMenus::forRange(endMs - startMs, this, graph && graph->name() == STR_GRAPH_FlowRate));
     if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
         QVariantMap choice = chosen->data().toMap();
         choice.insert(QStringLiteral("nasal"), graph && graph->name() == schema::channel[OXI_NasalFlow].code());
@@ -3943,10 +3971,14 @@ void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
     if (best) {
         auto event = *best;
         event.endMs = event.originalEndMs;
-        menu.reset(ScoringMenus::forEvent(event, this));
+        QList<ManualScoring::EffectiveEvent> sameKind;
+        for (const auto &candidate : m_scoringResult->events) {
+            if (candidate.screener == best->screener) sameKind.append(candidate);
+        }
+        menu.reset(ScoringMenus::forEvent(event, this, ManualScoring::countOf(sameKind, best->channel)));
     } else {
         for (const auto &edit : ManualScoringRepository::editsForSession(ManualScoring::keyOf(session))) {
-            if (edit.kind == ManualScoring::Kind::Exclude
+            if ((edit.kind == ManualScoring::Kind::Exclude || edit.kind == ManualScoring::Kind::Mark)
                 && timeMs >= edit.startMs + session->correctionMs() && timeMs <= edit.endMs + session->correctionMs()) {
                 menu.reset(ScoringMenus::forExcluded(edit.id, this));
                 break;

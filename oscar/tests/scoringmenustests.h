@@ -21,6 +21,7 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void testRangeMenu();
+    void testBulkActionsAndFlowMark();
     void testShortEventWarning();
     void testEventMenu();
     void testUndoOnlyForEdited();

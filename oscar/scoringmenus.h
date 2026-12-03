@@ -24,9 +24,9 @@ class ScoringMenus
     Q_DECLARE_TR_FUNCTIONS(ScoringMenus)
   public:
     //! After a stretch of \a durationMs was selected on the flow graph.
-    static QMenu *forRange(qint64 durationMs, QWidget *parent);
+    static QMenu *forRange(qint64 durationMs, QWidget *parent, bool allowFlowMark = false);
     //! For an event right-clicked on the graphs.
-    static QMenu *forEvent(const ManualScoring::EffectiveEvent &event, QWidget *parent);
+    static QMenu *forEvent(const ManualScoring::EffectiveEvent &event, QWidget *parent, int countOfType = 0);
     //! For an excluded stretch right-clicked on the graphs.
     static QMenu *forExcluded(qint64 editId, QWidget *parent);
     //! The name of a scored channel in the menus: "Obstructive apnea", …

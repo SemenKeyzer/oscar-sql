@@ -37,7 +37,7 @@ QString ScoringMenus::typeName(ChannelID channel)
     return schema::channel[channel].label();
 }
 
-QMenu *ScoringMenus::forRange(qint64 durationMs, QWidget *parent)
+QMenu *ScoringMenus::forRange(qint64 durationMs, QWidget *parent, bool allowFlowMark)
 {
     auto *menu = new QMenu(parent);
     menu->setObjectName(QStringLiteral("scoringRangeMenu"));
@@ -48,11 +48,12 @@ QMenu *ScoringMenus::forRange(qint64 durationMs, QWidget *parent)
         menu->addAction(text)->setData(data("add", c));
     }
     menu->addSeparator();
+    if (allowFlowMark) menu->addAction(tr("Mark flow limitation"))->setData(data("mark-flow"));
     menu->addAction(tr("Exclude stretch (noise / awake)"))->setData(data("exclude"));
     return menu;
 }
 
-QMenu *ScoringMenus::forEvent(const EffectiveEvent &e, QWidget *parent)
+QMenu *ScoringMenus::forEvent(const EffectiveEvent &e, QWidget *parent, int countOfType)
 {
     auto *menu = new QMenu(parent);
     menu->setObjectName(QStringLiteral("scoringEventMenu"));
@@ -67,6 +68,14 @@ QMenu *ScoringMenus::forEvent(const EffectiveEvent &e, QWidget *parent)
             if (c == e.channel) continue;
             const char *action = e.origin == Origin::Added ? "retype-added" : "retype";
             types->addAction(typeName(c))->setData(data(action, own, c, e.endMs, e.editId));
+        }
+    }
+    if (e.origin != Origin::Removed && countOfType > 1) {
+        menu->addSeparator();
+        menu->addAction(tr("Remove all %1 events of this type").arg(countOfType))->setData(data("remove-all", e.channel));
+        auto *types = menu->addMenu(tr("Change all %1 events of this type").arg(countOfType));
+        for (ChannelID channel : ManualScoring::menuChannels()) {
+            if (channel != e.channel) types->addAction(typeName(channel))->setData(data("retype-all", e.channel, channel));
         }
     }
     if (e.origin != Origin::Device) {
