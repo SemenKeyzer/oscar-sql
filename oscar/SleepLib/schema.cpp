@@ -19,6 +19,7 @@
 
 #include "common.h"
 #include "schema.h"
+#include "analysis/analysis_channels.h"
 #include "common_gui.h"
 
 #include "SleepLib/day.h"
@@ -439,6 +440,8 @@ void init()
     schema::channel[CPAP_SteadyBreathingFlag].setShowInOverview(true);
     #endif
 
+
+    analysis::registerChannels();
 
     // Identify the channels that contribute to AHI calculation
     // When adding more AHI-contributing channels,
