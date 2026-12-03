@@ -2474,6 +2474,7 @@ void MainWindow::on_actionPurgeAllTimeCorrections_triggered()
 }
 
 #include "oximeterimport.h"
+#include "rs01page.h"
 QDateTime datetimeDialog(QDateTime datetime, QString message);
 
 void MainWindow::runOximetryWizard(bool viatom)
@@ -2928,6 +2929,28 @@ QPixmap MainWindow::grabClientArea()
     }
 
     return clientPixmap;
+}
+
+void MainWindow::on_actionImport_RS01_Data_triggered()
+{
+    if (!p_profile) return;
+
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Import Contec RS01"));
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *page = new RS01Page(&dialog);
+    layout->addWidget(page);
+    connect(page, &RS01Page::finished, &dialog, &QDialog::accept);
+    dialog.resize(780, 500);
+    page->start();
+    dialog.exec();
+    if (page->importedAny()) {
+        PopulatePurgeMenu();
+        if (daily) daily->LoadDate(daily->getDate());
+        if (overview) overview->ReloadGraphs();
+        if (welcome) welcome->refreshPage();
+        GenerateStatistics();
+    }
 }
 
 void MainWindow::on_actionView_Oximetry_triggered()

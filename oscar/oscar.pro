@@ -343,6 +343,7 @@ SOURCES += \
     notifyMessageBox.cpp \
     overview.cpp \
     oximeterimport.cpp \
+    rs01page.cpp \
     preferencesdialog.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
@@ -461,6 +462,7 @@ SOURCES += \
     SleepLib/analysis/glasgow_index.cpp \
     SleepLib/analysis/day_scorer.cpp \
     SleepLib/analysis/device_event_conventions.cpp \
+    SleepLib/loader_plugins/rs01_import.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -726,6 +728,7 @@ HEADERS  += \
     overviewdetailspopup.h \
     colorscheme.h \
     oximeterimport.h \
+    rs01page.h \
     SleepLib/deviceconnection.h \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
@@ -742,6 +745,7 @@ HEADERS  += \
     SleepLib/analysis/day_scorer.h \
     SleepLib/analysis/device_event_conventions.h \
     SleepLib/analysis/glasgow_counts.h \
+    SleepLib/loader_plugins/rs01_import.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1110,6 +1114,7 @@ test {
         tests/flowanalyzertests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
+        tests/rs01importtests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1186,6 +1191,7 @@ test {
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
         tests/rs01readertests.h \
+        tests/rs01importtests.h \
         tests/rs01_synth.h \
         tests/analysis_synth.h \
         tests/analysissignaltests.h \
