@@ -25,8 +25,10 @@ QSizeF htmlPageSize(QPrinter &printer);
 
 //! Lays \a html out on \a printer's pages and draws them with \a painter (already begun on the
 //! printer) from its current page on, or from a new page with \a startOnNewPage. \a images are
-//! the document's image resources by name. Returns the number of pages drawn.
+//! the document's image resources by name. A positive \a compactPointSize is used only
+//! if it fits a document that would otherwise span multiple pages onto one page.
+//! Returns the number of pages drawn.
 int paintHtmlPages(QPainter &painter, QPrinter &printer, const QString &html, const QFont &font,
-                   const QHash<QString, QImage> &images, bool startOnNewPage);
+                   const QHash<QString, QImage> &images, bool startOnNewPage, qreal compactPointSize = 0);
 
 #endif // HTMLPAGES_H

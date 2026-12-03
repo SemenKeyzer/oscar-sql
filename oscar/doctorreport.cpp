@@ -343,7 +343,7 @@ int paintPage(QPainter &painter, QPrinter &printer, const DoctorReport &report, 
     const QString url = QStringLiteral("doctorreport-chart.png");
     const QSizeF chartSize(page.width(), page.width() * chartPixels.height() / chartPixels.width());
     return paintHtmlPages(painter, printer, html(report, url, chartSize), font,
-                          { { url, chart(report, chartPixels) } }, startOnNewPage);
+                          { { url, chart(report, chartPixels) } }, startOnNewPage, 7.5);
 }
 
 } // namespace DoctorReportPage

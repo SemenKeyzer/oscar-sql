@@ -24,7 +24,7 @@ QSizeF htmlPageSize(QPrinter &printer)
 }
 
 int paintHtmlPages(QPainter &painter, QPrinter &printer, const QString &html, const QFont &font,
-                   const QHash<QString, QImage> &images, bool startOnNewPage)
+                   const QHash<QString, QImage> &images, bool startOnNewPage, qreal compactPointSize)
 {
     QTextDocument doc;
     const QSizeF page = htmlPageSize(printer);
@@ -36,6 +36,12 @@ int paintHtmlPages(QPainter &painter, QPrinter &printer, const QString &html, co
     }
     doc.setHtml(html);
 
+    if (compactPointSize > 0 && doc.pageCount() > 1) {
+        QFont compactFont = font;
+        compactFont.setPointSizeF(compactPointSize);
+        doc.setDefaultFont(compactFont);
+        if (doc.pageCount() > 1) doc.setDefaultFont(font);
+    }
     const int pages = std::max(1, doc.pageCount());
     // layout units to the printer's device pixels
     const double scale = printer.pageRect(QPrinter::DevicePixel).width() / page.width();

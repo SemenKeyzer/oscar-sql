@@ -1203,7 +1203,6 @@ test {
         tests/glasgowindextests.cpp \
         tests/rs01importtests.cpp \
         tests/rs01clocktests.cpp \
-        tests/daytests.cpp \
         tests/timealignsessiontests.cpp \
         tests/quickaccesstests.cpp \
         tests/glossarytests.cpp \
@@ -1213,7 +1212,7 @@ test {
         tests/htmlpagestests.cpp \
         tests/pdfreportoptionstests.cpp \
         tests/analysischarttests.cpp \
-        tests/quickaccesstests.cpp
+        tests/quickaccesstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1313,7 +1312,6 @@ test {
         tests/graphmenustests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
-        tests/daytests.h \
         tests/timealignsessiontests.h \
         tests/quickaccesstests.h \
         tests/glossarytests.h \
@@ -1323,7 +1321,7 @@ test {
         tests/htmlpagestests.h \
         tests/pdfreportoptionstests.h \
         tests/analysischarttests.h \
-        tests/quickaccesstests.h
+        tests/quickaccesstests.h \
         tests/daytests.h
 }
 
