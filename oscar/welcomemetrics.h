@@ -28,7 +28,7 @@
 #include "uikit/eventbar.h"
 
 //! \brief Which metric a card shows
-enum class MetricId { TimeUsed, Ahi, Events, Pressure, Leak, LargeLeak, FlowLimit, Sessions, Oximetry };
+enum class MetricId { TimeUsed, Ahi, Events, Pressure, Leak, LargeLeak, FlowLimit, Sessions, AnalysisIndex, AnalysisOdi, AnalysisBurden, AnalysisGlasgow, Oximetry };
 
 //! \brief One card the page can show, as listed in the card chooser
 struct CardInfo {
