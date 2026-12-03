@@ -12,6 +12,7 @@
 
 #include "channelstoragetests.h"
 
+#include <QScopeGuard>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QTemporaryDir>
@@ -21,6 +22,7 @@
 #include "SleepLib/common.h"
 #include "SleepLib/preferences.h"
 #include "SleepLib/profiles.h"
+#include "SleepLib/session.h"
 #include "SleepLib/schema.h"
 #include "database/channel_options_repository.h"
 #include "database/channel_repository.h"
@@ -478,4 +480,52 @@ void ChannelStorageTests::cleanupTestCase()
     m_tempDir = nullptr;
     delete m_app;
     m_app = nullptr;
+}
+
+void ChannelStorageTests::testPartialEventStoragePreservesOtherChannels()
+{
+    const qint64 oldProfileId = m_profile->getDatabaseId();
+    const auto restoreProfileId = qScopeGuard([&] { m_profile->setDatabaseId(oldProfileId); });
+    m_profile->setDatabaseId(m_profileId);
+    QSqlQuery query(db());
+    query.prepare("INSERT INTO machines (profile_id, machine_id, loader_name, machine_type) VALUES (?, 42, 'fixture', ?)");
+    query.addBindValue(m_profileId);
+    query.addBindValue(int(MT_CPAP));
+    QVERIFY2(query.exec(), qPrintable(query.lastError().text()));
+    const qint64 machineId = query.lastInsertId().toLongLong();
+    query.prepare("INSERT INTO sessions (session_id, machine_id, start_time, end_time, duration) VALUES (42, ?, 1000, 4000, 3)");
+    query.addBindValue(machineId);
+    QVERIFY2(query.exec(), qPrintable(query.lastError().text()));
+    const qint64 sessionId = query.lastInsertId().toLongLong();
+
+    Machine machine(m_profile, 42);
+    machine.info.type = MT_CPAP;
+    machine.setDatabaseId(machineId);
+    Session original(&machine, 42);
+    original.setSessionRowId(sessionId);
+    qint16 samples[] = {7, 11, 12};
+    original.AddEventList(CPAP_FlowRate, EVL_Waveform, 1, 0, 0, 0, 1000)
+        ->AddWaveform(1000, samples, 3, 3000);
+    original.AddEventList(CPAP_Obstructive, EVL_Event)->AddEvent(2000, 10);
+    QVERIFY(original.StoreEventsToDatabase());
+
+    Session partial(&machine, 42);
+    partial.setSessionRowId(sessionId);
+    QVERIFY(partial.LoadEventsFromDatabase(QSet<ChannelID>{CPAP_Obstructive}));
+    QVERIFY(partial.partialEvents());
+    QVERIFY(!partial.eventlist.contains(CPAP_FlowRate));
+    QVERIFY(!partial.StoreToDatabase());
+    partial.eventlist.value(CPAP_Obstructive).first()->AddEvent(3000, 12);
+    partial.updateChannelSummary(CPAP_Obstructive);
+    QVERIFY(partial.StoreChannelEvents({CPAP_Obstructive}));
+
+    QVERIFY(partial.OpenEvents());
+    QVERIFY(!partial.partialEvents());
+    const auto waveform = partial.eventlist.value(CPAP_FlowRate);
+    QCOMPARE(waveform.size(), 1);
+    QCOMPARE(waveform.first()->count(), quint32(3));
+    QCOMPARE(waveform.first()->data(1), EventDataType(11));
+    const auto flags = partial.eventlist.value(CPAP_Obstructive);
+    QCOMPARE(flags.size(), 1);
+    QCOMPARE(flags.first()->count(), quint32(2));
 }

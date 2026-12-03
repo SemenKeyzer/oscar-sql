@@ -58,6 +58,7 @@ private slots:
     void testScanWritesPristineDefaults();
     void testStoredOptionsFillOnlyChannelsWithoutCodeOptions();
 
+    void testPartialEventStoragePreservesOtherChannels();
     void cleanupTestCase();
 
 private:
