@@ -351,6 +351,7 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
     speedcheck.cpp \
@@ -597,6 +598,7 @@ HEADERS  += \
     preferencesdialog.h \
 #    psettings.h \
     reports.h \
+    htmlpages.h \
     sessionbar.h \
     speedcheck.h \
     treecheckdelegate.h \
@@ -1083,6 +1085,7 @@ test {
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
         tests/overviewpresetstests.cpp \
+        tests/htmlpagestests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1158,6 +1161,7 @@ test {
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
         tests/overviewpresetstests.h \
+        tests/htmlpagestests.h \
         tests/daytests.h
 }
 
