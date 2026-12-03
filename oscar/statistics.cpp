@@ -30,6 +30,8 @@ server= red 30+
 #include <QPainter>
 #include <QMainWindow>
 
+#include "SleepLib/manual_scoring.h"
+#include "SleepLib/analysis/session_analysis.h"
 #include "mainwindow.h"
 #include "statistics.h"
 #include "analysispanel.h"
@@ -2167,6 +2169,67 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
     return r;
 }
 
+QString Statistics::manualScoringTable(const QDate &from, const QDate &to)
+{
+    if (!p_profile) return {};
+    struct Totals {
+        double baseEvents = 0, scoredEvents = 0, baseHours = 0, scoredHours = 0;
+        int nights = 0;
+    };
+    Totals cpap, screener;
+    QString nights;
+    const auto index = [](double events, double hours) {
+        return hours > 0 ? QLocale().toString(events / hours, 'f', 2) : QStringLiteral("—");
+    };
+    const auto add = [&](Totals &total, const QString &label, QDate date, double baseEvents, double baseHours,
+                         double scoredEvents, double scoredHours, QString markedMinutes) {
+        ++total.nights;
+        total.baseEvents += baseEvents;
+        total.scoredEvents += scoredEvents;
+        total.baseHours += baseHours;
+        total.scoredHours += scoredHours;
+        nights += QStringLiteral("<tr><td>%1</td><td>%2</td><td align='right'>%3</td><td align='right'>%4</td><td align='right'>%5</td></tr>")
+            .arg(QLocale().toString(date, QLocale::ShortFormat).toHtmlEscaped(), label.toHtmlEscaped(),
+                 index(baseEvents, baseHours), index(scoredEvents, scoredHours), markedMinutes);
+    };
+    for (QDate date = to; date.isValid() && date >= from; date = date.addDays(-1)) {
+        Day *day = p_profile->GetDay(date);
+        if (!day) continue;
+        const double hours = day->hours(MT_CPAP);
+        const qint64 marked = hours > 0 ? ManualScoring::flowLimitedMs(day) : 0;
+        if (hours > 0 && (day->hasScoredCpapSessions() || marked > 0)) {
+            add(cpap, STR_TR_AHI, date, day->count(AllAhiChannels), hours,
+                day->scoredCount(AllAhiChannels), day->scoredHours(),
+                QLocale().toString(marked / 60000.0, 'f', 1));
+        }
+        if (ManualScoring::hasBreathingEdits(day)) {
+            const auto rei = ManualScoring::screenerIndex(day);
+            if (!rei.valid) continue;
+            double analysisHours = 0;
+            for (Session *session : day->sessions) {
+                if (session->enabled() && ManualScoring::isScreenerSession(session)) {
+                    analysisHours += analysis::SessionStamp::read(session).flowSeconds / 3600.0;
+                }
+            }
+            add(screener, tr("REI"), date, rei.analysisRei * analysisHours, analysisHours,
+                rei.events, rei.hours, QStringLiteral("—"));
+        }
+    }
+    if (nights.isEmpty()) return {};
+    const auto summary = [&](const Totals &total, const QString &label) {
+        if (total.nights == 0) return QString();
+        return QStringLiteral("<tr><th colspan='2'>%1</th><th>%2</th><th>%3</th><td></td></tr>")
+            .arg(label.toHtmlEscaped(), index(total.baseEvents, total.baseHours), index(total.scoredEvents, total.scoredHours));
+    };
+    return QStringLiteral("<table class='curved' width='100%'><tr><th colspan='5'>%1</th></tr>"
+                          "<tr><th>%2</th><th>%3</th><th>%4</th><th>%5</th><th>%6</th></tr>")
+        .arg(tr("Manual scoring by night").toHtmlEscaped(), tr("Date").toHtmlEscaped(),
+             tr("Index").toHtmlEscaped(), tr("Original").toHtmlEscaped(), tr("After manual scoring").toHtmlEscaped(),
+             tr("Marked flow limitation (minutes)").toHtmlEscaped())
+        + nights + summary(cpap, tr("Average AHI (%n night(s))", nullptr, cpap.nights))
+        + summary(screener, tr("Average REI (%n night(s))", nullptr, screener.nights)) + QStringLiteral("</table>");
+}
+
 QString Statistics::periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections)
 {
     if (!p_profile || !from.isValid() || !to.isValid() || from > to) return {};
@@ -2179,8 +2242,9 @@ QString Statistics::periodHtml(const QDate &from, const QDate &to, const Statist
     initAlternatingColor();
     QString html = generateHeader(false);
     const QString usage = GenerateCPAPUsage();
-    if (usage.isEmpty()) return html + htmlNoData() + generateFooter(true);
-    html += usage;
+    const QString manual = manualScoringTable(selection.from, selection.to);
+    if (usage.isEmpty() && manual.isEmpty()) return html + htmlNoData() + generateFooter(true);
+    html += usage + manual;
     if (sections.settingsChanges) {
         html += GenerateRXChanges();
         html += GenerateSettingsComparison(selection.from, selection.to, false);
@@ -2199,6 +2263,7 @@ QString Statistics::GenerateHTML()
     htmlReportFooter = generateFooter(true);
 
     htmlUsage = GenerateCPAPUsage();
+    htmlUsage += manualScoringTable(p_profile->FirstDay(), reportDate());
 
     if (htmlUsage == "") {
         return htmlReportHeader + htmlNoData() + htmlReportFooter;
