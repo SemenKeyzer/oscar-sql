@@ -363,6 +363,9 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    pdfreportdialog.cpp \
+    pdfreportoptions.cpp \
+    pdfreportwriter.cpp \
     htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
@@ -644,6 +647,9 @@ HEADERS  += \
     helpstrip.h \
 #    psettings.h \
     reports.h \
+    pdfreportdialog.h \
+    pdfreportoptions.h \
+    pdfreportwriter.h \
     htmlpages.h \
     sessionbar.h \
     speedcheck.h \
@@ -1177,7 +1183,8 @@ test {
         tests/helppaneltests.cpp \
         tests/loaderrobustnesstests.cpp \
         tests/htmlpagestests.cpp \
-        tests/overviewpresetstests.cpp
+        tests/overviewpresetstests.cpp \
+        tests/pdfreportoptionstests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1275,7 +1282,8 @@ test {
         tests/helppaneltests.h \
         tests/loaderrobustnesstests.h \
         tests/htmlpagestests.h \
-        tests/overviewpresetstests.h
+        tests/overviewpresetstests.h \
+        tests/pdfreportoptionstests.h
 }
 
 macx {

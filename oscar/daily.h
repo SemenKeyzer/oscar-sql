@@ -118,6 +118,7 @@ public:
         \param QDate date
         */
     void LoadDate(QDate date);
+    void LoadDateNow(QDate date);
 
     /*! \fn getDate()
         \brief Returns the most recently loaded Date

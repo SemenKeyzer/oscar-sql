@@ -1417,10 +1417,30 @@ QString Statistics::GenerateRXChanges()
     int alternatingColorCounter = 0 ;
     while (it.hasPrevious()) {
         it.previous();
-        const RXItem & rx = it.value();
+        const RXItem &rx = it.value();
         if (rx.start > reportDate() || (m_report && rx.end < m_report->from)) continue;
-        QDate rxend=rx.end;
-        if (rxend > reportDate() ) rxend = reportDate();
+        QDate rxstart = rx.start;
+        QDate rxend = qMin(rx.end, reportDate());
+        int nights = rx.days;
+        double hours = rx.hours;
+        double respiratoryEvents = rdi ? rx.rdi : rx.ahi;
+        double flowLimits = rx.count(CPAP_FlowLimit);
+        if (m_report) {
+            rxstart = {};
+            nights = 0;
+            hours = respiratoryEvents = flowLimits = 0;
+            for (auto night = rx.dates.lowerBound(m_report->from); night != rx.dates.constEnd() && night.key() <= m_report->to; ++night) {
+                Day *day = p_profile->GetDay(night.key(), MT_CPAP);
+                if (!day || day->hours(MT_CPAP) <= 0) continue;
+                if (!rxstart.isValid()) rxstart = night.key();
+                rxend = night.key();
+                ++nights;
+                hours += day->hours(MT_CPAP);
+                respiratoryEvents += day->count(AllAhiChannels) + (rdi ? day->count(CPAP_RERA) : 0);
+                flowLimits += day->count(CPAP_FlowLimit);
+            }
+            if (nights == 0) continue;
+        }
 
         QString color = alternatingColor(alternatingColorCounter);
 
@@ -1428,12 +1448,12 @@ QString Statistics::GenerateRXChanges()
 
         html += QString("<tr %4 bgcolor='%1' onmouseover='ChangeColor(this, \"#dddddd\");' onmouseout='ChangeColor(this, \"%1\");' onclick='alert(\"overview=%2,%3\");'>")
                 .arg(color)
-                .arg(rx.start.toString(Qt::ISODate))
+                .arg(rxstart.toString(Qt::ISODate))
                 .arg(rxend.toString(Qt::ISODate))
                 .arg(datarowclass);
 
-        double ahi = rdi ? (double(rx.rdi) / rx.hours) : (double(rx.ahi) /rx.hours);
-        double fli = double(rx.count(CPAP_FlowLimit)) / rx. hours;
+        const double ahi = hours > 0 ? respiratoryEvents / hours : 0;
+        const double fli = hours > 0 ? flowLimits / hours : 0;
 
         QString machid;
         if (AppSetting->combineSimilarMachines()) {
@@ -1448,9 +1468,9 @@ QString Statistics::GenerateRXChanges()
                                                            .arg(rx.machine->modelnumber());
         }
 
-        html += QString("<td>%1</td>").arg(QLocale().toString(rx.start, MedDateFormat))+
+        html += QString("<td>%1</td>").arg(QLocale().toString(rxstart, MedDateFormat))+
                 QString("<td>%1</td>").arg(QLocale().toString(rxend, MedDateFormat))+
-                QString("<td align='right' style='padding-right: 16px'>%1</td>").arg(rx.days)+
+                QString("<td align='right' style='padding-right: 16px'>%1</td>").arg(nights)+
                 QString("<td align='right' style='padding-right: 16px'>%1</td>").arg(ahi, 0, 'f', 2)+
                 QString("<td align='right' style='padding-right: 32px'>%1</td>").arg(fli, 0, 'f', 2)+
                 machid +

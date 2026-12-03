@@ -95,8 +95,7 @@
 #include "helptips.h"
 #include "SleepLib/analysis/analysis_service.h"
 #include <QProgressDialog>
-#include "helppanel.h"
-#include "helptips.h"
+#include "pdfreportdialog.h"
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -3029,6 +3028,13 @@ void MainWindow::on_actionRecalculate_Analysis_triggered()
 void MainWindow::on_actionView_Oximetry_triggered()
 {
     runOximetryWizard(false);
+}
+
+void MainWindow::on_actionPdf_Report_triggered()
+{
+    if (!p_profile || !daily || !overview) return;
+    PdfReportDialog dialog(daily, overview, this);
+    dialog.exec();
 }
 
 void MainWindow::on_actionPrint_Report_triggered()

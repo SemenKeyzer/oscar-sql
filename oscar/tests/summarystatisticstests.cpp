@@ -13,8 +13,10 @@
 #include "summarystatisticstests.h"
 #include <QApplication>
 #include "statistics.h"
+#include "pdfreportwriter.h"
 
 #include <QDateTime>
+#include <QFile>
 #include <QSqlQuery>
 #include <QTemporaryDir>
 
@@ -401,6 +403,12 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     QVERIFY(!hidden.contains(QStringLiteral("FixturePerson")));
     QVERIFY(!hidden.contains(QStringLiteral("summary-stats-cpap")));
 
+    sections.settingsChanges = true;
+    const QDate laterNight(2026, 10, 3);
+    const QString selected = stats.periodHtml(laterNight, laterNight, sections);
+    QVERIFY(selected.contains(QStringLiteral("overview=2026-10-03,2026-10-03")));
+    QVERIFY(!selected.contains(QStringLiteral("overview=2026-10-01")));
+
     sections.personalData = true;
     sections.serialNumbers = true;
     const QString visible = stats.periodHtml(date, date, sections);
@@ -409,4 +417,35 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     QVERIFY(visible.contains(QStringLiteral("summary-stats-cpap")));
     QCOMPARE(p_profile->general->statReportMode(), priorMode);
     QVERIFY(stats.periodHtml(date.addDays(1), date, sections).isEmpty());
+}
+
+void SummaryStatisticsTests::testStatisticsPdf()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = date;
+    options.to = date;
+    const QVariantMap previousOptions = p_profile->general->pdfReportOptions();
+    p_profile->general->setPdfReportOptions(options.toMap());
+    const PdfReportOptions stored = PdfReportOptions::fromMap(p_profile->general->pdfReportOptions());
+    p_profile->general->setPdfReportOptions(previousOptions);
+    QCOMPARE(stored.from, date);
+    QCOMPARE(stored.to, date);
+
+    const QString path = m_tempDir->filePath(QStringLiteral("statistics.pdf"));
+    PdfReportWriter writer(nullptr, nullptr);
+    QString error;
+    QVERIFY2(writer.write(options, date, path, nullptr, &error), qPrintable(error));
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QByteArray pdf = file.readAll();
+    QVERIFY(pdf.startsWith("%PDF-"));
+    file.close();
+
+    options.from = date.addYears(1);
+    options.to = options.from;
+    QVERIFY(!writer.write(options, date, path, nullptr, &error));
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QCOMPARE(file.readAll(), pdf);
 }
