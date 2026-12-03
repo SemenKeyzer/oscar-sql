@@ -414,3 +414,25 @@ void PrismaLineTests::testPrismaCRCard()
     p_pref = previousPref;
     p_profile = previousProfile;
 }
+
+void PrismaLineTests::testTherapyPressureChannel()
+{
+    QCOMPARE(PrismaImport::setPressureChannel(MODE_CPAP), CPAP_Pressure);
+    QCOMPARE(PrismaImport::setPressureChannel(MODE_APAP), CPAP_Pressure);
+    QCOMPARE(PrismaImport::setPressureChannel(MODE_BILEVEL_AUTO_FIXED_PS), CPAP_IPAP);
+}
+
+void PrismaLineTests::testSoftPapLockUsesCurrentConfigurationOnly()
+{
+    const auto config = PrismaLoader::parseConfigurationXml(
+        "<configuration><P val=\"1\" id=\"1124\"/></configuration>");
+    QCOMPARE(config.value(PRISMA_LINE_SOFT_PAP_LOCK), 1);
+    const auto lock = schema::channel[QStringLiteral("Prisma_SoftPAPLock")].id();
+    QVERIFY(lock != 0);
+    const QDateTime changed(QDate(2026, 10, 1), QTime(13, 30));
+    QHash<ChannelID, QVariant> settings;
+    PrismaImport::applyCurrentSettings(settings, config, changed, changed.addSecs(-1));
+    QVERIFY(!settings.contains(lock));
+    PrismaImport::applyCurrentSettings(settings, config, changed, changed.addSecs(1));
+    QCOMPARE(settings.value(lock).toInt(), 1);
+}

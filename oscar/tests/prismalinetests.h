@@ -20,6 +20,8 @@ private slots:
 
     // Settings mapping, on synthetic session files
     void testModelTable();
+    void testTherapyPressureChannel();
+    void testSoftPapLockUsesCurrentConfigurationOnly();
     void testAcSVFixedRate();
     void testAcSVAutoF();
     void testTubeTypeInOtherModes();

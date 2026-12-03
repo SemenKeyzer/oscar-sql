@@ -8,6 +8,7 @@
  * for more details. */
 
 #include <QSaveFile>
+#include <QXmlStreamReader>
 #include <QTemporaryFile>
 #include <QApplication>
 #include <QString>
@@ -49,6 +50,7 @@
 //********************************************************************************************
 
 // parameters
+ChannelID Prisma_SoftPAPLock = 0;
 ChannelID Prisma_Mode = 0, Prisma_SoftPAP = 0, Prisma_BiSoft = 0, Prisma_PSoft = 0, Prisma_PSoft_Min = 0, Prisma_AutoStart = 0, Prisma_Softstart_Time = 0, Prisma_Softstart_TimeMax = 0, Prisma_Softstart_Pressure = 0, Prisma_TubeType = 0, Prisma_PMaxOA = 0, Prisma_HumidifierLevel = 0, Prisma_AutoF = 0, Prisma_FMin = 0, Prisma_TiT = 0;
 
 // waveforms
@@ -184,6 +186,7 @@ void PrismaImport::run()
     startdate = qint64(wmedf.edfHdr.startdate_orig.toSecsSinceEpoch()) * 1000L;
     enddate = startdate + wmedf.GetDuration() * qint64(wmedf.GetNumDataRecords()) * 1000;
 
+    if (loader->context()->SessionExists(sessionid)) return;
     session = loader->context()->CreateSession(sessionid);
     session->really_set_first(startdate);
     session->really_set_last(enddate);
@@ -425,6 +428,10 @@ void PrismaImport::run()
 
     }
 
+    applyCurrentSettings(session->settings, loader->currentConfig(), loader->currentConfigChanged(),
+                         QDateTime::fromMSecsSinceEpoch(startdate));
+    const ChannelID setPressure = setPressureChannel(session->settings.value(CPAP_Mode).toInt());
+
     // add waveforms
     // common waveforms, these exists on all prisma devices
     AddWaveform(CPAP_MaskPressure, QString("Pressure"));
@@ -435,7 +442,7 @@ void PrismaImport::run()
     // prisma smart
     // waweforms specific for prisma smart / soft devices
     AddWaveform(CPAP_EPAP, QString("EPAP"));
-    AddWaveform(CPAP_IPAP, QString("IPAP"));
+    AddWaveform(setPressure, QString("IPAP"));
     AddWaveform(Prisma_rMVFluctuation, QString("rMVFluctuation"));
     AddWaveform(Prisma_rRMV, QString("rRMV"));
     AddWaveform(Prisma_PressureMeasured, QString("PressureMeasured"));
@@ -445,7 +452,7 @@ void PrismaImport::run()
 
     // prisma line
     AddWaveform(CPAP_EPAP, QString("EPAPsoll"));
-    AddWaveform(CPAP_IPAP, QString("IPAPsoll"));
+    AddWaveform(setPressure, QString("IPAPsoll"));
     AddWaveform(CPAP_EEPAP, QString("EEPAPsoll"));
 
     // Channels that exist on varous Prisma Line devices, but are not handled yet
@@ -470,6 +477,7 @@ void PrismaImport::run()
     AddEvents(CPAP_RERA, PRISMA_EVENT_RERA);
     AddEvents(CPAP_VSnore, PRISMA_EVENT_SNORE);
     AddEvents(CPAP_CSR, PRISMA_EVENT_CS_RESPIRATION);
+    AddEvents(CPAP_PB, PRISMA_EVENT_EPOCH_PERIODIC_BREATHING);
     AddEvents(CPAP_FlowLimit, PRISMA_EVENT_FLOW_LIMITATION);
 
     AddEvents(Prisma_Artifact, PRISMA_EVENT_ARTIFACT);
@@ -708,6 +716,8 @@ QString PrismaLoader::findCardPath(const QString & path)
 
 int PrismaLoader::Open(const QString & path)
 {
+    m_currentConfig.clear();
+    m_currentConfigChanged = {};
     if (m_ctx == nullptr) {
         qWarning() << "PrismaLoader::Open() called without a valid m_ctx object present";
         return 0;
@@ -763,6 +773,7 @@ int PrismaLoader::Open(const QString & path)
     }
     else if (prismaLineConfigFile.exists())
     {
+        readCurrentConfig(prismaLineConfigFile.fileName());
         // TODO AXT: this is just a quick hack to load the zipped therapy files for the
         // Prisma Line devices. This should be extracted into a loader class, like the
         // PrismaEventFile. If this extraction is done, then loading the machine info
@@ -1162,6 +1173,12 @@ void PrismaLoader::initChannels()
         QObject::tr("EEPAPMax"),
         STR_UNIT_CMH2O, DEFAULT, Qt::green));
 
+    channel.add(GRP_CPAP, chan = new Channel(Prisma_SoftPAPLock = 0xe40e, SETTING, MT_CPAP, SESSION,
+        "Prisma_SoftPAPLock", QObject::tr("SoftPAP lock"), QObject::tr("Whether the softPAP level is locked on the device"),
+        QObject::tr("SoftPAP lock"), "", LOOKUP, Qt::green));
+    chan->addOption(0, QObject::tr("Off"));
+    chan->addOption(1, QObject::tr("On"));
+
     channel.add(GRP_CPAP, chan = new Channel(Prisma_HumidifierLevel=0xe40b, SETTING,  MT_CPAP,  SESSION,
         "Prisma_HumidLevel",
         QObject::tr("Humidifier level"),
@@ -1440,4 +1457,58 @@ bool PrismaLoader::backupCard(const QString &card, const QString &backup)
         ok = backupCard(source.filePath(name), destination.filePath(name)) && ok;
     }
     return ok;
+}
+
+
+ChannelID PrismaImport::setPressureChannel(int cpapMode)
+{
+    return cpapMode == MODE_CPAP || cpapMode == MODE_APAP ? CPAP_Pressure : CPAP_IPAP;
+}
+
+void PrismaImport::applyCurrentSettings(QHash<ChannelID, QVariant> &settings, const QHash<int, int> &current,
+                                        const QDateTime &changedAt, const QDateTime &sessionStart)
+{
+    if (!changedAt.isValid() || !sessionStart.isValid() || sessionStart < changedAt) return;
+    if (current.contains(PRISMA_LINE_SOFT_PAP_LOCK)) {
+        settings[Prisma_SoftPAPLock] = current.value(PRISMA_LINE_SOFT_PAP_LOCK);
+    }
+}
+
+QHash<int, int> PrismaLoader::parseConfigurationXml(const QByteArray &xml)
+{
+    QHash<int, int> parameters;
+    QXmlStreamReader reader(xml);
+    while (!reader.atEnd()) {
+        reader.readNext();
+        if (!reader.isStartElement() || reader.name() != QLatin1String("P")) continue;
+        bool idOk = false, valueOk = false;
+        const int id = reader.attributes().value(QLatin1String("id")).toInt(&idOk);
+        const int value = reader.attributes().value(QLatin1String("val")).toInt(&valueOk);
+        if (idOk && valueOk) parameters.insert(id, value);
+    }
+    return reader.hasError() ? QHash<int, int>() : parameters;
+}
+
+void PrismaLoader::readCurrentConfig(const QString &configPath)
+{
+    m_currentConfig.clear();
+    m_currentConfigChanged = QDateTime();
+    QFile file(configPath);
+    if (!file.open(QIODevice::ReadOnly)) return;
+    const QByteArray data = file.readAll();
+    mz_zip_archive zip;
+    memset(&zip, 0, sizeof(zip));
+    if (!mz_zip_reader_init_mem(&zip, data.constData(), size_t(data.size()), 0)) return;
+    const int index = mz_zip_reader_locate_file(&zip, "mnt/flash/conf/configuration.xml", nullptr, 0);
+    mz_zip_archive_file_stat stat;
+    if (index >= 0 && mz_zip_reader_file_stat(&zip, mz_uint(index), &stat)) {
+        size_t size = 0;
+        void *xml = mz_zip_reader_extract_to_heap(&zip, mz_uint(index), &size, 0);
+        if (xml) {
+            m_currentConfig = parseConfigurationXml(QByteArray(static_cast<const char *>(xml), int(size)));
+            m_currentConfigChanged = QDateTime::fromSecsSinceEpoch(qint64(stat.m_time));   // device-local, like session starts
+            mz_free(xml);
+        }
+    }
+    mz_zip_reader_end(&zip);
 }

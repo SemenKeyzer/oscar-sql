@@ -53,6 +53,7 @@ enum Prisma_Parameters {
     PRISMA_LINE_TUBE_TYPE = 1091,
     PRISMA_LINE_BACTERIUMFILTER = 1092,
     PRISMA_LINE_SOFT_PAP_LEVEL = 1123,
+    PRISMA_LINE_SOFT_PAP_LOCK = 1124,
     PRISMA_LINE_SOFT_START_PRESS = 1125,
     PRISMA_LINE_SOFT_START_TIME = 1127,
     PRISMA_LINE_EEPAP_MIN = 1138,
@@ -191,6 +192,9 @@ public:
 
     //! \brief PrismaImport thread starts execution here.
     virtual void run();
+    static ChannelID setPressureChannel(int cpapMode);
+    static void applyCurrentSettings(QHash<ChannelID, QVariant> &settings, const QHash<int, int> &current,
+                                     const QDateTime &changedAt, const QDateTime &sessionStart);
 
 protected:    
     PrismaLoader * loader;
@@ -224,6 +228,9 @@ class PrismaLoader : public CPAPLoader
     static bool initialized;
   public:
     PrismaLoader();
+    static QHash<int, int> parseConfigurationXml(const QByteArray &xml);
+    const QHash<int, int> &currentConfig() const { return m_currentConfig; }
+    QDateTime currentConfigChanged() const { return m_currentConfigChanged; }
     static bool backupCard(const QString &card, const QString &backup);
     virtual ~PrismaLoader();
 
@@ -275,6 +282,11 @@ class PrismaLoader : public CPAPLoader
 
     //! \brief Scans the given directories for session data and create an import task for each logical session.
     void ScanFiles(const MachineInfo& info, const QString & path);
+
+private:
+    void readCurrentConfig(const QString &configPath);
+    QHash<int, int> m_currentConfig;
+    QDateTime m_currentConfigChanged;
 };
 
 //********************************************************************************************
