@@ -38,6 +38,7 @@
 #include "helptips.h"
 #include "analysisprefs.h"
 #include "SleepLib/analysis/analysis_service.h"
+#include "helptips.h"
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"

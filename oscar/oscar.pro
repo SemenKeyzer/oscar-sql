@@ -349,12 +349,14 @@ SOURCES += \
     rs01page.cpp \
     preferencesdialog.cpp \
     quickaccessbar.cpp \
+    analysisprefs.cpp \
+    analysispanel.cpp \
+    analysismark.cpp \
     glossary.cpp \
     uiglossary.cpp \
     helppanel.cpp \
     helptips.cpp \
     helpstrip.cpp \
-    analysisprefs.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -470,6 +472,7 @@ SOURCES += \
     SleepLib/analysis/day_analysis.cpp \
     SleepLib/manual_scoring.cpp \
     SleepLib/analysis/analysis_service.cpp \
+    SleepLib/oximetry_summary.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -631,12 +634,14 @@ HEADERS  += \
     newprofile.h \
     preferencesdialog.h \
     quickaccessbar.h \
+    analysisprefs.h \
+    analysispanel.h \
+    analysismark.h \
     glossary.h \
     uiglossary.h \
     helppanel.h \
     helptips.h \
     helpstrip.h \
-    analysisprefs.h \
 #    psettings.h \
     reports.h \
     htmlpages.h \
@@ -772,6 +777,7 @@ HEADERS  += \
     SleepLib/analysis/day_analysis.h \
     SleepLib/manual_scoring.h \
     SleepLib/analysis/analysis_service.h \
+    SleepLib/oximetry_summary.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \
@@ -831,7 +837,6 @@ HEADERS  += \
     git_info.h \
     database/database_manager.h \
     database/database_schema.h \
-    database/reports_initializer.h \
     database/profile_repository.h \
     database/machine_repository.h \
     database/migration_manager.h \
@@ -1157,6 +1162,8 @@ test {
         tests/analysissignaltests.cpp \
         tests/flowanalyzertests.cpp \
         tests/sessionanalysistests.cpp \
+        tests/analysispaneltests.cpp \
+        tests/analysismarktests.cpp \
         tests/nightlyanalysistests.cpp \
         tests/manualscoringtests.cpp \
         tests/oxianalyzertests.cpp \
@@ -1255,6 +1262,8 @@ test {
         tests/analysissignaltests.h \
         tests/flowanalyzertests.h \
         tests/sessionanalysistests.h \
+        tests/analysispaneltests.h \
+        tests/analysismarktests.h \
         tests/nightlyanalysistests.h \
         tests/manualscoringtests.h \
         tests/oxianalyzertests.h \
