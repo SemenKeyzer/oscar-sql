@@ -943,11 +943,9 @@ bool ProfileRestore::executeSqlFile(const QString& sqlFile)
     // channels_legacy (same columns), and Profiles::Scan() converts them into overrides
     // after the restore.  From here on tableName is the redirected name, so the existence
     // check, the column filter and the INSERT all agree.
-    QString tableName = QFileInfo(sqlFile).baseName();
-    const bool isOldChannelsFile = (tableName == QLatin1String("channels"));
-    if (isOldChannelsFile) {
-        tableName = QStringLiteral("channels_legacy");
-    }
+    const QString fileTable = QFileInfo(sqlFile).baseName();
+    const QString tableName = fileTable == QLatin1String("channels")
+        ? QStringLiteral("channels_legacy") : fileTable;
 
     qDebug() << "ProfileRestore::executeSqlFile()";
 
@@ -1016,9 +1014,9 @@ bool ProfileRestore::executeSqlFile(const QString& sqlFile)
                                  .arg(lineNo).arg(tableName);
             return false;
         }
-        if (stmt.tableName != tableName) {
+        if (stmt.tableName != fileTable) {
             m_errorMessage = QString("Line %1 of %2.sql writes to table \"%3\"; the package is not valid.")
-                                 .arg(lineNo).arg(tableName, stmt.tableName);
+                                 .arg(lineNo).arg(fileTable, stmt.tableName);
             return false;
         }
 
@@ -1153,7 +1151,7 @@ bool ProfileRestore::executeSqlFile(const QString& sqlFile)
         const bool useIgnore = (tableName == QLatin1String("channel_options"));
         const QString sql = QString(useIgnore ? "INSERT OR IGNORE INTO %1 (%2) VALUES (%3)"
                                               : "INSERT INTO %1 (%2) VALUES (%3)")
-                                .arg(isOldChannelsFile ? tableName : stmt.tableName,
+                                .arg(tableName,
                                      newCols.join(QStringLiteral(", ")),
                                      placeholders.join(QStringLiteral(", ")));
 

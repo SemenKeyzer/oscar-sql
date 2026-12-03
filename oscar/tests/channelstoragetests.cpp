@@ -147,7 +147,7 @@ void ChannelStorageTests::testMigrationParksOldRows()
     exec(QString("INSERT INTO channels (profile_id, channel_id, channel_code, label) VALUES (%1, 60001, 'TestChan', 'MyOA')").arg(m_profileId));
     QVERIFY(DatabaseSchema::setSchemaVersion(db(), 19));
     QVERIFY(DatabaseSchema::upgradeSchema(db(), 19, {}));
-    QCOMPARE(DatabaseSchema::getSchemaVersion(db()), 20);
+    QCOMPARE(DatabaseSchema::getSchemaVersion(db()), DatabaseSchema::CURRENT_SCHEMA_VERSION);
     QCOMPARE(scalar("SELECT label FROM channels_legacy WHERE channel_id=60001").toString(), QString("MyOA"));
     QCOMPARE(scalar("SELECT type FROM sqlite_master WHERE name='channels'").toString(), QString("view"));
     for (const char *index : { "idx_channels_profile", "idx_channels_code", "idx_channels_lookup" }) {
