@@ -101,6 +101,7 @@ const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshot
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
 const QString STR_AS_PressureUnit = "PressureUnit";
 const QString STR_AS_QuickAccess = "QuickAccess";
+const QString STR_AS_HoverHelp = "HoverHelp";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
 const QString STR_GEN_AutoOpenLastUsed = "AutoOpenLastUsed";
@@ -263,6 +264,8 @@ public:
   inline const QString & language() const { return m_language; }
   QString quickAccessCommands() const { return getPref(STR_AS_QuickAccess).toString(); }
   void setQuickAccessCommands(const QString &ids) { setPref(STR_AS_QuickAccess, ids); }
+  bool hoverHelp() const { return getPref(STR_AS_HoverHelp).toBool(); }
+  void setHoverHelp(bool enabled) { setPref(STR_AS_HoverHelp, enabled); }
   bool showPersonalData() const { return getPref(STR_US_ShowPersonalData).toBool(); }
   PressureUnit pressureUnit() const { return (PressureUnit)getPref(STR_AS_PressureUnit).toInt(); }
 

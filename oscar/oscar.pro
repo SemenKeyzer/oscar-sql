@@ -348,6 +348,11 @@ SOURCES += \
     rs01page.cpp \
     preferencesdialog.cpp \
     quickaccessbar.cpp \
+    glossary.cpp \
+    uiglossary.cpp \
+    helppanel.cpp \
+    helptips.cpp \
+    helpstrip.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -617,6 +622,11 @@ HEADERS  += \
     newprofile.h \
     preferencesdialog.h \
     quickaccessbar.h \
+    glossary.h \
+    uiglossary.h \
+    helppanel.h \
+    helptips.h \
+    helpstrip.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -1136,7 +1146,9 @@ test {
         tests/rs01clocktests.cpp \
         tests/daytests.cpp \
         tests/timealignsessiontests.cpp \
-        tests/quickaccesstests.cpp
+        tests/quickaccesstests.cpp \
+        tests/glossarytests.cpp \
+        tests/helppaneltests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1224,7 +1236,9 @@ test {
         tests/glasgowindextests.h \
         tests/daytests.h \
         tests/timealignsessiontests.h \
-        tests/quickaccesstests.h
+        tests/quickaccesstests.h \
+        tests/glossarytests.h \
+        tests/helppaneltests.h
 }
 
 macx {
