@@ -45,6 +45,7 @@ private slots:
     void testRefillLeavesUncomputedPercentileEmpty();
     void testReportUsesRequestedSectionsAndPrivacy();
     void testStatisticsPdf();
+    void testManualScoringInClinicianReport();
     void cleanupTestCase();
 
 private:

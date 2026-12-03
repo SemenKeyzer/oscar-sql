@@ -1990,11 +1990,16 @@ QList<SettingsComparison::Row> Statistics::settingsComparisonRows(const QDate &f
 
         // leak and pressure: each night's figure, weighted by its hours
         double leak = 0, leakHours = 0, pressure = 0, pressureHours = 0;
+        double scoredEvents = 0, scoredHours = 0;
+        bool hasScoring = false;
         for (const QDate &date : g.dates) {
             Day *day = p_profile->GetDay(date, MT_CPAP);   // opens the night's summary
             if (!day) continue;
             const double h = day->hours(MT_CPAP);
             if (h <= 0) continue;
+            hasScoring = hasScoring || day->hasScoredCpapSessions();
+            scoredHours += day->scoredHours();
+            scoredEvents += day->scoredCount(AllAhiChannels) + (rdi ? day->scoredCount(CPAP_RERA) : 0);
             if (day->channelHasData(CPAP_Leak)) {
                 leak += day->wavg(CPAP_Leak) * h;
                 leakHours += h;
@@ -2006,6 +2011,7 @@ QList<SettingsComparison::Row> Statistics::settingsComparisonRows(const QDate &f
         }
         if (leakHours > 0) row.values[SettingsComparison::Leak] = leak / leakHours;
         if (pressureHours > 0) row.values[SettingsComparison::Pressure] = pressure / pressureHours;
+        if (hasScoring && scoredHours > 0) row.values[SettingsComparison::ScoredAhi] = scoredEvents / scoredHours;
         rows << row;
     }
     if (showDevice) *showDevice = devices.size() > 1;
@@ -2068,7 +2074,7 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
     };
 
     // night by night: CPAP hours only, events per the AHI or RDI setting
-    double hours = 0, events = 0, leak = 0, leakHours = 0, pressure = 0, pressureHours = 0;
+    double hours = 0, rawEvents = 0, scoredHours = 0, scoredEvents = 0, leak = 0, leakHours = 0, pressure = 0, pressureHours = 0;
     QDate firstNight, lastNight;
     for (QDate date = r.from; date.isValid() && date <= r.to; date = date.addDays(1)) {
         DoctorReport::Night night;
@@ -2084,10 +2090,14 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
             if (!device.isEmpty() && !r.cpapDevices.contains(device)) r.cpapDevices << device;
             const double e = day->count(AllAhiChannels) + (rdi ? day->count(CPAP_RERA) : 0);
             night.hours = h;
-            night.ahi = e / h;
+            const double scored = day->scoredHours();
+            if (scored > 0) night.ahi = rdi ? day->scoredRdi() : day->scoredPerHour(AllAhiChannels);
+            if (day->hasScoredCpapSessions()) ++r.correctedNights;
+            rawEvents += e;
+            scoredHours += scored;
+            scoredEvents += day->scoredCount(AllAhiChannels) + (rdi ? day->scoredCount(CPAP_RERA) : 0);
             ++r.nights;
             hours += h;
-            events += e;
             if (h >= r.complianceHours) ++r.compliantNights;
             if (day->channelHasData(CPAP_Leak)) {
                 leak += day->wavg(CPAP_Leak) * h;
@@ -2103,7 +2113,8 @@ DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const 
         r.nightList << night;
     }
     if (r.nights > 0) r.meanHours = hours / r.nights;
-    if (hours > 0) r.deviceAhi = events / hours;
+    if (hours > 0) r.deviceAhiUncorrected = rawEvents / hours;
+    if (scoredHours > 0) r.deviceAhi = scoredEvents / scoredHours;
     if (leakHours > 0) r.leak = leak / leakHours;
     if (pressureHours > 0) r.pressure = pressure / pressureHours;
 
