@@ -24,7 +24,9 @@ public:
         return sc;
     }
 
-    virtual void customCalc(Day *day, QVector<SummaryChartSlice> &slices) {
+    bool showsPressure() override { return true; }
+
+    virtual void customCalc(Day *day, QVector<SummaryChartSlice> &slices) override {
         int size = slices.size();
         float hour = day->hours(m_machtype);
         for (int i=0; i < size; ++i) {

@@ -9666,6 +9666,10 @@ Are you sure you want to make these changes?</source>
         <source>This may not be a good idea</source>
         <translation>Скорей всего это плохая идея</translation>
     </message>
+    <message>
+        <source>Pressure unit (OSCAR will restart)</source>
+        <translation>Единицы давления (OSCAR перезапустится)</translation>
+    </message>
 </context>
 <context>
     <name>ProfileImporter</name>

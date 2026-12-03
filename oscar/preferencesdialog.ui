@@ -3416,6 +3416,23 @@ OSCAR will restart when you click OK.</string>
                     </widget>
                    </item>
                    <item>
+                    <layout class="QHBoxLayout" name="pressureUnitLayout">
+                     <item>
+                      <widget class="QLabel" name="pressureUnitLabel">
+                       <property name="text">
+                        <string>Pressure unit (OSCAR will restart)</string>
+                       </property>
+                       <property name="buddy">
+                        <cstring>pressureUnitCombo</cstring>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QComboBox" name="pressureUnitCombo"/>
+                     </item>
+                    </layout>
+                   </item>
+                   <item>
                     <widget class="QCheckBox" name="useSystemTooltipColors">
                      <property name="toolTip">
                       <string>Show tooltips, including those on graphs, in your system's colors instead of OSCAR's black on yellow.

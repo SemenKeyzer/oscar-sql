@@ -312,6 +312,9 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     connect(ui->useNewPages, &QCheckBox::toggled, ui->welcomeCardColour, &QWidget::setEnabled);
     connect(ui->useNewPages, &QCheckBox::toggled, ui->welcomeCardColourLabel, &QWidget::setEnabled);
     ui->useSystemTooltipColors->setChecked(AppSetting->useSystemTooltipColors());
+    ui->pressureUnitCombo->addItem(STR_UNIT_CMH2O, int(PU_CmH2O));
+    ui->pressureUnitCombo->addItem(STR_UNIT_HPA, int(PU_HPa));
+    ui->pressureUnitCombo->setCurrentIndex(qMax(0, ui->pressureUnitCombo->findData(int(AppSetting->pressureUnit()))));
 
 #if defined(STEADY_BREATHING)
     // The user's stored choice; steadyBreathing() reports SB_INACTIVE (not SB_OFF) in Clinical Mode
@@ -1074,6 +1077,11 @@ bool PreferencesDialog::Save()
 
     if (ui->useFusionTheme->isChecked() != AppSetting->useFusionTheme()) {
         AppSetting->setUseFusionTheme(ui->useFusionTheme->isChecked());
+        needs_restart = true;
+    }
+    const auto unit = PressureUnit(ui->pressureUnitCombo->currentData().toInt());
+    if (unit != AppSetting->pressureUnit()) {
+        AppSetting->setPressureUnit(unit);
         needs_restart = true;
     }
     const auto colorScheme = ColorSchemeChoice(ui->colorScheme->currentIndex());

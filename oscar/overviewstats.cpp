@@ -110,8 +110,8 @@ QVector<Stat> compute(const Range &shown)
     ChannelID pressure = RangeFigures::pressureChannel(shown.start, shown.end);
     if (pressure != NoChannel && !RangeFigures::hasDetail(pressure, MT_CPAP, shown.start, shown.end)) pressure = NoChannel;
     add(QObject::tr("Pressure (%1)").arg(RangeFigures::percentileLabel()),
-        pressure == NoChannel ? 0 : RangeFigures::percentile(pressure, MT_CPAP, shown.start, shown.end),
-        pressure == NoChannel ? 0 : RangeFigures::percentile(pressure, MT_CPAP, before.start, before.end),
+        pressure == NoChannel ? 0 : displayPressure(RangeFigures::percentile(pressure, MT_CPAP, shown.start, shown.end)),
+        pressure == NoChannel ? 0 : displayPressure(RangeFigures::percentile(pressure, MT_CPAP, before.start, before.end)),
         2, pressure == NoChannel ? QString() : schema::channel[pressure].units(), UiKit::Better::Neutral,
         pressure != NoChannel,
         pressure != NoChannel && RangeFigures::hasDetail(pressure, MT_CPAP, before.start, before.end));

@@ -1590,7 +1590,7 @@ QString Day::getPressureRelief()
             schema::Channel & chan = schema::channel[pr_level_chan];
             QString level = chan.option(pr_level);
             if (level.isEmpty()) {
-                level = QString().number(pr_level) + " " + chan.units();
+                level = QString::number(chan.display(pr_level), 'g', 3) + " " + chan.units();
             if (settings_min(pr_level_chan) != settings_max(pr_level_chan))
                 level = QObject::tr("varies");
             }
@@ -1616,7 +1616,7 @@ QString Day::getPressureRelief()
             schema::Channel & chan = schema::channel[pr_level_chan];
             QString level = chan.option(pr_level);
             if (level.isEmpty()) {
-                level = QString().number(pr_level) + " " + chan.units();;
+                level = QString::number(chan.display(pr_level), 'g', 3) + " " + chan.units();;
             }
             pr_str += QString(" %1").arg(level);
         }
@@ -1634,7 +1634,7 @@ QString Day::getPressureRelief()
             schema::Channel & chan = schema::channel[pr_level_chan];
             QString level = chan.option(pr_level);
             if (level.isEmpty()) {
-                level = QString().number(pr_level) + " " + chan.units();
+                level = QString::number(chan.display(pr_level), 'g', 3) + " " + chan.units();
             }
             pr_str += QString(" %1").arg(level);
         }
@@ -1645,7 +1645,7 @@ QString Day::getPressureRelief()
 QString Day::validPressure(float pressure) {
     if (fabsf(pressure) == std::numeric_limits<EventDataType>::max())
         return QObject::tr("n/a");
-    return QString("%1").arg(pressure, 0, 'f', 1);
+    return QString("%1").arg(displayPressure(pressure), 0, 'f', 1);
 }
 
 QString Day::getPressureSettings()

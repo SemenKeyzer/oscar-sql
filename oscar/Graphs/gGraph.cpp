@@ -1601,3 +1601,11 @@ void gGraph::dumpInfo() {
 }
 
 
+
+double gGraph::yDisplayScale()
+{
+    for (Layer *layer : m_layers) {
+        if (layer->showsPressure()) return displayPressure(1.0);
+    }
+    return 1;
+}

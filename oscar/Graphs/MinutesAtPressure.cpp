@@ -1116,9 +1116,11 @@ void MapPainter::drawXaxis(int numberXaxisDivisions , int startGraphBucket , int
     int end=(endGraphBucket-startGraphBucket);
     painter.setPen(GraphTheme::ink(Qt::black));
 
+    // in hPa the labels go on whole hPa rather than on the ticks of whole cmH2O
+    const double scale = displayPressure(1.0);
     for (int i=0 ; i<=end  && xp <=right ; ++i) {
         for (j=0; j<numberXaxisDivisions && xp<=right; ++j,xp+=pixelsPerTick,tickPressure+= pressurePerTick) {
-            if (j==jlabel) {
+            if (j==jlabel && scale == 1) {
                 label = QString("%1").arg(tickPressure,0,'f',0);
                 GetTextExtent(label, labelWidth, labelHeight);
                 graph.renderText(label, xp-labelWidth/2, yp+labelHeight+4);
@@ -1126,14 +1128,23 @@ void MapPainter::drawXaxis(int numberXaxisDivisions , int startGraphBucket , int
             painter.drawLine(xp, yp, xp, (j==accentTick?ypAccentEnd:ypEnd));
         }
     }
+    if (scale != 1 && pixelsPerPressure > 0) {
+        for (double shown = std::ceil(minpressure * scale); ; shown += 1) {
+            const double x = drawingRect.left() + (shown / scale - minpressure) * pixelsPerPressure;
+            if (x > right) break;
+            label = QString("%1").arg(shown,0,'f',0);
+            GetTextExtent(label, labelWidth, labelHeight);
+            graph.renderText(label, x-labelWidth/2, yp+labelHeight+4);
+        }
+    }
 }
 
 QString displayMetaData(QString label, EventDataType mop, EventDataType min , EventDataType max, QString timeString,  QString label2 , QString timeString2) {
     return QString("%1:%2[%3-%4]%5    %6%7")
         .arg(label)
-        .arg(mop,3,'f',1)
-        .arg(min,3,'f',1)
-        .arg(max,3,'f',1)
+        .arg(displayPressure(mop),3,'f',1)   // in the unit chosen
+        .arg(displayPressure(min),3,'f',1)
+        .arg(displayPressure(max),3,'f',1)
         .arg(timeString)
         .arg(label2)
         .arg(timeString2)

@@ -277,17 +277,18 @@ QString Welcome::GenerateCPAPHTML()
             if (pressChanID == NoChannel) {
                 qWarning() << "Unable to find pressure channel for welcome summary!";
             }
+            auto press = [](double cmH2O) { return QString::number(displayPressure(cmH2O), 'f', 1); };   // in the unit chosen
             if (cpapmode == MODE_CPAP) {
                 pressSettingChanID = CPAP_Pressure;  // DreamStation ventilators report EPAP/IPAP data, but the setting is Pressure
                 EventDataType pressure = day->settings_max(pressSettingChanID);
                 qDebug() << pressSettingChanID << pressure;
                 html += tr("Your CPAP device used a constant %1 %2 of air")
-                        .arg(pressure)
+                        .arg(press(pressure))
                         .arg(schema::channel[pressChanID].units());
             } else if (cpapmode == MODE_APAP) {
                 EventDataType pressure = day->percentile(pressChanID, perc/100.0);
                 html += tr("Your pressure was under %1 %2 for %3% of the time.")
-                        .arg(pressure)
+                        .arg(press(pressure))
                         .arg(schema::channel[pressChanID].units())
                         .arg(perc);
             } else if (cpapmode == MODE_BILEVEL_FIXED) {
@@ -299,18 +300,18 @@ QString Welcome::GenerateCPAPHTML()
                 EventDataType ipap = day->percentile(pressChanID, perc/100.0);
                 EventDataType epap = day->percentile(epapDataChanID, perc/100.0);
                 html += tr("Your device was under %1-%2 %3 for %4% of the time.")
-                        .arg(epap)
-                        .arg(ipap)
+                        .arg(press(epap))
+                        .arg(press(ipap))
                         .arg(schema::channel[pressChanID].units())
                         .arg(perc);
             } else if (cpapmode == MODE_ASV){
                 EventDataType ipap = day->percentile(pressChanID, perc/100.0);
                 EventDataType epap = qRound(10.0*day->settings_wavg(CPAP_EPAP))/10.0;
                 html += tr("Your EPAP pressure fixed at %1 %2.")
-                        .arg(epap)
+                        .arg(press(epap))
                         .arg(schema::channel[epapDataChanID].units())+"<br/>";
                 html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                        .arg(ipap)
+                        .arg(press(ipap))
                         .arg(schema::channel[pressChanID].units())
                         .arg(perc);
             } else if (cpapmode == MODE_AVAPS){
@@ -320,31 +321,31 @@ QString Welcome::GenerateCPAPHTML()
                     EventDataType epaplo = qRound(10.0*day->settings_min(CPAP_EPAPLo))/10.0;
                     EventDataType epaphi = qRound(10.0*day->settings_max(CPAP_EPAPHi))/10.0;
                     html += tr("Your EPAP pressure ranged from %1 to %2 %3.")
-                            .arg(epaplo)
-                            .arg(epaphi)
+                            .arg(press(epaplo))
+                            .arg(press(epaphi))
                             .arg(schema::channel[epapDataChanID].units())+"<br/>";
                 } else {                                    // AutoEPAP off
                     EventDataType epap = qRound(10.0*day->settings_wavg(CPAP_EPAP))/10.0;
                     html += tr("Your EPAP pressure fixed at %1 %2.")
-                            .arg(epap)
+                            .arg(press(epap))
                             .arg(schema::channel[epapDataChanID].units())+"<br/>";
                 }
                 html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.")
-                        .arg(ipap)
+                        .arg(press(ipap))
                         .arg(schema::channel[pressChanID].units())
                         .arg(perc);
             } else if (cpapmode == MODE_ASV_VARIABLE_EPAP || cpapmode == MODE_BILEVEL_AUTO_VARIABLE_PS){
                 EventDataType ipap = day->percentile(pressChanID, perc/100.0);
                 EventDataType epap = day->percentile(epapDataChanID, perc/100.0);
 
-                html += tr("Your EPAP pressure was under %1 %2 for %3% of the time.").arg(epap).arg(schema::channel[epapDataChanID].units()).arg(perc)+"<br/>";
-                html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.").arg(ipap).arg(schema::channel[pressChanID].units()).arg(perc);
+                html += tr("Your EPAP pressure was under %1 %2 for %3% of the time.").arg(press(epap)).arg(schema::channel[epapDataChanID].units()).arg(perc)+"<br/>";
+                html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.").arg(press(ipap)).arg(schema::channel[pressChanID].units()).arg(perc);
             } else if (cpapmode == MODE_TRILEVEL_AUTO_VARIABLE_PDIFF){
                 EventDataType ipap = day->percentile(pressChanID, perc/100.0);
                 EventDataType eepap = day->percentile(epapDataChanID, perc/100.0);
 
-                html += tr("Your EEPAP pressure was under %1 %2 for %3% of the time.").arg(eepap).arg(schema::channel[epapDataChanID].units()).arg(perc)+"<br/>";
-                html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.").arg(ipap).arg(schema::channel[pressChanID].units()).arg(perc);
+                html += tr("Your EEPAP pressure was under %1 %2 for %3% of the time.").arg(press(eepap)).arg(schema::channel[epapDataChanID].units()).arg(perc)+"<br/>";
+                html += tr("Your IPAP pressure was under %1 %2 for %3% of the time.").arg(press(ipap)).arg(schema::channel[pressChanID].units()).arg(perc);
             }
             html += "<br/>";
 

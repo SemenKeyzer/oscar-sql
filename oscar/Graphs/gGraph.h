@@ -161,6 +161,9 @@ class gGraph : public QObject
     //! \brief Rounds Y scale values to make them look nice..
     //         Applies the Graph Preference min/max settings.
     void roundY(EventDataType &miny, EventDataType &maxy);
+    //! \brief The factor the y axis shows its figures in: hPa per cmH2O on a pressure graph while
+    //! pressures are shown in hPa, else 1
+    double yDisplayScale();
 
     //! \brief The range Auto-Fit scaling gives this graph: its data's min and max, rounded
     //! outward. Unlike roundY() it does not depend on the graph's scaling mode or Dynamic.
