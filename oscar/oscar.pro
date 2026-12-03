@@ -1080,6 +1080,7 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/loaderrobustnesstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1154,6 +1155,7 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/loaderrobustnesstests.h \
         tests/daytests.h
 }
 
