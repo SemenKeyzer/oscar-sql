@@ -205,7 +205,7 @@ void BmcUsrSession::ReadInProgressSession(QDataStream* strm)
                                    this->StartTimestamp.time(), this->StartTimestamp.timeSpec());
     strm->device()->seek(0x441);
 
-    while (true)
+    while (!strm->atEnd() && strm->status() == QDataStream::Ok)
     {
         quint8 msgType;
         *strm >> msgType;
@@ -222,9 +222,9 @@ void BmcUsrSession::ReadInProgressSession(QDataStream* strm)
         //char msgBytes[datalen];
 
         std::vector<char> msgBytes(datalen);
-        strm->readRawData(msgBytes.data(), datalen);
+        if (strm->readRawData(msgBytes.data(), datalen) != datalen) break;
 
-        if (msgType == 0x07 || msgType == 0x08 || msgType == 0x09)
+        if (datalen >= 3 && (msgType == 0x07 || msgType == 0x08 || msgType == 0x09))
         {
             BmcRespiratoryEvent evt;
             switch (msgType){
@@ -270,7 +270,7 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
     {
         *strm >> b;
         *strm >> tmp32;
-        if (b == 0xff)
+        if (b == 0xff || strm->status() != QDataStream::Ok)
             break;
 
         MessageItem32 msg(b, tmp32);
@@ -577,7 +577,8 @@ BmcWaveformPacket::BmcWaveformPacket(char* buffer)
     this->TidalVolume = packetStruct->TidalVolume;
     this->MinuteVentilation = packetStruct->MinuteVentilation / 10.0f;
     this->RespiratoryRate = packetStruct->RespiratoryRate;
-    this->IERatio = packetStruct->IERatio <= 100 ? 100 - IERatioLookup[packetStruct->IERatio] : 0;
+    const bool validIERatio = packetStruct->IERatio >= 0 && packetStruct->IERatio <= 100;
+    this->IERatio = validIERatio ? 100 - IERatioLookup[packetStruct->IERatio] : 0;
     this->Timestamp = QDateTime(QDate(packetStruct->Year, packetStruct->Month, packetStruct->Day), QTime(packetStruct->Hour, packetStruct->Minute, packetStruct->Second));
 
 
@@ -601,7 +602,7 @@ BmcWaveformPacket::BmcWaveformPacket(char* buffer)
     this->Raw.MinuteVentilation = packetStruct->MinuteVentilation;
     this->Raw.RespiratoryRate = packetStruct->RespiratoryRate;
     this->Raw.IERatioMapped = static_cast<qint16>(
-                (packetStruct->IERatio <= 100)
+                validIERatio
                               ? 100 - IERatioLookup[packetStruct->IERatio]
                                   : 0);
     this->Raw.Timestamp = QDateTime(QDate(packetStruct->Year, packetStruct->Month, packetStruct->Day), QTime(packetStruct->Hour, packetStruct->Minute, packetStruct->Second));
@@ -666,17 +667,12 @@ bool BmcData::DirectoryHasBmcData(const QString& path)
 int BmcData::ReadDataCount()
 {
     QFile file(this->usrFilePath);
-    file.open(QIODevice::ReadOnly);
-
-    file.seek(0x102338);  //Packets start at offset 0x800
-
-    char countBuf[2];
-    file.read(countBuf,2);
-
-    file.close();
-
-    uint16_t* count = (uint16_t*)countBuf;
-    return *count;
+    if (!file.open(QIODevice::ReadOnly) || !file.seek(0x102338)) return 0;
+    QDataStream stream(&file);
+    stream.setByteOrder(QDataStream::LittleEndian);
+    quint16 count = 0;
+    stream >> count;
+    return stream.status() == QDataStream::Ok ? count : 0;
 }
 
 void BmcData::ReadData()
@@ -696,24 +692,17 @@ BmcMachineInfo BmcData::ReadMachineInfo()
    BmcMachineInfo info;
 
    QFile usrFile(this->usrFilePath);
-   usrFile.open(QIODevice::ReadOnly);
-
-   char buf[32];
-
-   //SerialNumber
-   usrFile.seek(0x2d);
-   usrFile.read(buf, 32);
-   info.SerialNumber = QString(buf);
-   info.SerialNumber = info.SerialNumber.trimmed();
-
-   //Model Number
-   usrFile.seek(0x2296);
-   usrFile.read(buf, 32);
-   info.Model = QString(buf);
-   info.Model = info.Model.trimmed();
-
-   usrFile.close();
-
+   if (!usrFile.open(QIODevice::ReadOnly)) return info;
+   const auto readField = [&usrFile](qint64 offset) {
+       if (!usrFile.seek(offset)) return QString();
+       QByteArray field = usrFile.read(32);
+       if (field.size() != 32) return QString();
+       const qsizetype terminator = field.indexOf('\0');
+       if (terminator >= 0) field.truncate(terminator);
+       return QString::fromLatin1(field).trimmed();
+   };
+   info.SerialNumber = readField(0x2d);
+   info.Model = readField(0x2296);
    return info;
 }
 
@@ -949,9 +938,7 @@ void BmcData::ReadIdxFile()
     QString idxPath = ChangeFileExtension(this->usrFilePath, ".idx");
     QFile file(idxPath);
 
-    file.open(QIODevice::ReadOnly);
-
-    file.seek(0x800);  //Packets start at offset 0x800
+    if (!file.open(QIODevice::ReadOnly) || !file.seek(0x800)) return;
 
     //For each packet, we :
     //  * Read the 512 byte packet into memory
@@ -961,6 +948,7 @@ void BmcData::ReadIdxFile()
     while (file.pos() < file.size())
     {
         auto arr = file.read(512);
+        if (arr.size() != 512) break;
         QBuffer buf(&arr);
         buf.open(QIODevice::ReadOnly);
         QDataStream strmPacket(&buf);
@@ -973,12 +961,17 @@ void BmcData::ReadIdxFile()
             qDebug() << "ReadIdxFile: stopping at invalid entry:" << e.what();
             break;
         }
-        this->AllIdxEntries.append(entry);
 
         //Go back to the start of the packet and read the machine settings in it
         buf.seek(0);
-        BmcMachineSettings settings(&strmPacket);
-        this->AllMachineSettings.append(settings);
+        try {
+            BmcMachineSettings settings(&strmPacket);
+            this->AllIdxEntries.append(entry);
+            this->AllMachineSettings.append(settings);
+        } catch (const std::invalid_argument &error) {
+            qWarning() << "BmcData: invalid settings in index, stopping:" << error.what();
+            break;
+        }
     }
 
     file.close();
@@ -987,7 +980,7 @@ void BmcData::ReadIdxFile()
 void BmcData::ReadAllSessions()
 {
     QFile fileUSR(this->usrFilePath);
-    fileUSR.open(QIODevice::ReadOnly);
+    if (!fileUSR.open(QIODevice::ReadOnly)) return;
 
     QDataStream strmUSR(&fileUSR);
     strmUSR.setByteOrder(QDataStream::LittleEndian);

@@ -196,7 +196,7 @@ int VREMLoader::Open(const QString & selectedPath)
 
             QStringList parts = line.split(",");
 
-            if (parts.size() >= 1) {  // Ensure there are enough parts
+            if (parts.size() >= 13) {  // The parser reads fields 0 through 12.
                 vData.start_time = parts[1].toLongLong();
                 vData.end_time = parts[2].toLongLong();
                 vData.max_pressure =parts[3];
@@ -457,9 +457,10 @@ int VREMLoader::OscarDataParser(QStringList OdataList,Machine* machine,QVector<v
                 qint64 timeinmillies = value;
                 
                 time = timeinmillies*1000;
-                for (auto data : vREMdata)
+                const bool alreadyImported = machine->SessionExists(value) != nullptr;
+                for (const auto &data : vREMdata)
                 {
-                    if (data.start_time == time && data.start_time < data.end_time)
+                    if (!alreadyImported && data.start_time == time && data.start_time < data.end_time)
                     {
                         int mode = data.mode.toInt();
                         session = new Session(machine,value);
@@ -510,7 +511,7 @@ int VREMLoader::OscarDataParser(QStringList OdataList,Machine* machine,QVector<v
                     }
                     
                 };
-                if (!isValidData) {
+                if (!isValidData && !alreadyImported) {
                     qDebug() << "No matching time found for "<< time << " in Program Information.";
                 }
             } else if (hexByte.toHex() == "7b" && Byte2.toHex() == "4f" && isValidData == true)
@@ -591,6 +592,13 @@ int VREMLoader::OscarDataParser(QStringList OdataList,Machine* machine,QVector<v
                 session->UpdateSummaries();
                 machine->AddSession(session);
             }
+        }
+        if (isValidData) {
+            qWarning() << "vREM file ended before its session marker; keeping complete packets" << Odata;
+            isValidData = false;
+            valueQueue.clear();
+            session->UpdateSummaries();
+            machine->AddSession(session);
         }
     }
     return task;

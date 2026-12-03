@@ -315,8 +315,7 @@ bool YuwellFormatA::OpenSession(Machine *mach, const QString & filename)
 
             if (record.size() != 0x0a) {
                 qWarning() << "Yuwell Session Record Short" << filename;
-                file.close();
-                return false;
+                break;
             }
 
             QDataStream in(record);
@@ -761,6 +760,7 @@ int YuwellFormatB::OpenMachine(Machine *mach, const QString & serial) {
                     if (i == 0 && leakage != 0xF9) {
                         break; // Out of bounds offset, not a valid record
                     }
+                    if (in.status() != QDataStream::Ok) break;
                     logDecoded = true;
                     PR->AddEvent(ti + (i * 60000), pressure); // Samples are every 60 seconds
                     // Pulse 249 and above, SpO2 0 or above 100: no reading, left as a gap
@@ -1082,8 +1082,7 @@ bool YuwellFormatC::OpenSession(Machine *mach, const QString & filename)
 
             if (record.size() != 0x28) {
                 qWarning() << "Yuwell Session Record Short" << filename;
-                file.close();
-                return false;
+                break;
             }
 
             QDataStream in(record);
@@ -1517,8 +1516,7 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
 
             if (record.size() != 18) {
                 qWarning() << "Yuwell Session Record Short " << minutes.fileName();
-                bysMFile.close();
-                return false;
+                break;
             }
 
             QDataStream in(record);
@@ -1618,8 +1616,7 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
 
                 if (record.size() != 1200) {
                     qWarning() << "Yuwell Session Record Short " << minutes.fileName();
-                    bysDFile.close();
-                    return false;
+                    break;
                 }
 
                 QDataStream in(record);
@@ -2481,22 +2478,24 @@ bool YuwellFormatF::OpenSession(Machine *mach, const QString & filename)
         qint64 ti = qint64(ts) * 1000L;
         qint64 tend = qint64(finish.toSecsSinceEpoch()) * 1000L;
 
-        // Read every per-minute record up front, so a short file is rejected before
-        // anything is added and so we can tell whether this session logs leak per-minute.
-        QByteArray records = file.read(qint64(record_count) * 0x0a);
-        if (record_count < 0 || records.size() != record_count * 0x0a) {
+        constexpr qsizetype minuteRecordSize = 0x0a;
+        const QByteArray records = record_count >= 0 ? file.read(qint64(record_count) * minuteRecordSize) : QByteArray();
+        const qsizetype completeRecords = records.size() / minuteRecordSize;
+        if (record_count < 0 || (record_count > 0 && completeRecords == 0)) {
             qWarning() << "Yuwell Session Record Short" << filename;
             delete sess;
             file.close();
             return false;
         }
 
+        if (completeRecords != record_count) qWarning() << "Yuwell incomplete last record" << filename;
+
         // Record byte 9 is per-minute excess leak in whole L/min (the same position
         // YuwellFormatA reads). The YH-480C fills it in; the YH-560 leaves it 0 on every
         // minute. The header average includes the zero-leak minutes, so when per-minute
         // leak is present every minute is recorded, zeros included.
         bool perMinuteLeak = false;
-        for (int i = 0; i < record_count; i++) {
+        for (int i = 0; i < completeRecords; i++) {
             if (records.at(i * 0x0a + 9) != 0) {
                 perMinuteLeak = true;
                 break;
@@ -2529,7 +2528,7 @@ bool YuwellFormatF::OpenSession(Machine *mach, const QString & filename)
         // multi-minute event gets counted once per minute it spans, inflating the AHI.
         bool oai_prev = false, hi_prev = false, cai_prev = false;
 
-        for (int i = 0; i < record_count; i++) {
+        for (int i = 0; i < completeRecords; i++) {
             QCoreApplication::processEvents();
 
             QDataStream rin(records.mid(i * 0x0a, 0x0a));
