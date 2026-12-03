@@ -368,6 +368,10 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
+    void refreshAnalysisPage(Day *day);
+    class QWidget *m_analysisPage = nullptr;
+    class QTextBrowser *m_analysisSummary = nullptr;
+    class AnalysisTab *m_analysisDifferences = nullptr;
     bool m_modern = false;          //!< See modern()
     QString m_calendarStyleSheet;   //!< The calendar's style sheet from the form, in light colours
     QPalette m_formPalette;         //!< The page's palette from the form, in light colours

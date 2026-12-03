@@ -49,6 +49,10 @@
     QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true"). */
 Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
+#include "analysispanel.h"
+#include "helptips.h"
+#include "SleepLib/analysis/day_analysis.h"
+#include <QTextBrowser>
 #include "ui_daily.h"
 #include "dailySearchTab.h"
 
@@ -642,6 +646,29 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     ui->calendar->setFirstDayOfWeek(dow);
 
     ui->tabWidget->setCurrentWidget(widget);
+
+    auto *analysisTabs = new QTabWidget(ui->tabWidget);
+    m_analysisPage = analysisTabs;
+    m_analysisSummary = new QTextBrowser(analysisTabs);
+    m_analysisSummary->setOpenLinks(false);
+    analysisTabs->addTab(m_analysisSummary, tr("Summary"));
+    m_analysisDifferences = new AnalysisTab(analysisTabs);
+    analysisTabs->addTab(m_analysisDifferences, tr("Differences"));
+    ui->tabWidget->addTab(analysisTabs, tr("OSCAR analysis"));
+    connect(ui->tabWidget, &QTabWidget::currentChanged, this, [this](int index) {
+        if (p_profile && ui->tabWidget->widget(index) == m_analysisPage)
+            refreshAnalysisPage(p_profile->GetDay(previous_date));
+    });
+    connect(m_analysisSummary, &QTextBrowser::anchorClicked, this, [](const QUrl &url) {
+        HelpTips::instance()->open(HelpTips::keyOf(url));
+    });
+    connect(m_analysisSummary, &QTextBrowser::highlighted, this, [](const QUrl &url) {
+        HelpTips::instance()->hover(HelpTips::keyOf(url));
+    });
+    connect(m_analysisDifferences, &AnalysisTab::showRange, this, [this](qint64 from, qint64 to) {
+        if (from < to) GraphView->SetXBounds(from, to);
+    });
+
 
     connect(webView,SIGNAL(anchorClicked(QUrl)),this,SLOT(Link_clicked(QUrl)));
 
@@ -2227,6 +2254,31 @@ QVariant MyTextBrowser::loadResource(int type, const QUrl &url)
 }
 
 
+void Daily::refreshAnalysisPage(Day *day)
+{
+    if (!day || !p_profile || !p_profile->analysis) {
+        m_analysisSummary->setHtml(AnalysisPanel::notComputedHtml());
+        m_analysisDifferences->clear();
+        return;
+    }
+    const auto settings = p_profile->analysis;
+    const auto parameters = settings->params();
+    auto analysisResult = analysis::analyzeDay(day, parameters);
+    if (!analysisResult.scored && analysisResult.upToDate) {
+        analysisResult.result = analysis::scoreStoredDay(day, parameters, &analysisResult.oxiSource);
+        analysisResult.scored = true;
+    }
+    if (!analysisResult.scored) {
+        m_analysisSummary->setHtml(AnalysisPanel::notComputedHtml());
+        m_analysisDifferences->clear();
+        return;
+    }
+    m_analysisSummary->setHtml(AnalysisPanel::sidebarHtml(day, analysisResult.result, analysisResult.oxiSource,
+                                                          settings->spo2Thresholds(), settings->showGlasgowAdapted(),
+                                                          settings->showGlasgow()));
+    m_analysisDifferences->setResult(analysisResult.result);
+}
+
 void Daily::Load(QDate date)
 {
     PERF_TIMER_SCOPE("Daily::Load()");
@@ -2241,6 +2293,7 @@ void Daily::Load(QDate date)
     previous_date=date;
 
     Day * day = p_profile->GetDay(date);
+    if (ui->tabWidget->currentWidget() == m_analysisPage) refreshAnalysisPage(day);
     Machine *cpap = nullptr,
             *oxi = nullptr,
             //*stage = nullptr,
