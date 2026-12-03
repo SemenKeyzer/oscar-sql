@@ -32,6 +32,9 @@ server= red 30+
 
 #include "mainwindow.h"
 #include "statistics.h"
+#include "analysispanel.h"
+#include "SleepLib/analysis/analysis_service.h"
+#include "SleepLib/analysis/oxi_analyzer.h"
 #include <QScopedValueRollback>
 #include "cprogressbar.h"
 #include "SleepLib/common.h"
@@ -1894,6 +1897,145 @@ QDate Statistics::reportRangeEnd() const
     return m_report ? m_report->to : p_profile->general->statReportRangeEnd();
 }
 
+namespace {
+void addAnalysisFigures(SettingsComparison::Row &row, const QList<AnalysisDailyData> &nights)
+{
+    double events = 0, flowHours = 0, limitedSeconds = 0, limitationSeconds = 0;
+    double desaturations = 0, oxygenSeconds = 0, below90 = 0;
+    analysis::GlasgowCounts glasgow;
+    const QSet<QDate> dates(row.group.dates.cbegin(), row.group.dates.cend());
+    for (const AnalysisDailyData &night : nights) {
+        if (!dates.contains(night.date)) continue;
+        if (night.hasFlow) {
+            flowHours += night.flowSeconds / 3600.0;
+            events += night.nObstructiveApnea + night.nCentralApnea + night.nApnea
+                      + night.nObstructiveHypopnea + night.nCentralHypopnea + night.nHypopnea;
+            glasgow += night.glasgow;
+            if (night.flBreaths > 0) {
+                limitedSeconds += night.flSeconds;
+                limitationSeconds += night.flDenominator();
+            }
+        }
+        if (night.hasOximetry) {
+            desaturations += night.nDesat3;
+            oxygenSeconds += night.oxiSeconds;
+            for (qsizetype i = 0; i < night.spo2Hist.size() && analysis::kSpo2HistMin + i < 90; ++i) {
+                below90 += night.spo2Hist[i];
+            }
+        }
+    }
+
+    if (flowHours > 0) row.values[SettingsComparison::AnalysisAhi] = events / flowHours;
+    if (limitationSeconds > 0) row.values[SettingsComparison::FlowLimitation] = 100 * limitedSeconds / limitationSeconds;
+    row.values[SettingsComparison::Glasgow] = glasgow.index();
+    if (oxygenSeconds > 0) {
+        row.values[SettingsComparison::Odi3] = 3600 * desaturations / oxygenSeconds;
+        row.values[SettingsComparison::Below90] = 100 * below90 / oxygenSeconds;
+    }
+}
+
+} // namespace
+
+QList<SettingsComparison::Row> Statistics::settingsComparisonRows(const QDate &from, const QDate &to, bool *showDevice)
+{
+    QList<SettingsComparison::Row> rows;
+    if (showDevice) *showDevice = false;
+    if (!p_profile || !from.isValid() || !to.isValid() || from > to) return rows;
+    const bool rdi = p_profile->general->calculateRDI();
+    const bool byBrand = AppSetting->combineSimilarMachines();
+
+    // every settings period cut to the nights in [from, to], then equal settings merged;
+    // hours and events are counted per night so a period cut in two counts only its part
+    QList<SettingsComparison::Period> periods;
+    QSet<QString> devices;
+    for (const RXItem &rx : std::as_const(rxitems)) {
+        if (!rx.machine) continue;
+        SettingsComparison::Period p;
+        p.mode = rx.mode;
+        p.pressure = rx.pressure;
+        p.relief = formatRelief(rx.relief);
+        p.deviceKey = byBrand ? rx.machine->brand() : rx.machine->model() + QLatin1Char(' ') + rx.machine->serial();
+        p.ahiHours = 0;
+        p.deviceLabel = byBrand ? rx.machine->brand()
+                                : QString("%1 (%2)").arg(rx.machine->model(), rx.machine->modelnumber());
+        for (auto it = rx.dates.cbegin(); it != rx.dates.cend(); ++it) {
+            const QDate &date = it.key();
+            if (date < from || date > to) continue;
+            Day *day = p_profile->GetDay(date, MT_CPAP);
+            if (!day) continue;
+            const double h = day->hours(MT_CPAP);
+            if (h <= 0) continue;
+            p.dates << date;
+            p.hours += h;
+            p.ahiHours += h;
+            p.events += day->count(AllAhiChannels) + (rdi ? day->count(CPAP_RERA) : 0);
+            p.obstructive += day->count(AllOahiChannels);   // the AHI split for the comparison (doctor 2026-10-09)
+            p.central += day->count(AllCahiChannels);
+        }
+        if (p.dates.isEmpty()) continue;
+        periods << p;
+        devices.insert(p.deviceKey);
+    }
+    const QList<SettingsComparison::Group> groups = SettingsComparison::group(periods);
+
+    analysis::AnalysisService service;
+    const QList<AnalysisDailyData> analysis = service.rows(from, to);
+    const double percentile = p_profile->general->prefCalcPercentile();
+    for (const SettingsComparison::Group &g : groups) {
+        SettingsComparison::Row row = SettingsComparison::row(g);
+        addAnalysisFigures(row, analysis);
+
+        // leak and pressure: each night's figure, weighted by its hours
+        double leak = 0, leakHours = 0, pressure = 0, pressureHours = 0;
+        for (const QDate &date : g.dates) {
+            Day *day = p_profile->GetDay(date, MT_CPAP);   // opens the night's summary
+            if (!day) continue;
+            const double h = day->hours(MT_CPAP);
+            if (h <= 0) continue;
+            if (day->channelHasData(CPAP_Leak)) {
+                leak += day->wavg(CPAP_Leak) * h;
+                leakHours += h;
+            }
+            if (day->channelHasData(CPAP_Pressure)) {
+                pressure += day->percentile(CPAP_Pressure, percentile / 100.0) * h;
+                pressureHours += h;
+            }
+        }
+        if (leakHours > 0) row.values[SettingsComparison::Leak] = leak / leakHours;
+        if (pressureHours > 0) row.values[SettingsComparison::Pressure] = pressure / pressureHours;
+        rows << row;
+    }
+    if (showDevice) *showDevice = devices.size() > 1;
+    return rows;
+}
+
+QString Statistics::GenerateSettingsComparison(const QDate &from, const QDate &to, bool helpLinks)
+{
+    bool showDevice = false;
+    const QList<SettingsComparison::Row> rows =
+        settingsComparisonRows(from, to, &showDevice);
+    if (rows.isEmpty()) return QString();
+
+    const bool rdi = p_profile->general->calculateRDI();
+    SettingsComparison::Options options;
+    options.showDevice = showDevice;
+    options.ahiName = rdi ? STR_TR_RDI : STR_TR_AHI;
+    options.percentile = p_profile->general->prefCalcPercentile();
+    options.headingColor = heading_color;
+    options.helpLinks = helpLinks;
+    options.pressureUnits = schema::channel[CPAP_Pressure].units();
+    int counter = 0;
+    for (int i = 0; i < rows.size(); ++i) options.rowColors << alternatingColor(counter);
+
+    options.analysis = analysis::analysisShown();
+    options.glasgow = p_profile && p_profile->analysis && p_profile->analysis->showGlasgow();
+    QString html = QStringLiteral("<div align=center><br>");
+    if (options.analysis) html += QString("<p><i>%1</i></p>").arg(AnalysisPanel::disclaimer().toHtmlEscaped());
+    html += SettingsComparison::html(rows, options);
+    html += QStringLiteral("</div>");
+    return html;
+}
+
 QString Statistics::periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections)
 {
     if (!p_profile || !from.isValid() || !to.isValid() || from > to) return {};
@@ -1908,7 +2050,10 @@ QString Statistics::periodHtml(const QDate &from, const QDate &to, const Statist
     const QString usage = GenerateCPAPUsage();
     if (usage.isEmpty()) return html + htmlNoData() + generateFooter(true);
     html += usage;
-    if (sections.settingsChanges) html += GenerateRXChanges();
+    if (sections.settingsChanges) {
+        html += GenerateRXChanges();
+        html += GenerateSettingsComparison(selection.from, selection.to, false);
+    }
     if (sections.devices) html += GenerateMachineList();
     return html + generateFooter(true);
 }
@@ -1929,6 +2074,7 @@ QString Statistics::GenerateHTML()
     }
 
     htmlMachineSettings = GenerateRXChanges();
+    htmlMachineSettings += GenerateSettingsComparison(p_profile->FirstDay(), reportDate(), true);
     htmlMachines = GenerateMachineList();
 
     QString htmlScript = "<script type='text/javascript' language='javascript' src='qrc:/docs/script.js'></script>";

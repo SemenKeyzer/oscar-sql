@@ -397,6 +397,7 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     Statistics stats;
     StatisticsSections sections;
     sections.devices = true;
+    sections.settingsChanges = false;
 
     const QString hidden = stats.periodHtml(date, date, sections);
     QVERIFY(hidden.contains(Statistics::tr("Device Information")));
@@ -408,6 +409,10 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     const QString selected = stats.periodHtml(laterNight, laterNight, sections);
     QVERIFY(selected.contains(QStringLiteral("overview=2026-10-03,2026-10-03")));
     QVERIFY(!selected.contains(QStringLiteral("overview=2026-10-01")));
+    QVERIFY(selected.contains(QCoreApplication::translate("SettingsComparison", "Device Settings Compared")));
+    const QString selectedDate = QLocale().toString(laterNight, QLocale::ShortFormat);
+    QVERIFY(selected.contains(QStringLiteral("title=\"%1\"").arg(selectedDate)));
+    QVERIFY(!hidden.contains(QCoreApplication::translate("SettingsComparison", "Device Settings Compared")));
 
     sections.personalData = true;
     sections.serialNumbers = true;

@@ -10,6 +10,7 @@
 #ifndef SUMMARY_H
 #define SUMMARY_H
 
+#include "settingscomparison.h"
 #include <optional>
 
 #include <QObject>
@@ -257,6 +258,8 @@ class Statistics : public QObject
 
     QString GenerateMachineList();
     QString GenerateRXChanges();
+    QList<SettingsComparison::Row> settingsComparisonRows(const QDate &from, const QDate &to, bool *showDevice);
+    QString GenerateSettingsComparison(const QDate &from, const QDate &to, bool helpLinks);
     QString GenerateCPAPUsage();
 
     // Using a map to maintain order
