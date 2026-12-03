@@ -48,6 +48,7 @@ class gFlagsGroup;
 class DailyTimeAxis;
 class DailyToolbar;
 class DailyDetailsPanel;
+namespace ManualScoring { struct Result; }
 
 
 /*! \class Daily
@@ -439,6 +440,11 @@ private:
     DailySearchTab* dailySearchTab = nullptr;
 
 
+    void refreshScoringOverlay(Day *day);
+    void onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position);
+    void onScoringContext(gGraph *graph, qint64 timeMs, QPoint position);
+    void applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs);
+    QSharedPointer<ManualScoring::Result> m_scoringResult;
     QString getAHI (Day * day, bool isBrick);
     QString getSessionInformation(Day *);
     QString getMachineSettings(Day *);

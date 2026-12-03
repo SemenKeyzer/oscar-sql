@@ -49,6 +49,10 @@
     QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true"). */
 Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
+#include "Graphs/gManualScoringLayer.h"
+#include "scoringmenus.h"
+#include "database/manual_scoring_repository.h"
+#include <QScopedPointer>
 #include "ui_daily.h"
 #include "dailySearchTab.h"
 
@@ -683,6 +687,26 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     connect(GraphView, SIGNAL(updateCurrentTime(double)), this, SLOT(on_LineCursorUpdate(double)));
     connect(GraphView, SIGNAL(updateRange(double,double)), this, SLOT(on_RangeUpdate(double,double)));
     connect(GraphView, SIGNAL(GraphsChanged()), this, SLOT(updateGraphCombo()));
+
+    auto *scoring = new QPushButton(tr("Manual scoring"), this);
+    scoring->setCheckable(true);
+    scoring->setToolTip(tr("Drag on the flow graph to select a range. Right-click a breathing event to edit it."));
+    QLayout *scoringBar = m_toolbar ? m_toolbar->layout() : ui->frame->layout();
+    scoringBar->addWidget(scoring);
+    connect(scoring, &QPushButton::toggled, this, [this, scoring](bool enabled) {
+        GraphView->setScoringMode(enabled);
+        if (enabled) GraphView->setFocus();
+        scoring->setText(enabled ? tr("Finish manual scoring") : tr("Manual scoring"));
+    });
+    connect(GraphView, &gGraphView::scoringModeExitRequested, scoring, [scoring] { scoring->setChecked(false); });
+    connect(GraphView, &gGraphView::scoringRangeSelected, this, &Daily::onScoringRange);
+    connect(GraphView, &gGraphView::scoringContextRequested, this, &Daily::onScoringContext);
+    m_scoringResult = QSharedPointer<ManualScoring::Result>::create();
+    for (int i = 0; i < GraphView->size(); ++i) {
+        gGraph *graph = (*GraphView)[i];
+        const bool markers = graph->name() == STR_GRAPH_FlowRate || graph->name() == STR_GRAPH_SleepFlags;
+        graph->AddLayer(new gManualScoringLayer(m_scoringResult, markers));
+    }
 
     // Watch for focusOut events on the JournalNotes widget
     ui->JournalNotes->installEventFilter(this);
@@ -2479,6 +2503,8 @@ void Daily::Load(QDate date)
     }
 
 
+    refreshScoringOverlay(day);
+
     // Generate HTML shown in [Details] tab
     // Note: Outputs to local file if debugging
     QString html = getLeftSidebar(true);
@@ -3699,5 +3725,135 @@ void Daily::on_layout_clicked() {
     }
     if (saveGraphLayoutSettings) {
         saveGraphLayoutSettings->triggerLayout(GraphView);
+    }
+}
+
+void Daily::refreshScoringOverlay(Day *day)
+{
+    if (!m_scoringResult) return;
+    *m_scoringResult = {};
+    if (!day || !day->hasScoredCpapSessions()) return;
+    for (Session *session : day->sessions) {
+        if (!session->enabled() || session->type() != MT_CPAP || !session->hasManualScoring()) continue;
+        const auto result = ManualScoring::resultFor(session);
+        m_scoringResult->events += result.events;
+        m_scoringResult->excludedSpans += result.excludedSpans;
+    }
+}
+
+namespace {
+Session *cpapSessionAt(Day *day, qint64 time)
+{
+    for (Session *session : day->sessions) {
+        if (session->enabled() && session->type() == MT_CPAP && session->first() <= time && session->last() >= time) {
+            return session;
+        }
+    }
+    return nullptr;
+}
+}
+
+void Daily::applyScoring(const QVariantMap &choice, qint64 startMs, qint64 endMs)
+{
+    if (!p_profile) return;
+    Day *day = p_profile->GetDay(previous_date, MT_CPAP);
+    if (!day) return;
+
+    using ManualScoring::Kind;
+    const QString action = choice.value(QStringLiteral("action")).toString();
+    ManualScoring::Edit edit;
+    edit.channel = choice.value(QStringLiteral("channel")).toUInt();
+    edit.newChannel = choice.value(QStringLiteral("newChannel")).toUInt();
+    bool changed = false;
+
+    if (action == QLatin1String("undo")) {
+        changed = ManualScoring::undoEdit(day, choice.value(QStringLiteral("editId")).toLongLong());
+    } else if (action == QLatin1String("retype-added")) {
+        changed = ManualScoring::retypeEdit(day, choice.value(QStringLiteral("editId")).toLongLong(), edit.newChannel);
+    } else if (action == QLatin1String("exclude")) {
+        edit.kind = Kind::Exclude;
+        edit.startMs = startMs;
+        edit.endMs = endMs;
+        for (Session *session : day->sessions) {
+            if (session->enabled() && session->type() == MT_CPAP
+                && session->first() < endMs && session->last() > startMs) {
+                changed = ManualScoring::addEdit(session, edit) || changed;
+            }
+        }
+    } else if (action == QLatin1String("add")) {
+        if (Session *session = cpapSessionAt(day, endMs)) {
+            edit.kind = Kind::Add;
+            edit.startMs = qMax(startMs, session->first());
+            edit.endMs = endMs;
+            if (edit.endMs > edit.startMs) changed = ManualScoring::addEdit(session, edit);
+        }
+    } else if (action == QLatin1String("remove") || action == QLatin1String("retype")) {
+        const qint64 time = choice.value(QStringLiteral("timeMs")).toLongLong();
+        if (Session *session = cpapSessionAt(day, time)) {
+            edit.kind = action == QLatin1String("remove") ? Kind::Remove : Kind::Retype;
+            edit.startMs = edit.endMs = time;
+            changed = ManualScoring::addEdit(session, edit);
+        }
+    }
+    if (!changed) return;
+
+    qint64 minTime = 0, maxTime = 0;
+    GraphView->GetXBounds(minTime, maxTime);
+    const QDate date = previous_date;
+    Profile *const profile = p_profile;
+    QTimer::singleShot(0, this, [this, profile, date, minTime, maxTime] {
+        if (profile != p_profile || date != previous_date) return;
+        Load(date);
+        if (maxTime > minTime) GraphView->SetXBounds(minTime, maxTime);
+    });
+}
+
+void Daily::onScoringRange(gGraph *, qint64 startMs, qint64 endMs, QPoint position)
+{
+    const QDate date = previous_date;
+    QScopedPointer<QMenu> menu(ScoringMenus::forRange(endMs - startMs, this));
+    if (QAction *chosen = menu->exec(position); chosen && previous_date == date) {
+        applyScoring(chosen->data().toMap(), startMs, endMs);
+    }
+}
+
+void Daily::onScoringContext(gGraph *graph, qint64 timeMs, QPoint position)
+{
+    if (!graph || !p_profile) return;
+    const QDate date = previous_date;
+    Day *day = p_profile->GetDay(date, MT_CPAP);
+    if (!day) return;
+    const int plotWidth = qMax(1, graph->rect().width() - graph->left - graph->right);
+    const qint64 slack = qint64(8.0 * double(graph->max_x - graph->min_x) / plotWidth);
+    auto *session = cpapSessionAt(day, timeMs);
+    if (!session) return;
+    const auto result = ManualScoring::resultFor(session);
+    const ManualScoring::EffectiveEvent *best = nullptr;
+    qint64 bestGap = slack + 1;
+    for (const auto &event : result.events) {
+        const qint64 start = event.endMs - qint64(event.durationSec * 1000);
+        const qint64 gap = qMax<qint64>(0, qMax(start - timeMs, timeMs - event.endMs));
+        if (gap < bestGap) {
+            best = &event;
+            bestGap = gap;
+        }
+    }
+
+    QScopedPointer<QMenu> menu;
+    if (best) {
+        auto event = *best;
+        event.endMs = event.originalEndMs;
+        menu.reset(ScoringMenus::forEvent(event, this));
+    } else {
+        for (const auto &edit : ManualScoringRepository::editsForSession(ManualScoring::keyOf(session))) {
+            if (edit.kind == ManualScoring::Kind::Exclude
+                && timeMs >= edit.startMs + session->correctionMs() && timeMs <= edit.endMs + session->correctionMs()) {
+                menu.reset(ScoringMenus::forExcluded(edit.id, this));
+                break;
+            }
+        }
+    }
+    if (menu) {
+        if (QAction *chosen = menu->exec(position); chosen && previous_date == date) applyScoring(chosen->data().toMap(), 0, 0);
     }
 }

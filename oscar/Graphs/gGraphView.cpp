@@ -3339,6 +3339,13 @@ void gGraphView::mouseReleaseEvent(QMouseEvent *event)
 
 void gGraphView::keyReleaseEvent(QKeyEvent *event)
 {
+    if (m_scoringMode && event->key() == Qt::Key_Escape && !event->isAutoRepeat()) {
+        const bool pressedHere = m_scoringEscapePressed;
+        m_scoringEscapePressed = false;
+        if (pressedHere) emit scoringModeExitRequested();
+        event->accept();
+        return;
+    }
     if (m_metaselect && !(event->modifiers() & Qt::AltModifier)) {
         #if QT_VERSION < QT_VERSION_CHECK(6,0,0)
             QMouseEvent mevent(QEvent::MouseButtonRelease, 
@@ -3659,6 +3666,11 @@ void gGraphView::getSelectionTimes(qint64 & start, qint64 & end)
 
 void gGraphView::keyPressEvent(QKeyEvent *event)
 {
+    if (m_scoringMode && event->key() == Qt::Key_Escape && !event->isAutoRepeat()) {
+        m_scoringEscapePressed = true;
+        event->accept();
+        return;
+    }
     m_metaselect = event->modifiers() & Qt::AltModifier;
     if (m_metaselect && ((event->key() == Qt::Key_B) || (event->key() == 8747))) {
         if (mainwin->getDaily()->graphView() == this) {

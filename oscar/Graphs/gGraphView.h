@@ -397,6 +397,8 @@ class gGraphView
     int defaultGraphHeight() const { return m_defaultGraphHeight; }
 
     //! \brief True when graphs are drawn as outlined cards with a header
+    void setScoringMode(bool enabled) { m_scoringMode = enabled; m_scoringEscapePressed = false; }
+    bool scoringMode() const { return m_scoringMode; }
     bool cardLook() const { return m_look == GraphLook::Card; }
 
     /*! \brief Says the page draws one date axis for all the graphs (see OverviewDateAxis), so
@@ -899,6 +901,8 @@ public:
     bool m_sharedXAxis = false;             //!< See setSharedXAxis()
 
     // Full-height screenshot (beginTallCapture() .. endTallCapture())
+    bool m_scoringMode = false;
+    bool m_scoringEscapePressed = false;
     bool m_tallCapture = false;             //!< Between beginTallCapture() and endTallCapture()
     bool m_tallOwnAxes = false;             //!< The graphs draw the time scale they left to the page
     int m_tallSavedOffsetY = 0;             //!< The scroll offset to put back
@@ -916,6 +920,9 @@ public:
   signals:
     //! \brief The view has just drawn itself
     void painted();
+    void scoringRangeSelected(gGraph *graph, qint64 from, qint64 to, QPoint position);
+    void scoringContextRequested(gGraph *graph, qint64 time, QPoint position);
+    void scoringModeExitRequested();
     //! \brief The user switched a summary chart's dotted line on or off
     void summaryLinesChanged();
     void updateCurrentTime(double);
