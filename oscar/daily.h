@@ -471,6 +471,8 @@ private:
     QPair<qint64, qint64> scoringLimits(const ScoringResize::Target &target);
     void onScoringResized(const ScoringResize::Target &target, qint64 startMs, qint64 endMs);
     void refreshScoringDay();
+    void populateScoringHistory(Day *day);
+    QTreeWidget *m_scoringHistory = nullptr;
     void refreshScoringOverlay(Day *day);
     void onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position);
     void onScoringContext(gGraph *graph, qint64 timeMs, QPoint position);

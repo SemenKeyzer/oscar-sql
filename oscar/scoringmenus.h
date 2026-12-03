@@ -14,6 +14,7 @@
 #include "SleepLib/manual_scoring.h"
 
 class QMenu;
+class Day;
 class QWidget;
 
 //! The menus of the Daily manual scoring mode. Each action's data() is a QVariantMap with
@@ -30,6 +31,8 @@ class ScoringMenus
     //! For an excluded stretch right-clicked on the graphs.
     static QMenu *forExcluded(qint64 editId, QWidget *parent);
     //! The name of a scored channel in the menus: "Obstructive apnea", …
+    struct EditRow { qint64 editId; qint64 timeMs; QString text; };
+    static QList<EditRow> editRows(Day *day);
     static QString typeName(ChannelID channel);
 };
 

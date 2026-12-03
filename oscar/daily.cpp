@@ -733,6 +733,38 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     connect(GraphView, &gGraphView::scoringModeExitRequested, scoring, [scoring] { scoring->setChecked(false); });
     connect(GraphView, &gGraphView::scoringRangeSelected, this, &Daily::onScoringRange);
     connect(GraphView, &gGraphView::scoringContextRequested, this, &Daily::onScoringContext);
+    auto *history = new QWidget(ui->tabWidget);
+    auto *historyLayout = new QVBoxLayout(history);
+    m_scoringHistory = new QTreeWidget(history);
+    m_scoringHistory->setHeaderLabels({tr("Time"), tr("Edit")});
+    m_scoringHistory->setRootIsDecorated(false);
+    historyLayout->addWidget(m_scoringHistory);
+    auto *actions = new QHBoxLayout;
+    auto *showEdit = new QPushButton(tr("Show on graph"), history);
+    auto *undoEdit = new QPushButton(tr("Undo selected edit"), history);
+    showEdit->setEnabled(false);
+    undoEdit->setEnabled(false);
+    actions->addWidget(showEdit);
+    actions->addWidget(undoEdit);
+    historyLayout->addLayout(actions);
+    ui->tabWidget->addTab(history, tr("Scoring edits"));
+    connect(m_scoringHistory, &QTreeWidget::currentItemChanged, this, [showEdit, undoEdit](QTreeWidgetItem *item) {
+        showEdit->setEnabled(item != nullptr);
+        undoEdit->setEnabled(item != nullptr);
+    });
+    auto jumpToEdit = [this](QTreeWidgetItem *item) {
+        if (!item) return;
+        const qint64 at = item->data(0, Qt::UserRole).toLongLong();
+        GraphView->SetXBounds(at - 30000, at + 30000);
+        GraphView->redraw();
+    };
+    connect(m_scoringHistory, &QTreeWidget::itemActivated, this, jumpToEdit);
+    connect(showEdit, &QPushButton::clicked, this, [this, jumpToEdit] { jumpToEdit(m_scoringHistory->currentItem()); });
+    connect(undoEdit, &QPushButton::clicked, this, [this] {
+        QTreeWidgetItem *item = m_scoringHistory->currentItem();
+        if (item) applyScoring({{QStringLiteral("action"), QStringLiteral("undo")},
+                                {QStringLiteral("editId"), item->data(0, Qt::UserRole + 1)}}, 0, 0);
+    });
     m_scoringResult = QSharedPointer<ManualScoring::Result>::create();
     GraphView->setScoringResult(m_scoringResult);
     GraphView->setScoringLimits([this](const ScoringResize::Target &target) { return scoringLimits(target); });
@@ -2628,6 +2660,7 @@ void Daily::Load(QDate date)
 
 
     refreshScoringOverlay(day);
+    populateScoringHistory(day);
 
     // Generate HTML shown in [Details] tab
     // Note: Outputs to local file if debugging
@@ -4293,4 +4326,18 @@ void Daily::onScoringResized(const ScoringResize::Target &t, qint64 startMs, qin
         return;
     }
     refreshScoringDay();
+}
+
+
+void Daily::populateScoringHistory(Day *day)
+{
+    if (!m_scoringHistory) return;
+    m_scoringHistory->clear();
+    for (const auto &row : ScoringMenus::editRows(day)) {
+        const QString time = QLocale().toString(QDateTime::fromMSecsSinceEpoch(row.timeMs).time(), QLocale::ShortFormat);
+        auto *item = new QTreeWidgetItem(m_scoringHistory, {time, row.text});
+        item->setData(0, Qt::UserRole, row.timeMs);
+        item->setData(0, Qt::UserRole + 1, row.editId);
+    }
+    m_scoringHistory->resizeColumnToContents(0);
 }
