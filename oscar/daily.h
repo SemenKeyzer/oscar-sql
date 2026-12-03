@@ -48,6 +48,7 @@ class gFlagsGroup;
 class DailyTimeAxis;
 class DailyToolbar;
 class DailyDetailsPanel;
+class gDesatFill;
 namespace ManualScoring { struct Result; }
 namespace analysis { struct Desaturation; }
 
@@ -445,6 +446,7 @@ private:
     void onScoringResized(const ScoringResize::Target &target, qint64 startMs, qint64 endMs);
     void refreshScoringDay();
     QSharedPointer<QVector<analysis::Desaturation>> m_scoringDesaturations;
+    gDesatFill *m_desatFill = nullptr;
     QLabel *m_scoredRei = nullptr;
     void refreshScoringOverlay(Day *day);
     void onScoringRange(gGraph *graph, qint64 startMs, qint64 endMs, QPoint position);

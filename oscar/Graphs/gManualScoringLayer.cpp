@@ -119,15 +119,6 @@ void gManualScoringLayer::paint(QPainter &painter, gGraph &w, const QRegion &reg
 
     painter.save();
     painter.setClipRect(r);
-    if (m_desaturations) {
-        for (const auto &desat : *m_desaturations) {
-            if (desat.end < range.first || desat.start > range.second) continue;
-            const double left = px(desat.start);
-            const double right = px(desat.end);
-            const QColor shade = desat.manual ? QColor(112, 78, 162, 85) : QColor(57, 110, 169, 55);
-            painter.fillRect(QRectF(left, r.top(), right - left, r.height()), shade);
-        }
-    }
     for (const Item &it : items(shown, range.first, range.second, m_markers, showsBoxes(m_boxes, w.graphView() && w.graphView()->scoringMode(), w.blockZoom()), m_boxes)) {
         // at least 4 px, so a short stretch still shows on a whole night
         double x1 = px(it.start), x2 = px(it.end);

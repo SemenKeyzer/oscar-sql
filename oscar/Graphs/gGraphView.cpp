@@ -474,6 +474,12 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 #endif
 
     context_menu = new QMenu(this);
+    m_showDesatFill = context_menu->addAction(tr("Shade desaturation area"));
+    m_showDesatFill->setCheckable(true);
+    connect(m_showDesatFill, &QAction::toggled, this, [this](bool show) {
+        if (AppSetting) AppSetting->setShowDesatFill(show);
+        timedRedraw(0);
+    });
     m_nasalSmoothing = context_menu->addMenu(tr("Nasal flow smoothing"));
     auto *smoothing = new QActionGroup(m_nasalSmoothing);
     for (const auto &option : QList<QPair<double, QString>>{{0, tr("None")}, {5, tr("5 Hz")}, {1, tr("1 Hz")}}) {
@@ -2602,6 +2608,11 @@ void gGraphView::populateMenu(gGraph * graph)
     font.setPointSize(font.pointSize() + 3);
 
     gLineChart * lc = dynamic_cast<gLineChart *>(findLayer(graph,LT_LineChart));
+    m_showDesatFill->setVisible(graph->name() == STR_GRAPH_Oxi_SPO2);
+    {
+        const QSignalBlocker blocker(m_showDesatFill);
+        m_showDesatFill->setChecked(AppSetting && AppSetting->showDesatFill());
+    }
     m_nasalSmoothing->menuAction()->setVisible(graph->name() == QStringLiteral("NasalFlow"));
     const double hz = AppSetting ? AppSetting->nasalFlowFilterHz() : 0;
     for (QAction *action : m_nasalSmoothing->actions()) action->setChecked(action->data().toDouble() == hz);

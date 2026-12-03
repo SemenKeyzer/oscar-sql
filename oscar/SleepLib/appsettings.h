@@ -132,6 +132,8 @@ enum ColorSchemeChoice {
 class AppWideSetting: public PrefSettings
 {
 public:
+    bool showDesatFill() const { return getPref(QStringLiteral("ShowDesatFill")).toBool(); }
+    void setShowDesatFill(bool show) { setPref(QStringLiteral("ShowDesatFill"), show); }
     double nasalFlowFilterHz() const { return getPref(QStringLiteral("NasalFlowFilterHz")).toDouble(); }
     void setNasalFlowFilterHz(double hz) { setPref(QStringLiteral("NasalFlowFilterHz"), hz); }
 
