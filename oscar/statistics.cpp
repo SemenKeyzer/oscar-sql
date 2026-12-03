@@ -32,6 +32,7 @@ server= red 30+
 
 #include "mainwindow.h"
 #include "statistics.h"
+#include <QScopedValueRollback>
 #include "cprogressbar.h"
 #include "SleepLib/common.h"
 #include "version.h"
@@ -261,11 +262,11 @@ QDate lastGoodDay() {
 void Statistics::adjustRange(QDate& start , QDate& last) {
     PERF_TIMER_SCOPE("Statistics::adjustRange()");
     // this method reduces the size of the available to meet the statistics pages requirements.
-    if (p_profile->general->statReportMode() == STAT_MODE_RANGE) {
-        start = qMax(start,p_profile->general->statReportRangeStart());
-        last  = qMin(last ,p_profile->general->statReportRangeEnd()  );
+    if (reportMode() == STAT_MODE_RANGE) {
+        start = qMax(start,reportRangeStart());
+        last  = qMin(last ,reportRangeEnd()  );
     } else {
-        last  = qMin(last ,p_profile->general->statReportDate()  );
+        last  = qMin(last ,reportDate()  );
     }
     start = qMax(start,p_profile->FirstDay());  // need if less than a years samples
     start = qMin(start,last);   // insure start is always less than max. SHould be but???
@@ -934,7 +935,7 @@ Statistics::Statistics(QObject *parent) :
 
 // Get the user information block for displaying at top of page
 QString Statistics::getUserInfo () {
-    if (!AppSetting->showPersonalData())
+    if (!(m_report ? m_report->sections.personalData : AppSetting->showPersonalData()))
         return "";
 
     QString address = p_profile->user->address();
@@ -1253,7 +1254,7 @@ struct Period {
         end=copy.end;
         header=copy.header;
     }
-    Period(QDate first,QDate last,bool& finished, int advance , bool month,QString name) {
+    Period(QDate first,QDate last,bool& finished, int advance , bool month,QString name, int mode) {
         if (finished) return;
         // adds date range to header.
         // replaces the following
@@ -1266,7 +1267,7 @@ struct Period {
             next = last.addDays(advance);
         };
         if (next<=first) {
-            if ( (next<first) && (p_profile->general->statReportMode() == STAT_MODE_RANGE) ){
+            if ( (next<first) && (mode == STAT_MODE_RANGE) ){
                 name = QObject::tr("Everything");
             }
             finished = true;
@@ -1338,13 +1339,15 @@ QString Statistics::GenerateMachineList()
             if (m->type() == MT_JOURNAL) { continue; }
             QDate d1 = m->FirstDay();
             QDate d2 = m->LastDay();
+            if (m_report && (d1 > m_report->to || d2 < m_report->from
+                             || (!m_report->sections.oximetry && m->type() == MT_OXIMETER))) continue;
             adjustRange(d1,d2);
             QString mn = m->modelnumber();
             html += QString("<tr><td>%1</td><td>%2</td><td>%3</td><td>%4</td><td>%5</td></tr>")
                     .arg(m->brand())
                     .arg(m->model() +
                          (mn.isEmpty() ? "" : QString(" (") + mn + QString(")")))
-                    .arg(m->serial())
+                    .arg(!m_report || m_report->sections.serialNumbers ? m->serial().toHtmlEscaped() : QString())
                     .arg(QLocale().toString(d1, MedDateFormat))
                     .arg(QLocale().toString(d2, MedDateFormat));
 
@@ -1413,9 +1416,9 @@ QString Statistics::GenerateRXChanges()
     while (it.hasPrevious()) {
         it.previous();
         const RXItem & rx = it.value();
-        if (rx.start > p_profile->general->statReportDate() ) continue;
+        if (rx.start > reportDate() || (m_report && rx.end < m_report->from)) continue;
         QDate rxend=rx.end;
-        if (rxend > p_profile->general->statReportDate() ) rxend = p_profile->general->statReportDate();
+        if (rxend > reportDate() ) rxend = reportDate();
 
         QString color = alternatingColor(alternatingColorCounter);
 
@@ -1434,7 +1437,7 @@ QString Statistics::GenerateRXChanges()
         if (AppSetting->combineSimilarMachines()) {
             // Merged rows may represent multiple physical machines; show brand only.
             machid = QString("<td>%1</td>").arg(rx.machine->brand());
-        } else if (AppSetting->includeSerial()) {
+        } else if (m_report ? m_report->sections.serialNumbers : AppSetting->includeSerial()) {
             machid = QString("<td>%1 (%2) [%3]</td>").arg(rx.machine->model())
                                                            .arg(rx.machine->modelnumber())
                                                            .arg(rx.machine->serial());
@@ -1547,7 +1550,7 @@ QString Statistics::GenerateCPAPUsage()
 
     // Compute number of monthly periods for a monthly rather than standard time distribution
     int number_periods = 0;
-    if (p_profile->general->statReportMode() == STAT_MODE_MONTHLY) {
+    if (reportMode() == STAT_MODE_MONTHLY) {
         QDate startMonth = lastcpap.addMonths(-12);
         // Go to the the start of the next months
         firstcpap = startMonth.addDays((  1 +  (startMonth.daysInMonth()-startMonth.day())   ));
@@ -1564,15 +1567,15 @@ QString Statistics::GenerateCPAPUsage()
             // should never get here.
             number_periods = 12;
         }
-    } else if (p_profile->general->statReportMode() == STAT_MODE_STANDARD) {
+    } else if (reportMode() == STAT_MODE_STANDARD) {
         firstcpap = lastcpap.addYears(-1).addDays(1);
         adjustRange(firstcpap,lastcpap);
-    } else if (p_profile->general->statReportMode() == STAT_MODE_90DAY) {
+    } else if (reportMode() == STAT_MODE_90DAY) {
         firstcpap = lastcpap.addDays(-89);
         adjustRange(firstcpap,lastcpap);
-    } else if (p_profile->general->statReportMode() == STAT_MODE_RANGE) {
-        firstcpap = p_profile->general->statReportRangeStart();
-        lastcpap = p_profile->general->statReportRangeEnd();
+    } else if (reportMode() == STAT_MODE_RANGE) {
+        firstcpap = reportRangeStart();
+        lastcpap = reportRangeEnd();
         adjustRange(firstcpap,lastcpap);
     }
     last = lastcpap;
@@ -1597,6 +1600,7 @@ QString Statistics::GenerateCPAPUsage()
     // Loop through all rows of the Statistics report
     for (QList<StatisticsRow>::iterator i = rows.begin(); i != rows.end(); ++i) {
         StatisticsRow &row = (*i);
+        if (m_report && !m_report->sections.oximetry && row.type == MT_OXIMETER) continue;
         QString name;
 
         if (row.calc == SC_HEADING) {  // All sections begin with a heading
@@ -1609,7 +1613,7 @@ QString Statistics::GenerateCPAPUsage()
 
             // Clear the periods (columns)
             periods.clear();
-            if (p_profile->general->statReportMode() == STAT_MODE_MONTHLY) {
+            if (reportMode() == STAT_MODE_MONTHLY) {
                 QDate l=last,s=last;
 
                 periods.push_back(Period(last,last,tr("Last Session")));
@@ -1630,24 +1634,24 @@ QString Statistics::GenerateCPAPUsage()
                 for (; j < number_periods; ++j) {
                     periods.push_back(Period(last,last, ""));
                 }
-            } else if (p_profile->general->statReportMode() == STAT_MODE_90DAY) {
+            } else if (reportMode() == STAT_MODE_90DAY) {
                 // Three cumulative columns, each ending on the report date.
                 bool finished = false;  // used to detect end of data - when less than 90 days of data.
-                periods.push_back(Period(first,last,finished, -29,false, tr("Last 30 Days")));
-                periods.push_back(Period(first,last,finished, -59,false, tr("Last 60 Days")));
-                periods.push_back(Period(first,last,finished, -89,false, tr("Last 90 Days")));
+                periods.push_back(Period(first,last,finished, -29,false, tr("Last 30 Days"), reportMode()));
+                periods.push_back(Period(first,last,finished, -59,false, tr("Last 60 Days"), reportMode()));
+                periods.push_back(Period(first,last,finished, -89,false, tr("Last 90 Days"), reportMode()));
             } else {  // STAT_MODE_STANDARD or STAT_MODE_RANGE
                 // note add days or addmonths returns the start of the next day or the next month.
                 // must shorten one day for each. Month executed in Period method
                 bool finished = false;  // used to detect end of data - when less than a year of data.
-                periods.push_back(Period(first,last,finished, 0, false ,tr("Most Recent")));
-                periods.push_back(Period(first,last,finished, -6, false ,tr("Last Week")));
-                periods.push_back(Period(first,last,finished, -29,false, tr("Last 30 Days")));
-                periods.push_back(Period(first,last,finished, -6,true, tr("Last 6 Months")));
-                if (p_profile->general->statReportMode() == STAT_MODE_STANDARD) {
-                    periods.push_back(Period(first,last,finished, -12,true,tr("Last Year")));
+                periods.push_back(Period(first,last,finished, 0, false ,tr("Most Recent"), reportMode()));
+                periods.push_back(Period(first,last,finished, -6, false ,tr("Last Week"), reportMode()));
+                periods.push_back(Period(first,last,finished, -29,false, tr("Last 30 Days"), reportMode()));
+                periods.push_back(Period(first,last,finished, -6,true, tr("Last 6 Months"), reportMode()));
+                if (reportMode() == STAT_MODE_STANDARD) {
+                    periods.push_back(Period(first,last,finished, -12,true,tr("Last Year"), reportMode()));
                 } else {
-                    periods.push_back(Period(first,last,finished, last.daysTo(first),false,tr("Everything")));
+                    periods.push_back(Period(first,last,finished, last.daysTo(first),false,tr("Everything"), reportMode()));
                 }
             }
 
@@ -1807,13 +1811,13 @@ QString Statistics::GenerateCPAPUsage()
         // both create header column and 5 data columns for a total of 100
         int dataWidth = 14;
         int headerWidth = 30;
-        if (p_profile->general->statReportMode() == STAT_MODE_MONTHLY)
+        if (reportMode() == STAT_MODE_MONTHLY)
         {
             // both create header column and 13  data columns for a total of 100
             dataWidth = 6;
             headerWidth = 22;
         }
-        else if (p_profile->general->statReportMode() == STAT_MODE_90DAY)
+        else if (reportMode() == STAT_MODE_90DAY)
         {
             // header column and 3 data columns for a total of 100
             dataWidth = 20;
@@ -1848,6 +1852,45 @@ QString Statistics::GenerateCPAPUsage()
     html += "</div>";
 
     return html;
+}
+
+int Statistics::reportMode() const
+{
+    return m_report ? STAT_MODE_RANGE : p_profile->general->statReportMode();
+}
+
+QDate Statistics::reportDate() const
+{
+    return m_report ? m_report->to : p_profile->general->statReportDate();
+}
+
+QDate Statistics::reportRangeStart() const
+{
+    return m_report ? m_report->from : p_profile->general->statReportRangeStart();
+}
+
+QDate Statistics::reportRangeEnd() const
+{
+    return m_report ? m_report->to : p_profile->general->statReportRangeEnd();
+}
+
+QString Statistics::periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections)
+{
+    if (!p_profile || !from.isValid() || !to.isValid() || from > to) return {};
+    const QDate first = p_profile->FirstDay();
+    const QDate last = p_profile->LastDay();
+    if (!first.isValid() || !last.isValid() || to < first || from > last) return {};
+
+    const ReportSelection selection { qMax(from, first), qMin(to, last), sections };
+    const QScopedValueRollback scoped(m_report, std::optional<ReportSelection>(selection));
+    initAlternatingColor();
+    QString html = generateHeader(false);
+    const QString usage = GenerateCPAPUsage();
+    if (usage.isEmpty()) return html + htmlNoData() + generateFooter(true);
+    html += usage;
+    if (sections.settingsChanges) html += GenerateRXChanges();
+    if (sections.devices) html += GenerateMachineList();
+    return html + generateFooter(true);
 }
 
 // Create the HTML that will be the Statistics page.

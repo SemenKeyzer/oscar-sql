@@ -10,6 +10,8 @@
 #ifndef SUMMARY_H
 #define SUMMARY_H
 
+#include <optional>
+
 #include <QObject>
 #include <QMainWindow>
 #include <QPrinter>
@@ -206,6 +208,15 @@ public:
 
 
 
+struct StatisticsSections
+{
+    bool settingsChanges = true;
+    bool oximetry = true;
+    bool devices = false;
+    bool personalData = false;
+    bool serialNumbers = false;
+};
+
 class Statistics : public QObject
 {
     Q_OBJECT
@@ -213,6 +224,8 @@ class Statistics : public QObject
     explicit Statistics(QObject *parent = 0);
 
     QString GenerateHTML();
+    QString periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections);
+
 
     /*! \brief Returns the content of the right sidebar's Records panel as an HTML body
         fragment (usage totals and the best and worst days), without fonts or colours */
@@ -255,6 +268,19 @@ class Statistics : public QObject
 
     QList<QDate> record_best_ahi;
     QList<QDate> record_worst_ahi;
+
+private:
+    struct ReportSelection {
+        QDate from;
+        QDate to;
+        StatisticsSections sections;
+    };
+    std::optional<ReportSelection> m_report;
+
+    int reportMode() const;
+    QDate reportDate() const;
+    QDate reportRangeStart() const;
+    QDate reportRangeEnd() const;
 
   signals:
 
