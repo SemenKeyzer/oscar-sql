@@ -7,6 +7,8 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include <QSaveFile>
+#include <QTemporaryFile>
 #include <QApplication>
 #include <QString>
 #include <QDateTime>
@@ -743,7 +745,7 @@ int PrismaLoader::Open(const QString & path)
             && p_profile->session->backupCardData()) {
         emit updateMessage(QObject::tr("Backing Up Files..."));
         QCoreApplication::processEvents();
-        copyPath(selectedPath, backupPath);
+        if (!backupCard(selectedPath, backupPath)) qWarning() << "Prisma: card backup was incomplete";
     }
 
     emit updateMessage(QObject::tr("Scanning Files..."));
@@ -1362,4 +1364,80 @@ void PrismaLoader::Register()
     qDebug() << "Registering PrismaLoader";
     RegisterLoader(new PrismaLoader());
     initialized = true;
+}
+
+namespace {
+
+//! Member names of a zip archive; false if it can't be read as one.
+bool archiveMembers(const QString &path, QSet<QString> &members)
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly)) return false;
+    const QByteArray data = f.readAll();
+    mz_zip_archive zip;
+    memset(&zip, 0, sizeof(zip));
+    if (!mz_zip_reader_init_mem(&zip, data.constData(), size_t(data.size()), 0)) return false;
+    const int n = int(mz_zip_reader_get_num_files(&zip));
+    for (int i = 0; i < n; ++i) {
+        mz_zip_archive_file_stat stat;
+        if (!mz_zip_reader_file_stat(&zip, mz_uint(i), &stat)) {
+            mz_zip_reader_end(&zip);
+            return false;
+        }
+        members.insert(QString::fromUtf8(stat.m_filename));
+    }
+    mz_zip_reader_end(&zip);
+    return !members.isEmpty();
+}
+
+bool copyPrismaFile(const QString &source, const QString &destination)
+{
+    QFile input(source);
+    QSaveFile output(destination);
+    if (!input.open(QIODevice::ReadOnly) || !output.open(QIODevice::WriteOnly)) return false;
+    while (!input.atEnd()) {
+        const QByteArray block = input.read(1024 * 1024);
+        if (block.isEmpty() || output.write(block) != block.size()) return false;
+    }
+    return output.commit();
+}
+
+} // namespace
+
+bool PrismaLoader::backupCard(const QString &card, const QString &backup)
+{
+    const QDir source(card), destination(backup);
+    if (!source.exists() || !QDir().mkpath(backup)) return false;
+    if (source.canonicalPath() == destination.canonicalPath()) return true;
+    bool ok = true;
+    for (const QString &name : source.entryList(QDir::Files | QDir::NoSymLinks)) {
+        const QString from = source.filePath(name);
+        const QString to = destination.filePath(name);
+        if (name == QLatin1String(PRISMA_LINE_THERAPY_FILE)) {
+            QSet<QString> incoming, previous;
+            if (!archiveMembers(from, incoming)) {
+                ok = false;
+                continue;
+            }
+            if (QFile::exists(to) && (!archiveMembers(to, previous) || !incoming.contains(previous))) {
+                QTemporaryFile retained(to + QStringLiteral(".XXXXXX"));
+                if (!retained.open()) {
+                    ok = false;
+                    continue;
+                }
+                const QString retainedPath = retained.fileName();
+                retained.close();
+                if (!copyPrismaFile(to, retainedPath)) {
+                    ok = false;
+                    continue;
+                }
+                retained.setAutoRemove(false);
+            }
+        }
+        ok = copyPrismaFile(from, to) && ok;
+    }
+    for (const QString &name : source.entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks)) {
+        ok = backupCard(source.filePath(name), destination.filePath(name)) && ok;
+    }
+    return ok;
 }
