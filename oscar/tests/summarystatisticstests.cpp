@@ -403,6 +403,12 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     QVERIFY(!hidden.contains(QStringLiteral("FixturePerson")));
     QVERIFY(!hidden.contains(QStringLiteral("summary-stats-cpap")));
 
+    sections.settingsChanges = true;
+    const QDate laterNight(2026, 10, 3);
+    const QString selected = stats.periodHtml(laterNight, laterNight, sections);
+    QVERIFY(selected.contains(QStringLiteral("overview=2026-10-03,2026-10-03")));
+    QVERIFY(!selected.contains(QStringLiteral("overview=2026-10-01")));
+
     sections.personalData = true;
     sections.serialNumbers = true;
     const QString visible = stats.periodHtml(date, date, sections);
