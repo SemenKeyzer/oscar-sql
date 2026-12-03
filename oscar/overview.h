@@ -107,6 +107,10 @@ class Overview : public QWidget
 
     //! \brief Sets the currently selected date range of the overview display
     void setRange(QDate& start, QDate& end,bool updateGraphs=true);
+    QDate displayedStart() const { return displayStartDate; }
+    QDate displayedEnd() const { return displayEndDate; }
+    OverviewPresets::Preset currentPreset() const { return m_presets.preset(); }
+    void showPreset(OverviewPresets::Preset preset);
 
     /*! \brief Create an overview graph, adding it to the overview gGraphView object
         \param QString name  The title of the graph
@@ -174,7 +178,6 @@ class Overview : public QWidget
     class QButtonGroup *m_presetButtons = nullptr;
     OverviewPresets::State m_presets;
     //! Shows the graphs of \a preset and remembers it for the next start.
-    void showPreset(OverviewPresets::Preset preset);
     OverviewPresets::Visibility graphVisibility() const;
     void setGraphVisibility(const OverviewPresets::Visibility &visibility);
     void CreateAllGraphs();

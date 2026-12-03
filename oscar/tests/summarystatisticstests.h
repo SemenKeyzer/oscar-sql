@@ -44,6 +44,7 @@ private slots:
     void testRepairRewritesWholeNumberCounts();
     void testRefillLeavesUncomputedPercentileEmpty();
     void testReportUsesRequestedSectionsAndPrivacy();
+    void testStatisticsPdf();
     void cleanupTestCase();
 
 private:

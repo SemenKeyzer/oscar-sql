@@ -1571,6 +1571,15 @@ void Daily::LoadDate(QDate date)
     on_calendar_selectionChanged();
 }
 
+void Daily::LoadDateNow(QDate date)
+{
+    if (!date.isValid()) return;
+    const QSignalBlocker blocker(ui->calendar);
+    if (date.month() != previous_date.month()) on_calendar_currentPageChanged(date.year(), date.month());
+    ui->calendar->setSelectedDate(date);
+    on_ReloadDay();
+}
+
 void Daily::on_calendar_selectionChanged()
 {
     QTimer::singleShot(0, this, SLOT(on_ReloadDay()));

@@ -11,6 +11,9 @@
 #ifndef PROFILES_H
 #define PROFILES_H
 
+#include <QJsonDocument>
+#include <QJsonObject>
+
 #include <QString>
 #include <QThread>
 
@@ -554,6 +557,7 @@ const QString STR_US_LastOverviewRange = "LastOverviewRange";
 const QString STR_US_CustomOverviewRangeStart = "CustomOverviewRangeStart";
 const QString STR_US_CustomOverviewRangeEnd = "CustomOverviewRangeEnd";
 const QString STR_US_SkipTimeAlignWelcome = "SkipTimeAlignWelcome";
+const QString STR_US_PdfReportOptions = "PdfReportOptions";
 const QString STR_US_LastOverviewPreset = "LastOverviewPreset";
 
 // Values for StatReportMode
@@ -1104,6 +1108,7 @@ class UserSettings : public PrefSettings
         m_showUnownFlags = initPref(STR_US_ShowUnknownFlags, false).toBool();
         initPref(STR_US_LastOverviewRange, 4);
         initPref(STR_US_SkipTimeAlignWelcome, false);
+        initPref(STR_US_PdfReportOptions, QString());
         initPref(STR_US_LastOverviewPreset, QStringLiteral("all"));
     }
 
@@ -1125,6 +1130,15 @@ class UserSettings : public PrefSettings
     QDate customOverviewRangeEnd () const { return getPref(STR_US_CustomOverviewRangeEnd).toDate(); }
     bool skipTimeAlignWelcome() const { return getPref(STR_US_SkipTimeAlignWelcome).toBool(); }
     //! The Overview graph preset last shown, as OverviewPresets::key().
+    QVariantMap pdfReportOptions() const
+    {
+        return QJsonDocument::fromJson(getPref(STR_US_PdfReportOptions).toByteArray()).object().toVariantMap();
+    }
+    void setPdfReportOptions(const QVariantMap &options)
+    {
+        const QJsonDocument document(QJsonObject::fromVariantMap(options));
+        setPref(STR_US_PdfReportOptions, QString::fromUtf8(document.toJson(QJsonDocument::Compact)));
+    }
     QString lastOverviewPreset() const { return getPref(STR_US_LastOverviewPreset).toString(); }
 
     void setUnitSystem(UnitSystem us) { setPref(STR_US_UnitSystem, (int)us); }

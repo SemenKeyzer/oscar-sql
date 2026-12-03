@@ -90,6 +90,7 @@
 #include <QScopedValueRollback>
 
 #include "mainwindow.h"
+#include "pdfreportdialog.h"
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -2933,6 +2934,13 @@ QPixmap MainWindow::grabClientArea()
 void MainWindow::on_actionView_Oximetry_triggered()
 {
     runOximetryWizard(false);
+}
+
+void MainWindow::on_actionPdf_Report_triggered()
+{
+    if (!p_profile || !daily || !overview) return;
+    PdfReportDialog dialog(daily, overview, this);
+    dialog.exec();
 }
 
 void MainWindow::on_actionPrint_Report_triggered()

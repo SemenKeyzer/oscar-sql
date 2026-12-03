@@ -351,6 +351,9 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    pdfreportdialog.cpp \
+    pdfreportoptions.cpp \
+    pdfreportwriter.cpp \
     htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
@@ -598,6 +601,9 @@ HEADERS  += \
     preferencesdialog.h \
 #    psettings.h \
     reports.h \
+    pdfreportdialog.h \
+    pdfreportoptions.h \
+    pdfreportwriter.h \
     htmlpages.h \
     sessionbar.h \
     speedcheck.h \
@@ -1086,6 +1092,7 @@ test {
         tests/flowparsertests.cpp \
         tests/overviewpresetstests.cpp \
         tests/htmlpagestests.cpp \
+        tests/pdfreportoptionstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1162,6 +1169,7 @@ test {
         tests/flowparsertests.h \
         tests/overviewpresetstests.h \
         tests/htmlpagestests.h \
+        tests/pdfreportoptionstests.h \
         tests/daytests.h
 }
 
