@@ -450,6 +450,7 @@ SOURCES += \
     SleepLib/loader_plugins/icon_loader.cpp \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
+    SleepLib/loader_plugins/rs01_reader.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -719,6 +720,7 @@ HEADERS  += \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
+    SleepLib/loader_plugins/rs01_reader.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1081,6 +1083,7 @@ test {
         tests/bmcg3xleaktests.cpp \
         tests/minutesatpressuretests.cpp \
         tests/flowparsertests.cpp \
+        tests/rs01readertests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1156,6 +1159,8 @@ test {
         tests/bmcg3xleaktests.h \
         tests/minutesatpressuretests.h \
         tests/flowparsertests.h \
+        tests/rs01readertests.h \
+        tests/rs01_synth.h \
         tests/daytests.h
 }
 
