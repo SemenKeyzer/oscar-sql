@@ -3719,6 +3719,7 @@ void MainWindow::setupQuickAccess()
     quickAccess->addCommand(QStringLiteral("purge"), tr("Delete data"), devices);
     quickAccess->addCommand(QStringLiteral("screenshot"), tr("Screenshot"), ui->action_Screenshot);
     quickAccess->addCommand(QStringLiteral("print"), tr("Print"), ui->actionPrint_Report);
+    quickAccess->addCommand(QStringLiteral("combinedPdf"), tr("Combined PDF"), ui->actionPdf_Report);
     quickAccess->addCommand(QStringLiteral("importCard"), tr("Import card"), ui->action_Import_Data);
     quickAccess->addCommand(QStringLiteral("oximetry"), tr("Oximetry"), ui->actionView_Oximetry);
     quickAccess->addCommand(QStringLiteral("backup"), tr("Backup"), ui->actionBackup_Profile);
