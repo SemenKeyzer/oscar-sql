@@ -359,6 +359,7 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    htmlpages.cpp \
     saveGraphLayoutSettings.cpp \
     sessionbar.cpp \
     speedcheck.cpp \
@@ -629,6 +630,7 @@ HEADERS  += \
     helpstrip.h \
 #    psettings.h \
     reports.h \
+    htmlpages.h \
     sessionbar.h \
     speedcheck.h \
     treecheckdelegate.h \
@@ -1149,7 +1151,8 @@ test {
         tests/quickaccesstests.cpp \
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
-        tests/loaderrobustnesstests.cpp
+        tests/loaderrobustnesstests.cpp \
+        tests/htmlpagestests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1240,7 +1243,8 @@ test {
         tests/quickaccesstests.h \
         tests/glossarytests.h \
         tests/helppaneltests.h \
-        tests/loaderrobustnesstests.h
+        tests/loaderrobustnesstests.h \
+        tests/htmlpagestests.h
 }
 
 macx {
