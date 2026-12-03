@@ -861,6 +861,7 @@ void gSummaryChart::paint(QPainter &painter, gGraph &graph, const QRegion &regio
             }
             peak_value = qMax(peak_value, base);
         }
+        peak_value = qMax(peak_value, overlayPeak(i));
     }
     m_miny = 0;
     m_maxy = ceil(peak_value);
@@ -956,10 +957,18 @@ void gSummaryChart::paint(QPainter &painter, gGraph &graph, const QRegion &regio
             }
         }
 
+        drawBarOverlay(painter, idx, QRectF(lastx1, rect.top(), barw, rect.height()), miny, ymult);
         lastx1 = x1;
         it++;
     } while (++idx <= idx_end);
 
+    painter.save();
+    painter.setPen(QPen(GraphTheme::ink(QColor(100, 100, 100)), 1, Qt::DashLine));
+    for (float target : targetValues()) {
+        const qreal y = rect.bottom() - (target - miny) * ymult;
+        if (y >= rect.top() && y <= rect.bottom()) painter.drawLine(QLineF(rect.left(), y, rect.right(), y));
+    }
+    painter.restore();
     paintLines(painter, graph, rect, miny, ymult);
 
     m_detailsRect = QRectF();

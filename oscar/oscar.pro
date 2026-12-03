@@ -436,6 +436,7 @@ SOURCES += \
     Graphs/gspacer.cpp \
     Graphs/gStatsLine.cpp \
     Graphs/gSummaryChart.cpp \
+    Graphs/gAnalysisCharts.cpp \
     Graphs/gTTIAChart.cpp \
     Graphs/gUsageChart.cpp \
     Graphs/gXAxis.cpp \
@@ -684,6 +685,7 @@ HEADERS  += \
     Graphs/gspacer.h \
     Graphs/gStatsLine.h \
     Graphs/gSummaryChart.h \
+    Graphs/gAnalysisCharts.h \
     Graphs/gAHIChart.h \
     Graphs/gTTIAChart.h \
     Graphs/gUsageChart.h \
@@ -1184,7 +1186,9 @@ test {
         tests/loaderrobustnesstests.cpp \
         tests/htmlpagestests.cpp \
         tests/overviewpresetstests.cpp \
-        tests/pdfreportoptionstests.cpp
+        tests/pdfreportoptionstests.cpp \
+        tests/analysischarttests.cpp \
+        tests/daytests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1283,7 +1287,9 @@ test {
         tests/loaderrobustnesstests.h \
         tests/htmlpagestests.h \
         tests/overviewpresetstests.h \
-        tests/pdfreportoptionstests.h
+        tests/pdfreportoptionstests.h \
+        tests/analysischarttests.h \
+        tests/daytests.h
 }
 
 macx {

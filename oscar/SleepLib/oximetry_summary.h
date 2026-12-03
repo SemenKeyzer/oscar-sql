@@ -90,6 +90,7 @@ struct Spo2RangeShare {
     int colorIndex = 0;
 };
 
+QString spo2RangeLabel(double lower, double upper);
 QVector<Spo2RangeShare> spo2RangeShares(const QVector<int> &hist, int oxiSeconds, const QList<double> &thresholds);
 
 #endif // OXIMETRY_SUMMARY_H

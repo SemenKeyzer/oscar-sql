@@ -7,6 +7,7 @@
  * for more details. */
 
 #include "overviewpresets.h"
+#include "Graphs/gAnalysisCharts.h"
 
 #include <QCoreApplication>
 
@@ -80,8 +81,11 @@ QStringList graphNames(Preset preset)
     case Oxygen:
         return { STR_GRAPH_Oxi_SPO2, STR_GRAPH_Oxi_Pulse, STR_GRAPH_Oxi_SPO2Drop,
                  STR_GRAPH_Oxi_PulseChange };
-    case Analysis:
-        return { kDeviceAhi };
+    case Analysis: {
+        QStringList names { kDeviceAhi };
+        for (auto kind : gAnalysisChart::kinds()) names.append(gAnalysisChart::code(kind));
+        return names;
+    }
     }
     return {};
 }

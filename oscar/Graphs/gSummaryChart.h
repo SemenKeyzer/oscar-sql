@@ -173,6 +173,9 @@ public:
 
     //! \brief Override to setup custom stuff before main loop
     virtual void preCalc();
+    virtual float overlayPeak(int) { return 0; }
+    virtual void drawBarOverlay(QPainter &, int, const QRectF &, float, float) {}
+    virtual QList<float> targetValues() { return {}; }
 
     //! \brief Override to call stuff in main loop
     virtual void customCalc(Day *, QVector<SummaryChartSlice> &);
