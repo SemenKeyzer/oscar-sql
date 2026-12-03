@@ -320,6 +320,7 @@ SOURCES += \
     cprogressbar.cpp \
     csv.cpp \
     daily.cpp \
+    scoringmenus.cpp \
     dailySearchTab.cpp \
     devicetimecorrectiondialog.cpp \
     timealignmentwelcomedialog.cpp \
@@ -411,7 +412,9 @@ SOURCES += \
     Graphs/gSessionGapLayer.cpp \
     Graphs/gFooBar.cpp \
     Graphs/gGraph.cpp \
+    Graphs/scoringgesture.cpp \
     Graphs/gGraphView.cpp \
+    Graphs/gManualScoringLayer.cpp \
     Graphs/graphtheme.cpp \
     Graphs/overviewbars.cpp \
     Graphs/graphcard.cpp \
@@ -613,6 +616,7 @@ HEADERS  += \
     notifyMessageBox.h \
     dailySearchTab.h \
     daily.h \
+    scoringmenus.h \
     combocheckdelegate.h \
     saveGraphLayoutSettings.h \
     overview.h \
@@ -664,7 +668,9 @@ HEADERS  += \
     Graphs/gSessionGapLayer.h \
     Graphs/gFooBar.h \
     Graphs/gGraph.h \
+    Graphs/scoringgesture.h \
     Graphs/gGraphView.h \
+    Graphs/gManualScoringLayer.h \
     Graphs/graphtheme.h \
     Graphs/overviewbars.h \
     Graphs/graphlook.h \
@@ -1180,6 +1186,8 @@ test {
         tests/analysismarktests.cpp \
         tests/nightlyanalysistests.cpp \
         tests/manualscoringtests.cpp \
+        tests/scoringmenustests.cpp \
+        tests/scoringmodetests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/rs01importtests.cpp \
@@ -1286,6 +1294,8 @@ test {
         tests/analysismarktests.h \
         tests/nightlyanalysistests.h \
         tests/manualscoringtests.h \
+        tests/scoringmenustests.h \
+        tests/scoringmodetests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/daytests.h \

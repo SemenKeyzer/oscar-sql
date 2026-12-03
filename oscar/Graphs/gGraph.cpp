@@ -1,3 +1,4 @@
+#include "Graphs/scoringgesture.h"
 /* gGraph Implemntation
  *
  * Copyright (c) 2019-2026 The OSCAR Team
@@ -1114,6 +1115,14 @@ void gGraph::mouseReleaseEvent(QMouseEvent *event)
             return;
         }
 
+        if (m_graphview->horizTravel() > mouse_movement_threshold
+            && ScoringGesture::actionFor(m_graphview->scoringMode(), name(), event->button(), true) == ScoringGesture::Action::SelectRange) {
+            const auto range = ScoringGesture::rangeFor(min_x, max_x, w, x - left, x2 - left);
+            m_graphview->redraw();
+            if (range.second > range.first) emit m_graphview->scoringRangeSelected(this, range.first, range.second, event->globalPosition().toPoint());
+            return;
+        }
+
         if (m_graphview->horizTravel() > mouse_movement_threshold) {
             x -= left; //+m_marginleft;
             //y -= top; //+m_margintop;
@@ -1180,6 +1189,10 @@ void gGraph::mouseReleaseEvent(QMouseEvent *event)
             qint64 start = time - period;
             qint64 end   = time + small;
             m_graphview->SetXBounds(start, end);
+            return;
+        }
+        if (ScoringGesture::actionFor(m_graphview->scoringMode(), name(), event->button(), false) == ScoringGesture::Action::ContextMenu) {
+            emit m_graphview->scoringContextRequested(this, qint64(screenToTime(x)), event->globalPosition().toPoint());
             return;
         }
         // normal click in main area
