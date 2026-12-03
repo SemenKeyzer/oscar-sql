@@ -346,6 +346,7 @@ SOURCES += \
     oximeterimport.cpp \
     rs01page.cpp \
     preferencesdialog.cpp \
+    analysisprefs.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -459,6 +460,8 @@ SOURCES += \
     SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/session_analysis.cpp \
     SleepLib/manual_scoring.cpp \
+    SleepLib/analysis/day_analysis.cpp \
+    SleepLib/analysis/analysis_service.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -616,6 +619,7 @@ HEADERS  += \
     mainwindow.h \
     newprofile.h \
     preferencesdialog.h \
+    analysisprefs.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -750,6 +754,8 @@ HEADERS  += \
     SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/session_analysis.h \
     SleepLib/manual_scoring.h \
+    SleepLib/analysis/day_analysis.h \
+    SleepLib/analysis/analysis_service.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \
@@ -1133,6 +1139,7 @@ test {
         tests/manualscoringtests.cpp \
         tests/scoringmenustests.cpp \
         tests/scoringmodetests.cpp \
+        tests/nightlyanalysistests.cpp \
         tests/oxianalyzertests.cpp \
         tests/glasgowindextests.cpp \
         tests/rs01readertests.cpp \
@@ -1219,6 +1226,7 @@ test {
         tests/manualscoringtests.h \
         tests/scoringmenustests.h \
         tests/scoringmodetests.h \
+        tests/nightlyanalysistests.h \
         tests/oxianalyzertests.h \
         tests/glasgowindextests.h \
         tests/rs01readertests.h \

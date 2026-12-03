@@ -206,6 +206,7 @@ private:
     QHash<MachineType, QStandardItem *> machlevel;
 
     Ui::PreferencesDialog *ui;
+    class AnalysisPreferencesPage *m_analysisPage = nullptr;
     Profile *profile;
     QHash<ChannelID, QColor> m_new_colors;
 
