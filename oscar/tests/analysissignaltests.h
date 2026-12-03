@@ -21,6 +21,7 @@ private slots:
     void testOneHzRejectsOutOfRangeAndZero();
     void testOneHzFixedRateList();
     void testMedianFilterDropsSpike();
+    void testDisplayLowPassPreservesSamples();
     void testMovingAverageIgnoresNoData();
     void testPercentileMatchesSortedRank();
     void testTrailingPercentileMatchesNaive();
