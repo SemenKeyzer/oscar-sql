@@ -1,3 +1,4 @@
+#include "analysis/session_analysis.h"
 /* SleepLib Session Implementation
  * This stuff contains the base calculation smarts
  *
@@ -1209,6 +1210,7 @@ void Session::UpdateSummaries()
 
     calcSPO2Drop(this);
     calcPulseChange(this);
+    analysis::analyzeSession(this, analysis::activeParams(), true);
 
     QHash<ChannelID, QVector<EventList *> >::iterator c = eventlist.begin();
     QHash<ChannelID, QVector<EventList *> >::iterator ev_end = eventlist.end();

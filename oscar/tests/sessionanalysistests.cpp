@@ -8,6 +8,10 @@
 #include "SleepLib/analysis/analysis_channels.h"
 #include "SleepLib/analysis/session_analysis.h"
 #include "SleepLib/schema.h"
+#include "SleepLib/profiles.h"
+#include <QScopedValueRollback>
+#include <QScopeGuard>
+#include <QTemporaryDir>
 #include "SleepLib/session.h"
 #include "tests/analysis_synth.h"
 
@@ -63,6 +67,35 @@ int apneaCount(Session &sess)
 void SessionAnalysisTests::initTestCase()
 {
     if (CPAP_Obstructive == 0) schema::init();
+}
+
+void SessionAnalysisTests::testSessionSummaryHonorsActiveAnalysisSettings()
+{
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    Profile profile(directory.path(), false);
+    const QScopedValueRollback scoped(p_profile, &profile);
+    const auto restoreParams = qScopeGuard([previous = activeParams()] { setActiveParams(previous); });
+    Machine machine(&profile, 22);
+    machine.info.type = MT_CPAP;
+    Session session(&machine, 1);
+    addFlow(session);
+    EventList *leak = session.AddEventList(CPAP_Leak, EVL_Event);
+    leak->AddEvent(session.realFirst(), 5);
+    leak->AddEvent(session.realLast(), 5);
+
+    AnalysisParams disabled;
+    disabled.enabled = false;
+    setActiveParams(disabled);
+    session.UpdateSummaries();
+    QVERIFY(!session.settings.contains(AN_Stamp));
+
+    setActiveParams(AnalysisParams());
+    session.UpdateSummaries();
+    QVERIFY(SessionStamp::read(&session).flowAnalyzed);
+    QCOMPARE(apneaCount(session), 1);
+    session.UpdateSummaries();
+    QCOMPARE(apneaCount(session), 1);
 }
 
 void SessionAnalysisTests::testStageOneWritesFlowChannelsAndStamp()

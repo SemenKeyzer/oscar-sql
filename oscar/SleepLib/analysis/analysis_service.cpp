@@ -30,7 +30,12 @@ qint64 AnalysisService::profileId() const
 
 void AnalysisService::reloadSettings()
 {
-    m_params = p_profile && p_profile->analysis ? p_profile->analysis->params() : AnalysisParams();
+    if (p_profile && p_profile->analysis) {
+        m_params = p_profile->analysis->params();
+    } else {
+        m_params = AnalysisParams();
+        m_params.enabled = false;
+    }
     setActiveParams(m_params);
     m_cacheLoaded = false;
     m_rows.clear();
