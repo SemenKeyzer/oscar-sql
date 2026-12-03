@@ -344,6 +344,7 @@ SOURCES += \
     newprofile.cpp \
     notifyMessageBox.cpp \
     overview.cpp \
+    overviewpresets.cpp \
     oximeterimport.cpp \
     rs01page.cpp \
     preferencesdialog.cpp \
@@ -606,6 +607,7 @@ HEADERS  += \
     combocheckdelegate.h \
     saveGraphLayoutSettings.h \
     overview.h \
+    overviewpresets.h \
     common_gui.h \
     cprogressbar.h \
     borrowingtimeedit.h \
@@ -1167,7 +1169,8 @@ test {
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
         tests/loaderrobustnesstests.cpp \
-        tests/htmlpagestests.cpp
+        tests/htmlpagestests.cpp \
+        tests/overviewpresetstests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1262,7 +1265,8 @@ test {
         tests/glossarytests.h \
         tests/helppaneltests.h \
         tests/loaderrobustnesstests.h \
-        tests/htmlpagestests.h
+        tests/htmlpagestests.h \
+        tests/overviewpresetstests.h
 }
 
 macx {
