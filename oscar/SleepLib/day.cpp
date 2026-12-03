@@ -1148,6 +1148,51 @@ EventDataType Day::count(ChannelID code)
     return total;
 }
 
+bool Day::hasScoredCpapSessions()
+{
+    for (Session *session : sessions) {
+        if (session->enabled() && session->type() == MT_CPAP && session->hasManualScoring()) return true;
+    }
+    return false;
+}
+
+double Day::scoredHours()
+{
+    double excludedMs = 0;
+    for (Session *session : sessions) {
+        if (session->enabled() && session->type() == MT_CPAP) excludedMs += session->manualExcludedMs();
+    }
+    const double remaining = hours(MT_CPAP) - excludedMs / 3600000.0;
+    return remaining >= 1.0 / 3600.0 ? remaining : 0;
+}
+
+EventDataType Day::scoredCount(ChannelID code)
+{
+    EventDataType total = 0;
+    if (const QVector<ChannelID> *group = ahiChannelGroup(code)) {
+        for (ChannelID member : *group) total += scoredCount(member);
+        return total;
+    }
+    for (Session *session : sessions) {
+        if (!session->enabled() || session->type() != MT_CPAP) continue;
+        if (session->m_cnt.contains(code)) total += session->count(code);
+        total += session->manualDelta().value(code);
+    }
+    return total;
+}
+
+double Day::scoredPerHour(ChannelID code)
+{
+    const double hours = scoredHours();
+    return hours > 0 ? scoredCount(code) / hours : 0;
+}
+
+double Day::scoredRdi()
+{
+    const double hours = scoredHours();
+    return hours > 0 ? (scoredCount(AllAhiChannels) + scoredCount(CPAP_RERA)) / hours : 0;
+}
+
 bool Day::noSettings(Machine * mach)
 {
     for (auto & sess : sessions) {

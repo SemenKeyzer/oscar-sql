@@ -2056,6 +2056,10 @@ QString Daily::getAHI(Day * day, bool isBrick) {
         html +="</tr>\n";
     }
 
+    if (!isBrick && !ahi.scoredIndex.isEmpty()) {
+        html += QString("<tr><td colspan='5' align='center'>%1</td></tr>\n").arg(ahi.scoredIndex.toHtmlEscaped());
+    }
+
     html +="</table>\n";
 
     return html;

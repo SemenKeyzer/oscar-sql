@@ -241,10 +241,13 @@ QWidget *DailyDetailsPanel::ahiCard(const Page &page)
     card->setFlat(true);                // the collapsible card around it draws the frame and tint
     card->setToolTip(h.fullName);
     card->setValue(QString::number(h.value, 'f', 2), tr("events per hour"));
+    QStringList subtitle;
     if (h.hasShares) {
-        card->setSubtitle(QString("%1 %2 · %3 %4").arg(STR_TR_OAHI).arg(h.obstructive, 0, 'f', 2)
-                              .arg(STR_TR_CAHI).arg(h.central, 0, 'f', 2));
+        subtitle << QString("%1 %2 · %3 %4").arg(STR_TR_OAHI).arg(h.obstructive, 0, 'f', 2)
+                       .arg(STR_TR_CAHI).arg(h.central, 0, 'f', 2);
     }
+    if (!h.scoredIndex.isEmpty()) subtitle << h.scoredIndex;
+    if (!subtitle.isEmpty()) card->setSubtitle(subtitle.join(QStringLiteral(" · ")));
     // The night against the user's recent nights, by the Welcome page's rule
     const UiKit::Comparison c7 = UiKit::compare(h.value, page.avg7, page.nights7, UiKit::Better::Lower);
     const UiKit::Comparison c30 = UiKit::compare(h.value, page.avg30, page.nights30, UiKit::Better::Lower);

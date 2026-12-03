@@ -18,6 +18,7 @@ class DayTests : public QObject
 {
     Q_OBJECT
 private slots:
+    void testScopedManualScoring();
     void testRecordedDataNeedsSamplesOrSummary();
     void testRecordedDataFromEventLists();
     void testRecordedDataIgnoresDisabledSessions();

@@ -273,6 +273,15 @@ class Day
 
     // Some more very much CPAP only related stuff
 
+    //! CPAP time available for scoring after manual exclusions.
+    double scoredHours();
+    bool hasScoredCpapSessions();
+    //! CPAP events after edits, including additions on channels absent from the device.
+    EventDataType scoredCount(ChannelID code);
+    //! The index over scoredHours(), using the CPAP device's edited event list.
+    double scoredPerHour(ChannelID code);
+    double scoredRdi();
+
     //! \brief Calculate AHI (Apnea Hypopnea Index)
     EventDataType calcAHI() {
         EventDataType c = count(AllAhiChannels);

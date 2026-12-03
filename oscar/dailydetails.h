@@ -81,7 +81,8 @@ struct Headline {
     bool present = false;       //!< The day has CPAP hours
     QString name;               //!< "AHI" or "RDI"
     QString fullName;           //!< The index channel's full name
-    double value = 0;           //!< Events per hour
+    double value = 0;           //!< Device events per hour
+    QString scoredIndex;       //!< The manually scored index, when available
     bool hasShares = false;     //!< The device scores hypopneas by mechanism
     double obstructive = 0;     //!< Obstructive share (OAHI)
     double central = 0;         //!< Central share (CAHI)
