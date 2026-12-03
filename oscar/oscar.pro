@@ -1213,7 +1213,7 @@ test {
         tests/htmlpagestests.cpp \
         tests/pdfreportoptionstests.cpp \
         tests/analysischarttests.cpp \
-        tests/rs01readertests.cpp
+        tests/quickaccesstests.cpp
         tests/daytests.cpp
 
     HEADERS += \
@@ -1323,7 +1323,7 @@ test {
         tests/htmlpagestests.h \
         tests/pdfreportoptionstests.h \
         tests/analysischarttests.h \
-        tests/rs01_synth.h
+        tests/quickaccesstests.h
         tests/daytests.h
 }
 
