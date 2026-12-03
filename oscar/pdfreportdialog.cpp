@@ -130,6 +130,8 @@ PdfReportDialog::PdfReportDialog(Daily *daily, Overview *overview, QWidget *pare
     overviewRow->addStretch();
     sectionsLayout->addWidget(indented(overviewRow));
 
+    m_clinician = new QCheckBox(tr("Summary for the clinician"));
+    sectionsLayout->addWidget(m_clinician);
     m_statistics = new QCheckBox(tr("Statistics of the period"));
     sectionsLayout->addWidget(m_statistics);
     auto *stats = new QVBoxLayout;
@@ -191,6 +193,7 @@ PdfReportOptions PdfReportDialog::options() const
     o.nights = PdfReportOptions::NightsKind(std::max(0, m_nights->checkedId()));
     o.overview = m_overview_->isChecked();
     o.overviewPreset = OverviewPresets::Preset(m_overviewSet->currentData().toInt());
+    o.clinician = m_clinician->isChecked();
     o.statistics = m_statistics->isChecked();
     o.statsSettings = m_statsSettings->isChecked();
     o.statsOximetry = m_statsOximetry->isChecked();
@@ -210,6 +213,7 @@ void PdfReportDialog::setOptions(const PdfReportOptions &o)
     if (QAbstractButton *b = m_nights->button(o.nights)) b->setChecked(true);
     m_overview_->setChecked(o.overview);
     m_overviewSet->setCurrentIndex(std::max(0, m_overviewSet->findData(int(o.overviewPreset))));
+    m_clinician->setChecked(o.clinician);
     m_statistics->setChecked(o.statistics);
     m_statsSettings->setChecked(o.statsSettings);
     m_statsOximetry->setChecked(o.statsOximetry);

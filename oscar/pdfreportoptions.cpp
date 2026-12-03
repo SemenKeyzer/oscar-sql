@@ -13,8 +13,8 @@
 
 void PdfReportOptions::apply(Preset preset)
 {
-    statistics = true;
-    daily = overview = preset != Brief;
+    clinician = true;
+    statistics = daily = overview = preset != Brief;
     switch (preset) {
     case Brief:
         statsSettings = statsDevices = false;
@@ -81,6 +81,7 @@ QVariantMap PdfReportOptions::toMap() const
         { QStringLiteral("nights"), int(nights) },
         { QStringLiteral("overview"), overview },
         { QStringLiteral("overviewPreset"), OverviewPresets::key(overviewPreset) },
+        { QStringLiteral("clinician"), clinician },
         { QStringLiteral("statistics"), statistics },
         { QStringLiteral("statsSettings"), statsSettings },
         { QStringLiteral("statsOximetry"), statsOximetry },
@@ -115,6 +116,7 @@ PdfReportOptions PdfReportOptions::fromMap(const QVariantMap &map)
         o.overviewPreset = OverviewPresets::fromKey(map.value(QStringLiteral("overviewPreset")).toString());
     flag("daily", o.daily);
     flag("overview", o.overview);
+    flag("clinician", o.clinician);
     flag("statistics", o.statistics);
     flag("statsSettings", o.statsSettings);
     flag("statsOximetry", o.statsOximetry);
@@ -126,7 +128,7 @@ PdfReportOptions PdfReportOptions::fromMap(const QVariantMap &map)
 
 int estimatePages(const PdfReportOptions &o, int nights, int dailyGraphs, int overviewGraphs, int statisticsPages)
 {
-    int pages = 0;
+    int pages = o.clinician ? 1 : 0;
     // a night's header takes about one graph's room on its first page, which holds six
     if (o.daily) pages += nights * (1 + std::max(0, int(std::ceil((dailyGraphs - 5) / 6.0))));
     if (o.overview) pages += std::max(1, int(std::ceil(overviewGraphs / 6.0)));

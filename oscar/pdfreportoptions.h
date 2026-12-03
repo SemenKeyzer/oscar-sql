@@ -28,6 +28,7 @@ struct PdfReportOptions {
     NightsKind nights = Last7Nights;
     bool overview = false;
     OverviewPresets::Preset overviewPreset = OverviewPresets::Therapy;
+    bool clinician = false;
     bool statistics = true;
     bool statsSettings = true, statsOximetry = true, statsDevices = false;
     bool personalData = false, serialNumbers = false;
@@ -43,7 +44,7 @@ struct PdfReportOptions {
     //! The nights the Daily section prints: of \a cpapNights, those in range(), the chosen
     //! number from its end, oldest first.
     QList<QDate> nightsToPrint(const QList<QDate> &cpapNights) const;
-    bool anySection() const { return daily || overview || statistics; }
+    bool anySection() const { return clinician || daily || overview || statistics; }
 
     QVariantMap toMap() const;
     //! The options saved by toMap(); anything missing or unknown keeps its default.

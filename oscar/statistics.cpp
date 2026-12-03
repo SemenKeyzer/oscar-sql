@@ -33,6 +33,7 @@ server= red 30+
 #include "mainwindow.h"
 #include "statistics.h"
 #include "analysispanel.h"
+#include "doctorreport.h"
 #include "SleepLib/analysis/analysis_service.h"
 #include "SleepLib/analysis/oxi_analyzer.h"
 #include <QScopedValueRollback>
@@ -2034,6 +2035,143 @@ QString Statistics::GenerateSettingsComparison(const QDate &from, const QDate &t
     html += SettingsComparison::html(rows, options);
     html += QStringLiteral("</div>");
     return html;
+}
+
+DoctorReport Statistics::doctorReport(const QDate &from, const QDate &to, const StatisticsSections &sections)
+{
+    DoctorReport r;
+    if (!p_profile || !from.isValid() || !to.isValid() || from > to) return r;
+    r.from = qMax(from, p_profile->FirstDay());
+    r.to = qMin(to, p_profile->LastDay());
+    if (!r.from.isValid() || !r.to.isValid() || r.from > r.to) return r;
+    analysis::AnalysisService service;
+    const QList<AnalysisDailyData> analysis = service.rows(r.from, r.to);
+    const QList<QDate> outdated = analysis::analysisShown() ? service.outdatedDays() : QList<QDate>();
+    const bool rdi = p_profile->general->calculateRDI();
+    r.ahiName = rdi ? STR_TR_RDI : STR_TR_AHI;
+    r.complianceHours = p_profile->cpap->complianceHours();
+    r.leakRedline = p_profile->cpap->leakRedline();
+    r.leakUnits = schema::channel[CPAP_Leak].units();
+    r.pressureUnits = schema::channel[CPAP_Pressure].units();
+    r.percentile = p_profile->general->prefCalcPercentile();
+    if (sections.personalData) {
+        r.patient = (p_profile->user->firstName() + QLatin1Char(' ') + p_profile->user->lastName()).trimmed();
+        r.birthDate = p_profile->user->DOB();
+    }
+
+    auto label = [&sections](Machine *m) {
+        QString text = QStringList { m->brand(), m->model() }.join(QLatin1Char(' ')).trimmed();
+        if (sections.serialNumbers && !m->serial().isEmpty()) text += QStringLiteral(" (%1)").arg(m->serial());
+        return text;
+    };
+
+    // night by night: CPAP hours only, events per the AHI or RDI setting
+    double hours = 0, events = 0, leak = 0, leakHours = 0, pressure = 0, pressureHours = 0;
+    QDate firstNight, lastNight;
+    for (QDate date = r.from; date.isValid() && date <= r.to; date = date.addDays(1)) {
+        DoctorReport::Night night;
+        night.date = date;
+        Day *day = p_profile->GetDay(date);
+        Machine *cpap = day ? day->machine(MT_CPAP) : nullptr;
+        if (day && r.oximeter.isEmpty()) {
+            if (Machine *oxi = day->machine(MT_OXIMETER)) r.oximeter = label(oxi);
+        }
+        const double h = cpap ? day->hours(MT_CPAP) : 0;
+        if (h > 0) {
+            const QString device = label(cpap);
+            if (!device.isEmpty() && !r.cpapDevices.contains(device)) r.cpapDevices << device;
+            const double e = day->count(AllAhiChannels) + (rdi ? day->count(CPAP_RERA) : 0);
+            night.hours = h;
+            night.ahi = e / h;
+            ++r.nights;
+            hours += h;
+            events += e;
+            if (h >= r.complianceHours) ++r.compliantNights;
+            if (day->channelHasData(CPAP_Leak)) {
+                leak += day->wavg(CPAP_Leak) * h;
+                leakHours += h;
+            }
+            if (day->channelHasData(CPAP_Pressure)) {
+                pressure += day->percentile(CPAP_Pressure, r.percentile / 100.0) * h;
+                pressureHours += h;
+            }
+            if (!firstNight.isValid()) firstNight = date;
+            lastNight = date;
+        }
+        r.nightList << night;
+    }
+    if (r.nights > 0) r.meanHours = hours / r.nights;
+    if (hours > 0) r.deviceAhi = events / hours;
+    if (leakHours > 0) r.leak = leak / leakHours;
+    if (pressureHours > 0) r.pressure = pressure / pressureHours;
+
+    // OSCAR's analysis over the CPAP nights only, as in the settings table; with any of them
+    // unanalysed or out of date its figures are left out rather than showing part of the period
+    QSet<QDate> cpapNights;
+    for (const DoctorReport::Night &night : std::as_const(r.nightList)) {
+        if (!std::isnan(night.hours)) cpapNights.insert(night.date);
+    }
+    const QSet<QDate> stale(outdated.cbegin(), outdated.cend());
+    QList<AnalysisDailyData> own;
+    QSet<QDate> current;
+    for (const AnalysisDailyData &d : analysis) {
+        if (!cpapNights.contains(d.date)) continue;
+        own << d;
+        if (d.hasOximetry) ++r.oximetryNights;
+        if (!stale.contains(d.date)) current.insert(d.date);
+    }
+    r.analysisMissing = int(cpapNights.size() - current.size());
+    r.analysisShown = analysis::analysisShown();
+    r.glasgowShown = p_profile && p_profile->analysis && p_profile->analysis->showGlasgow();
+    if (!r.analysisShown) {
+        // the analysis rows are hidden: the oximeter's own nights, and nothing missing
+        r.analysisMissing = 0;
+        r.oximetryNights = 0;
+        for (const QDate &night : std::as_const(cpapNights)) {
+            Day *oxiDay = p_profile ? p_profile->GetDay(night, MT_OXIMETER) : nullptr;
+            if (oxiDay && oxiDay->hours(MT_OXIMETER) > 0) ++r.oximetryNights;
+        }
+    }
+    if (r.analysisMissing == 0) {
+        SettingsComparison::Row figures;
+        figures.group.dates = cpapNights.values();
+        addAnalysisFigures(figures, own);
+        r.analysisAhi = figures.values[SettingsComparison::AnalysisAhi];
+        r.flowLimitation = figures.values[SettingsComparison::FlowLimitation];
+        r.glasgow = figures.values[SettingsComparison::Glasgow];
+        r.odi3 = figures.values[SettingsComparison::Odi3];
+        r.below90 = figures.values[SettingsComparison::Below90];
+        analysis::GlasgowCounts adapted;
+        double limitedSeconds = 0, limitedBreaths = 0, scoredBreaths = 0;
+        int scoredNights = 0;
+        for (const AnalysisDailyData &night : own) {
+            if (!night.hasFlow) continue;
+            adapted += night.glasgowAdapted;
+            if (night.flBreaths <= 0) continue;
+            limitedSeconds += night.flSeconds;
+            ++scoredNights;
+            if (night.hasFlRuns) {
+                limitedBreaths += night.flLimitedBreaths;
+                scoredBreaths += night.flBreaths;
+            }
+        }
+        r.glasgowAdapted = adapted.index();
+        if (scoredNights > 0) r.flowLimitationMinutes = limitedSeconds / (60 * scoredNights);
+        if (scoredBreaths > 0) r.flowLimitedBreaths = 100 * limitedBreaths / scoredBreaths;
+    }
+
+    // the settings: compared over the period, changed on, and in use on the last night
+    updateRXChanges();
+    r.comparison = settingsComparisonRows(r.from, r.to, &r.showDevice);
+    for (const RXItem &rx : std::as_const(rxitems)) {
+        // a change follows an earlier night of the period; the first night's settings are not one
+        if (firstNight.isValid() && rx.start > firstNight && rx.start <= r.to) r.settingsChanges << rx.start;
+        if (lastNight.isValid() && rx.dates.contains(lastNight)) {
+            r.currentSettings = SettingsComparison::settingsLabel(rx.mode, rx.pressure, formatRelief(rx.relief));
+            r.settingsSince = rx.start;
+        }
+    }
+    return r;
 }
 
 QString Statistics::periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections)

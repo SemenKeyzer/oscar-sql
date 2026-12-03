@@ -17,16 +17,16 @@ void PdfReportOptionsTests::testPresets()
     o.serialNumbers = true;
 
     o.apply(PdfReportOptions::Everything);
-    QVERIFY(o.daily && o.overview && o.statistics);
+    QVERIFY(o.clinician && o.daily && o.overview && o.statistics);
     QCOMPARE(o.nights, PdfReportOptions::AllNights);
     QCOMPARE(o.overviewPreset, OverviewPresets::All);
     QVERIFY(o.statsSettings && o.statsOximetry && o.statsDevices);
 
     o.apply(PdfReportOptions::Brief);
-    QVERIFY(!o.daily && !o.overview && o.statistics);
+    QVERIFY(o.clinician && !o.daily && !o.overview && !o.statistics);
 
     o.apply(PdfReportOptions::Detailed);
-    QVERIFY(o.daily && o.overview && o.statistics);
+    QVERIFY(o.clinician && o.daily && o.overview && o.statistics);
     QCOMPARE(o.nights, PdfReportOptions::Last7Nights);
     QCOMPARE(o.overviewPreset, OverviewPresets::Therapy);
     QVERIFY(o.statsSettings && o.statsOximetry && !o.statsDevices);
@@ -75,9 +75,9 @@ void PdfReportOptionsTests::testEstimatePages()
 {
     PdfReportOptions o;
     o.apply(PdfReportOptions::Detailed);
-    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 7 * 2 + 1 + 2);
+    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 1 + 7 * 2 + 1 + 2);
     o.apply(PdfReportOptions::Brief);
-    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 2);
+    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 1);
 }
 
 void PdfReportOptionsTests::testMapRoundTrip()

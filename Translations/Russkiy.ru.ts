@@ -29516,4 +29516,478 @@ Click and drag to reorder graphs</source>
         <translation>Наведите мышь на настройку, чтобы увидеть, что она делает.</translation>
     </message>
 </context>
+<context>
+    <name>DoctorReport</name>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="181"/>
+        <source>h</source>
+        <translation>ч</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="202"/>
+        <source>CPAP Therapy Report</source>
+        <translation>Отчёт о CPAP-терапии</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="211"/>
+        <source>Patient:</source>
+        <translation>Пациент:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="211"/>
+        <source>%1, born %2</source>
+        <translation>%1, дата рождения %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="213"/>
+        <source>Device:</source>
+        <translation>Аппарат:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="214"/>
+        <source>Oximeter:</source>
+        <translation>Оксиметр:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="215"/>
+        <source>Period:</source>
+        <translation>Период:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="215"/>
+        <source>%1 – %2 · nights with data %3 of %4 · with an oximeter %5</source>
+        <translation>%1 – %2 · ночей с данными %3 из %4 · с оксиметром %5</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="220"/>
+        <source>Current settings:</source>
+        <translation>Текущие настройки:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="221"/>
+        <source>%1 — since %2</source>
+        <translation>%1 — с %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="228"/>
+        <source>%1 h %2 min</source>
+        <translation>%1 ч %2 мин</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="231"/>
+        <source>Usage</source>
+        <translation>Использование</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="232"/>
+        <source>%1 of %2 nights ≥ %3 h</source>
+        <translation>%1 из %2 ночей ≥ %3 ч</translation>
+    </message>
+    <message>
+        <source>OSCAR&apos;s analysis: %1 · flow limitation %2%</source>
+        <translation type="vanished">анализ OSCAR: %1 · огр. потока %2 %</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../oscar/doctorreport.cpp" line="236"/>
+        <source>corrected by hand on %n night(s), by the device %1</source>
+        <translation>
+            <numerusform>исправлено вручную за %n ночь, по аппарату %1</numerusform>
+            <numerusform>исправлено вручную за %n ночи, по аппарату %1</numerusform>
+            <numerusform>исправлено вручную за %n ночей, по аппарату %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="240"/>
+        <source>OSCAR&apos;s analysis: %1 · flow limitation %2% (%3 min per night, %4% of breaths) · Glasgow Index %5 / %6 (adapted)</source>
+        <translation>Анализ OSCAR: %1 · ограничение потока %2% (%3 мин за ночь, %4% вдохов) · Glasgow Index %5 / %6 (адапт.)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="244"/>
+        <source>OSCAR&apos;s analysis: %1 · flow limitation %2% (%3 min per night, %4% of breaths)</source>
+        <translation>Анализ OSCAR: %1 · ограничение потока %2% (%3 мин за ночь, %4% вдохов)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="249"/>
+        <source>Leak</source>
+        <translation>Утечка</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="250"/>
+        <source>red line %1</source>
+        <translation>красная линия %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="250"/>
+        <source>no red line set</source>
+        <translation>красная линия не задана</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="252"/>
+        <source>Pressure %1%</source>
+        <translation>Давление %1 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="253"/>
+        <source>average over the nights</source>
+        <translation>среднее по ночам</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="254"/>
+        <source>ODI 3%</source>
+        <translation>ODI 3 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="254"/>
+        <source>%1 an hour</source>
+        <translation>%1 в час</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="255"/>
+        <location filename="../oscar/doctorreport.cpp" line="258"/>
+        <source>nights with an oximeter: %1</source>
+        <translation>ночей с оксиметром: %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="257"/>
+        <source>SpO2 below 90%</source>
+        <translation>SpO2 ниже 90 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="262"/>
+        <source>Summary for the period</source>
+        <translation>Итог за период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="270"/>
+        <source>OSCAR&apos;s analysis is missing or out of date for %1 of %2 nights, so its figures are left out.</source>
+        <translation>Анализ OSCAR отсутствует или устарел для %1 из %2 ночей, поэтому его цифры не показаны.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="276"/>
+        <source>Night by night</source>
+        <translation>По ночам</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="278"/>
+        <source>AHI per night (dashed: %1) · hours of use (dashed: %2 h) · grey lines: settings changed</source>
+        <translation>AHI за ночь (пунктир — %1) · часы использования (пунктир — %2 ч) · серые линии — смена настроек</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="296"/>
+        <source>Prepared by OSCAR %1 on %2</source>
+        <translation>Отчёт подготовлен OSCAR %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/doctorreport.cpp" line="313"/>
+        <location filename="../oscar/doctorreport.cpp" line="321"/>
+        <source>Could not write %1.</source>
+        <translation>Не удалось записать %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PdfReportDialog</name>
+    <message>
+        <source>Summary for the clinician</source>
+        <translation>Сводка для врача</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="53"/>
+        <source>Create PDF Report</source>
+        <translation>PDF-отчёт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="59"/>
+        <source>Period</source>
+        <translation>Период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="62"/>
+        <source>Last 7 nights</source>
+        <translation>Последние 7 ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="62"/>
+        <source>Last 30 nights</source>
+        <translation>Последние 30 ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="62"/>
+        <source>Last 90 nights</source>
+        <translation>Последние 90 ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="62"/>
+        <source>From</source>
+        <translation>С</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="76"/>
+        <source>to</source>
+        <translation>по</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="82"/>
+        <source>Ready-made:</source>
+        <translation>Готовые наборы:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="84"/>
+        <source>Brief for the doctor</source>
+        <translation>Кратко для врача</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="85"/>
+        <source>Detailed</source>
+        <translation>Подробно</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="86"/>
+        <source>Everything</source>
+        <translation>Всё</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="106"/>
+        <source>Include</source>
+        <translation>Что включить</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="108"/>
+        <source>Summary page: settings, targets, nights, settings compared</source>
+        <translation>Сводка: настройки, цели, ночи, сравнение настроек</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="111"/>
+        <source>Daily: each night as the Daily tab prints it</source>
+        <translation>Ежедневно: каждая ночь, как её печатает вкладка «Ежедневно»</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="115"/>
+        <source>Last night</source>
+        <translation>Прошлая ночь</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="115"/>
+        <source>Last 3</source>
+        <translation>Последние 3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="115"/>
+        <source>Last 7</source>
+        <translation>Последние 7</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="115"/>
+        <source>All nights of the period</source>
+        <translation>Все ночи периода</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="125"/>
+        <source>Overview: graphs of the period</source>
+        <translation>Обзор: графики за период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="128"/>
+        <source>Graphs:</source>
+        <translation>Графики:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="135"/>
+        <source>Statistics of the period</source>
+        <translation>Статистика за период</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="138"/>
+        <source>Changes to device settings</source>
+        <translation>Изменения настроек аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="139"/>
+        <source>Oximetry (if there is data)</source>
+        <translation>Оксиметрия (если есть данные)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="140"/>
+        <source>Device information</source>
+        <translation>Сведения об аппаратах</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="147"/>
+        <source>Personal data</source>
+        <translation>Личные данные</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="149"/>
+        <source>Name and date of birth</source>
+        <translation>Имя и дата рождения</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="150"/>
+        <source>Serial numbers</source>
+        <translation>Серийные номера</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="160"/>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="161"/>
+        <source>Create Report...</source>
+        <translation>Создать отчёт…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="251"/>
+        <source>All nights of the period (%1)</source>
+        <translation>Все ночи периода (%1)</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../oscar/pdfreportdialog.cpp" line="268"/>
+        <source>about %n page(s)</source>
+        <translation>
+            <numerusform>примерно %n страница</numerusform>
+            <numerusform>примерно %n страницы</numerusform>
+            <numerusform>примерно %n страниц</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="285"/>
+        <source>CPAP report %1 %2–%3.pdf</source>
+        <translation>Отчёт CPAP %1 %2–%3.pdf</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="286"/>
+        <source>CPAP report %1–%2.pdf</source>
+        <translation>Отчёт CPAP %1–%2.pdf</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="288"/>
+        <source>Save PDF Report</source>
+        <translation>Сохранить PDF-отчёт</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="289"/>
+        <source>PDF files (*.pdf)</source>
+        <translation>Файлы PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
+        <source>Creating the report...</source>
+        <translation>Создаю отчёт…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="315"/>
+        <source>The report is saved.</source>
+        <translation>Отчёт сохранён.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="316"/>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsComparison</name>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="186"/>
+        <source>Nights</source>
+        <translation>Ночей</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="187"/>
+        <source>Usage, h</source>
+        <translation>Исп., ч</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="188"/>
+        <location filename="../oscar/tests/doctorreporttests.cpp" line="278"/>
+        <source>Device %1</source>
+        <translation>%1 аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="189"/>
+        <source>OAI</source>
+        <translation>OAI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="190"/>
+        <source>CAI</source>
+        <translation>CAI</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="191"/>
+        <source>Analysis AHI</source>
+        <translation>AHI анализа</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="192"/>
+        <source>Leak</source>
+        <translation>Утечка</translation>
+    </message>
+    <message>
+        <source>Pressure %1%</source>
+        <translation type="vanished">Давление %1 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="194"/>
+        <source>Pressure %1%, %2</source>
+        <translation>Давление %1 %, %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="195"/>
+        <source>Flow limitation, %</source>
+        <translation>Огр. потока, %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="196"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="253"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="256"/>
+        <source>Glasgow Index</source>
+        <translation>Glasgow Index</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="197"/>
+        <source>ODI 3%</source>
+        <translation>ODI 3 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="198"/>
+        <source>SpO2 &lt; 90%</source>
+        <translation>SpO2 &lt; 90 %</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="234"/>
+        <location filename="../oscar/tests/doctorreporttests.cpp" line="232"/>
+        <source>Device Settings Compared</source>
+        <translation>Сравнение настроек аппарата</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="239"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="240"/>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="242"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="212"/>
+        <source>Device</source>
+        <translation>Аппарат</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="251"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="194"/>
+        <source>Average over the nights of each night&apos;s %1th percentile</source>
+        <translation>Среднее по ночам: %1-й процентиль каждой ночи</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="275"/>
+        <location filename="../oscar/tests/settingscomparisontests.cpp" line="188"/>
+        <source>%1 (few nights)</source>
+        <translation>%1 (мало ночей)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/settingscomparison.cpp" line="287"/>
+        <source>Green marks the best value among settings used for at least %1 nights. Grey rows have fewer nights, too few to judge. Pressure is the average over the nights.</source>
+        <translation>Зелёным отмечено лучшее значение среди настроек, на которых было не меньше %1 ночей. Серые строки — ночей меньше, выводы по ним делать рано. Давление — среднее по ночам.</translation>
+    </message>
+</context>
 </TS>

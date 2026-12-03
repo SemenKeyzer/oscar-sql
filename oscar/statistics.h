@@ -209,6 +209,8 @@ public:
 
 
 
+struct DoctorReport;
+
 struct StatisticsSections
 {
     bool settingsChanges = true;
@@ -225,6 +227,7 @@ class Statistics : public QObject
     explicit Statistics(QObject *parent = 0);
 
     QString GenerateHTML();
+    DoctorReport doctorReport(const QDate &from, const QDate &to, const StatisticsSections &sections);
     QString periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections);
 
 

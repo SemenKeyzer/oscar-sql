@@ -62,6 +62,7 @@ class PdfReportDialog : public QDialog
     QRadioButton *m_allNights = nullptr;
     QCheckBox *m_overview_ = nullptr;
     QComboBox *m_overviewSet = nullptr;
+    QCheckBox *m_clinician = nullptr;
     QCheckBox *m_statistics = nullptr;
     QCheckBox *m_statsSettings = nullptr;
     QCheckBox *m_statsOximetry = nullptr;
