@@ -307,6 +307,14 @@ void ScoringModeTests::testMarkedOnlyOnFlowGraph()
 }
 
 // A screener's nasal flow is scored like the CPAP's flow, and desaturations on SpO2 (doctor 2026-10-23).
+void ScoringModeTests::testNasalFlowScoring()
+{
+    using ScoringGesture::Action;
+    QCOMPARE(ScoringGesture::actionFor(true, QStringLiteral("NasalFlow"), Qt::LeftButton, true), Action::SelectRange);
+    QCOMPARE(ScoringGesture::actionFor(true, QStringLiteral("NasalFlow"), Qt::RightButton, false), Action::ContextMenu);
+    QCOMPARE(ScoringGesture::actionFor(false, QStringLiteral("NasalFlow"), Qt::LeftButton, true), Action::None);
+}
+
 void ScoringModeTests::testLayerShowsItsOwnEvents()
 {
     ManualScoring::Result r;

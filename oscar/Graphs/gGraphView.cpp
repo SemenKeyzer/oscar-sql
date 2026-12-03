@@ -3181,13 +3181,15 @@ ScoringResize::Target gGraphView::scoringEdgeAt(const QPoint &pos, gGraph **grap
 {
     if (!m_scoringMode || !m_scoringResult) return {};
     for (const auto &g : m_graphs) {
-        if (!g || !g->visible() || g->name() != STR_GRAPH_FlowRate || !g->m_rect.contains(pos)) continue;
+        if (!g || !g->visible() || !g->m_rect.contains(pos)) continue;
+        const bool nasal = g->name() == QStringLiteral("NasalFlow");
+        if (!nasal && g->name() != STR_GRAPH_FlowRate) continue;
         const int plotLeft = g->m_rect.left() + g->left;
         const int plotWidth = qMax(1, g->m_rect.width() - g->left - g->right);
         const bool boxes = gManualScoringLayer::showsBoxes(true, true, g->blockZoom())
                            && (g->max_x - g->min_x) <= gManualScoringLayer::kBoxRangeMs;
         if (graph) *graph = g;
-        return ScoringResize::hit(*m_scoringResult, g->min_x, g->max_x, plotWidth, pos.x() - plotLeft, boxes);
+        return ScoringResize::hit(*m_scoringResult, g->min_x, g->max_x, plotWidth, pos.x() - plotLeft, boxes, nasal);
     }
     return {};
 }

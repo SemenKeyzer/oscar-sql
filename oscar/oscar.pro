@@ -479,8 +479,8 @@ SOURCES += \
     SleepLib/analysis/analysis_params.cpp \
     SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/session_analysis.cpp \
-    SleepLib/analysis/day_analysis.cpp \
     SleepLib/manual_scoring.cpp \
+    SleepLib/analysis/day_analysis.cpp \
     SleepLib/analysis/analysis_service.cpp \
     SleepLib/oximetry_summary.cpp \
     SleepLib/analysis/signal_utils.cpp \
@@ -492,9 +492,10 @@ SOURCES += \
     SleepLib/analysis/glasgow_index.cpp \
     SleepLib/analysis/day_scorer.cpp \
     SleepLib/analysis/device_event_conventions.cpp \
-    SleepLib/loader_plugins/rs01_import.cpp \
-    SleepLib/loader_plugins/rs01_clock.cpp \
-    SleepLib/loader_plugins/rs01_hid.cpp \
+        SleepLib/loader_plugins/rs01_import.cpp \
+        SleepLib/loader_plugins/rs01_clock.cpp \
+        SleepLib/loader_plugins/rs01_hid.cpp \
+        SleepLib/loader_plugins/rs01_reader.cpp
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -794,8 +795,8 @@ HEADERS  += \
     SleepLib/analysis/analysis_params.h \
     SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/session_analysis.h \
-    SleepLib/analysis/day_analysis.h \
     SleepLib/manual_scoring.h \
+    SleepLib/analysis/day_analysis.h \
     SleepLib/analysis/analysis_service.h \
     SleepLib/oximetry_summary.h \
     SleepLib/analysis/signal_utils.h \
@@ -808,9 +809,10 @@ HEADERS  += \
     SleepLib/analysis/day_scorer.h \
     SleepLib/analysis/device_event_conventions.h \
     SleepLib/analysis/glasgow_counts.h \
-    SleepLib/loader_plugins/rs01_import.h \
-    SleepLib/loader_plugins/rs01_clock.h \
-    SleepLib/loader_plugins/rs01_hid.h \
+        SleepLib/loader_plugins/rs01_import.h \
+        SleepLib/loader_plugins/rs01_clock.h \
+        SleepLib/loader_plugins/rs01_hid.h \
+        SleepLib/loader_plugins/rs01_reader.h
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1200,11 +1202,11 @@ test {
         tests/glossarytests.cpp \
         tests/helppaneltests.cpp \
         tests/loaderrobustnesstests.cpp \
-        tests/overviewpresetstests.cpp
-        tests/htmlpagestests.cpp \
         tests/overviewpresetstests.cpp \
+        tests/htmlpagestests.cpp \
         tests/pdfreportoptionstests.cpp \
         tests/analysischarttests.cpp \
+        tests/rs01readertests.cpp
         tests/daytests.cpp
 
     HEADERS += \
@@ -1306,11 +1308,11 @@ test {
         tests/glossarytests.h \
         tests/helppaneltests.h \
         tests/loaderrobustnesstests.h \
-        tests/overviewpresetstests.h
-        tests/htmlpagestests.h \
         tests/overviewpresetstests.h \
+        tests/htmlpagestests.h \
         tests/pdfreportoptionstests.h \
         tests/analysischarttests.h \
+        tests/rs01_synth.h
         tests/daytests.h
 }
 
