@@ -1162,6 +1162,7 @@ test {
         tests/profilepagetests.cpp \
         tests/profileimporttests.cpp \
         tests/sharepackagetests.cpp \
+        tests/restoresafetytests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
@@ -1269,6 +1270,7 @@ test {
         tests/profilepagetests.h \
         tests/profileimporttests.h \
         tests/sharepackagetests.h \
+        tests/restoresafetytests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \

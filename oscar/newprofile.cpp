@@ -219,13 +219,20 @@ void NewProfile::on_nextButton_clicked()
         // Reload Preferences object
         break;
 
-    case 1:
+    case 1: {
         if (ui->userNameEdit->text().trimmed().isEmpty()) {
             staticQMessageBox::information(this, STR_MessageBox_Error, tr("Please provide a username for this profile"), QMessageBox::Ok);
             return;
         }
 
+        const QString name = ui->userNameEdit->text().simplified();
+        const QString problem = name == originalProfileName ? QString() : Profiles::nameProblem(name);
+        if (!problem.isEmpty()) {
+            staticQMessageBox::information(this, STR_MessageBox_Error, problem, QMessageBox::Ok);
+            return;
+        }
         break;
+    }
 
     case 2:
         break;
