@@ -416,6 +416,7 @@ SOURCES += \
     Graphs/scoringgesture.cpp \
     Graphs/gGraphView.cpp \
     Graphs/gManualScoringLayer.cpp \
+    Graphs/gDesatFill.cpp \
     Graphs/graphtheme.cpp \
     Graphs/overviewbars.cpp \
     Graphs/graphcard.cpp \
@@ -674,6 +675,7 @@ HEADERS  += \
     Graphs/scoringgesture.h \
     Graphs/gGraphView.h \
     Graphs/gManualScoringLayer.h \
+    Graphs/gDesatFill.h \
     Graphs/graphtheme.h \
     Graphs/overviewbars.h \
     Graphs/graphlook.h \

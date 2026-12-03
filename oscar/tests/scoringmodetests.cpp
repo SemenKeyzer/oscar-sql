@@ -1,3 +1,4 @@
+#include "Graphs/gDesatFill.h"
 /* Scoring Mode Tests
  *
  * Copyright (c) 2026 The OSCAR Team
@@ -329,4 +330,14 @@ void ScoringModeTests::testLayerShowsItsOwnEvents()
     QVERIFY(!gManualScoringLayer::forSource(r, Source::Cpap).events.first().screener);
     QCOMPARE(gManualScoringLayer::forSource(r, Source::Screener).events.size(), 1);
     QVERIFY(gManualScoringLayer::forSource(r, Source::Screener).events.first().screener);
+}
+
+void ScoringModeTests::testDesaturationBurdenShape()
+{
+    const auto dip = [](qint64) { return 90.0f; };
+    const auto shape = gDesatFill::shape(dip, 0, 100000, 50000, 95, 1000);
+    QVERIFY(!shape.isEmpty());
+    QCOMPARE(shape.first(), QPointF(20000, 95));
+    QCOMPARE(shape.last(), QPointF(80000, 95));
+    QVERIFY(gDesatFill::shape([](qint64) { return 0.0f; }, 0, 100000, 50000, 95, 1000).isEmpty());
 }

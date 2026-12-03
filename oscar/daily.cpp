@@ -54,6 +54,7 @@ Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "SleepLib/analysis/day_analysis.h"
 #include <QTextBrowser>
 #include "Graphs/gManualScoringLayer.h"
+#include "Graphs/gDesatFill.h"
 #include "scoringmenus.h"
 #include "SleepLib/analysis/analysis_service.h"
 #include "database/manual_scoring_repository.h"
@@ -788,7 +789,13 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
         using Source = gManualScoringLayer::Source;
         const auto source = nasal ? Source::Screener : flow ? Source::Cpap : Source::Any;
         auto *layer = new gManualScoringLayer(m_scoringResult, markers, nasal || flow, source);
-        if (graph->name() == STR_GRAPH_Oxi_SPO2) layer->setDesaturations(m_scoringDesaturations);
+        if (graph->name() == STR_GRAPH_Oxi_SPO2) {
+            auto *spo2 = dynamic_cast<gLineChart *>(GraphView->findLayer(graph, LT_LineChart));
+            if (spo2) {
+                m_desatFill = new gDesatFill(spo2);
+                graph->AddLayer(m_desatFill);
+            }
+        }
         graph->AddLayer(layer);
     }
 
@@ -4173,6 +4180,7 @@ void Daily::refreshScoringOverlay(Day *day)
 {
     if (!m_scoringResult) return;
     *m_scoringResult = {};
+    if (m_desatFill) m_desatFill->clearDesaturations();
     if (m_scoringDesaturations) {
         m_scoringDesaturations->clear();
         if (day && GraphView->scoringMode() && analysis::analysisShown()
@@ -4180,6 +4188,9 @@ void Daily::refreshScoringOverlay(Day *day)
             analysis::AnalysisService service;
             service.reloadSettings();
             *m_scoringDesaturations = service.dayResult(day).oxi.desaturations;
+            if (m_desatFill) {
+                m_desatFill->setDesaturations(*m_scoringDesaturations, ManualScoring::oximetryOverrides(day).removeDesat);
+            }
         }
     }
     if (m_scoredRei) {

@@ -18,6 +18,7 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     m_showDebug = initPref(STR_US_ShowDebug, false).toBool();
     initPref(STR_AS_CalendarVisible, false);
     initPref(QStringLiteral("NasalFlowFilterHz"), 5.0);
+    initPref(QStringLiteral("ShowDesatFill"), true);
     m_scrollDampening = initPref(STR_US_ScrollDampening, (int)50).toInt();
     m_tooltipTimeout = initPref(STR_US_TooltipTimeout, (int)2500).toInt();
     // The single Graph Height setting became one for Daily and one for Overview. Whenever the

@@ -32,6 +32,7 @@ private slots:
     void testEventBoxesWhenZoomed();
     void testBoxesOnlyInScoringMode();
     void testResizeHit();
+    void testDesaturationBurdenShape();
     void testResizeHitTieAndRemoved();
     void testResizeHitOwnEventsOnly();
     void testResizeDragClamp();
