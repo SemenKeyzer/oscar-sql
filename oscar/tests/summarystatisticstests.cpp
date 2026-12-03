@@ -15,8 +15,11 @@
 #include "statistics.h"
 #include "pdfreportwriter.h"
 #include "doctorreport.h"
+#include "welcomemetrics.h"
+#include "database/analysis_daily_repository.h"
 
 #include <QDateTime>
+#include <QScopeGuard>
 #include <QFile>
 #include <QSqlQuery>
 #include <QTemporaryDir>
@@ -485,4 +488,36 @@ void SummaryStatisticsTests::testManualScoringInClinicianReport()
     QCOMPARE(adjusted.deviceAhi, expected);
     QVERIFY(!adjusted.comparison.isEmpty());
     QCOMPARE(adjusted.comparison.first().values[SettingsComparison::ScoredAhi], expected);
+}
+
+void SummaryStatisticsTests::testWelcomeAnalysisCardsUseSavedRows()
+{
+    const QDate date(2026, 10, 1);
+    AnalysisDailyRepository repository;
+    AnalysisDailyData row;
+    row.profileId = m_machine->getProfileId();
+    row.date = date;
+    row.paramsHash = QStringLiteral("fixture-parameters");
+    row.inputsHash = QStringLiteral("fixture-inputs");
+    row.hasFlow = true;
+    row.flowSeconds = 1800;
+    row.nApnea = 3;
+    row.hasOximetry = true;
+    row.oxiSeconds = 1800;
+    row.nDesat3 = 5;
+    row.desatArea = 900;
+    QVERIFY(repository.upsert(row));
+    const bool shown = p_profile->analysis->shown();
+    const auto restore = qScopeGuard([&] {
+        repository.remove(row.profileId, date);
+        p_profile->analysis->setShown(shown);
+    });
+    p_profile->analysis->setShown(true);
+    QMap<MetricId, double> values;
+    for (const auto &card : WelcomeMetrics::cards(date)) values.insert(card.id, card.night);
+    QCOMPARE(values.value(MetricId::AnalysisIndex), 6.0);
+    QCOMPARE(values.value(MetricId::AnalysisOdi), 10.0);
+    QCOMPARE(values.value(MetricId::AnalysisBurden), 30.0);
+    p_profile->analysis->setShown(false);
+    for (const auto &card : WelcomeMetrics::cards(date)) QVERIFY(card.id != MetricId::AnalysisIndex);
 }

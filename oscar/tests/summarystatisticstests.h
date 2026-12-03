@@ -46,6 +46,7 @@ private slots:
     void testReportUsesRequestedSectionsAndPrivacy();
     void testStatisticsPdf();
     void testManualScoringInClinicianReport();
+    void testWelcomeAnalysisCardsUseSavedRows();
     void cleanupTestCase();
 
 private:

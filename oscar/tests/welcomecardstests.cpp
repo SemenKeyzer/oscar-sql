@@ -21,7 +21,7 @@ void WelcomeCardsTests::testCatalogCoversEveryCard()
     const QVector<CardInfo> catalog = WelcomeMetrics::catalog();
     const QVector<MetricId> expected = { MetricId::TimeUsed, MetricId::Ahi, MetricId::Events,
                                          MetricId::Pressure, MetricId::Leak, MetricId::LargeLeak,
-                                         MetricId::FlowLimit, MetricId::Sessions, MetricId::Oximetry };
+                                         MetricId::FlowLimit, MetricId::Sessions, MetricId::AnalysisIndex, MetricId::AnalysisOdi, MetricId::AnalysisBurden, MetricId::AnalysisGlasgow, MetricId::Oximetry };
     QCOMPARE(catalog.size(), expected.size());
     for (int i = 0; i < expected.size(); ++i) {
         QCOMPARE(catalog[i].id, expected[i]);   // display order

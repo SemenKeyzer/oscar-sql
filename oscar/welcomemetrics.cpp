@@ -6,6 +6,7 @@
  * License. See the file COPYING in the main directory of the source code
  * for more details. */
 
+#include "SleepLib/analysis/analysis_service.h"
 #include "welcomemetrics.h"
 
 #include <QDateTime>
@@ -242,7 +243,8 @@ struct CardContext {
     Machine *cpap = nullptr;
     QDate start7, start30;  //!< First nights of the 7- and 30-night windows
     QDate end;              //!< Last night of both windows (the night before)
-    bool rdi = false;       //!< RDI preference on
+    bool rdi = false;
+    QMap<QDate, AnalysisDailyData> analysis;       //!< RDI preference on
 };
 
 /*! \brief Fills a card's data for one night
@@ -398,6 +400,61 @@ bool buildSessions(const CardContext &ctx, MetricData &m)
     return true;
 }
 
+double analysisCardValue(MetricId metric, const AnalysisDailyData &row)
+{
+    switch (metric) {
+    case MetricId::AnalysisIndex:
+        if (row.hasFlow && row.flowSeconds > 0) {
+            const int events = row.nObstructiveApnea + row.nCentralApnea + row.nApnea
+                + row.nObstructiveHypopnea + row.nCentralHypopnea + row.nHypopnea;
+            return 3600.0 * events / row.flowSeconds;
+        }
+        break;
+    case MetricId::AnalysisOdi:
+        if (row.hasOximetry && row.oxiSeconds > 0) return 3600.0 * row.nDesat3 / row.oxiSeconds;
+        break;
+    case MetricId::AnalysisBurden:
+        if (row.hasOximetry && row.oxiSeconds > 0) return 60.0 * row.desatArea / row.oxiSeconds;
+        break;
+    case MetricId::AnalysisGlasgow:
+        if (row.hasFlow) return row.glasgow.index();
+        break;
+    default:
+        break;
+    }
+    return kNoData;
+}
+
+bool buildAnalysisCard(const CardContext &ctx, MetricData &m)
+{
+    const AnalysisDailyData row = ctx.analysis.value(ctx.night);
+    const double current = analysisCardValue(m.id, row);
+    if (!std::isfinite(current)) return false;
+    if (m.id == MetricId::AnalysisGlasgow && !p_profile->analysis->showGlasgow()) return false;
+    m.night = current;
+    m.value = number(current, 2);
+    m.group = MetricGroup::Breathing;
+    if (m.id == MetricId::AnalysisIndex && row.screener) m.title = WelcomeMetrics::tr("REI · OSCAR analysis");
+    if (m.id == MetricId::AnalysisIndex || m.id == MetricId::AnalysisOdi) m.unit = WelcomeMetrics::tr("events/hr");
+    if (m.id == MetricId::AnalysisBurden) m.unit = QStringLiteral("%·min/h");
+    if (m.id == MetricId::AnalysisOdi || m.id == MetricId::AnalysisBurden) m.sub = row.oxiSource;
+    double sum7 = 0, sum30 = 0;
+    for (auto it = ctx.analysis.cbegin(); it != ctx.analysis.cend() && it.key() < ctx.night; ++it) {
+        if (m.id == MetricId::AnalysisIndex && it.value().screener != row.screener) continue;
+        const double value = analysisCardValue(m.id, it.value());
+        if (!std::isfinite(value)) continue;
+        sum30 += value;
+        ++m.nights30;
+        if (it.key() >= ctx.start7) {
+            sum7 += value;
+            ++m.nights7;
+        }
+    }
+    if (m.nights7) m.avg7 = sum7 / m.nights7;
+    if (m.nights30) m.avg30 = sum30 / m.nights30;
+    return true;
+}
+
 /*! \brief One row of the card table
     \a key is stored in the profile, so never change an existing key. */
 struct CardDef {
@@ -422,6 +479,10 @@ const QVector<CardDef> &cardTable()
         { MetricId::LargeLeak, "large_leak", [] { return WelcomeMetrics::tr("Large leaks"); }, buildLargeLeak },
         { MetricId::FlowLimit, "flow_limit", [] { return WelcomeMetrics::tr("Flow limitation"); }, buildFlowLimit },
         { MetricId::Sessions, "sessions", [] { return WelcomeMetrics::tr("Sessions"); }, buildSessions },
+        { MetricId::AnalysisIndex, "analysis_index", [] { return WelcomeMetrics::tr("AHI · OSCAR analysis"); }, buildAnalysisCard },
+        { MetricId::AnalysisOdi, "analysis_odi", [] { return WelcomeMetrics::tr("ODI 3% · OSCAR analysis"); }, buildAnalysisCard },
+        { MetricId::AnalysisBurden, "analysis_burden", [] { return WelcomeMetrics::tr("Desaturation burden · OSCAR analysis"); }, buildAnalysisCard },
+        { MetricId::AnalysisGlasgow, "analysis_glasgow", [] { return WelcomeMetrics::tr("Glasgow Index · OSCAR analysis"); }, buildAnalysisCard },
         { MetricId::Oximetry, "oximetry", [] { return WelcomeMetrics::tr("Oximetry"); }, nullptr },
     };
     return table;
@@ -506,15 +567,22 @@ NightSummary WelcomeMetrics::lastNight()
     NightSummary n;
     if (!p_profile) return n;
     QDate date = p_profile->LastDay(MT_CPAP);
-    if (!date.isValid()) return n;
     Day *day = p_profile->GetDay(date, MT_CPAP);
-    Machine *cpap = day ? day->machine(MT_CPAP) : nullptr;
-    if (!cpap) return n;
-
+    Machine *device = day ? day->machine(MT_CPAP) : nullptr;
+    if (!device && analysis::analysisShown()) {
+        date = p_profile->LastDay(MT_OXIMETER);
+        analysis::AnalysisService service;
+        const AnalysisDailyData scored = service.row(date);
+        if (scored.screener && scored.hasFlow) {
+            day = p_profile->GetDay(date, MT_OXIMETER);
+            device = day ? day->machine(MT_OXIMETER) : nullptr;
+        }
+    }
+    if (!device) return n;
     n.valid = true;
     n.date = date;
-    n.deviceName = cpap->brand() + " " + cpap->model();
-    n.pixmapPath = cpap->getPixmapPath();
+    n.deviceName = device->brand() + " " + device->model();
+    n.pixmapPath = device->getPixmapPath();
     n.daysAgo = date.daysTo(QDate::currentDate());
     return n;
 }
@@ -527,14 +595,15 @@ QVector<MetricData> WelcomeMetrics::cards(QDate night, const QSet<QString> &hidd
     ctx.night = night;
     ctx.day = p_profile->GetDay(night, MT_CPAP);
     ctx.cpap = ctx.day ? ctx.day->machine(MT_CPAP) : nullptr;
-    if (!ctx.cpap) return cards;
     ctx.start7 = night.addDays(-kShortWindow);
     ctx.start30 = night.addDays(-kLongWindow);
     ctx.end = night.addDays(-1);
     ctx.rdi = rdiMode();
+    analysis::AnalysisService service;
+    for (const auto &row : service.rows(ctx.start30, night)) ctx.analysis.insert(row.date, row);
 
     for (const CardDef &def : cardTable()) {
-        if (!def.build || hidden.contains(QString::fromLatin1(def.key))) continue;
+        if (!def.build || (!ctx.cpap && def.build != buildAnalysisCard) || hidden.contains(QString::fromLatin1(def.key))) continue;
         MetricData m;
         m.id = def.id;
         m.title = def.title();
