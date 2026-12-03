@@ -16,12 +16,26 @@ class ScoringModeTests : public QObject
 {
     Q_OBJECT
 private slots:
+    void testMarkedOnlyOnFlowGraph();
+    void testLengthText();
+    void testMarkedItems();
+    void testDragMarkEdge();
     void testDragSelectsInScoringMode();
     void testDragZoomsOutsideScoringMode();
     void testRightClickRequestsMenu();
     void testOtherGraphsUnaffected();
+    void testLayerShowsItsOwnEvents();
     void testRangeFromPixels();
     void testLayerItems();
+    void testWholeNightGraphsUseWholeRange();
+    void testEventBoxesWhenZoomed();
+    void testBoxesOnlyInScoringMode();
+    void testResizeHit();
+    void testResizeHitTieAndRemoved();
+    void testResizeHitOwnEventsOnly();
+    void testResizeDragClamp();
+    void testResizedIntoStretchStaysGrabbable();
+    void testStaleTargetIgnored();
     void initTestCase();
 };
 DECLARE_TEST(ScoringModeTests)

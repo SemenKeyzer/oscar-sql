@@ -412,6 +412,7 @@ SOURCES += \
     Graphs/gSessionGapLayer.cpp \
     Graphs/gFooBar.cpp \
     Graphs/gGraph.cpp \
+    Graphs/scoringresize.cpp \
     Graphs/scoringgesture.cpp \
     Graphs/gGraphView.cpp \
     Graphs/gManualScoringLayer.cpp \
@@ -668,6 +669,7 @@ HEADERS  += \
     Graphs/gSessionGapLayer.h \
     Graphs/gFooBar.h \
     Graphs/gGraph.h \
+    Graphs/scoringresize.h \
     Graphs/scoringgesture.h \
     Graphs/gGraphView.h \
     Graphs/gManualScoringLayer.h \
