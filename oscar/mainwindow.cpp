@@ -90,6 +90,8 @@
 #include <QScopedValueRollback>
 
 #include "mainwindow.h"
+#include "SleepLib/analysis/analysis_service.h"
+#include <QProgressDialog>
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -2928,6 +2930,38 @@ QPixmap MainWindow::grabClientArea()
     }
 
     return clientPixmap;
+}
+
+void MainWindow::on_actionRecalculate_Analysis_triggered()
+{
+    if (!p_profile) return;
+    Profile *const profile = p_profile;
+    analysis::AnalysisService service;
+    service.reloadSettings();
+
+    const QList<QDate> outdated = service.outdatedDays();
+    QMessageBox options(QMessageBox::Question, tr("Recalculate Analysis"),
+                        tr("Recalculate outdated nights or run the analysis again for all nights."),
+                        QMessageBox::Cancel, this);
+    auto *outdatedButton = options.addButton(tr("Outdated Nights (%1)").arg(outdated.size()), QMessageBox::AcceptRole);
+    auto *allButton = options.addButton(tr("All Nights"), QMessageBox::ActionRole);
+    outdatedButton->setEnabled(!outdated.isEmpty());
+    options.setDefaultButton(outdated.isEmpty() ? allButton : outdatedButton);
+    options.exec();
+    if (p_profile != profile || (options.clickedButton() != outdatedButton && options.clickedButton() != allButton)) return;
+
+    const bool force = options.clickedButton() == allButton;
+    const QList<QDate> dates = force ? service.allDays() : outdated;
+    if (dates.isEmpty()) return;
+    QProgressDialog progress(tr("Analysing sleep recordings…"), tr("Cancel"), 0, int(dates.size()), this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    service.updateDays(dates, [&](int done, int total) {
+        progress.setMaximum(total);
+        progress.setValue(done);
+        return p_profile == profile && !progress.wasCanceled();
+    }, force);
+    if (p_profile == profile && daily) daily->LoadDate(daily->getDate());
 }
 
 void MainWindow::on_actionView_Oximetry_triggered()

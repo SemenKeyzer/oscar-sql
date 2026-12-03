@@ -29,6 +29,9 @@ enum MaskType { Mask_Unknown, Mask_NasalPillows, Mask_Hybrid, Mask_StandardNasal
 class DoctorInfo;
 class UserInfo;
 class UserSettings;
+#include "SleepLib/analysis/analysis_params.h"
+
+class AnalysisSettings;
 class OxiSettings;
 class CPAPSettings;
 class AppearanceSettings;
@@ -334,6 +337,7 @@ class Profile : public Preferences
     UserInfo *user;
     CPAPSettings *cpap;
     OxiSettings *oxi;
+    AnalysisSettings *analysis;
     DoctorInfo *doctor;
     AppearanceSettings *appearance;
     UserSettings *general;
@@ -767,6 +771,90 @@ class OxiSettings : public PrefSettings
     //! \brief The percentile of the readings used by the Whole night and First hour methods
     int spO2BaselinePercentile() const { return getPref(STR_OS_SpO2BaselinePercentile).toInt(); }
     void setSpO2BaselinePercentile(int percentile) { setPref(STR_OS_SpO2BaselinePercentile, percentile); }
+};
+
+// AnalysisSettings Strings: the switches, then every parameter of analysis::AnalysisParams
+const QString STR_AN_Enabled = "AnEnabled";
+const QString STR_AN_ShowFlowDifferences = "AnShowFlowDifferences";
+const QString STR_AN_ShowGlasgowAdapted = "AnShowGlasgowAdapted";
+const QString STR_AN_ShowGlasgow = "AnShowGlasgow";
+const QString STR_AN_Shown = "AnShown";
+const QString STR_AN_HypopneaRule = "AnHypopneaRule";
+const QString STR_AN_LimitOxiToCpap = "AnLimitOxiToCpap";
+const QString STR_AN_PulseRiseAsArousal = "AnPulseRiseAsArousal";
+const QString STR_AN_DefaultsVersion = "AnalysisDefaultsVersion";
+const QString STR_AN_ClassifyApneas = "AnClassifyApneas";
+const QString STR_AN_Spo2Thresholds = "AnSpo2Thresholds";
+const QString STR_AN_DesatMinDrop = "AnDesatMinDrop";
+const QString STR_AN_DesatMinSec = "AnDesatMinSec";
+const QString STR_AN_DesatMaxFallSec = "AnDesatMaxFallSec";
+const QString STR_AN_DesatMaxSec = "AnDesatMaxSec";
+const QString STR_AN_PulseRise = "AnPulseRise";
+const QString STR_AN_BradyBpm = "AnBradyBpm";
+const QString STR_AN_TachyBpm = "AnTachyBpm";
+const QString STR_AN_BradyTachyMinSec = "AnBradyTachyMinSec";
+const QString STR_AN_ZoneLowPct = "AnZoneLowPct";
+const QString STR_AN_ZoneCriticalPct = "AnZoneCriticalPct";
+const QString STR_AN_ZoneWindowSec = "AnZoneWindowSec";
+const QString STR_AN_ZoneStepSec = "AnZoneStepSec";
+const QString STR_AN_ZoneMinSec = "AnZoneMinSec";
+const QString STR_AN_ZoneMergeGapSec = "AnZoneMergeGapSec";
+const QString STR_AN_ZoneLowSec = "AnZoneLowSec";
+const QString STR_AN_ZoneCriticalSec = "AnZoneCriticalSec";
+const QString STR_AN_ZoneMinDesats = "AnZoneMinDesats";
+const QString STR_AN_ApneaReduction = "AnApneaReduction";
+const QString STR_AN_HypopneaReduction = "AnHypopneaReduction";
+const QString STR_AN_MinEventSec = "AnMinEventSec";
+const QString STR_AN_MaxEventSec = "AnMaxEventSec";
+const QString STR_AN_BaselineWindowSec = "AnBaselineWindowSec";
+const QString STR_AN_BaselinePercentile = "AnBaselinePercentile";
+const QString STR_AN_FlThreshold = "AnFlThreshold";
+const QString STR_AN_FlowOnlyReduction = "AnFlowOnlyReduction";
+const QString STR_AN_LinkWindowSec = "AnLinkWindowSec";
+
+/*! \class AnalysisSettings
+    \brief Profile options of OSCAR's own sleep analysis: every parameter of
+    analysis::AnalysisParams, plus the SpO2 thresholds its "time below" figures use
+    (read from the stored histograms, so changing them needs no recalculation).
+    */
+class AnalysisSettings : public PrefSettings
+{
+  public:
+    explicit AnalysisSettings(Profile *profile);
+
+    //! The analysis parameters these settings describe.
+    analysis::AnalysisParams params() const;
+    void setParams(const analysis::AnalysisParams &params);
+    //! A profile saved under defaults version \a from: former defaults become today's (the doctor's pulse
+    //! values, 2026-11-05); values set by hand stay.
+    void upgradeDefaults(int from);
+    //! Every parameter back to its default (the thresholds too).
+    void resetToDefaults();
+
+    //! Always: the analysis runs for every night; shown() decides whether the pages show it.
+    bool enabled() const { return true; }
+    void setEnabled(bool enabled) { setPref(STR_AN_Enabled, enabled); }
+
+    //! Mark the differences from the device on the Daily flow graph (a display choice,
+    //! not a parameter: resetToDefaults() leaves it).
+    bool showFlowDifferences() const { return getPref(STR_AN_ShowFlowDifferences).toBool(); }
+    void setShowFlowDifferences(bool show) { setPref(STR_AN_ShowFlowDifferences, show); }
+    //! Show the adapted Glasgow Index next to the original (a display choice, off: one index is clearer).
+    bool showGlasgowAdapted() const { return getPref(STR_AN_ShowGlasgowAdapted).toBool(); }
+    void setShowGlasgowAdapted(bool show) { setPref(STR_AN_ShowGlasgowAdapted, show); }
+    //! Show the Glasgow Index at all: its block, graphs and figures (a display choice, off until switched on).
+    bool showGlasgow() const { return getPref(STR_AN_ShowGlasgow).toBool(); }
+    void setShowGlasgow(bool show) { setPref(STR_AN_ShowGlasgow, show); }
+
+    //! The "OSCAR analysis" switch: whether the pages show the analysis at all (a display choice,
+    //! off until switched on; the analysis itself is always computed).
+    bool shown() const { return getPref(STR_AN_Shown).toBool(); }
+    void setShown(bool shown) { setPref(STR_AN_Shown, shown); }
+
+    //! Up to six SpO2 thresholds (%), highest first; 94, 90, 88, 85, 80 by default.
+    QList<double> spo2Thresholds() const;
+    void setSpo2Thresholds(const QList<double> &thresholds);
+    static QList<double> defaultSpo2Thresholds() { return { 94, 90, 88, 85, 80 }; }
 };
 
 /*! \class CPAPSettings

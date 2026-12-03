@@ -344,6 +344,7 @@ SOURCES += \
     overview.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
+    analysisprefs.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -454,6 +455,7 @@ SOURCES += \
     SleepLib/analysis/analysis_channels.cpp \
     SleepLib/analysis/session_analysis.cpp \
     SleepLib/analysis/day_analysis.cpp \
+    SleepLib/analysis/analysis_service.cpp \
     SleepLib/analysis/signal_utils.cpp \
     SleepLib/analysis/signal_filter.cpp \
     SleepLib/analysis/apnea_classifier.cpp \
@@ -607,6 +609,7 @@ HEADERS  += \
     mainwindow.h \
     newprofile.h \
     preferencesdialog.h \
+    analysisprefs.h \
 #    psettings.h \
     reports.h \
     sessionbar.h \
@@ -737,6 +740,7 @@ HEADERS  += \
     SleepLib/analysis/analysis_channels.h \
     SleepLib/analysis/session_analysis.h \
     SleepLib/analysis/day_analysis.h \
+    SleepLib/analysis/analysis_service.h \
     SleepLib/analysis/signal_utils.h \
     SleepLib/analysis/signal_filter.h \
     SleepLib/analysis/apnea_classifier.h \

@@ -244,3 +244,47 @@ void NightlyAnalysisTests::testDayAnalysisScoresAndStores()
     QVERIFY(!analyzeDay(&day, params).scored);
     QVERIFY(repo.remove(m_profileId, kNightDate));
 }
+
+void NightlyAnalysisTests::testAnalysisSettingsRoundTrip()
+{
+    AnalysisSettings *settings = p_profile->analysis;
+    QVERIFY(settings != nullptr);
+    settings->resetToDefaults();
+    const AnalysisParams defaults;
+    AnalysisParams p = settings->params();
+    QCOMPARE(p.enabled, defaults.enabled);
+    QCOMPARE(p.flowHash(), defaults.flowHash());
+    QCOMPARE(p.oxiHash(), defaults.oxiHash());
+    QCOMPARE(p.dayHash(), defaults.dayHash());
+
+    p.enabled = false;
+    p.day.rule = HypopneaRule::Cms4;
+    p.day.limitOxiToCpap = true;
+    p.day.linkWindowSec = 45;
+    p.flow.classifyApneas = false;
+    p.flow.flThreshold = 0.6;
+    p.oxi.zoneMinDesats = 4;
+    p.oxi.tachyBpm = 110;
+    settings->setParams(p);
+    const AnalysisParams back = settings->params();
+    QCOMPARE(back.enabled, true);   // no switch any more: always analysed (doctor 2026-10-16)
+    QVERIFY(back.day.rule == HypopneaRule::Cms4);
+    QCOMPARE(back.oxi.zoneMinDesats, 4);
+    QCOMPARE(back.flowHash(), p.flowHash());
+    QCOMPARE(back.oxiHash(), p.oxiHash());
+    QCOMPARE(back.dayHash(), p.dayHash());
+
+    // a rule number from elsewhere falls back on Auto
+    p_profile->Set(STR_AN_HypopneaRule, 9);
+    QVERIFY(settings->params().day.rule == HypopneaRule::Auto);
+
+    QCOMPARE(settings->spo2Thresholds(), AnalysisSettings::defaultSpo2Thresholds());
+    settings->setSpo2Thresholds({ 88, 92, 92, 40, 80, 85, 90, 94, 95 });
+    QCOMPARE(settings->spo2Thresholds(), QList<double>({ 95, 94, 92, 90, 88, 85 }));   // sorted, deduplicated, at most six
+    p_profile->Set(STR_AN_Spo2Thresholds, QStringLiteral("x, 120"));
+    QCOMPARE(settings->spo2Thresholds(), AnalysisSettings::defaultSpo2Thresholds());
+
+    settings->resetToDefaults();
+    QCOMPARE(settings->params().dayHash(), defaults.dayHash());
+    QVERIFY(settings->enabled());
+}
