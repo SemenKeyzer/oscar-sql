@@ -91,6 +91,7 @@
 
 #include "mainwindow.h"
 #include "pdfreportdialog.h"
+#include "quickaccessbar.h"
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -340,6 +341,7 @@ void MainWindow::SetupGUI(bool batchMode)
 #endif
 
     first_load = true;
+    setupQuickAccess();
 
     profileSelector = new ProfileSelector(ui->tabWidget);
     ui->tabWidget->insertTab(0, profileSelector,  STR_TR_Profile);
@@ -3699,6 +3701,35 @@ void MainWindow::on_actionPurgeMachine(QAction *action)
         purgeMachine(mach);
     }
 
+}
+
+void MainWindow::setupQuickAccess()
+{
+    auto *quickAccess = new QuickAccessBar(ui->tabWidget);
+    auto *devices = new QMenu(quickAccess);
+    connect(devices, &QMenu::aboutToShow, this, [this, devices]() {
+        devices->clear();
+        if (!p_profile) return;
+        for (Machine *mach : p_profile->GetMachines()) {
+            if (mach->type() != MT_JOURNAL) addMachineToMenu(mach, devices);
+        }
+    });
+    connect(devices, &QMenu::triggered, this, &MainWindow::on_actionPurgeMachine);
+
+    quickAccess->addCommand(QStringLiteral("purge"), tr("Delete data"), devices);
+    quickAccess->addCommand(QStringLiteral("screenshot"), tr("Screenshot"), ui->action_Screenshot);
+    quickAccess->addCommand(QStringLiteral("print"), tr("Print"), ui->actionPrint_Report);
+    quickAccess->addCommand(QStringLiteral("importCard"), tr("Import card"), ui->action_Import_Data);
+    quickAccess->addCommand(QStringLiteral("oximetry"), tr("Oximetry"), ui->actionView_Oximetry);
+    quickAccess->addCommand(QStringLiteral("backup"), tr("Backup"), ui->actionBackup_Profile);
+    quickAccess->addCommand(QStringLiteral("preferences"), tr("Preferences"), ui->action_Preferences);
+
+    quickAccess->setChosen(AppSetting->quickAccessCommands().split(QLatin1Char(','), Qt::SkipEmptyParts));
+    connect(quickAccess, &QuickAccessBar::chosenChanged, this, [](const QStringList &ids) {
+        AppSetting->setQuickAccessCommands(ids.join(QLatin1Char(',')));
+    });
+
+    ui->tabWidget->setCornerWidget(quickAccess, Qt::TopRightCorner);
 }
 
 void MainWindow::purgeMachine(Machine * mach)

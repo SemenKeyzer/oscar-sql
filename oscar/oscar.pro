@@ -345,6 +345,7 @@ SOURCES += \
     overviewpresets.cpp \
     oximeterimport.cpp \
     preferencesdialog.cpp \
+    quickaccessbar.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
     statisticsstyle.cpp \
@@ -599,6 +600,7 @@ HEADERS  += \
     mainwindow.h \
     newprofile.h \
     preferencesdialog.h \
+    quickaccessbar.h \
 #    psettings.h \
     reports.h \
     pdfreportdialog.h \
@@ -1093,6 +1095,7 @@ test {
         tests/overviewpresetstests.cpp \
         tests/htmlpagestests.cpp \
         tests/pdfreportoptionstests.cpp \
+        tests/quickaccesstests.cpp \
         tests/daytests.cpp
 
     HEADERS += \
@@ -1170,6 +1173,7 @@ test {
         tests/overviewpresetstests.h \
         tests/htmlpagestests.h \
         tests/pdfreportoptionstests.h \
+        tests/quickaccesstests.h \
         tests/daytests.h
 }
 

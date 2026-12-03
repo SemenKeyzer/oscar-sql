@@ -428,6 +428,7 @@ class MainWindow : public QMainWindow
     void on_actionRebuildCPAP(QAction *action);
 
     void on_actionPurgeMachine(QAction *action);
+    void setupQuickAccess();
 
     void on_reportModeRange_clicked();
 
