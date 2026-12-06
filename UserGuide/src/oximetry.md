@@ -1,6 +1,6 @@
 ---
 title: Oximeters and the Oximetry Wizard
-index: Supported devices!oximeters; Oximetry Wizard; Oximeters; Viatom; Wellue; O2Ring; Checkme O2; SleepU; EMAY EMO-80; EMAY SleepO2; EMAY EMO-90; Contec CMS50; Contec CMS50F Version 2; Pulox; ChoiceMMed MD300W1; CSV oximetry; Bluetooth!oximeters; USB cable!oximeters; F7; Oximetry_Data folder; SpO2
+index: Supported devices!oximeters; Oximetry Wizard; Oximeters; Viatom; Wellue; O2Ring; Checkme O2; SleepU; EMAY EMO-80; EMAY SleepO2; EMAY EMO-90; Contec CMS50; Contec CMS50F Version 2; Contec RS01; Sleep apnea screen meter; Nasal Flow; Pulox; ChoiceMMed MD300W1; CSV oximetry; Bluetooth!oximeters; USB cable!oximeters; F7; Oximetry_Data folder; SpO2
 ---
 
 # Oximeters and the Oximetry Wizard
@@ -17,6 +17,7 @@ A pulse oximeter measures your blood oxygen saturation (**SpO2**) and pulse rate
 | ![EMAY EMO-80](icons/emay.png){.device} | **EMAY** [[idx:EMAY EMO-80]] | EMO-80, SleepO2, EMO-90, EMO-100 | Bluetooth (new and not yet tested with a real device — please report how it goes) |
 | ![Contec CMS50F](icons/cms50f.png){.device} | **Contec CMS50 Series**<br>Current Models [[idx:Contec CMS50]] [[idx:Pulox]] | CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500 | USB cable (Version 2 models; new, please report how it goes), serial cable (earlier models), Bluetooth (models with Bluetooth LE; new and not yet tested with a real device), or data files |
 | ![Contec CMS50D+](icons/oximeter.png){.device} | **Contec CMS50 Series**<br>Older/Obsolete Models | CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300 | Serial (USB) cable, Bluetooth (models with Bluetooth LE; new and not yet tested with a real device), or data files |
+| ![Contec RS01](icons/rs01.png){.device} | **Contec RS01** [[idx:Contec RS01]] [[idx:Sleep apnea screen meter]] | RS01 sleep apnea screen meter, which records SpO2, pulse and nasal airflow | Its recordings, read from the RS01 itself over its USB cable (it appears as a disk), or from a copied folder |
 | ![ChoiceMMed MD300W1](icons/cm300.png){.device} | **ChoiceMMed** [[idx:ChoiceMMed MD300W1]] | MD300W1 | MedView `.dat` files saved by ChoiceMMed's software |
 | | **Any oximeter** [[idx:CSV oximetry]] | Anything that can save a CSV file with time, SpO2 and pulse | CSV files ([format below](#csv-file-format)) |
 
@@ -47,11 +48,11 @@ Open it with **Oximetry wizard** on the Welcome page, *Data → Oximetry Wizard*
 
 Click the card that matches your oximeter. OSCAR remembers your choice for next time.
 
-If you are not sure which card is yours, plug in the oximeter's cable: a Viatom/Wellue cable is marked **Cable found** when OSCAR detects it.
+If you are not sure which card is yours, plug in the oximeter's cable: a Viatom/Wellue cable and the cable of a Contec Version 2 model are marked **Cable found** when OSCAR detects them, and a Contec RS01 is marked **Device found**.
 
 ### Step 2: Method {.noindex}
 
-Choose how to get the data. Only the methods your oximeter supports are shown, each with a note saying whether it is ready.
+Choose how to get the data. Only the methods your oximeter supports are shown, each with a note saying whether it is ready. The Contec RS01 has only one method, so the wizard skips this step for it (see [Contec RS01](#contec-rs01)).
 
 USB cable
 :   [[idx:USB cable!oximeters]] Downloads straight from the oximeter over the cable that came with it. For Viatom/Wellue, close O2 Insight Pro first. For Contec's Version 2 models (on the **Contec CMS50 Series, Current Models** card), switch the oximeter on and close Contec's software first; the card shows *Cable found* when OSCAR sees the cable. OSCAR never deletes recordings from a Contec oximeter.
@@ -95,6 +96,34 @@ Whichever you choose, you can adjust the starting time by hand if it needs it.
 
 !!! note "Contec CMS50D+ has no clock"
     The CMS50D+ does not record when a recording started. If there is no CPAP session to match it to, enter the starting time yourself.
+
+## Contec RS01
+
+[[idx:Contec RS01]]
+The RS01 is a wrist-worn sleep apnea screen meter. As well as SpO2 and pulse, it records the pleth wave and your nasal airflow through a cannula. It keeps its recordings on a memory card, and when you plug it in, your computer sees that card as a disk named **SLEEP METER**. OSCAR reads the recordings from that disk as files.
+
+1. Switch the RS01 on, then plug in its USB cable.
+2. Open the Oximetry Wizard and click the **Contec RS01** card. It is marked **Device found** once the disk has appeared.
+3. Click **Next**. OSCAR lists the recordings on the RS01, each with its starting time and length. New recordings are ticked; those already in OSCAR are marked *already in OSCAR*.
+4. Tick the recordings you want and click **Import**.
+
+If you plug the RS01 in after opening the page, OSCAR lists its recordings as soon as the disk appears. To import a copy of the recordings instead, for example a folder copied from the card, click **Choose folder…** and pick either one recording's folder or the folder that holds them.
+
+Each recording carries its own starting time, so there is no **Match to CPAP** step. That time comes from the RS01's own clock. To set the clock to your computer's time, click **Set the RS01's clock** while the RS01 is plugged in; OSCAR says when the RS01 has confirmed the new time. Recordings already made keep the time they were made at. On Linux, OSCAR may first ask for permission to use the RS01's USB connection: click **Allow OSCAR to use the RS01** and enter your password once.
+
+!!! note "New"
+    Setting the RS01's clock is new and has not yet been tested with a real device. If it fails, please report it and include OSCAR's diagnostic logs.
+
+OSCAR copies each recording into your profile's **Backup/RS01** folder before reading it, and never writes to the RS01.
+
+[[idx:Nasal Flow]]
+On the [Daily view](daily.md), an RS01 night shows **Pulse Rate**, **SpO2**, **Plethy** and **Nasal Flow** graphs. Nasal Flow is the pressure in the cannula, in pascals (Pa), exactly as the RS01 recorded it. It is not the same measurement as a CPAP device's Flow Rate, and its resting level may sit a little above or below zero.
+
+!!! note "Nasal Flow and CPAP"
+    The nasal cannula cannot be worn under a CPAP mask, so the RS01 records nasal airflow only on nights without CPAP. On a night with CPAP, wear the RS01 without the cannula: it then serves as an oximeter, and its Nasal Flow graph holds no breathing. You can hide that graph with the **Graphs** list at the top of the Daily view.
+
+!!! note "macOS"
+    If the RS01's disk is mounted with write access, macOS may write its own files to it, and the RS01 can then damage its recordings. OSCAR warns you when this is the case and shows the Terminal commands that mount the disk read-only.
 
 ## CSV file format
 
