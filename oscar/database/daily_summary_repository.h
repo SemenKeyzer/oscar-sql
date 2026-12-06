@@ -32,7 +32,7 @@ struct DailySummaryData {
     
     // Respiratory events. An absent optional is stored as SQL NULL and means "not
     // applicable to this day's device" (schema v19, GitLab #261); see
-    // Notes/specs/2026-09-14-oh-ch-capability-gating-design.md §5.2. ahi is always present.
+    // Notes/Design/2026-09-14-oh-ch-capability-gating-design.md §5.2. ahi is always present.
     double ahi = 0.0;
     std::optional<double> rdi;                   // NULL unless the device reports RERA
     std::optional<double> oahi;                  // Obstructive AHI (v18); NULL unless the device splits hypopneas by mechanism
@@ -51,13 +51,15 @@ struct DailySummaryData {
     std::optional<double> pressureAvg;
     std::optional<double> pressureMin;
     std::optional<double> pressureMax;
-    std::optional<double> pressure95th;
+    std::optional<double> pressure95th;          // always the 95th, whatever the user's preferred percentile
 
-    // Leak statistics. NULL when the day has no leak data.
+    // Leak statistics. Despite the names (leak_total_* columns) these are the
+    // unintentional leak, CPAP_Leak, as in session_summaries (GitLab #212). NULL when the
+    // day has no CPAP_Leak data, reported or derived.
     std::optional<double> leakTotalAvg;
-    std::optional<double> leakTotal95th;
+    std::optional<double> leakTotal95th;         // always the 95th
     std::optional<double> leakTotalMax;
-    std::optional<double> leakUnintentionalAvg;
+    std::optional<double> leakUnintentionalAvg;  // unused, always NULL: leakTotalAvg is the unintentional leak
 
     // Oximetry. NULL when the day has no oximetry data.
     std::optional<double> spo2Avg;

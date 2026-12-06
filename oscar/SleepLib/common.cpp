@@ -552,7 +552,7 @@ void setApplicationFont () {
 	qWarning() << "Warning: mainwin not set in setApplicationFont";
 	return;	
     }
-    qDebug() << "Application font starts out as" << QApplication::font();
+    const QFont before = QApplication::font();
     if (p_pref == nullptr) {
 	qWarning() << "Warning: p_pref not set in setApplicationFont";
 	return;
@@ -585,9 +585,13 @@ void setApplicationFont () {
             w->update();
         }
     }
-    qDebug() << "Application font set to" << font;
-    qDebug() << "Application font reads back as" << QApplication::font();
-    qDebug() << "system font is" << QFontDatabase::systemFont(QFontDatabase::GeneralFont).family();
+    // This runs on every Daily page load, so log only the first call and real changes.
+    static bool logged = false;
+    if (!logged || QApplication::font() != before) {
+        qDebug() << "Application font set to" << QApplication::font() << "(system font is"
+                 << QFontDatabase::systemFont(QFontDatabase::GeneralFont).family() + ")";
+        logged = true;
+    }
 }
 
 bool removeDir(const QString &path)
@@ -954,7 +958,8 @@ void initializeStrings()
     STR_UNIT_BreathsPerMinute = QObject::tr("Breaths/min"); // Breaths per minute
     STR_UNIT_Unknown = QString("?");
     STR_UNIT_Ratio = QObject::tr("ratio");
-    STR_UNIT_Severity = QObject::tr("Severity (0-1)");
+    // No range in the name: it differs by device (ResMed 0-1, BMC grades 1-3).
+    STR_UNIT_Severity = QObject::tr("Severity");
     STR_UNIT_Degrees = QObject::tr("Degrees");
 
     STR_MessageBox_Question = QObject::tr("Question");
@@ -1148,7 +1153,9 @@ quint32 CRC32(const char * data, quint32 length)
 
   for (quint32 idx=0; idx<length; idx++) {
 
-    quint32 i = (data[idx]) ^ ((crc32) & 0x000000ff);
+    // The byte must be taken as unsigned: a plain char of 0x80 or more would sign-extend
+    // and corrupt the upper 24 bits, giving a wrong CRC for any binary data.
+    quint32 i = static_cast<quint8>(data[idx]) ^ ((crc32) & 0x000000ff);
 
     for(int j=8; j > 0; j--) {
         if (i & 1) {

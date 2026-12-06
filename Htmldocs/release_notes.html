@@ -13,38 +13,70 @@
    <p>
    <p>
 
-  <b>Changes and fixes in OSCAR v2.2.0-alpha-1</b>
+  <b>Changes and fixes in OSCAR v2.2.0-beta-2</b>
+    <br>Portions of OSCAR are &copy; 2019-2026 by
+    <i>The OSCAR Team</i></p>
+    <ul style="margin-top:0">
+      <li>[new] Support for the Contec CMS-RS01 oximeter</li>
+      <li>[new] Contec CMS50 Version 2 oximeters: download recordings directly through the USB cable (Auto and Manual record modes)</li>
+      <li>[new] Contec CMS50 current models and Contec-made EMAY oximeters: download over Bluetooth LE (experimental; not yet confirmed on a device)</li>
+      <li>[update] Oximetry Wizard: the Contec choices are now named "Current Models" and "Older/Obsolete Models", and show when the Version 2 USB cable is found</li>
+      <li>[update] Insights: New graphs on Insights page</li>
+      <li>[update] Overview: Optionally show when settings have been changed</li>
+      <li>[update] Screenshots: choose where they are saved, or copy them to the clipboard (Preferences &gt; General)</li>
+      <li>[fix] Daily: Show tab bars as buttons</li>
+      <li>[fix] Welcome: Some accent colors on Welcome and Overview pages were not distinct</li>
+      <li>[fix] Overview: clearer bars in dark mode; date range kept when switching Modern/Classic</li>
+      <li>[fix] Debug log: clean up unneeded messages</li>
+      <li>[fix] BMC G3X: clean up loader to reduce risk of small data losses</li>
+      <li>[fix] Crash: while importing (RXChanges problem)</li>
+      <li>[fix] Daily, Overview: Graphs and Event Types lists stay open while changing selections</li>
+      <li>[fix] Daily, Overview: Green line disappears when cursor moves off graph area</li>
+      <li>[fix] Translations on some dialogs and tooltips still in English, especially on Linux</li>
+    </ul>
+    
+<p>
+  <b>Changes and fixes in OSCAR v2.2.0-beta-1</b>
     <br>Portions of OSCAR are &copy; 2019-2026 by
     <i>The OSCAR Team</i></p>
     <ul style="margin-top:0">
       <li>[new] OSCAR MODERN user interface. CLASSIC interface still available.</li>
       <li>[new] Full support for both DARK and LIGHT mode</li>
-      <li>[fix] Reduce size of screen capture files by about 50%</li>
-      <li>[fix] Dark mode on Linux did not work on Daily left sidebar</li>
-      <li>[fix] Remove Navigation panel from right sidebar</li>
-    </ul>
-  <p>
-
-  <b>Changes and fixes in OSCAR v2.1.2-alpha-1</b>
-    <br>Portions of OSCAR are &copy; 2019-2026 by
-    <i>The OSCAR Team</i></p>
-    <ul style="margin-top:0">
+      <li>[new] Insights page looks for changes and trends of interest (experimental)</li>
       <li>[new] Support for Bluetooth connections for oximeters. (Windows requires MSVC build for this)</li>
       <li>[new] Support Direct Cable and BLE support for Viatom/Wellue and Emay Oximeters</li>
+      <li>[new] Viatom/Wellue (SleepU) and Checkme O2 USB cables on macOS</li>
       <li>[new] Added a CSV oximeter file import option</li>
       <li>[new] Support for Lowenstein Prisma VENT 40</li>
       <li>[new] Support for Lowenstein PrismaCR</li>
-      <li>[new] BMC G3X P5 B20A Plus supported</li>
+      <li>[new] BMC G3X: P5 B20A Plus supported</li>
+      <li>[new] Statistics: Added 30-60-90-Day report option</li>
+      <li>[new] Daily, Overview: Added separate graph height settings for the Daily and Overview pages</li>
+      <li>[update] Daily: Screen capture now captures entire left sidebar</li>
+      <li>[update] Profiles: Add New, Edit, Open, Close to context menu</li>
+      <li>[update] BMC G3X: loader now reports snoring events</li>
+      <li>[update] Remove Navigation panel from right sidebar and redesign tabs</li>
+      <li>[update] BMC loaders now keep backup data permanently, not just the last sd card</li>
       <li>[update] Redesign Oximetry Wizard UI</li>
       <li>[update] Show progress while purging data</li>
       <li>[update] Both standard and graph tooltips are the same color</li>
       <li>[update] Tooltips are black on yellow by default; set Preferences > Appearance to use system default colors</li>
       <li>[update] Hover over calendar day to see color codes and data available for that day</li>
+      <li>[update] SD card data is backed up on import by Weinmann loader</li>
+      <li>[update] Overview page gets vertical green line like Daily page</li>
+      <li>[fix] Session and Daily leak data now reported the same way for CSV and other exports and reports</li>
+      <li>[fix] Preference settings now preserved through language change or update</li>
+      <li>[fix] Reduce size of screen capture files by about 50%</li>
+      <li>[fix] Crash in auto-restart after renaming an open profile</li>
+      <li>[fix] Statistics tab no longer shown if disabled</li>
+      <li>[fix] BMC Legacy had mask pressure graph too high</li>
+      <li>[fix] Sort session information and event groups same way each time</li>
       <li>[fix] Weinmann: report the number of sessions actually imported</li>
       <li>[fix] Handle Sefam days where some sessions of a day are summary only and lack flow data but others do not</li>
       <li>[fix] Permissive Mode can now be selected before any data has been imported, so Steady Breathing can be turned on without rebuilding data afterwards</li>
-      <li>[fix] Selecting Permissive Mode in Preferences > Clinical makes the Steady Breathing option available right away, without closing Preferences first</li>
-      <li>[fix] Windows builds now made with MSVC instead of MINGW and support bluetooth</li>
+      <li>[fix] Selecting Permissive Mode in Preferences - Clinical makes the Steady Breathing option available right away, without closing Preferences first</li>
+      <li>[fix] Windows builds are now made with MSVC instead of MINGW</li> 
+      <li>[fix] Windows builds now support bluetooth</li>
       <li>[fix] Resmed loader ignored events just beyond end of session while CPAP machine counted them</li>
       <li>[fix] Resmed loader did not import properly when two different SD cards used for same day on same machine</li>
       <li>[fix] Possible crash when purging range of days with one day being viewed</li>
@@ -53,8 +85,29 @@
       <li>[fix] On ResMed AirCurve in BiLevel-S mode, Device Settings incorrectly showed a PS setting</li>
       <li>[fix] Mac scrolled too fast with CMD + two-finger pull (second fix)</li>
       <li>[fix] Crash if pop out a graph and then open a new profile without closing popout first</li>
+      <li>[fix] Two-finger drag on touchpad wasn't scrolling</li>
+      <li>[fix] Purge date was forgotten if you closed and restarted OSCAR</li>
+      <li>[fix] On language change, Statistics page list of machine changes is rewritten with the new language</li>
+      <li>[fix] Implausible respiratory rate, tidal volume, minute vent at startup in some loaders</li>
+      <li>[fix] Restart no longer required after editing profile name</li>
+      <li>[fix] Dynamic scaling option on graph is now remembered across restart</li>
+      <li>[fix] ResMed loader ignored a session recorded with the SD card out when the same night had other sessions with detailed data</li>
+      <li>[fix] Statistics page no longer shows pressure and leak rows that have no data in the period shown</li>
+      <li>[fix] Statistics page Oximeter section counted CPAP days as oximetry days and showed zeros when the period had no oximetry</li>
+      <li>[fix] Importing an OSCAR 1.x profile could store sessions from an oximeter or other device without a serial number under the wrong device; re-import the profile to correct it</li>
+      <li>[fix] Statistics page Date Range report now starts at the first CPAP night by default, not at the first oximetry night</li>
+      <li>[fix] Statistics page averages on nights with both CPAP and oximetry are weighted by the hours of the device reported on</li>
+      <li>[fix] Statistics page hours per night are rounded to the nearest minute instead of cut off</li>
+      <li>[fix] Statistics page time above the leak redline no longer reads near 100% when the redline is not shown on the Daily page</li>
+      <li>[fix] Changes to Device Settings no longer counts oximetry hours on the first night of a settings period</li>
+      <li>[fix] Event counts of nights imported from summary data only (e.g. ResMed with the SD card out) are kept as estimated instead of being rounded per session, which lost events in reports; existing data is corrected on the first start</li>
+      <li>[fix] Statistics and Overview averages, minimums and maximums leave out nights (and sessions) that recorded nothing on the channel, which made averages too low and minimums 0.00; a Statistics column with no data for a row shows "-"</li>
+      <li>[fix] Overview Pressure graph no longer shows max pressure setting for APAP in the graph, so is now like all other modes</li>
+      <li>[fix] Overview Pressure graph shows the EEPAP bars for Löwenstein TriLevel nights in their own colours and labels</li>
+      <li>[fix] BMC Legacy nights with only summary data now show a pressure graph and start at the correct time (re-import to update nights already in OSCAR)</li>
+      <li>[fix] Time at Pressure graph now has an explanatory tooltip</li>
     </ul>
-   <p>
+  <p>
 
   <b>Changes and fixes in OSCAR v2.1.1</b>
     <br>Portions of OSCAR are &copy; 2019-2026 by

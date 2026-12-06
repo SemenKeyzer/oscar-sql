@@ -101,7 +101,7 @@ void IconButton::paintEvent(QPaintEvent *)
     // Background only on hover or press, so the button stays quiet beside a legend
     QRectF box = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
     if ((pressed || hover) && !m_frameless) {
-        p.setPen(QPen(Theme::color(hover ? Role::Accent : Role::Line), 1));
+        p.setPen(QPen(Theme::color(hover ? Role::AccentInk : Role::Line), 1));
         p.setBrush(Theme::color(pressed ? Role::AccentSoft : Role::Surface));
         p.drawRoundedRect(box, Theme::SmallRadius, Theme::SmallRadius);
     }

@@ -174,8 +174,7 @@ void CommandButton::paintEvent(QPaintEvent *)
                                                     : Theme::color(Role::Surface2);
     }
     if (hover) {
-        border = primary ? Theme::color(Role::AccentInk)
-               : danger ? Theme::color(Role::Bad) : Theme::color(Role::Accent);
+        border = danger ? Theme::color(Role::Bad) : Theme::color(Role::AccentInk);
     }
     QRectF box = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
     if (pressed) box.adjust(0, 0, 0, -1);
@@ -196,7 +195,7 @@ void CommandButton::paintEvent(QPaintEvent *)
                     : danger ? Theme::color(Role::BadSoft) : Theme::color(Role::AccentSoft);
     QColor iconInk = !enabled ? Theme::color(Role::Ink3)
                    : primary ? Theme::color(Role::OnAccent)
-                   : danger ? Theme::color(Role::Bad) : Theme::color(Role::Accent);
+                   : danger ? Theme::color(Role::Bad) : Theme::color(Role::AccentInk);
     p.setPen(Qt::NoPen);
     p.setBrush(iconFill);
     p.drawRoundedRect(iconBox, kIconBoxRadius, kIconBoxRadius);

@@ -23,10 +23,15 @@
 #include <QScrollBar>
 #include <QSpacerItem>
 #include <QFontMetrics>
+#include <QPainter>
+#include <QPointer>
+#include <QScopeGuard>
+#include <QTextDocument>
 #include <QLabel>
 #include <QMutexLocker>
 #include <QFile>
 #include <QToolButton>
+#include <QLoggingCategory>
 
 #include <algorithm>
 #include <cmath>
@@ -38,6 +43,11 @@
 #define COMBINE_MODE_3
 
 #include "saveGraphLayoutSettings.h"
+
+/*! Trace of how Daily::UpdateEventsTree() built the Events tab. Off by default: it runs on
+    every Daily page load. Turn it on with
+    QLoggingCategory::setFilterRules("oscar.daily.eventstree.debug=true"). */
+Q_LOGGING_CATEGORY(lcEventsTree, "oscar.daily.eventstree", QtWarningMsg)
 #include "daily.h"
 #include "ui_daily.h"
 #include "dailySearchTab.h"
@@ -64,6 +74,7 @@
 #include "Graphs/gStatsLine.h"
 #include "Graphs/gdailysummary.h"
 #include "Graphs/MinutesAtPressure.h"
+#include "Graphs/tallcapture.h"
 #include "dailytimeaxis.h"
 #include "dailytoolbar.h"
 #include "dailydetails.h"
@@ -183,6 +194,7 @@ void Daily::setSidebarVisible(bool visible)
 }
 
 #include "combocheckdelegate.h"
+#include "combostayopen.h"
 
 Daily::Daily(QWidget *parent,gGraphView * shared)
     :QWidget(parent), ui(new Ui::Daily)
@@ -193,6 +205,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     ui->setupUi(this);
     m_calendarStyleSheet = ui->calendar->styleSheet();
     m_formPalette = palette();
+    m_formPaletteKept = true;
     m_calButtonStyleSheet = ui->calButton->styleSheet();
     applyTheme();
 
@@ -319,7 +332,8 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
 
     PERF_TIMER_STOP("Daily::Daily::Phase 3");
 
-    int default_height = AppSetting->graphHeight();
+    int default_height = AppSetting->dailyGraphHeight();
+    GraphView->setDefaultGraphHeight(default_height);
 
     gGraph *GAHI = nullptr,
 //            *TAP = nullptr,
@@ -382,7 +396,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     }
 
     const ChannelID oximetercodes[] = {
-        OXI_Pulse, OXI_SPO2, OXI_Perf, OXI_Plethy, AW_RespRate, AW_HRV
+        OXI_Pulse, OXI_SPO2, OXI_Perf, OXI_Plethy, OXI_NasalFlow, AW_RespRate, AW_HRV
     };
 
     // Add graphs from the Oximeter code list
@@ -489,10 +503,15 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
 
     // Create Timea at Pressure graph
     gGraph * TAP2;
-    graphlist[STR_GRAPH_TAP] = TAP2 = new gGraph(STR_GRAPH_TAP, GraphView, tr("Time at Pressure"), tr("Time at Pressure"), default_height);
+    // Units text in channelInfo()'s layout: the Y-axis tooltip shows all of it, the Modern
+    // card header the unit in brackets (GitLab #446)
+    const QString tapInfo = tr("Time at Pressure") + "\n" +
+                            tr("Time spent at each pressure during the part of the day shown in the graphs") +
+                            "\n(" + STR_UNIT_Minutes + ")";
+    graphlist[STR_GRAPH_TAP] = TAP2 = new gGraph(STR_GRAPH_TAP, GraphView, tr("Time at Pressure"), tapInfo, default_height);
     MinutesAtPressure * map;
     TAP2->AddLayer(map = new MinutesAtPressure());
-    TAP2->AddLayer(new gLabelArea(map),LayerLeft,gYAxis::Margin);
+    TAP2->AddLayer(new gLabelArea(map, true),LayerLeft,gYAxis::Margin);
     TAP2->AddLayer(new gXAxisPressure(),LayerBottom,gXAxisPressure::Margin);
     TAP2->setBlockSelect(true);
 
@@ -580,6 +599,7 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     }
     if (auto *g = graphlist.value(schema::channel[OXI_Perf].code())) g->AddLayer(new gLineChart(OXI_Perf, false));
     if (auto *g = graphlist.value(schema::channel[OXI_Plethy].code())) g->AddLayer(new gLineChart(OXI_Plethy, false));
+    if (auto *g = graphlist.value(schema::channel[OXI_NasalFlow].code())) g->AddLayer(new gLineChart(OXI_NasalFlow, false));
     if (auto *g = graphlist.value(schema::channel[AW_RespRate].code())) g->AddLayer(new gLineChart(AW_RespRate, square));
     if (auto *g = graphlist.value(schema::channel[AW_HRV].code())) g->AddLayer(new gLineChart(AW_HRV, square));
 
@@ -640,6 +660,9 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     auto *comboDelegate = new ComboCheckDelegate(this);
     ui->graphCombo->view()->setItemDelegate(comboDelegate);
     ui->eventsCombo->view()->setItemDelegate(new ComboCheckDelegate(this));
+    // Switching a row leaves the list open; each combo box owns its filter
+    new ComboStayOpenFilter(ui->graphCombo);
+    new ComboStayOpenFilter(ui->eventsCombo);
 
     ui->splitter->setVisible(false);
 
@@ -869,6 +892,118 @@ void Daily::showSpaceHogs()
     }
 }
 
+bool Daily::tallCaptureAvailable() const
+{
+    // The tabs can be dragged into another order, so the Details tab is found by its widget
+    // (the HTML view's parent, which also holds the Modern cards), not by its index.
+    return ui->splitter->isVisible()
+           && ui->splitter_2->sizes().value(0) > 0
+           && ui->tabWidget->currentWidget() == webView->parentWidget();
+}
+
+QPixmap Daily::grabTall()
+{
+    // The Details tab's scrolling view: the cards (Modern) or the HTML text (Classic)
+    QAbstractScrollArea *details = m_detailsPanel ? static_cast<QAbstractScrollArea *>(m_detailsPanel)
+                                                  : static_cast<QAbstractScrollArea *>(webView);
+    // Layout requests are normally delivered by the event loop. Delivering them here keeps
+    // the whole capture in one pass, with nothing painted on screen in between. They are
+    // delivered to this page and the widgets in it only: each layout that runs asks its
+    // parent to lay out again, and a request reaching the page's own parent would have that
+    // layout put the page back to its on-screen size. Children come before their parents
+    // (the reverse of findChildren()'s order), so one pass carries a change up to the page.
+    // A scroll area shows or hides its scroll bars through a queued call, so the Details
+    // view's queued calls are run as well; otherwise a scroll bar no longer needed stays.
+    const auto deliverLayouts = [this, details] {
+        for (int pass = 0; pass < 3; ++pass) {
+            const QList<QWidget *> widgets = findChildren<QWidget *>();
+            for (auto it = widgets.crbegin(); it != widgets.crend(); ++it) {
+                QApplication::sendPostedEvents(*it, QEvent::LayoutRequest);
+            }
+            QApplication::sendPostedEvents(this, QEvent::LayoutRequest);
+            QApplication::sendPostedEvents(details, QEvent::MetaCall);
+        }
+    };
+    // How much taller the Details view has to be to show all of its contents
+    const auto detailsShort = [this, details] {
+        const int contents = m_detailsPanel ? m_detailsPanel->contentHeight()
+                                            : int(std::ceil(webView->document()->size().height()));
+        return qMax(0, contents - details->viewport()->height());
+    };
+    const auto graphAreaRect = [this] { return ui->graphFrame->contentsRect(); };
+
+    // 1. What is put back afterwards
+    const QSize pageSize = size();
+    const int scroll = details->verticalScrollBar()->value();
+    const QPointer<QWidget> focused = QApplication::focusWidget();
+    const bool axisShown = m_timeAxis && !m_timeAxis->isHidden();
+    const bool viewShown = !GraphView->isHidden();
+    const bool barShown = !scrollbar->isHidden();
+
+    // 2. The graphs: from the top, own time scales, the on-screen scale held (the view must
+    //    still be shown here)
+    GraphView->beginTallCapture();
+    // 3. Modern: the cards open, the shared time scale out of the way
+    if (m_detailsPanel) m_detailsPanel->setCaptureOpen(true);
+    if (axisShown) m_timeAxis->hide();
+    // 4. The graph view is hidden, so the layout leaves it alone and grab() skips it
+    GraphView->hide();
+    scrollbar->hide();
+
+    const auto restore = qScopeGuard([&] {
+        resize(pageSize);
+        GraphView->setVisible(viewShown);
+        scrollbar->setVisible(barShown);
+        if (axisShown) m_timeAxis->show();
+        if (m_detailsPanel) m_detailsPanel->setCaptureOpen(false);
+        // Back at its own size, the page can be laid out by its parents again
+        QApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+        QApplication::sendPostedEvents(details, QEvent::MetaCall);
+        QApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+        details->verticalScrollBar()->setValue(scroll);
+        if (focused) focused->setFocus();
+        GraphView->endTallCapture();
+    });
+
+    deliverLayouts();
+
+    // 5-7. The height that shows the sidebar to its bottom, lengthened so the graph crossing
+    //      that line is whole
+    const int extra = detailsShort();
+    const int needed = graphAreaRect().height() + extra;
+    const int graphArea = GraphView->tallCaptureHeight(needed);
+    const int wanted = pageSize.height() + extra + (graphArea - needed);
+    const int pageHeight = TallCapture::cappedPageHeight(wanted, pageSize.height(), devicePixelRatioF());
+    resize(pageSize.width(), pageHeight);
+    deliverLayouts();
+
+    // The extra height should all have gone to the Details view and the graph area. Where
+    // the layout gave some of it to something else, make up the difference once.
+    if (pageHeight == wanted) {
+        const int lack = qMax(detailsShort(), graphArea - graphAreaRect().height());
+        if (lack > 0) {
+            resize(pageSize.width(),
+                   TallCapture::cappedPageHeight(pageHeight + lack, pageSize.height(), devicePixelRatioF()));
+            deliverLayouts();
+        }
+    }
+
+    // 8. The page without its graphs, then the graphs painted into their frame
+    QPixmap page = grab();
+    const QRect inner = graphAreaRect();
+    const QRect area(ui->graphFrame->mapTo(this, inner.topLeft()), inner.size());
+    if (area.width() > 0 && area.height() > 0) {
+        const QPixmap graphs = GraphView->renderTallRasterPixmap(area.size());
+        QPainter painter(&page);
+        painter.drawPixmap(area.topLeft(), graphs);
+    }
+    qDebug() << "Daily::grabTall(): page" << pageSize << "drawn at" << size() << "graph area" << area
+             << "sidebar lacked" << extra << "graphs wanted" << graphArea;
+
+    // 9. 'restore' puts everything back as this returns
+    return page;
+}
+
 void Daily::applyTheme()
 {
     // The form's style sheets are in light colours. In dark mode the backgrounds are darkened and
@@ -881,25 +1016,50 @@ void Daily::applyTheme()
         sheet.replace("color: #808080", "color: " + GraphTheme::ink(QColor(0x80, 0x80, 0x80)).name());
         return sheet;
     };
-    // The form sets a white palette on the whole page, which in dark mode left the Details panel
-    // and the other tabs white with black text. In dark mode the page takes the application's
-    // colours instead (an empty palette only clears the form's).
-    setPalette(Theme::isDark(QGuiApplication::palette()) ? QPalette() : m_formPalette);
+    applyPagePalette();
     ui->calendar->setStyleSheet(withBackgrounds(m_calendarStyleSheet));
     ui->calButton->setStyleSheet(withBackgrounds(m_calButtonStyleSheet));
     applyWeekendFormat();
+    // The Events and Bookmarks lists' alternate rows: in dark mode the desktop's palette can make
+    // them a vivid accent colour (Windows uses its darkest accent shade), so they take the theme's
+    // row tint. In light mode the form's palette leaves them the same white as the other rows.
+    const QString rowTint = Theme::isDark(QGuiApplication::palette())
+        ? QString("QAbstractItemView { alternate-background-color: %1; }").arg(Theme::css(Theme::Role::RowTint))
+        : QString();
+    ui->treeWidget->setStyleSheet(rowTint);
+    ui->bookmarkTable->setStyleSheet(rowTint);
     if (dailySearchTab) dailySearchTab->applyTheme();
     if (sessionbar) sessionbar->update();
     if (m_modern && dateDisplay) {
-        // The status line under the time axis, in the theme's secondary text colour
-        QPalette palette = dateDisplay->palette();
-        palette.setColor(QPalette::WindowText, Theme::color(Theme::Role::Ink2));
-        dateDisplay->setPalette(palette);
+        // The status line under the time axis, in the theme's secondary text colour. Given as
+        // a colour rather than through the label's palette, which Qt puts back to an earlier
+        // one when the application is restyled (see applyPagePalette()).
+        dateDisplay->setTextColor(Theme::color(Theme::Role::Ink2));
     }
     if (m_modern) applyModernStyles();
     if (p_profile) {    // the days' text colours are set when each day is formatted
         on_calendar_currentPageChanged(ui->calendar->yearShown(), ui->calendar->monthShown());
     }
+}
+
+void Daily::applyPagePalette()
+{
+    if (!m_formPaletteKept || m_applyingPalette) return;
+    // The form sets a white palette on the whole page, which in dark mode left the Details panel
+    // and the other tabs white with black text. In dark mode the page takes the application's
+    // colours instead (an empty palette only clears the form's).
+    m_applyingPalette = true;
+    setPalette(Theme::isDark(QGuiApplication::palette()) ? QPalette() : m_formPalette);
+    m_applyingPalette = false;
+}
+
+void Daily::changeEvent(QEvent *event)
+{
+    QWidget::changeEvent(event);
+    // After a switch between light and dark, restyling the application put the page's earlier
+    // palette back. Nothing showed it on screen in dark mode, but the page drawn on its own
+    // for the full-height screenshot had the form's white behind everything.
+    if (event->type() == QEvent::PaletteChange) applyPagePalette();
 }
 
 void Daily::applyModernStyles()
@@ -944,7 +1104,7 @@ void Daily::applyModernStyles()
         "%6 { background: %1; }"
         "%7 { background: %1; color: %3; }"
         "%8 { color: %3; }")
-        .arg(surface, line, ink, ink2, Theme::css(Theme::Role::Accent), pages,
+        .arg(surface, line, ink, ink2, Theme::css(Theme::Role::AccentInk), pages,
              inPages("QTreeWidget") + ", " + inPages("QTextEdit") + ", " + inPages("QTableWidget"),
              inPages("QLabel")));
 }
@@ -1087,7 +1247,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     for (QHash<ChannelID,QTreeWidgetItem *>::iterator m=mcroot.begin();m!=mcroot.end();m++) {
         tree->insertTopLevelItem(cnt++,m.value());
     }
-    qDebug() << "Daily::UpdateEventsTree(): max_t_post_context:" << max_t_post_context;
+    qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): max_t_post_context:" << max_t_post_context;
 
     // Sort the top-level nodes (i.e., event types)
     // note: Done here so that UA occurs before Session Start/End
@@ -1115,10 +1275,8 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     }
 
     // Add consolidated list
-    // Note: The test for consolidation is based on debugging output, so make
-    // sure changes here are reflected in tests/eventstabtests.cpp. In addition,
-    // mainwin is undefined during tests and access should be guarded elsewhere.
-    qDebug() << "Daily::UpdateEventsTree(): consolidate:" << p_profile->cpap->consolidateEvents();
+    // Note: tests/eventstreetests.cpp checks the rows built here.
+    qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): consolidate:" << p_profile->cpap->consolidateEvents();
     if (p_profile->cpap->consolidateEvents()) {
 
         // Sort all items by date (e.g., so CA's interleaved w/ OA's, etc.)
@@ -1133,7 +1291,7 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
             EventTreeWidgetItem child = all_events.at(event_num);
             QString label = child.text(0);
             QString new_label=QString("#%1: %2").arg((int)event_num + 1,(int)numDigits_all,(int)10,QChar('0')).arg(label);
-            qDebug() << "Daily::UpdateEventsTree(): new_label:" << new_label;
+            qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): new_label:" << new_label;
             child.setText(0, new_label);
             all_numbered_events->addChild(new EventTreeWidgetItem(child));
         }
@@ -1145,9 +1303,11 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
     }
 
     // Trace out event-type nodes
-    qDebug() << "Daily::UpdateEventsTree(): final top-level items:";
-    for (int level = 0; level < tree->topLevelItemCount(); level++) {
-        qDebug() << "Daily::UpdateEventsTree(): " << tree->topLevelItem(level)->text(0);
+    if (lcEventsTree().isDebugEnabled()) {
+        qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): final top-level items:";
+        for (int level = 0; level < tree->topLevelItemCount(); level++) {
+            qCDebug(lcEventsTree) << "Daily::UpdateEventsTree(): " << tree->topLevelItem(level)->text(0);
+        }
     }
 }
 
@@ -1459,6 +1619,7 @@ void Daily::on_ReloadDay()
 }
 void Daily::ResetGraphLayout()
 {
+    GraphView->setDefaultGraphHeight(AppSetting->dailyGraphHeight());
     GraphView->resetLayout();
 }
 void Daily::ResetGraphOrder(int type)
@@ -1945,7 +2106,8 @@ QString Daily::getPieChart (float values, Day * day) {
 
         int w=155;
         int h=155;
-        QPixmap pixmap=eventBreakdownPie()->renderPixmap(w,h,false);
+        // On a clear background: the panel's colour is not the graphs' background colour
+        QPixmap pixmap=eventBreakdownPie()->renderPixmap(w,h,false,true);
         if (!pixmap.isNull()) {
             QByteArray byteArray;
             QBuffer buffer(&byteArray); // use buffer to store pixmap into byteArray
@@ -1973,7 +2135,14 @@ QString Daily::getPieChart (float values, Day * day) {
         // over every session, so a device that scores events on other days qualifies, while a
         // device that never reports them (a brick) still shows nothing.
         if (reportsBreakdownChannels(day)) {
-            html += "<tr><td align=center><img src=\"qrc:/docs/0.0.gif\"></td></tr>\n";
+            // The image file is black on white; it is shown as the text alone in the panel's
+            // text colour, so it suits a dark panel too.
+            const QImage zero = DailyDetails::zeroEventsImage(QApplication::palette().color(QPalette::Text));
+            QByteArray byteArray;
+            QBuffer buffer(&byteArray);
+            buffer.open(QIODevice::WriteOnly);
+            zero.save(&buffer, "PNG");
+            html += "<tr><td align=center><img src=\"data:image/png;base64," + byteArray.toBase64() + "\"></td></tr>\n";
         }
     }
     html+="</table>\n";
@@ -2027,7 +2196,7 @@ DailyDetails::Page Daily::detailsPage(Day *day, QDate date, bool brick, bool oth
     if (page.showPie && page.kind == DailyDetails::DayKind::Cpap) {
         if (DailyDetails::pieTotal(page.events) > 0) {
             eventBreakdownPie()->setShowTitle(false);
-            page.pie = eventBreakdownPie()->renderPixmap(155, 155, false);
+            page.pie = eventBreakdownPie()->renderPixmap(155, 155, false, true);    // clear background: the card's shows
         } else {
             page.pieZero = reportsBreakdownChannels(day);
         }
@@ -2320,7 +2489,7 @@ void Daily::Load(QDate date)
         m_detailsPanel->setPage(detailsPage(day, date, isBrick, oxi || posit));
     }
     
-#if defined(DEBUG_DAILY_HTML) || defined(UNITTEST_MODE)
+#ifdef DEBUG_DAILY_HTML
     QString name = GetAppData()+"/test.html";
     QFile file(name);
     if (file.open(QFile::WriteOnly)) {
@@ -2438,7 +2607,7 @@ void Daily::set_JournalWeightValue(QDate& date, double kg) {
 
     if (journal->settings.contains(Journal_Weight)) {
         QVariant old = journal->settings[Journal_Weight];
-        if (abs(old.toDouble() - kg) < zeroD  && kg > zeroD) {
+        if (std::abs(old.toDouble() - kg) < zeroD  && kg > zeroD) {
             // No change to weight - skip
             return ;
         }
@@ -3099,9 +3268,10 @@ void Daily::set_BmiUI(double user_weight_kg) {
         // And make it invisible
         ui->BMIlabel->setVisible(false);
     }
-    if (mainwin) {
-        mainwin->updateOverview();
-    }
+    // No Overview reload here: this runs on every day load (Daily::Load() → set_WeightUI()),
+    // where a reload put Overview back to its range button's dates, losing a zoom or typed
+    // dates whenever Daily loaded a day or the colour scheme changed (Daily reloads the day
+    // for the new colours). A weight edit reloads Overview itself (on_weightSpinBox_editingFinished()).
 };
 
 void Daily::set_WeightUI(double kg) {
@@ -3367,7 +3537,9 @@ void Daily::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        // A click in the open list leaves it open (ComboStayOpenFilter). The wheel and arrow
+        // keys on the closed combo box also switch a row: open the list to show which.
+        if (!ui->graphCombo->view()->isVisible()) ui->graphCombo->showPopup();
     }
     ui->graphCombo->setCurrentIndex(0);
     setGraphText();
@@ -3500,7 +3672,8 @@ void Daily::on_eventsCombo_activated(int index)
                 ui->eventsCombo->model()->index(index, 0),
                 b ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
         }
-        ui->eventsCombo->showPopup();
+        // As for the Graphs list: only open the list when the row was switched with it closed
+        if (!ui->eventsCombo->view()->isVisible()) ui->eventsCombo->showPopup();
     }
 
     ui->eventsCombo->setCurrentIndex(0);

@@ -51,6 +51,9 @@ public:
     virtual QString detailSubtitle(Day *day, int idx) override;
 
 protected:
+    //! Calc item registered by addCalc() for \a code and \a type. Every pair used by populate()
+    //! or afterDraw() must be registered in the constructor; an unregistered pair logs a warning
+    //! and falls back to item 0.
     SummaryCalcItem* getCalc(ChannelID code, SummaryType type = ST_SETMAX);
     QString channelRange(ChannelID code, const QString & label);
     void addSlice(ChannelID code, SummaryType type = ST_SETMAX);

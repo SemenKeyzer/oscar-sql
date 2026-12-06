@@ -65,14 +65,23 @@ class MachineLoader: public QObject
     //! \brief Override this to scan path and detect new device data
     virtual int Open(const QString & path) = 0;
 
-    //! \brief Load all of the given files and update dialog with progress (for non-CPAP devices)
+    //! \brief Load all of the given files and update dialog with progress (for non-CPAP devices).
+    //! A file that fails to open is recorded in failedFiles() and the rest are still loaded.
+    //! \return the number of files that opened
     virtual int Open(const QStringList & paths);
+
+    //! \brief The files the last Open(const QStringList &) could not open, in the order tried
+    const QStringList & failedFiles() const { return m_failedFiles; }
 
     //! \brief Load a specific (non-CPAP) file
     virtual int OpenFile(const QString & path) { Q_UNUSED(path); return 0; }
 
     //! \brief Override to returns the Version number of this DeviceLoader
     virtual int Version() = 0;
+
+    //! \brief Text for the rebuild prompts when rebuilding \a mach from its backup would lose
+    //! detail the database now holds. Empty (the default) when there is nothing to say.
+    virtual QString rebuildLossWarning(Machine *mach) { Q_UNUSED(mach); return QString(); }
 
     //! \brief Name filter for files for this loader
     virtual QStringList getNameFilter() { return QStringList(""); }
@@ -135,6 +144,8 @@ protected:
     int m_totalMLtasks;
 
     bool m_abort;
+
+    QStringList m_failedFiles;
 
     DeviceStatus m_status;
     MachineType m_type;

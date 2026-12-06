@@ -22,5 +22,7 @@ private slots:
     void testClassifyZeroHours();
     void testCardBitsDefault();
     void testCardBitsRoundTrip();
+    void testCaptureCardsOpen();
+    void testZeroEventsImage();
 };
 DECLARE_TEST(DailyDetailsTests)

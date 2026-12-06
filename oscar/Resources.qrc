@@ -8,6 +8,7 @@
         <file>docs/tz.txt</file>
         <file>docs/schema.xml</file>
         <file>docs/channels.xml</file>
+        <file>docs/shipped_channel_names.txt</file>
         <file>fonts/FreeSans.ttf</file>
         <file>icons/sdcard.png</file>
         <file>icons/preferences.png</file>
@@ -30,6 +31,7 @@
         <file>icons/cubeoximeter.png</file>
         <file>icons/wellue.png</file>
         <file>icons/emay.png</file>
+        <file>icons/rs01.png</file>
         <file>icons/cm300.png</file>
         <file>icons/trophy.png</file>
         <file>icons/bookmark.png</file>

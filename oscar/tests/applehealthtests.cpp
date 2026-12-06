@@ -267,7 +267,7 @@ static AppleHealthLoader *s_loader = nullptr;
 
 void AppleHealthTests::initTestCase()
 {
-    // note: need dummy app for QtSql even though headless (each suite owns its own, like EventsTabTests)
+    // note: need dummy app for QtSql even though headless (each suite owns its own, like EventsTreeTests)
     static int argc = 1;
     static char appName[] = "test";
     static char *argv[] = { appName, nullptr };

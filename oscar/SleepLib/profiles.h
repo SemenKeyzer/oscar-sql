@@ -21,6 +21,7 @@
 #include "common.h"
 
 class Machine;
+struct ChannelData;
 
 enum Gender { GenderNotSpecified, Male, Female };
 enum MaskType { Mask_Unknown, Mask_NasalPillows, Mask_Hybrid, Mask_StandardNasal, Mask_FullFace };
@@ -114,9 +115,28 @@ class Profile : public Preferences
     //! \return true if no affected sessions remain
     bool repairRespiratoryEvents(qint64 profileId, ProgressDialog *progress);
 
+    //! \brief Rebuild every respiratory_events row of the profile from its stored event lists,
+    //!        so that a row's start and end are those of the event (#461)
+    //! \return true once the rebuild is committed; false to retry on the next load
+    bool repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress);
+
     //! \brief Trim BMC sessions stretched past their waveforms on multi-session nights (#342)
     //! \return true once the repair is committed; false to retry on the next load
     bool repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress);
+
+    //! \brief Move a legacy ClockDrift preference into one open-ended offset row in
+    //!        device_time_corrections, and save ClockDrift = 0 at once (#441)
+    void migrateLegacyClockDrift();
+
+    //! \brief Rewrite the leak and percentile columns of session_summaries and daily_summaries
+    //!        stored before the two tables were made consistent (#212)
+    //! \return true once the repair is committed; false to retry on the next load
+    bool repairSummaryStatistics(qint64 profileId, ProgressDialog *progress);
+
+    //! \brief Rewrite session_channels.count of summary-only sessions, stored as whole
+    //!        numbers before fractional counts were kept, and recalculate their days
+    //! \return true once the repair is committed; false to retry on the next load
+    bool repairSessionChannelCounts(qint64 profileId, ProgressDialog *progress);
 
     //! \brief Recalculate the SpO2 drop and pulse change flags of every session with oximetry,
     //!        using the current oximetry settings. A recording cut at the day split time is
@@ -125,10 +145,17 @@ class Profile : public Preferences
     //! \return false if the results couldn't be saved; nothing is changed then
     bool recalculateOximetryEvents(ProgressDialog *progress, MachineType mt = MT_UNKNOWN);
 
+    //! \brief Whether any session has SpO2 or pulse data that recalculateOximetryEvents() would process
+    bool hasOximetryData() const;
+
     //! \brief Barf because data format has changed. This does a purge of CPAP data for machine *m
     void DataFormatError(Machine *m);
 
     QString path() { return p_path; }
+
+    //! \brief Points this profile at \p path after its data folder was renamed on disk.
+    //!        Only the stored path changes; use Profiles::Rename() to rename a profile.
+    void setFolder(const QString &path);
 
     //! \brief Removes a given day from the date, destroying the daylist date record if empty
     bool unlinkDay(Day * day);
@@ -210,6 +237,26 @@ class Profile : public Preferences
     //! \brief Looks up if any devices report channel is available
     bool channelAvailable(ChannelID code);
 
+    /*! \brief Returns true if channel \a code was recorded on any day from \a start to \a end
+        \details channelAvailable() says a device of this profile has had the channel at some
+        time; this says whether there is anything to report for a date range. Only days
+        with an enabled session of device type \a mt are looked at, as in the calc
+        functions. See Day::channelHasRecordedData() for what counts as recorded.
+        \param code  channel to look for
+        \param mt    device type the day must have; MT_UNKNOWN for any
+        \param start first day of the range
+        \param end   last day of the range; an invalid date at either end gives false */
+    bool channelHasRecordedData(ChannelID code, MachineType mt, QDate start, QDate end);
+
+    /*! \brief The days from \a start to \a end on which oximetry was recorded, oldest first
+        \details A day counts when an enabled session recorded SpO2 or pulse rate, whichever
+        device it came from (Day::hasRecordedOximetry()). Days of device type MT_OXIMETER
+        are not the same thing: a CPAP device can record oximetry, and a range can hold
+        oximeter days and CPAP days with oximetry side by side.
+        \param start first day of the range
+        \param end   last day of the range; an invalid date at either end gives an empty list */
+    QList<Day *> oximetryDays(QDate start, QDate end);
+
 
     //! \brief Calculates the minimum session settings value for channel code, between start and end dates
     EventDataType calcSettingsMin(ChannelID code, MachineType mt = MT_CPAP, QDate start = QDate(),
@@ -263,17 +310,23 @@ class Profile : public Preferences
     Machine * lookupMachine(QString serial, QString loadername);
     Machine * CreateMachine(MachineInfo info, MachineID id = 0);
 
+    //! \brief Resets every channel to its code defaults, then applies this profile's overrides.
     void loadChannels();
+    //! \brief Stores this profile's channel overrides (the fields that differ from the defaults).
     void saveChannels();
     void resetOxiChannelPref();
-    
-    // Database integration for channels
-    bool loadChannelsFromDatabase();
-    bool saveChannelsToDatabase();
+
     void saveChannelsToDat();    // Original file-based implementation
-    void loadChannelsFromDat(const QString& channelsDatDir = QString());  // Original file-based implementation
-    bool migrateChannelsToDatabase(const QString& channelsDatDir = QString());  // One-time migration from channels.dat to database
-    bool initializeChannelsFromSchema();  // Initialize channels from schema::channel registry
+    /*! \brief Parses the OSCAR 1.x channels.dat in \p dir into channels_legacy rows
+        (channelId = the stored id, channelCode = the stored name). Changes no channel.
+        \return The rows; empty if there is no readable channels.dat. */
+    static QList<ChannelData> readChannelsDat(const QString &dir);
+    /*! \brief Imports an OSCAR 1.x channels.dat as overrides through the legacy-row
+        conversion (ChannelStore::convertLegacyRows()); changes no channel.
+        \param channelsDatDir Folder holding channels.dat; empty for this profile's data folder.
+        \return false if there is no readable file, or its rows could not be stored or
+                converted for this profile. */
+    bool migrateChannelsToDatabase(const QString& channelsDatDir = QString());
 
 
     bool is_first_day;
@@ -328,6 +381,25 @@ int CleanupProfile(Profile *prof);
 Profile *Create(QString name, const QString* in_path=nullptr);
 Profile *Get(QString name);
 Profile *Get();
+
+//! \brief Outcome of Profiles::Rename()
+enum RenameResult {
+    RenameOk,               //!< Renamed on disk, in the database and in memory
+    RenameNameInUse,        //!< Another profile, or a folder, already has the new name
+    RenameFolderFailed,     //!< The data folder is missing or could not be renamed
+    RenameDatabaseFailed    //!< The database could not be updated; the folder was put back
+};
+
+/*! \brief Renames a profile in place: its data folder, its database row, the Profile
+           object and its key in Profiles::profiles. Works whether or not the profile is
+           open, and needs neither a restart nor a reload of the profile.
+
+    Everything else that depends on the name (device data paths, database lookups) is
+    worked out from Profile::user->userName() each time it is needed. The "last used
+    profile" application setting follows the rename when it names this profile.
+
+    Nothing is changed unless RenameOk is returned. The caller refreshes the UI. */
+RenameResult Rename(Profile *profile, const QString &newName);
 
 }
 
@@ -427,6 +499,7 @@ const QString STR_IS_CombineCloseSessions = "CombineCloserSessions";
 const QString STR_IS_IgnoreShorterSessions = "IgnoreShorterSessions";
 const QString STR_IS_BackupCardData = "BackupCardData";
 const QString STR_IS_CompressBackupData = "CompressBackupData";
+const QString STR_IS_PruneCardBackups = "PruneCardBackups";
 const QString STR_IS_CompressSessionData = "CompressSessionData";
 const QString STR_IS_IgnoreOlderSessions = "IgnoreOlderSessions";
 const QString STR_IS_IgnoreOlderSessionsDate = "IgnoreOlderSessionsDate";
@@ -437,7 +510,19 @@ const QString STR_IS_SplitNonCPAPSessions = "SplitNonCPAPSessions";
 
 // One-time data repairs (set once the repair has completed for the profile)
 const QString STR_PREF_RespiratoryEventsRepaired = "RespiratoryEventsRepaired";  ///< #335
+/// Version of the respiratory_events rows a profile holds; the rows are rebuilt from the
+/// event lists when it is below kRespiratoryEventRowsVersion.
+const QString STR_PREF_RespiratoryEventRowsVersion = "RespiratoryEventRowsVersion";
+/// What the rows hold now: 1 = an event's real start and end (#461), 2 = event_type marks
+/// only the AHI channels (#464), 3 = the depth of an SpO2 drop (#470). Raise it whenever
+/// Session::appendRespiratoryEvents() writes something different, so that stored rows are
+/// rebuilt once. (Builds of 2026-11-30 and 2026-12-01 recorded versions 1 and 2 under the
+/// keys RespiratoryEventTimesRepaired and RespiratoryEventRowsRebuilt; those are not read.)
+constexpr int kRespiratoryEventRowsVersion = 3;
 const QString STR_PREF_BmcSessionEndsRepaired = "BmcSessionEndsRepaired";  ///< #342
+const QString STR_PREF_SummaryStatisticsRepaired = "SummaryStatisticsRepaired";  ///< #212
+/// session_channels.count of summary-only sessions rewritten from index x hours
+const QString STR_PREF_SessionChannelCountsRepaired = "SessionChannelCountsRepaired";
 const QString STR_PREF_SpO2BaselineMigrated = "SpO2BaselineMigrated";  ///< switched to the rolling baseline
 /// Serial numbers, comma separated, of ResMed devices whose oximetry was imported with missing
 /// readings filled in and still needs rebuilding; absent until the profile has been checked
@@ -474,6 +559,7 @@ const QString STR_US_SkipTimeAlignWelcome = "SkipTimeAlignWelcome";
 const int STAT_MODE_STANDARD = 0;
 const int STAT_MODE_MONTHLY = 1;
 const int STAT_MODE_RANGE = 2;
+const int STAT_MODE_90DAY = 3;
 
 //added by Sheila 1/5/2026
 const QString STR_OS_baseSpO2Option = "baseSpO2Option";
@@ -893,6 +979,7 @@ class SessionSettings : public PrefSettings
         m_ignoreShortSessions = initPref(STR_IS_IgnoreShorterSessions, 5.0).toDouble();
         m_backupCardData = initPref(STR_IS_BackupCardData, true).toBool();
         m_compressBackupData = initPref(STR_IS_CompressBackupData, false).toBool();
+        m_pruneCardBackups = initPref(STR_IS_PruneCardBackups, true).toBool();
         m_compressSessionData = initPref(STR_IS_CompressSessionData, false).toBool();
         m_ignoreOlderSessions = initPref(STR_IS_IgnoreOlderSessions, false).toBool();
         m_ignoreOlderSessionsDate=initPref(STR_IS_IgnoreOlderSessionsDate, QDateTime(QDate::currentDate().addYears(-1), daySplitTime()) ).toDateTime();
@@ -909,6 +996,8 @@ class SessionSettings : public PrefSettings
     inline bool compressSessionData() const { return m_compressSessionData; }
     inline bool compressBackupData() const { return m_compressBackupData; }
     inline bool backupCardData() const { return m_backupCardData; }
+    //! \brief True if card backups that the other backups make redundant are removed (only the Weinmann loader so far).
+    inline bool pruneCardBackups() const { return m_pruneCardBackups; }
     inline bool ignoreOlderSessions() const { return m_ignoreOlderSessions; }
     inline QDateTime ignoreOlderSessionsDate() const { return m_ignoreOlderSessionsDate; }
     inline bool lockSummarySessions() const { return m_lockSummarySessions; }
@@ -924,6 +1013,7 @@ class SessionSettings : public PrefSettings
     void setIgnoreShortSessions(double val) { setPref(STR_IS_IgnoreShorterSessions, m_ignoreShortSessions=val); }
     void setBackupCardData(bool b) { setPref(STR_IS_BackupCardData, m_backupCardData=b); }
     void setCompressBackupData(bool b) { setPref(STR_IS_CompressBackupData, m_compressBackupData=b); }
+    void setPruneCardBackups(bool b) { setPref(STR_IS_PruneCardBackups, m_pruneCardBackups=b); }
     void setCompressSessionData(bool b) { setPref(STR_IS_CompressSessionData, m_compressSessionData=b); }
     void setIgnoreOlderSessions(bool b) { setPref(STR_IS_IgnoreOlderSessions, m_ignoreOlderSessions=b); }
     void setIgnoreOlderSessionsDate(QDate date) { setPref(STR_IS_IgnoreOlderSessionsDate, m_ignoreOlderSessionsDate=QDateTime(date, daySplitTime())); }
@@ -940,6 +1030,7 @@ class SessionSettings : public PrefSettings
         m_ignoreShortSessions = getPref(STR_IS_IgnoreShorterSessions).toDouble();
         m_backupCardData = getPref(STR_IS_BackupCardData).toBool();
         m_compressBackupData = getPref(STR_IS_CompressBackupData).toBool();
+        m_pruneCardBackups = getPref(STR_IS_PruneCardBackups).toBool();
         m_compressSessionData = getPref(STR_IS_CompressSessionData).toBool();
         m_ignoreOlderSessions = getPref(STR_IS_IgnoreOlderSessions).toBool();
         m_ignoreOlderSessionsDate = getPref(STR_IS_IgnoreOlderSessionsDate).toDateTime();
@@ -952,7 +1043,7 @@ class SessionSettings : public PrefSettings
     QTime m_daySplitTime;
     QDateTime m_ignoreOlderSessionsDate;
     bool m_preloadSummaries, m_backupCardData, m_compressBackupData, m_compressSessionData, m_ignoreOlderSessions, m_lockSummarySessions;
-    bool m_warnOnUntestedMachine, m_warnOnUnexpectedData, m_splitNonCPAPSessions;
+    bool m_warnOnUntestedMachine, m_warnOnUnexpectedData, m_splitNonCPAPSessions, m_pruneCardBackups;
     double m_combineCloseSessions, m_ignoreShortSessions;
 };
 

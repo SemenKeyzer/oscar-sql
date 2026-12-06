@@ -136,7 +136,7 @@ void ActionTile::paintEvent(QPaintEvent *)
         fill = m_primary ? fill.darker(115) : Theme::color(Role::Surface2);
     }
     if (hover) {
-        border = m_primary ? Theme::color(Role::AccentInk) : Theme::color(Role::Accent);
+        border = Theme::color(Role::AccentInk);
     }
     QRectF box = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
     if (pressed) box.adjust(0, 0, 0, -1);
@@ -158,7 +158,7 @@ void ActionTile::paintEvent(QPaintEvent *)
     p.drawRoundedRect(iconBox, kIconBoxRadius, kIconBoxRadius);
     const double inset = (kIconBox - kIconSize) / 2.0;
     paintLineIcon(p, m_icon, iconBox.adjusted(inset, inset, -inset, -inset),
-                  m_primary ? Theme::color(Role::OnAccent) : Theme::color(Role::Accent));
+                  m_primary ? Theme::color(Role::OnAccent) : Theme::color(Role::AccentInk));
 
     // Optional tag beside the icon
     if (!m_tag.isEmpty()) {

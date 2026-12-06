@@ -39,6 +39,7 @@ QString cssFont(const QFont &f)
         .arg(f.family(), size).arg(int(f.weight()));
 }
 
+//! \brief Colour of the "same" / "no comparison" text for \a trend
 QColor deltaColour(Trend trend)
 {
     switch (trend) {
@@ -46,6 +47,14 @@ QColor deltaColour(Trend trend)
     case Trend::Bad: return Theme::color(Theme::Role::Bad);
     default: return Theme::color(Theme::Role::Neutral);
     }
+}
+
+//! \brief Colour of the trend arrow for \a trend; neutral uses the lighter mark gray so it
+//!        cannot be mistaken for the dark Good green in light mode
+QColor arrowColour(Trend trend)
+{
+    if (trend == Trend::Good || trend == Trend::Bad) return deltaColour(trend);
+    return Theme::color(Theme::Role::NeutralMark);
 }
 }
 
@@ -118,7 +127,7 @@ public:
         m_delta->setText(text);
         m_delta->setVisible(!text.isEmpty());
         setLabelColour(m_delta, deltaColour(c.trend));
-        m_arrow->set(direction(c), deltaColour(c.trend));
+        m_arrow->set(direction(c), arrowColour(c.trend));
     }
 
     //! \brief On a tinted card the box is a translucent surface instead of the inset colour

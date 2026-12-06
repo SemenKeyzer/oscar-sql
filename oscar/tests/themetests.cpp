@@ -34,6 +34,15 @@ QPalette makePalette(bool dark)
     return p;
 }
 
+//! \brief makePalette() with \a highlight as the system accent and \a base as the surface
+QPalette withAccent(bool dark, const QColor &highlight, const QColor &base)
+{
+    QPalette p = makePalette(dark);
+    p.setColor(QPalette::Highlight, highlight);
+    p.setColor(QPalette::Base, base);
+    return p;
+}
+
 } // namespace
 
 void ThemeTests::testFollowsPalette()
@@ -84,6 +93,58 @@ void ThemeTests::testTintsSitBetweenSurfaceAndColour()
         QVERIFY2((tint - surface) * (good - surface) > 0, dark ? "dark" : "light");
         QVERIFY2(qAbs(tint - surface) < qAbs(good - surface), dark ? "dark" : "light");
     }
+}
+
+void ThemeTests::testNeutralMarkStandsApartFromGood()
+{
+    // Welcome page trend arrows: in light mode a neutral arrow must not look like a Good one,
+    // yet must still show up on the comparison box
+    QPalette p = makePalette(false);
+    QColor mark = Theme::color(Role::NeutralMark, p);
+    QVERIFY(Theme::contrast(mark, Theme::color(Role::Good, p)) >= 1.7);
+    QVERIFY(Theme::contrast(mark, Theme::color(Role::Surface2, p)) >= 3.0);
+    // Dark mode was already distinct and keeps the plain Neutral
+    QPalette d = makePalette(true);
+    QCOMPARE(Theme::color(Role::NeutralMark, d), Theme::color(Role::Neutral, d));
+}
+
+void ThemeTests::testContrast()
+{
+    QCOMPARE(qRound(Theme::contrast(Qt::black, Qt::white)), 21);
+    QCOMPARE(Theme::contrast(Qt::white, Qt::black), Theme::contrast(Qt::black, Qt::white));
+    QCOMPARE(Theme::contrast(QColor("#777777"), QColor("#777777")), 1.0);
+}
+
+void ThemeTests::testAccentInkKeepsALegibleAccent()
+{
+    // Windows' default accent: the usual darker shade already passes and is kept
+    const QColor win("#0078d4");
+    QPalette p = withAccent(false, win, Qt::white);
+    QCOMPARE(Theme::color(Role::AccentInk, p), win.darker(130));
+
+    // A user's own legible accent (purple) keeps its hue rather than turning blue
+    const QColor purple("#8a3ffc");
+    p = withAccent(false, purple, Qt::white);
+    QCOMPARE(Theme::color(Role::AccentInk, p), purple.darker(130));
+}
+
+void ThemeTests::testAccentInkFixesPaleAccent()
+{
+    // macOS's Highlight is the pale text-selection blue, in Light and Dark alike (#449)
+    const QColor macBlue("#a5cdff");
+    QPalette p = withAccent(false, macBlue, Qt::white);
+    QColor ink = Theme::color(Role::AccentInk, p);
+    QVERIFY2(Theme::contrast(ink, Qt::white) >= 4.5, qPrintable(ink.name()));
+    QVERIFY2(qAbs(ink.hslHue() - macBlue.hslHue()) <= 2, qPrintable(ink.name()));
+    QVERIFY2(ink.hslSaturation() >= 200, qPrintable(ink.name()));    // still blue, not grey-blue
+    QCOMPARE(Theme::color(Role::Accent, p), macBlue);                // fills keep the system colour
+
+    // A dim accent on a dark surface is lightened instead
+    const QColor dim("#2b4a73");
+    p = withAccent(true, dim, QColor("#1e1e1e"));
+    ink = Theme::color(Role::AccentInk, p);
+    QVERIFY2(Theme::contrast(ink, QColor("#1e1e1e")) >= 4.5, qPrintable(ink.name()));
+    QVERIFY2(ink.lightness() > dim.lightness(), qPrintable(ink.name()));
 }
 
 void ThemeTests::testCss()

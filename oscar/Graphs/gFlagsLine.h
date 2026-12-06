@@ -14,13 +14,16 @@
 
 class gFlagsGroup;
 
-/*! \class gYSpacer
-    \brief A dummy vertical spacer object
+/*! \class gLabelArea
+    \brief The left margin of a graph whose main layer draws its own Y-axis labels.
+
+    Mouse moves over it are passed to the main layer.  With @p unitsTooltip set it also shows
+    the graph's units text as a tooltip, as gYAxis does (GitLab #446).
    */
 class gLabelArea: public gSpacer
 {
   public:
-    gLabelArea(Layer * layer);
+    gLabelArea(Layer * layer, bool unitsTooltip = false);
     virtual void paint(QPainter &painter, gGraph &w, const QRegion &region) {
         Q_UNUSED(w);
         Q_UNUSED(painter);
@@ -29,6 +32,7 @@ class gLabelArea: public gSpacer
     virtual int minimumWidth();
   protected:
     Layer *m_mainlayer;
+    bool m_unitsTooltip;    ///< Show the graph's units text when the mouse is over the margin
     virtual bool mouseMoveEvent(QMouseEvent *event, gGraph *graph);
 
     virtual Layer * Clone() {
@@ -38,7 +42,8 @@ class gLabelArea: public gSpacer
         return layer;
     }
 
-    void CloneInto(gLabelArea * ) {
+    void CloneInto(gLabelArea * layer) {
+        layer->m_unitsTooltip = m_unitsTooltip;
     }
 
 };

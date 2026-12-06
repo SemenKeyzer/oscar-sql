@@ -2283,6 +2283,22 @@ bool load6PerMinute () {
     return true;
 }
 
+qint64 dv6EventFlagTimeMs(int eventType, unsigned int begin, unsigned int end)
+{
+    Q_UNUSED(begin)
+    qint64 seconds = end;
+    switch (eventType) {
+    case DV6_EVENT_CentralApnea:
+    case DV6_EVENT_ObstructiveApnea:
+    case DV6_EVENT_Hypopnea:
+        seconds -= DV6_RespiratoryEventLagSeconds;
+        break;
+    default:
+        break;
+    }
+    return seconds * 1000LL;
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////
 // Parse E.BIN for event data
 ////////////////////////////////////////////////////////////////////////////////////////
@@ -2401,15 +2417,18 @@ bool load6EventData () {
         }
         if (inSession) {
             qint64 duration = rec_ts2 - rec_ts1;
-            // We make an ad hoc adjustment to the start time so that the event lines up better with the flow graph
-            // TODO: We don't know what is really going on here. Is it sloppiness on the part of the DV6 in recording time stamps?
-            qint64 ti = qint64(rec_ts1 - duration) * 1000L;
+            // An event is flagged at its end (GitLab #462).  This used to be the record's
+            // begin less the duration, an ad hoc shift that made events line up better with
+            // the flow graph.  What it made up for is that apnea and hypopnea records run
+            // about 40 s behind the flow; dv6EventFlagTimeMs() now allows for exactly that,
+            // and leaves the other events, whose records are on time, where they are.
+            int code = rec->event_type;
+            qint64 ti = dv6EventFlagTimeMs(code, rec_ts1, rec_ts2);
             if (duration < 0) {
                 qDebug() << "E.BIN at" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss")
                          << "reports duration of" << duration
                          << "ending" <<  QDateTime::fromSecsSinceEpoch(rec_ts2).toString("MM/dd/yyyy hh:mm:ss");
             }
-            int code = rec->event_type;
 /***
             //////////////////////////////////////////////////////////////////
             // Show Snore Events as a graph
@@ -2429,60 +2448,60 @@ bool load6EventData () {
 ***/
             if (rec->event_severity >= 3)
                 switch (code) {
-                case 1:
+                case DV6_EVENT_CentralApnea:
                     CA->AddEvent(ti, duration);
                     break;
-                case 2:
+                case DV6_EVENT_ObstructiveApnea:
                     OA->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - OA" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 4:
+                case DV6_EVENT_Hypopnea:
                     H->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - H" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 5:
+                case DV6_EVENT_RERA:
                     RE->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - RERA" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 8:     // snore
+                case DV6_EVENT_Snore:     // snore
                     SN->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - Snore" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 9:     // expiratory puff
+                case DV6_EVENT_ExhalePuff:     // expiratory puff
                     EP->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - exhale puff" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 10:    // flow limitation
+                case DV6_EVENT_FlowLimitation:    // flow limitation
                     FL->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - flow limit" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 11:    // periodic breathing
+                case DV6_EVENT_PeriodicBreathing:    // periodic breathing
                     PB->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - periodic breathing" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 12:    // large leaks
+                case DV6_EVENT_LargeLeak:    // large leaks
                     LL->AddEvent(ti, duration);
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - large leak" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "ti" << QDateTime::fromSecsSinceEpoch(ti/1000).toString("hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif
                     break;
-                case 13:    // pressure change
+                case DV6_EVENT_PressureChange:    // pressure change
                     break;
-                case 14:    // start of session
+                case DV6_EVENT_SessionStart:    // start of session
 #ifdef DEBUGDV6
                     qDebug() << "E.BIN - session start" << QDateTime::fromSecsSinceEpoch(rec_ts1).toString("MM/dd/yyyy hh:mm:ss") << "duration" << duration << "r" << rf.recnum();
 #endif

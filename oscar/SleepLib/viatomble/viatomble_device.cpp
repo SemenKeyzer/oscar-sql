@@ -8,6 +8,7 @@
 
 #include <QBluetoothUuid>
 #include <QDebug>
+#include <QLoggingCategory>
 #include <QLowEnergyDescriptor>
 
 #ifdef OSCAR_BLE_BLUEZ_DBUS
@@ -33,12 +34,31 @@
 namespace ViatomBle {
 
 static const int CONNECT_TIMEOUT_MS = 20000;
+//! macOS: CoreBluetooth sometimes never confirms that notifications are on (seen on an
+//! Apple Silicon Mac with an O2Ring S, 2026-11-17). After this long, carry on regardless.
+static const int NOTIFY_CONFIRM_MS = 3000;
 
 Device::Device(QObject *parent)
     : Link(parent)
 {
     m_connectTimer.setSingleShot(true);
     connect(&m_connectTimer, &QTimer::timeout, this, &Device::onConnectTimeout);
+    m_notifyConfirmTimer.setSingleShot(true);
+    m_notifyConfirmTimer.setInterval(NOTIFY_CONFIRM_MS);
+    connect(&m_notifyConfirmTimer, &QTimer::timeout, this, [this]() {
+        if (m_ready || !m_service) {
+            return;
+        }
+        // Notifications are usually on by now even without the confirmation; the first
+        // request shows whether the device answers.
+        qWarning().noquote() << QStringLiteral("ViatomBle::Device: notifications not confirmed after %1 ms; "
+                                               "going on without the confirmation").arg(NOTIFY_CONFIRM_MS);
+        setReady();
+    });
+#ifdef Q_OS_MACOS
+    // Qt's own CoreBluetooth messages, so a log shows where a connection stops.
+    QLoggingCategory::setFilterRules(QStringLiteral("qt.bluetooth.darwin.debug=true"));
+#endif
 }
 
 Device::~Device()
@@ -50,8 +70,8 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
 {
     disconnectFromDevice();
     m_info = info;
-    // EMAY's app writes with response; Viatom's devices take the faster writes without.
-    m_acknowledgedWrites = (family == DeviceFamily::Emay);
+    // EMAY's and Contec's apps write with response; Viatom's devices take the faster writes without.
+    m_acknowledgedWrites = (family == DeviceFamily::Emay || family == DeviceFamily::Contec);
 #ifdef OSCAR_BLE_BLUEZ_DBUS
     m_dbusWriteType = m_acknowledgedWrites ? QStringLiteral("request") : QStringLiteral("command");
 #endif
@@ -65,7 +85,7 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
     const ServiceSpec emay{QString::fromLatin1(Emay::SERVICE_UUID), QString::fromLatin1(Emay::WRITE_UUID),
                            QString::fromLatin1(Emay::NOTIFY_UUID)};
     m_candidates = (family == DeviceFamily::O2RingS) ? QList<ServiceSpec>{o2ringS, classic}
-                 : (family == DeviceFamily::Emay)    ? QList<ServiceSpec>{emay}
+                 : (family == DeviceFamily::Emay || family == DeviceFamily::Contec) ? QList<ServiceSpec>{emay}
                                                      : QList<ServiceSpec>{classic};
 
     m_controller = QLowEnergyController::createCentral(info, this);
@@ -73,6 +93,9 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
     connect(m_controller, &QLowEnergyController::disconnected, this, &Device::onDisconnected);
     connect(m_controller, &QLowEnergyController::errorOccurred, this, &Device::onControllerError);
     connect(m_controller, &QLowEnergyController::discoveryFinished, this, &Device::onDiscoveryFinished);
+    connect(m_controller, &QLowEnergyController::stateChanged, this, [](QLowEnergyController::ControllerState state) {
+        qDebug() << "ViatomBle::Device: controller state" << state;
+    });
     connect(m_controller, &QLowEnergyController::mtuChanged, this, [this](int mtu) {
         qDebug() << "ViatomBle::Device: MTU now" << mtu;
         m_mtu = mtu;
@@ -85,6 +108,7 @@ void Device::connectToDevice(const QBluetoothDeviceInfo &info, DeviceFamily fami
 void Device::disconnectFromDevice()
 {
     m_connectTimer.stop();
+    m_notifyConfirmTimer.stop();
     m_ready = false;
     m_connection++;   // answers still on their way for this connection are ignored
 #ifdef OSCAR_BLE_BLUEZ_DBUS
@@ -112,6 +136,8 @@ void Device::disconnectFromDevice()
 void Device::fail(const QString &reason)
 {
     const bool wasReady = m_ready;
+    qWarning().noquote() << (wasReady ? "ViatomBle::Device: connection lost:" : "ViatomBle::Device: connection failed:")
+                         << reason;
     disconnectFromDevice();
     if (wasReady) {
         emit linkLost(reason);
@@ -136,7 +162,8 @@ void Device::onDisconnected()
 
 void Device::onControllerError(QLowEnergyController::Error error)
 {
-    Q_UNUSED(error);
+    qWarning().noquote() << "ViatomBle::Device: controller error" << int(error)
+                         << (m_controller ? m_controller->errorString() : QString());
     fail(tr("Bluetooth error: %1").arg(m_controller ? m_controller->errorString() : QString()));
 }
 
@@ -147,6 +174,14 @@ void Device::onConnectTimeout()
 
 void Device::onDiscoveryFinished()
 {
+    {
+        QStringList offered;
+        const auto uuids = m_controller->services();
+        for (const QBluetoothUuid &uuid : uuids) {
+            offered << uuid.toString(QUuid::WithoutBraces);
+        }
+        qDebug().noquote() << "ViatomBle::Device: services offered:" << offered.join(QLatin1Char(' '));
+    }
     QBluetoothUuid serviceUuid;
     for (const ServiceSpec &spec : m_candidates) {
         if (m_controller->services().contains(QBluetoothUuid(spec.service))) {
@@ -156,11 +191,6 @@ void Device::onDiscoveryFinished()
         }
     }
     if (serviceUuid.isNull()) {
-        QStringList offered;
-        for (const QBluetoothUuid &uuid : m_controller->services()) {
-            offered << uuid.toString();
-        }
-        qWarning() << "ViatomBle::Device: services offered:" << offered;
         fail(tr("This device does not offer the Viatom data service OSCAR expected. "
                 "It may be a model OSCAR cannot download from yet."));
         return;
@@ -174,6 +204,7 @@ void Device::onDiscoveryFinished()
     connect(m_service, &QLowEnergyService::stateChanged, this, &Device::onServiceStateChanged);
     connect(m_service, &QLowEnergyService::characteristicChanged, this, &Device::onCharacteristicChanged);
     connect(m_service, &QLowEnergyService::errorOccurred, this, [this](QLowEnergyService::ServiceError error) {
+        qWarning() << "ViatomBle::Device: service error" << int(error) << (m_ready ? "while connected" : "while connecting");
         if (!m_ready) {
             // e.g. notifications could not be enabled: say so now rather than at the timeout
             fail(tr("The Viatom data service reported an error (%1).").arg(int(error)));
@@ -182,9 +213,14 @@ void Device::onDiscoveryFinished()
             qWarning() << "ViatomBle::Device: service error" << int(error);
         }
     });
-#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0) && !defined(Q_OS_MACOS)
     // The characteristic values aren't needed, and on Windows reading them sometimes
     // fails ("Could not read characteristic value"), which aborts the connection.
+    // Not on macOS: there Qt's SkipValueDiscovery stops after the characteristics and never
+    // discovers their descriptors, so the notify characteristic has no CCCD and
+    // notifications can't be enabled (seen with an O2Ring S on an Apple Silicon Mac,
+    // Qt 6.12, 2026-11-18; Qt's darwin/btcentralmanager.mm only discovers descriptors
+    // on the path that also reads values).
     m_service->discoverDetails(QLowEnergyService::SkipValueDiscovery);
 #else
     m_service->discoverDetails();
@@ -195,6 +231,15 @@ void Device::onServiceStateChanged(QLowEnergyService::ServiceState state)
 {
     if (state != QLowEnergyService::RemoteServiceDiscovered) {
         return;
+    }
+    {
+        QStringList found;   // uuid:properties, e.g. for a model whose characteristics differ
+        const auto characteristics = m_service->characteristics();
+        for (const QLowEnergyCharacteristic &c : characteristics) {
+            found << QStringLiteral("%1:0x%2").arg(c.uuid().toString(QUuid::WithoutBraces))
+                                              .arg(int(c.properties()), 2, 16, QLatin1Char('0'));
+        }
+        qDebug().noquote() << "ViatomBle::Device: characteristics:" << found.join(QLatin1Char(' '));
     }
     m_writeChar = m_service->characteristic(QBluetoothUuid(m_spec.write));
     m_notifyChar = m_service->characteristic(QBluetoothUuid(m_spec.notify));
@@ -222,6 +267,8 @@ void Device::enableQtNotifications()
         fail(tr("Notifications cannot be enabled on this device."));
         return;
     }
+    qDebug().noquote() << "ViatomBle::Device: enabling notifications; descriptor value now"
+                       << (cccd.value().isEmpty() ? QStringLiteral("(not read)") : QString::fromLatin1(cccd.value().toHex()));
     connect(m_service, &QLowEnergyService::descriptorWritten, this,
             [this](const QLowEnergyDescriptor &, const QByteArray &value) {
                 if (!m_ready) {
@@ -235,11 +282,15 @@ void Device::enableQtNotifications()
                 qDebug() << "ViatomBle::Device: write acknowledged," << value.size() << "bytes";
             });
     m_service->writeDescriptor(cccd, QByteArray::fromHex("0100"));
+#ifdef Q_OS_MACOS
+    m_notifyConfirmTimer.start();
+#endif
 }
 
 void Device::setReady()
 {
     m_connectTimer.stop();
+    m_notifyConfirmTimer.stop();
     m_ready = true;
     if (m_controller && m_controller->mtu() > 0) {
         m_mtu = m_controller->mtu();

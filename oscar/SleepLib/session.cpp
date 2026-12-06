@@ -1534,6 +1534,33 @@ qint64 Session::last(ChannelID id)
     m_lastchan[id] = max;
     return max + correctionMs();
 }
+bool Session::channelHasRecordedData(ChannelID id) const
+{
+    // Samples or events counted in the summary (the only evidence once the session has
+    // been loaded from the database).
+    if (m_cnt.value(id) > 0) {
+        return true;
+    }
+
+    // Events in memory that have not been summarised yet.
+    const auto lists = eventlist.constFind(id);
+    if (lists != eventlist.constEnd()) {
+        for (const EventList * list : lists.value()) {
+            if ((list != nullptr) && (list->count() > 0)) {
+                return true;
+            }
+        }
+    }
+
+    const auto values = m_valuesummary.constFind(id);
+    if ((values != m_valuesummary.constEnd()) && !values.value().isEmpty()) {
+        return true;
+    }
+
+    // No samples: a summary a loader supplied directly still counts, unless it is all zero.
+    return (m_wavg.value(id) != 0) || (m_min.value(id) != 0) || (m_max.value(id) != 0);
+}
+
 bool Session::channelDataExists(ChannelID id)
 {
     if (s_events_loaded) {
@@ -1913,6 +1940,13 @@ EventDataType Session::rangeMax(ChannelID id, qint64 first, qint64 last)
     return max;
 }
 
+EventDataType Session::restoredEventCount(double cph, double hours)
+{
+    const double estimate = cph * hours;
+    const double whole = std::round(estimate);
+    return EventDataType((std::fabs(estimate - whole) < 0.01) ? whole : estimate);
+}
+
 EventDataType Session::count(ChannelID id)
 {
     // Counts can be fractional (ResMed summary-only sessions store STR index * hours),
@@ -2097,9 +2131,16 @@ EventDataType Session::timeAboveThreshold(ChannelID id, EventDataType threshold)
     // at figures like 20764% instead of 20.764%.
     //
     // So take the fraction of the weight that sits above the threshold, which is
-    // unit-agnostic, and scale it by the channel's actual recorded span. Both
-    // endpoints are cached alongside the summaries and persisted to the database,
-    // so this still avoids touching the event data on disk.
+    // unit-agnostic, and scale it by the time the channel actually has readings for.
+    //
+    // The weights leave out the gaps between event lists (where a device recorded no
+    // valid reading), but the first-to-last span includes them. Scaling by the span
+    // would count each gap as if the readings around it carried on through it. For
+    // waveform weights (milliseconds) the total weight is exactly the time covered by
+    // readings, so use that. Event weights (seconds) are truncated per interval and
+    // undercount, so those keep the span; gaps in event-based channels stay counted.
+    // The span endpoints are cached alongside the summaries and persisted to the
+    // database, so this still avoids touching the event data on disk.
     auto ts = m_timesummary.find(id);
     if (ts != m_timesummary.end() && m_gain.contains(id)) {
         double gain = m_gain[id];
@@ -2122,7 +2163,15 @@ EventDataType Session::timeAboveThreshold(ChannelID id, EventDataType threshold)
         if ((total > 0) && (fc != m_firstchan.end()) && (lc != m_lastchan.end())
                 && (lc.value() > fc.value())) {
             // Span is in milliseconds; the result is in decimal minutes.
-            EventDataType time = (above / total) * (double(lc.value() - fc.value()) / 60000.0);
+            double span = double(lc.value() - fc.value());
+
+            // Seconds weights can't add up to more than the span in seconds (plus the
+            // 1-second weight given to each single-event list), so a total above that
+            // means the weights are milliseconds from waveform lists.
+            bool weightsInMs = total > (span / 1000.0) * 1.01 + 2.0;
+            double covered = weightsInMs ? qMin(total, span) : span;
+
+            EventDataType time = (above / total) * (covered / 60000.0);
 
             // Cache the result
             m_timeAboveTheshold[id] = time;
@@ -2149,12 +2198,20 @@ EventDataType Session::timeAboveThreshold(ChannelID id, EventDataType threshold)
     QVector<EventList *> &evec = j.value();
     int evec_size=evec.size();
 
-    qint64 ti, started=0, total=0;
+    qint64 ti = 0, started=0, total=0;
     EventDataType data;
     int elsize;
     for (int i = 0; i < evec_size; ++i) {
         EventList &ev = *(evec[i]);
         elsize = ev.count();
+
+        // Each event list is a stretch of valid readings; the time between lists has no
+        // readings at all. Close any open run at the end of its list, so the gap is not
+        // counted as if the last reading held through it.
+        if (started) {
+            total += ti-started;
+            started = 0;
+        }
 
         for (int j=0; j < elsize; ++j) {
             ti=ev.time(j);
@@ -2204,12 +2261,20 @@ EventDataType Session::timeBelowThreshold(ChannelID id, EventDataType threshold)
     QVector<EventList *> &evec = j.value();
     int evec_size=evec.size();
 
-    qint64 ti, started=0, total=0;
+    qint64 ti = 0, started=0, total=0;
     EventDataType data;
     int elsize;
     for (int i = 0; i < evec_size; ++i) {
         EventList &ev = *(evec[i]);
         elsize = ev.count();
+
+        // Each event list is a stretch of valid readings; the time between lists has no
+        // readings at all. Close any open run at the end of its list, so the gap is not
+        // counted as if the last reading held through it.
+        if (started) {
+            total += ti-started;
+            started = 0;
+        }
 
         for (int j=0; j < elsize; ++j) {
             ti=ev.time(j);
@@ -2622,6 +2687,12 @@ void Session::offsetSession(qint64 offset)
 
 }
 
+Session::StoreTally & Session::storeTally()
+{
+    static StoreTally tally;
+    return tally;
+}
+
 bool Session::StoreToDatabase()
 {
     PERF_TIMER_SCOPE("Session::StoreToDatabase");
@@ -2702,7 +2773,9 @@ bool Session::StoreToDatabase()
         }
     }
     PERF_TIMER_STOP("Session::StoreDB::SessionRecord");
-    
+    storeTally().sessions++;
+    if (s_summaryOnly) storeTally().summaryOnly++;
+
     // 2. Save settings
     PERF_TIMER_START("Session::StoreDB::Settings");
     if (!settings.isEmpty()) {
@@ -2775,10 +2848,11 @@ bool Session::StoreToDatabase()
             SessionChannelData channel;
             channel.channelId = id;
             // Counts are EventDataType and can be fractional (ResMed summary-only
-            // sessions store STR index * hours). Round to the nearest event, as
-            // LoadFromDatabase() does when it rebuilds them from cph, rather than
-            // letting the int conversion truncate.
-            channel.count = qRound(m_cnt.value(id, 0));
+            // sessions store STR index * hours, e.g. 0.28). Store them as they are:
+            // rounding each session to a whole event made 0.28 a 0, so SQL sums over
+            // session_channels.count lost events, and a reload gave the night other
+            // counts than it had when imported.
+            channel.count = m_cnt.value(id, 0);
             channel.sum = m_sum.value(id, 0);
             channel.avg = m_avg.value(id, 0);
             channel.wavg = m_wavg.value(id, 0);
@@ -3046,7 +3120,8 @@ bool Session::LoadFromDatabase()
         ChannelID id = channel.channelId;
         m_availableChannels.push_back(id);
         m_cnt[id] = channel.count;
-        if (channel.count != static_cast<int>(channel.count)) {   // channel.count is ok!
+        // Fractional counts are expected from summary-only sessions (index x hours) only.
+        if (!s_summaryOnly && (channel.count != static_cast<int>(channel.count))) {
             qDebug() << "Session::LoadFromDatabase() channel" << id << "channel.count" << qSetRealNumberPrecision(9) <<channel.count;
         }
         m_sum[id] = channel.sum;
@@ -3129,12 +3204,14 @@ bool Session::LoadFromDatabase()
 
         // Restore event counts from summary data.
         // Prefer cph * hours over the stored count: cph is preserved as REAL, while
-        // the count was truncated to INTEGER in session_channels.
+        // session_channels rows written before counts were stored fractional hold the
+        // count rounded or truncated, and session_summaries holds it rounded. The
+        // estimate is not rounded: an index of 0.1/h over 2.8 h is 0.28 events, not 0.
         auto restoreCount = [&](ChannelID id, int storedCount) {
             if (storedCount <= 0 && !(sessionHours > 0 && m_cph.contains(id))) { return; }
 
             if (m_cph.contains(id) && sessionHours > 0) {
-                m_cnt[id] = qRound(static_cast<double>(m_cph[id] * sessionHours));
+                m_cnt[id] = restoredEventCount(m_cph[id], sessionHours);
             } else if (storedCount > 0) {
                 m_cnt[id] = qRound(static_cast<double>(storedCount));
             }
@@ -3265,10 +3342,14 @@ bool Session::StoreSummaryToDatabase()
         // The percentile needs the events; without them it is unknown, not 0.
         if (s_events_loaded) sessionSummaryData.pressure95th = percentile(CPAP_Pressure, 0.95);
     }
-    if (m_wavg.contains(CPAP_LeakTotal)) {
-        sessionSummaryData.leakTotalAvg = m_wavg[CPAP_LeakTotal];
-        if (m_max.contains(CPAP_LeakTotal)) sessionSummaryData.leakTotalMax = m_max[CPAP_LeakTotal];
-        if (s_events_loaded) sessionSummaryData.leakTotal95th = percentile(CPAP_LeakTotal, 0.95);
+    // Despite the column names, the leak statistics are the unintentional leak (CPAP_Leak),
+    // the channel every leak figure in the UI uses and the one daily_summaries stores. Most
+    // devices report no total leak at all, and one that reports only the total gets CPAP_Leak
+    // from calcLeaks() unless the user has turned that off (GitLab #212).
+    if (m_wavg.contains(CPAP_Leak)) {
+        sessionSummaryData.leakTotalAvg = m_wavg[CPAP_Leak];
+        if (m_max.contains(CPAP_Leak)) sessionSummaryData.leakTotalMax = m_max[CPAP_Leak];
+        if (s_events_loaded) sessionSummaryData.leakTotal95th = percentile(CPAP_Leak, 0.95);
     }
     if (m_wavg.contains(OXI_SPO2)) {
         sessionSummaryData.spo2Avg = m_wavg[OXI_SPO2];
@@ -3307,108 +3388,78 @@ qint64 Session::last()
 
 // ===== NEW DATABASE STORAGE FOR EVENTS/WAVEFORMS =====
 
+void Session::appendRespiratoryEvents(QList<RespiratoryEventData> &events, qint64 sessionRowId,
+                                      qint64 profileId, ChannelID channelId, EventList *eventList)
+{
+    if (!eventList || eventList->type() != EVL_Event) return;
+
+    // Only flag, minor flag and span channels hold events.
+    const schema::ChanType chanType = schema::channel[channelId].type();
+    if (!(chanType & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) return;
+
+    // Channels that count toward AHI get eventType 1, all others 0.  The list is OSCAR's
+    // own (schema.cpp), so the table cannot drift from what Daily counts.  Until #464 a list
+    // written out here also held RERA, which counts toward RDI but not AHI.
+    const int eventType = ahiChannels.contains(channelId) ? 1 : 0;
+
+    const qint64 base = eventList->first();
+    if (base == 0) return;
+
+    const quint32 *timePtr = eventList->rawTime();
+    const EventStoreType *dataPtr = eventList->rawData();
+    const double gain = eventList->gain();
+    const bool isSpO2Drop = (channelId == OXI_SPO2Drop) && eventList->hasSecondField();
+
+    for (quint32 i = 0; i < eventList->count(); i++) {
+        const qint64 flagTime = base + timePtr[i];
+        if (flagTime == 0) continue;
+
+        // The flag marks the END of the event and its value is the duration in seconds:
+        // the graphs draw a span backwards from its flag, and the loaders stamp apneas
+        // the same way (Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md).  Until
+        // #461 the flag time was stored as the start and the end was one duration late.
+        // A flag whose value is not a duration (a count, a status byte) still gets the
+        // right end_time; only its start_time is meaningless, as its duration always was.
+        const double seconds = dataPtr[i] * gain;
+
+        RespiratoryEventData event;
+        event.sessionId = sessionRowId;
+        event.profileId = profileId;  // Schema v12 requirement
+        event.channelId = channelId;   // Schema v12 requirement
+        event.eventType = eventType;
+        event.duration = qRound(seconds);
+        event.endTime = flagTime;
+        event.startTime = flagTime - qRound64(seconds * 1000.0);
+        // A calculated SpO2 drop carries its depth as the flag's second value, in SpO2 points
+        // from the baseline to the lowest reading (calcSPO2Drop()).  Zero means the drop was
+        // flagged before depths were recorded; the row's column then stays empty (#470).  No
+        // other channel's second value is a desaturation.
+        event.desaturation = isSpO2Drop ? static_cast<double>(eventList->raw2(i)) : 0.0;
+        event.severity = 0;
+        events.append(event);
+    }
+}
+
 QList<RespiratoryEventData> Session::extractRespiratoryEvents()
 {
     QList<RespiratoryEventData> events;
-#ifdef DBDEBUG
-    qDebug() << "=== Session::extractRespiratoryEvents() CALLED for session" << s_session << "===";
-    qDebug() << "    Session starts" << QDateTime::fromSecsSinceEpoch(s_first/1000).toString("yyyy-MM-dd HH:mm:ss");
-    qDebug() << "    eventlist.size():" << eventlist.size();
-#endif
 
     // Get profile_id from machine (Schema v12 requirement)
-    qint64 profileId = s_machine->getProfileId();
-#ifdef DBDEBUG
-    qDebug() << "    profileId:" << profileId;
-#endif
-
+    const qint64 profileId = s_machine->getProfileId();
     if (profileId == 0) {
         qWarning() << "Session::extractRespiratoryEvents() - machine has no profile_id";
         return events;  // Return empty list
     }
-    
-    // Primary respiratory event channel IDs
-    // If channel is in this list, eventType = 1; otherwise eventType = 0
-    QSet<ChannelID> primaryRespiratoryChannels = {
-        CPAP_Obstructive,    // OA
-        CPAP_Apnea,          // UA (unclassified)
-        CPAP_Hypopnea,       // H
-        CPAP_ObstructiveHypopnea, // OH
-        CPAP_CentralHypopnea,     // CH
-        CPAP_RERA,           // RERA
-        CPAP_ClearAirway,    // CA
-        CPAP_AllApnea        // All
-    };
-    
-    // Examine all channels in eventlist
-#ifdef DBDEBUG
-    int channelsProcessed = 0;
-    int flagChannels = 0;
-#endif
+
     for (auto channelIt = eventlist.begin(); channelIt != eventlist.end(); ++channelIt) {
-        ChannelID channelId = channelIt.key();
-#ifdef DBDEBUG
-        channelsProcessed++;
-#endif
-        // Get channel type from schema
-        schema::ChanType chanType = schema::channel[channelId].type();
-        
-        // Check if FLAG, MINOR_FLAG, or SPAN bits are set
-        bool isFlagType = (chanType & schema::FLAG) || 
-                          (chanType & schema::MINOR_FLAG) || 
-                          (chanType & schema::SPAN);
-        
-        if (!isFlagType) continue;
-        
-#ifdef DBDEBUG
-        flagChannels++;
-        qDebug() << "    Processing FLAG channel:" << QString::number(channelId, 16)
-                 << "EventLists:" << channelIt.value().size();
-#endif
-        // Determine eventType based on whether channel is in primary list
-        int eventType = primaryRespiratoryChannels.contains(channelId) ? 1 : 0;
-        
-        // Process all EventLists for this channel
-        for (EventList* eventList : channelIt.value()) {
-            if (!eventList || eventList->type() != EVL_Event) continue;
-            
-            qint64 startBase = eventList->first();
-            
-            // Skip if startTime is zero
-            if (startBase == 0) continue;
-            
-            quint32* timePtr = eventList->rawTime();
-            EventStoreType* dataPtr = eventList->rawData();
-            
-            for (quint32 i = 0; i < eventList->count(); i++) {
-                qint64 startTime = startBase + timePtr[i];
-                
-                // Skip if startTime is zero
-                if (startTime == 0) continue;
-#ifdef DBDEBUG
-                qDebug() << "Session::extractRespiratoryEvents() profile" <<  profileId << "channel" << channelId
-                         << "eventType" << eventType;
-#endif
-                RespiratoryEventData event;
-                event.sessionId = m_sessionrow_id;
-                event.profileId = profileId;  // Schema v12 requirement
-                event.channelId = channelId;   // Schema v12 requirement
-                event.eventType = eventType;
-                event.startTime = startTime;
-                event.duration = static_cast<int>(dataPtr[i]);
-                event.endTime = event.startTime + (event.duration * 1000LL);
-                event.desaturation = 0.0;  // TODO: Link to SpO2 data in future
-                event.severity = 0;
-                events.append(event);
-            }
+        for (EventList *eventList : channelIt.value()) {
+            appendRespiratoryEvents(events, m_sessionrow_id, profileId, channelIt.key(), eventList);
         }
     }
-    
+
 #ifdef DBDEBUG
-    qDebug() << "=== extractRespiratoryEvents() COMPLETE ===";
-    qDebug() << "    Channels processed:" << channelsProcessed;
-    qDebug() << "    FLAG channels:" << flagChannels;
-    qDebug() << "    Total events extracted:" << events.size();
+    qDebug() << "Session::extractRespiratoryEvents() - session" << s_session
+             << "extracted" << events.size() << "events";
 #endif
 
     return events;
@@ -3593,7 +3644,7 @@ bool Session::StoreRespiratoryEvents()
             qWarning() << "Session::StoreRespiratoryEvents() - Failed to store respiratory events";
             return false;
         }
-        qDebug() << "Session" << s_session << "stored" << respiratoryEvents.size() << "respiratory events";
+        storeTally().respiratoryEvents += respiratoryEvents.size();
     }
     return true;
 }
@@ -4149,3 +4200,17 @@ bool Session::LoadEventsFromFile(const QString& filename)
 }
 
 // ===== END IMPORT-SPECIFIC FILE LOADERS =====
+
+void AddOximeterReading(Session* session, EventList*& list, EventStoreType& lastValue,
+                        ChannelID code, qint64 timestamp, int value, int low, int high)
+{
+    if (value >= low && value <= high) {
+        if (!list)
+            list = session->AddEventList(code, EVL_Event, 1.0, 0.0, 0.0, 0.0, 1000);
+        list->AddEvent(timestamp, value);
+        lastValue = value;
+    } else if (list) {
+        list->AddEvent(timestamp, lastValue);
+        list = nullptr;
+    }
+}

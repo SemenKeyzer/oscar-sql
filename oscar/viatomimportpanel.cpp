@@ -35,9 +35,11 @@
 #include "SleepLib/viatomble/viatomble_dialect.h"
 #ifdef OSCAR_HAVE_BLUETOOTH
 #include "SleepLib/viatomble/viatomble_device.h"
+#include "SleepLib/viatomble/viatomble_probe.h"
 #endif
 #include "SleepLib/viatomble/viatomble_downloader.h"
 #include "SleepLib/viatomble/emay.h"
+#include "SleepLib/viatomble/contec.h"
 
 using namespace ViatomBle;
 
@@ -45,6 +47,14 @@ static const QString PREF_ImportAsFilesArrive = QStringLiteral("ViatomBleImportA
 static const QString PREF_SetClock = QStringLiteral("ViatomBleSetClock");
 //! The Bluetooth oximeter last connected to, selected again when a search finds it.
 static const QString PREF_LastDevice = QStringLiteral("ViatomBleLastDevice");
+
+//! Set on the list row of an oximeter OSCAR can't download from: Connect only reads its
+//! details into the log.
+static const int ROLE_DETAILS_ONLY = Qt::UserRole + 10;
+static bool detailsOnly(const QListWidgetItem *item)
+{
+    return item && item->data(ROLE_DETAILS_ONLY).toBool();
+}
 
 //! A profile setting that defaults to on.
 static bool profileFlag(const QString &key)
@@ -101,7 +111,7 @@ ViatomImportPanel::ViatomImportPanel(std::function<bool(const QString &)> import
     m_usbWatch = new QTimer(this);
     m_usbWatch->setInterval(1000);
     connect(m_usbWatch, &QTimer::timeout, this, [this]() {
-        if (m_link || m_pages->currentIndex() != DevicesPage) {
+        if (m_link || m_probe || m_pages->currentIndex() != DevicesPage) {
             m_usbWatch->stop();
             return;
         }
@@ -279,7 +289,7 @@ QString ViatomImportPanel::primaryActionText() const
 {
     switch (m_pages->currentIndex()) {
     case DevicesPage:
-        return tr("Connect");
+        return detailsOnly(m_deviceList->currentItem()) ? tr("Read details") : tr("Connect");
     case FilesPage:
         return tr("Download");
     default:
@@ -387,8 +397,14 @@ void ViatomImportPanel::listUsbPorts()
     m_families.clear();
     m_deviceList->clear();
     for (const Usb::Port &port : Usb::findPorts()) {
+        // Only the cables of the brand chosen in the wizard.
+        if (m_cables == Cables::None || Usb::isViatom(port.cable) != (m_cables == Cables::Viatom)) {
+            continue;
+        }
         m_usbPorts.append(port);
-        auto *item = new QListWidgetItem(port.cable == Usb::Cable::Checkme
+        auto *item = new QListWidgetItem(port.cable == Usb::Cable::ContecHid
+                                             ? tr("Contec oximeter on the USB cable   %1").arg(port.location)
+                                         : port.cable == Usb::Cable::Checkme
                                              ? tr("Checkme O2 on the USB cable   %1").arg(port.location)
                                              : tr("Viatom/Wellue oximeter on the USB cable   %1").arg(port.location),
                                          m_deviceList);
@@ -475,7 +491,8 @@ void ViatomImportPanel::startWithUsb()
 void ViatomImportPanel::onDeviceFound(const QBluetoothDeviceInfo &info, DeviceFamily scanned)
 {
     // A name both brands use ("SleepO2") goes by the brand chosen in the wizard.
-    const DeviceFamily family = m_preferred.contains(DeviceFamily::Emay) ? deviceFamily(info, true) : scanned;
+    const DeviceFamily family = (m_preferred.contains(DeviceFamily::Emay) || m_preferred.contains(DeviceFamily::Contec))
+                                    ? deviceFamily(info, true) : scanned;
     // deviceFound repeats when the signal strength changes; update the existing row.
     int row = -1;
     for (int i = 0; i < m_devices.size(); i++) {
@@ -516,23 +533,28 @@ void ViatomImportPanel::onDeviceFound(const QBluetoothDeviceInfo &info, DeviceFa
         item = m_deviceList->item(m_usbPorts.size() + row);
         item->setText(text);
     }
+    // An oximeter OSCAR can't download from is shown greyed but can be chosen: Connect then
+    // only reads what it offers into the log, for the developers.
+    item->setData(ROLE_DETAILS_ONLY, !isSupported(family));
     if (isSupported(family)) {
-        item->setFlags(item->flags() | Qt::ItemIsEnabled);
+        item->setForeground(QBrush());
         item->setToolTip(QString());
     } else {
-        item->setFlags(item->flags() & ~Qt::ItemIsEnabled);
+        item->setForeground(m_deviceList->palette().brush(QPalette::PlaceholderText));
         item->setToolTip(tr("This oximeter uses Contec's Bluetooth protocol, which OSCAR can't download "
-                            "from yet."));
+                            "from yet. Choose it and click \"Read details\" to record what it offers in "
+                            "OSCAR's log, which helps the developers add it. Nothing is changed on the oximeter."));
     }
     // The oximeter used last time is selected when it turns up, and stays selected.
     QListWidgetItem *current = m_deviceList->currentItem();
     if (lastUsed && !m_lastUsedSelected) {
         m_deviceList->setCurrentItem(item);
         m_lastUsedSelected = true;
-    } else if (!current || !(current->flags() & Qt::ItemIsEnabled)
+    } else if (!current || detailsOnly(current)
             || (!m_lastUsedSelected && m_preferred.contains(family) && isSupported(family) && row < 0
                 && m_deviceList->row(current) > m_deviceList->row(item))) {
-        if (item->flags() & Qt::ItemIsEnabled) {
+        // Only an oximeter OSCAR can download from is chosen for the user.
+        if (!detailsOnly(item)) {
             m_deviceList->setCurrentItem(item);
         }
     }
@@ -542,7 +564,7 @@ void ViatomImportPanel::onDeviceFound(const QBluetoothDeviceInfo &info, DeviceFa
 
 void ViatomImportPanel::onScanFinished()
 {
-    if (m_link) {
+    if (m_link || m_probe) {
         // Stopping the scan to connect reports "finished" too, possibly after the connect
         // has started; the connection now owns the buttons and status.
         return;
@@ -566,6 +588,10 @@ void ViatomImportPanel::onScanFinished()
     if (bluetoothCount() == 0 && m_usbPorts.isEmpty()) {
         m_status->setText(tr("No oximeter found. Check that it is switched on or in standby, close to the "
                              "computer, and not connected to a phone app, then search again."));
+    } else if (m_usbPorts.isEmpty()
+               && std::none_of(m_families.begin(), m_families.end(), [](DeviceFamily f) { return isSupported(f); })) {
+        m_status->setText(tr("No oximeter OSCAR can download from was found. To help the developers add one "
+                             "marked \"not supported yet\", select it and click \"Read details\"."));
     } else {
         m_status->setText(tr("Choose your oximeter and click Connect."));
     }
@@ -574,14 +600,14 @@ void ViatomImportPanel::onScanFinished()
 void ViatomImportPanel::updateConnectButton()
 {
     QListWidgetItem *item = m_deviceList->currentItem();
-    m_connectButton->setEnabled(item && (item->flags() & Qt::ItemIsEnabled) && !m_link);
+    m_connectButton->setEnabled(item && (item->flags() & Qt::ItemIsEnabled) && !m_link && !m_probe);
     emit actionChanged();
 }
 
 void ViatomImportPanel::connectToSelected()
 {
     const int row = m_deviceList->currentRow();
-    if (row < 0 || row >= m_usbPorts.size() + bluetoothCount() || m_link) {
+    if (row < 0 || row >= m_usbPorts.size() + bluetoothCount() || m_link || m_probe) {
         return;
     }
 #ifdef OSCAR_HAVE_BLUETOOTH
@@ -602,7 +628,15 @@ void ViatomImportPanel::connectToSelected()
         m_link = usbLink = new UsbLink(this);
         // The classic protocol over the cable. The SleepU's WCH bridge wants O2 Insight Pro's
         // hello first; a Checkme's own cable just takes the requests.
-        if (m_usbPorts.at(row).cable == Usb::Cable::Checkme) {
+        if (m_usbPorts.at(row).cable == Usb::Cable::ContecHid) {
+            // Contec's protocol, with the steps of Contec's PC software.
+            m_connectedFamily = DeviceFamily::Contec;
+            auto *contec = new ContecDownloader(m_link, this);
+            contec->setCableSequence(true);
+            contec->setClockDuringInfo(m_setClock->isChecked());
+            m_downloader = contec;
+            m_folderPrefix = QStringLiteral("CONTEC_");
+        } else if (m_usbPorts.at(row).cable == Usb::Cable::Checkme) {
             m_downloader = new Downloader(m_link, this);
         } else {
             m_downloader = new Downloader(m_link, std::make_unique<ClassicUsbDialect>(), this);
@@ -613,12 +647,20 @@ void ViatomImportPanel::connectToSelected()
         m_connectingId = bluetoothId(info);   // remembered once the connection works
         family = m_families.at(row - m_usbPorts.size());
         if (!isSupported(family)) {
+            m_connectingId.clear();
+            readDetails(info);
             return;
         }
         m_connectedFamily = family;
         m_link = device = new Device(this);
         if (family == DeviceFamily::Emay) {
             m_downloader = new EmayDownloader(m_link, this);
+        } else if (family == DeviceFamily::Contec) {
+            // Contec's app sets the clock while it reads the details; do so only if asked to.
+            auto *contec = new ContecDownloader(m_link, this);
+            contec->setClockDuringInfo(m_setClock->isChecked());
+            m_downloader = contec;
+            m_folderPrefix = brandName(info.name(), family).toUpper() + QLatin1Char('_');
         } else if (family == DeviceFamily::O2RingS) {
             m_downloader = new Downloader(m_link, std::make_unique<O2RingSDialect>(), this);
         } else {
@@ -677,7 +719,8 @@ void ViatomImportPanel::connectToSelected()
     m_status->setText(tr("Connecting to %1...").arg(info.name()));
     qDebug().noquote() << "ViatomBleImport: connecting to" << info.name() << deviceLabel(info)
                        << (family == DeviceFamily::O2RingS ? "as O2Ring S family"
-            : family == DeviceFamily::Emay ? "as EMAY" : "as classic");
+            : family == DeviceFamily::Emay ? "as EMAY"
+            : family == DeviceFamily::Contec ? "with Contec's protocol" : "as classic");
     device->connectToDevice(info, family);
 #endif
 }
@@ -693,6 +736,7 @@ void ViatomImportPanel::onDeviceReady()
 
 void ViatomImportPanel::onConnectFailed(const QString &reason)
 {
+    qDebug().noquote() << "ViatomBleImport: could not connect:" << reason;
     closeConnection();
     showPage(DevicesPage);
     m_rescanButton->setEnabled(true);
@@ -713,7 +757,46 @@ void ViatomImportPanel::closeConnection()
         m_link->deleteLater();
         m_link = nullptr;
     }
+#ifdef OSCAR_HAVE_BLUETOOTH
+    if (m_probe) {
+        m_probe->disconnect(this);
+        m_probe->stop();
+        m_probe->deleteLater();
+        m_probe = nullptr;
+    }
+#endif
 }
+
+#ifdef OSCAR_HAVE_BLUETOOTH
+void ViatomImportPanel::readDetails(const QBluetoothDeviceInfo &info)
+{
+    const QString name = info.name().isEmpty() ? tr("This oximeter") : info.name();
+    m_probe = new Probe(this);
+    connect(m_probe, &Probe::finished, this, [this, name](int services, int characteristics, const QString &problem) {
+        m_probe->deleteLater();
+        m_probe = nullptr;
+        m_rescanButton->setEnabled(true);
+        updateConnectButton();
+        const QString send = tr("To help the developers add it, send them OSCAR's log: "
+                                "Help > Troubleshooting > Create zip of OSCAR diagnostic logs.");
+        if (services > 0) {
+            m_status->setText(tr("%1 can't be downloaded from yet. OSCAR has recorded what it offers "
+                                 "(%2 services, %3 characteristics) in its log.")
+                                  .arg(name).arg(services).arg(characteristics)
+                              + (problem.isEmpty() ? QString() : QLatin1Char(' ') + problem)
+                              + QLatin1Char(' ') + send);
+        } else {
+            m_status->setText(tr("%1 can't be downloaded from yet, and its details could not be read: %2 "
+                                 "Check that it is switched on and not connected to a phone app, then try again.")
+                                  .arg(name, problem));
+        }
+    });
+    m_rescanButton->setEnabled(false);
+    updateConnectButton();
+    m_status->setText(tr("Reading the details of %1 for OSCAR's log...").arg(name));
+    m_probe->start(info);
+}
+#endif
 
 QString ViatomImportPanel::folderFor(const DeviceInfo &info) const
 {
@@ -736,6 +819,8 @@ QString ViatomImportPanel::folderFor(const DeviceInfo &info) const
     }
     if (m_connectedFamily == DeviceFamily::Emay) {
         name.prepend(QStringLiteral("EMAY_"));
+    } else if (m_connectedFamily == DeviceFamily::Contec) {
+        name.prepend(m_folderPrefix);   // "CONTEC_" or "EMAY_", by the device's name
     }
     return QDir(oximetryDataFolder()).filePath(name);
 }
@@ -745,6 +830,9 @@ void ViatomImportPanel::onInfoReceived(const DeviceInfo &info)
     m_info = info;
     m_folder = folderFor(info);
     m_clockNote.clear();
+    qDebug().noquote() << "ViatomBleImport: device details: model" << info.model << "serial" << info.serialNumber
+                       << "firmware" << info.softwareVersion << "device time" << info.deviceTime
+                       << "-" << info.files.size() << "recording(s)";
 
     if (!m_setClock->isChecked()) {
         showFiles();
@@ -773,6 +861,7 @@ void ViatomImportPanel::onInfoReceived(const DeviceInfo &info)
 
 void ViatomImportPanel::onTimeSet(const QString &error)
 {
+    qDebug().noquote() << "ViatomBleImport: clock" << (error.isEmpty() ? QStringLiteral("set") : "not set: " + error);
     if (error.isEmpty()) {
         m_clockNote = (m_clockNote.isEmpty() ? QString() : m_clockNote + QLatin1Char(' '))
                     + tr("Its clock has been set to this computer's time.");
@@ -835,6 +924,7 @@ void ViatomImportPanel::onFailed(const QString &reason)
         m_searchAgainButton->setVisible(true);
         return;
     }
+    qDebug().noquote() << "ViatomBleImport: failed before the download:" << reason;
     closeConnection();
     showPage(DevicesPage);
     m_rescanButton->setEnabled(true);

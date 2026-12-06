@@ -19,6 +19,7 @@
 #include <QDebug>
 #include <QHash>
 #include <QVector>
+#include <atomic>
 
 #include "SleepLib/machine.h"
 #include "SleepLib/schema.h"
@@ -78,6 +79,21 @@ class Session
 
     //! \brief Saves session summary data to database
     bool StoreToDatabase();
+
+    /*! \brief Running totals of what StoreToDatabase() and StoreRespiratoryEvents() wrote.
+
+        Import tasks store sessions one at a time, often on worker threads. Rather than log a
+        line per session, they add to these totals; MachineLoader::runTasks() resets them at
+        the start of an import and logs them once at the end.
+        */
+    struct StoreTally {
+        std::atomic<int> sessions{0};               //!< session rows created or updated
+        std::atomic<int> summaryOnly{0};            //!< of which summary-only sessions
+        std::atomic<qint64> respiratoryEvents{0};   //!< respiratory_events rows written
+        void reset() { sessions = 0; summaryOnly = 0; respiratoryEvents = 0; }
+    };
+    //! \brief The process-wide store tally (see StoreTally)
+    static StoreTally & storeTally();
     
     //! \brief Loads session summary data from database
     bool LoadFromDatabase();
@@ -119,6 +135,24 @@ class Session
     
     //! \brief Extracts respiratory events from EventLists for storage in respiratory_events table
     QList<struct RespiratoryEventData> extractRespiratoryEvents();
+
+    /*! \brief Appends the respiratory_events rows of one event list to \a events
+
+        Does nothing unless \a channelId is a flag or span channel and \a eventList is an
+        event (not waveform) list.  An event is flagged at its end and the flag's value is
+        its duration in seconds, so a row runs from the flag time minus the duration to the
+        flag time (#461).  The row of a calculated SpO2 drop also gets the drop's depth, the
+        flag's second value (#470).  Shared by extractRespiratoryEvents() and
+        Profile::repairRespiratoryEventTimes(), which reads the lists straight from the database.
+
+        \param events       The rows collected so far
+        \param sessionRowId Database row id of the session the list belongs to
+        \param profileId    Database id of the session's profile
+        \param channelId    The list's channel
+        \param eventList    The list, with its data loaded
+     */
+    static void appendRespiratoryEvents(QList<struct RespiratoryEventData> &events, qint64 sessionRowId,
+                                        qint64 profileId, ChannelID channelId, EventList *eventList);
 
     //! \brief Replaces this session's respiratory_events rows with ones extracted from the loaded EventLists
     bool StoreRespiratoryEvents();
@@ -355,6 +389,15 @@ class Session
 
     EventDataType count(ChannelID id);
 
+    /*! \brief Event count of a summary-only session from its index and hours
+        \details index x hours, which is fractional by design for an index the device
+        reports per hour (ResMed STR: 0.1/h over 2.8 h is 0.28 events). A result within
+        0.01 of a whole number is that number, so a count stored as count / hours by a
+        loader (ICON) comes back exact rather than as 2.9999999.
+        \param cph   events per hour
+        \param hours hours of the session */
+    static EventDataType restoredEventCount(double cph, double hours);
+
     //! \brief Returns the Count of all events of type id between time range
     EventDataType rangeCount(ChannelID id, qint64 first, qint64 last);
 
@@ -449,6 +492,15 @@ class Session
 
     //! \brief Returns true if the channel has event data available (must be loaded first)
     bool channelDataExists(ChannelID id);
+
+    /*! \brief Returns true if this session recorded something on channel \a id
+        \details Recorded means at least one sample or event, or, for a session stored
+        without samples, a summary value (average, minimum, maximum) other than zero. A
+        channel a loader created but never filled is stored with a zero count and zero
+        summaries, and is not recorded data. Works on a session loaded from the database
+        (summaries only) as well as on one with its events in memory. Whether the session
+        is enabled is left to the caller. */
+    bool channelHasRecordedData(ChannelID id) const;
 
     bool IsLoneSession() { return s_lonesession; }
     void SetLoneSession(bool b) { s_lonesession = b; }
@@ -546,6 +598,13 @@ protected:
     bool destroyed;
     MachineType s_machtype;
 };
+
+/// Adds one oximeter reading (SpO2 or pulse) to \a list as a timed event. A value outside
+/// [low, high] is no reading (0, or a device's invalid code such as 0xFF): it ends the list,
+/// holding the last good value until the dropout starts, so the dropout stays a gap. The
+/// next valid reading starts a new list. \a list may start out null.
+void AddOximeterReading(Session* session, EventList*& list, EventStoreType& lastValue,
+                        ChannelID code, qint64 timestamp, int value, int low, int high);
 
 QDataStream & operator<<(QDataStream & out, const Session & session);
 QDataStream & operator>>(QDataStream & in, Session & session);

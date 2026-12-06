@@ -1022,6 +1022,9 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
 {
     Day * day = p_profile->FindDay(date, MT_CPAP);
     bool reimporting = false;
+    // This device's sessions that stay stored for the day; the import task must not create
+    // summary-only sessions for the mask-on/off pairs they cover (#425).
+    QList<QPair<qint64, qint64>> keptMs;
 #ifdef STR_DEBUG
     qDebug() << "Starting checkSummary for" << date.toString();
 #endif
@@ -1051,6 +1054,7 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
             for (auto & sess : day->sessions) {
                 if (sess->machine() != mach)
                     continue;
+                keptMs.append({ sess->first(), sess->last() });
 #ifdef STR_DEBUG
                 qDebug() << "Adding STR.edf information to session" << sess->session();
 #endif
@@ -1086,10 +1090,42 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
             // mid-night re-imports where the STR hasn't recorded the second session yet.
             int expectedSessions = qMax(numPairs, (int)edfTimestamps.size());
             QList<Session *> sessions = day->getSessions(MT_CPAP, true);
+            // Waveform file spans, read only when needed: each one opens a file.
+            auto waveformFileSpans = [&resday]() {
+                QList<QPair<qint64, qint64>> spans;
+                for (auto it = resday.files.begin(); it != resday.files.end(); ++it) {
+                    EDFType type = lookupEDFType(it.key());
+                    if (type == EDF_EVE || type == EDF_CSL)
+                        continue;
+                    EDFduration dur = getEDFDuration(it.value());
+                    if (dur.start != dur.end)
+                        spans.append({ qint64(dur.start) * 1000L, qint64(dur.end) * 1000L });
+                }
+                return spans;
+            };
+            QList<QPair<qint64, qint64>> filesMs;
+            bool haveFilesMs = false;
+            // A stored summary-only session beside sessions with detail was recorded with the
+            // SD card out, or imported from a card that lacked its files (#425). When its
+            // files turn up, e.g. on another card, the day is re-imported to replace it.
+            bool summaryNowHasFiles = false;
+            if (sessions.length() >= expectedSessions && sessions[0]->machine() == mach
+                    && resday.files.size() > 0) {
+                QList<QPair<qint64, qint64>> summaryMs;
+                for (const auto & sess : sessions)
+                    if (sess->summaryOnly())
+                        summaryMs.append({ sess->first(), sess->last() });
+                if (!summaryMs.isEmpty()) {
+                    filesMs = waveformFileSpans();
+                    haveFilesMs = true;
+                    summaryNowHasFiles = maskPairsWithoutData(summaryMs, filesMs).size() < summaryMs.size();
+                }
+            }
             // If we have at least as many sessions as expected (from STR or EDF file
             // count, whichever is higher), or if the sessions are for a different device,
             // leave well enough alone and don't re-import the day.
-            if (sessions.length() >= expectedSessions || sessions[0]->machine() != mach) {
+            if (!summaryNowHasFiles
+                    && (sessions.length() >= expectedSessions || sessions[0]->machine() != mach)) {
 #ifdef STR_DEBUG
                 qDebug() << "No new sessions -- skipping.  Sessions now in day:";
                 qDebug() << " i  sessionID    s_first                   from  -  to";
@@ -1102,7 +1138,10 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
 #endif
                 return;
             }
-            qDebug() << "Expected session count" << expectedSessions << "is greater than the existing MT_CPAP session count" << sessions.length();
+            if (summaryNowHasFiles)
+                qDebug() << "Files found for a summary-only session stored on" << date.toString();
+            else
+                qDebug() << "Expected session count" << expectedSessions << "is greater than the existing MT_CPAP session count" << sessions.length();
 
             // Replace only the stored sessions that the new files overlap; keep the rest.
             // A session's files are never split between two cards, so a stored session the
@@ -1111,16 +1150,12 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
             QList<QPair<qint64, qint64>> existingMs;
             for (const auto & sess : sessions)
                 existingMs.append({ sess->first(), sess->last() });
-            QList<QPair<qint64, qint64>> filesMs;
-            for (auto it = resday.files.begin(); it != resday.files.end(); ++it) {
-                EDFType type = lookupEDFType(it.key());
-                if (type == EDF_EVE || type == EDF_CSL)
-                    continue;
-                EDFduration dur = getEDFDuration(it.value());
-                if (dur.start != dur.end)
-                    filesMs.append({ qint64(dur.start) * 1000L, qint64(dur.end) * 1000L });
-            }
+            if (!haveFilesMs)
+                filesMs = waveformFileSpans();
             const QList<int> replaced = sessionsOverlappedByFiles(existingMs, filesMs);
+            for (int i = 0; i < existingMs.size(); ++i)
+                if (!replaced.contains(i))
+                    keptMs.append(existingMs[i]);
             qDebug().noquote() << "Re-importing" << date.toString() << "- replacing" << replaced.size()
                                << "of" << sessions.length() << "stored sessions";
             // Destroy() deletes the session's database rows as well; Day::removeSession()
@@ -1134,6 +1169,7 @@ void ResmedLoader::checkSummaryDay( ResMedDay & resday, QDate date, Machine * ma
 
     ResDayTask * rdt = new ResDayTask(this, mach, &resday, saveCallback);
     rdt->reimporting = reimporting;
+    rdt->storedSessionsMs = keptMs;
 #ifdef STR_DEBUG
     qDebug() << "in checkSummary, Queue task for" << resday.date.toString();
 #endif
@@ -2453,6 +2489,34 @@ EDFType lookupEDFType(const QString & filename)
 ///////////////////////////////////////////////////////////////////////////////
 // Looks inside an EDF or EDF.gz and grabs the start and duration
 ///////////////////////////////////////////////////////////////////////////////
+/*! \brief The most data records an EDF file of \a dataSize bytes can hold, given its header
+    \a hdr (the fixed 256 bytes followed by the per-signal headers). Returns -1 when that
+    cannot be worked out (incomplete header or unknown size), so the caller keeps the
+    header's own count. */
+static qint64 edfMaxRecords(const QByteArray & hdr, qint64 dataSize)
+{
+    if (dataSize < 0)
+        return -1;
+    bool ok;
+    const int ns = hdr.mid(0xfc, 4).trimmed().toInt(&ok);
+    if (!ok || (ns < 1) || (ns > 256) || (hdr.size() < EDFHeaderSize + qint64(ns) * 256))
+        return -1;
+    // The samples-per-record fields follow label, transducer, dimension, physical and
+    // digital min/max and prefiltering: 16+80+8+8+8+8+8+80 = 216 bytes per signal.
+    const qint64 sprOffset = EDFHeaderSize + qint64(ns) * 216;
+    qint64 recordBytes = 0;
+    for (int i = 0; i < ns; ++i) {
+        const qint64 spr = hdr.mid(sprOffset + qint64(i) * 8, 8).trimmed().toLongLong(&ok);
+        if (!ok || (spr < 0))
+            return 0;               // unreadable sample count: the records are unusable
+        recordBytes += spr * 2;
+    }
+    if (recordBytes <= 0)
+        return -1;
+    const qint64 dataBytes = dataSize - (EDFHeaderSize + qint64(ns) * 256);
+    return (dataBytes > 0) ? (dataBytes / recordBytes) : 0;
+}
+
 EDFduration getEDFDuration(const QString & filename)
 {
 
@@ -2471,54 +2535,63 @@ EDFduration getEDFDuration(const QString & filename)
     double rec_duration;
     QDateTime startDate;
 
-//  We will just look at the header part of the edf file here
+    // We will just look at the header part of the edf file here: the fixed 256 bytes, then
+    // the per-signal headers, so the record count can be checked against the file's size.
+    static constexpr int HDR_END = 0xec + 16;   // end of num_records + rec_duration
+    QByteArray hdr;
+    qint64 dataSize = -1;                       // uncompressed file size, -1 if not known
     if (!filename.endsWith(".gz", Qt::CaseInsensitive)) {
         QFile file(filename);
         if (!file.open(QFile::ReadOnly))
             return EDFduration(0, 0, filename);
-
-        if (!file.seek(0xa8)) {
-            file.close();
-            return EDFduration(0, 0, filename);
-        }
-
-        QByteArray bytes = file.read(16).trimmed();
-//      We'll fix the xx85 problem below
-//      getStartDT ought to be named getStartNoDST ... TODO someday
-        startDate = EDFInfo::getStartDT(QString::fromLatin1(bytes,16));
-
-        if (!file.seek(0xec)) {
-            file.close();
-            return EDFduration(0, 0, filename);
-        }
-
-        bytes = file.read(8).trimmed();
-        num_records = bytes.toInt(&ok1);
-        bytes = file.read(8).trimmed();
-        rec_duration = bytes.toDouble(&ok2);
-
+        hdr = file.read(EDFHeaderSize);
+        const int ns = hdr.mid(0xfc, 4).trimmed().toInt();
+        if ((ns > 0) && (ns <= 256))
+            hdr += file.read(qint64(ns) * 256);
+        dataSize = file.size();
         file.close();
     } else {
         // Read through QFile rather than gzopen() so non-ASCII paths work (GitLab #350).
-        // The fixed header compresses well, so the first few KB decompress to
-        // well past the fields we need; fall back to the whole file otherwise.
-        static constexpr int HDR_END = 0xec + 16;   // end of num_records + rec_duration
+        // The header compresses well, so the first few KB usually decompress to all of it;
+        // fall back to the whole file otherwise.
         QFile file(filename);
         if (!file.open(QFile::ReadOnly))
             return EDFduration(0, 0, filename);
 
-        QByteArray hdr = gUncompress(file.read(4096));
-        if (hdr.size() < HDR_END) {
+        hdr = gUncompress(file.read(4096));
+        const int ns = hdr.mid(0xfc, 4).trimmed().toInt();
+        const qint64 fullHeader = EDFHeaderSize + qint64(qBound(0, ns, 256)) * 256;
+        if (hdr.size() < qMax<qint64>(HDR_END, fullHeader)) {
             file.seek(0);
             hdr = gUncompress(file.readAll());
+            dataSize = hdr.size();
+        } else if (file.size() >= 18) {
+            // The gzip trailer's last 4 bytes hold the uncompressed size (mod 2^32).
+            file.seek(file.size() - 4);
+            const QByteArray isize = file.read(4);
+            if (isize.size() == 4)
+                dataSize = quint32(quint8(isize[0])) | (quint32(quint8(isize[1])) << 8)
+                         | (quint32(quint8(isize[2])) << 16) | (quint32(quint8(isize[3])) << 24);
         }
         file.close();
-        if (hdr.size() < HDR_END)
-            return EDFduration(0, 0, filename);
+    }
+    if (hdr.size() < HDR_END)
+        return EDFduration(0, 0, filename);
 
-        startDate = EDFInfo::getStartDT(QString::fromLatin1(hdr.constData() + 0xa8, 16).trimmed());
-        num_records = hdr.mid(0xec, 8).trimmed().toInt(&ok1);
-        rec_duration = hdr.mid(0xf4, 8).trimmed().toDouble(&ok2);
+//  We'll fix the xx85 problem below
+//  getStartDT ought to be named getStartNoDST ... TODO someday
+    startDate = EDFInfo::getStartDT(QString::fromLatin1(hdr.constData() + 0xa8, 16).trimmed());
+    num_records = hdr.mid(0xec, 8).trimmed().toInt(&ok1);
+    rec_duration = hdr.mid(0xf4, 8).trimmed().toDouble(&ok2);
+
+    // A damaged header can claim far more records than the file holds; one SA2 file claiming
+    // 99999999 one-second records looked about three years long and swallowed every later
+    // session of the night. Never let the claimed count exceed what the file can contain.
+    const qint64 maxRecords = edfMaxRecords(hdr, dataSize);
+    if (ok1 && (maxRecords >= 0) && (num_records > maxRecords)) {
+        qWarning() << "ResMed: EDF header of" << filename << "claims" << num_records
+                   << "records but the file holds at most" << maxRecords;
+        num_records = int(maxRecords);
     }
 
     // Derive the filename-based start time up front so we can use it as a
@@ -2851,6 +2924,23 @@ struct OverlappingEDF {
 };
 
 
+void ResDayTask::saveSummaryOnlySession(quint32 maskon, quint32 maskoff)
+{
+    STRRecord & R = resday->str;
+    Session * sess = new Session(mach, maskon);
+    sess->set_first(quint64(maskon) * 1000L);
+    sess->set_last(quint64(maskoff) * 1000L);
+    StoreSettings(sess, R);         // Process the STR.edf settings
+    // StoreSummaryStatistics must be called AFTER set_first/set_last
+    // because it uses sess->hours() to calculate event counts
+    StoreSummaryStatistics(sess, R);  // We want the summary information too
+
+    sess->setSummaryOnly(true);
+    sess->SetChanged(true);
+
+    save(loader, sess);                     // This is aliased to SaveSession - unless testing
+}
+
 void ResDayTask::run()
 {
 #ifdef SESSION_DEBUG
@@ -2863,7 +2953,6 @@ void ResDayTask::run()
             return;
         }
         // Summary only day, create sessions for each mask-on/off pair and tag them summary only
-        STRRecord & R = resday->str;
 #ifdef SESSION_DEBUG
         qDebug() << "Creating summary-only sessions for" << resday->date;
 #endif
@@ -2881,21 +2970,7 @@ void ResDayTask::run()
             }
 **/
             if (((maskon>0) && (maskoff>0)) && (maskon != maskoff)) {   //ignore very short sessions
-                Session * sess = new Session(mach, maskon);
-                sess->set_first(quint64(maskon) * 1000L);
-                sess->set_last(quint64(maskoff) * 1000L);
-                StoreSettings(sess, R);         // Process the STR.edf settings
-                // StoreSummaryStatistics must be called AFTER set_first/set_last
-                // because it uses sess->hours() to calculate event counts
-                StoreSummaryStatistics(sess, R);  // We want the summary information too
-
-                sess->setSummaryOnly(true);
-                sess->SetChanged(true);
-
-//                loader->sessionMutex.lock();          // This chunk moved into SaveSession below
-////              delete sess;
-
-                save(loader, sess);                     // This is aliased to SaveSession - unless testing
+                saveSummaryOnlySession(maskon, maskoff);
             }
         }
         return;
@@ -2941,9 +3016,13 @@ void ResDayTask::run()
 #endif
 
     QMap<quint32, QString> EVElist, CSLlist;
-    for (auto f_itr=resday->files.begin(), fend=resday->files.end(); f_itr!=fend; ++f_itr) {
-        const QString & filename = f_itr.key();
-        const QString & fullpath = f_itr.value();
+    // Walk the files in name order (date and time first). resday->files is a QHash, whose
+    // order Qt changes in every process; each file joins the first group it overlaps, so in
+    // hash order the same card could be grouped into different sessions on each import.
+    QStringList fileNames = resday->files.keys();
+    std::sort(fileNames.begin(), fileNames.end());
+    for (const QString & filename : std::as_const(fileNames)) {
+        const QString & fullpath = resday->files[filename];
         EDFType type = lookupEDFType(filename);
 
         QString datestr = filename.section("_", 0, 1);
@@ -3200,6 +3279,31 @@ void ResDayTask::run()
 //      delete sess;
     }   // end for-loop walking the overlaps (file groups per session
 
+    // A mask-on/off pair that got no files is a session recorded while the SD card was out
+    // of the device: STR.edf is all there is of it. Import it as a summary-only session, as
+    // on a day with no files at all, so that the day's usage is complete (#425). Pairs
+    // covered by a group of files, or by a session already stored for the day (imported
+    // from another card), have their data and are left alone.
+    if (resday->str.date.isValid()) {
+        QList<QPair<qint64, qint64>> pairsMs;
+        for (int i = 0; i < maskOnSize; ++i) {
+            pairsMs.append({ qint64(resday->str.maskon[i]) * 1000L, qint64(resday->str.maskoff[i]) * 1000L });
+        }
+        QList<QPair<qint64, qint64>> coveredMs = storedSessionsMs;
+        for (const auto & ovr : overlaps) {
+            if (ovr.filemap.size() > 0) {
+                coveredMs.append({ qint64(ovr.start) * 1000L, qint64(ovr.end) * 1000L });
+            }
+        }
+        const QList<int> cardOutPairs = ResmedLoader::maskPairsWithoutData(pairsMs, coveredMs);
+        for (int i : cardOutPairs) {
+#ifdef SESSION_DEBUG
+            qDebug() << "Creating summary-only session for mask-on/off pair" << i << "of" << resday->date;
+#endif
+            saveSummaryOnlySession(resday->str.maskon[i], resday->str.maskoff[i]);
+        }
+    }
+
     // Diagnostic: compare day-level PLD-derived p95 against STR Leak95 when they differ >5%.
 }
 
@@ -3397,6 +3501,31 @@ QList<int> ResmedLoader::sessionsOverlappedByFiles(const QList<QPair<qint64, qin
     return overlapped;
 }
 
+QList<int> ResmedLoader::maskPairsWithoutData(const QList<QPair<qint64, qint64>> & pairsMs,
+                                              const QList<QPair<qint64, qint64>> & coveredMs)
+{
+    QList<int> withoutData;
+    for (int i = 0; i < pairsMs.size(); ++i) {
+        const qint64 on = pairsMs[i].first;
+        const qint64 off = pairsMs[i].second;
+        if ((on <= 0) || (off <= on)) {
+            continue;       // not a complete mask-on/off pair
+        }
+        const qint64 mid = on + (off - on) / 2;
+        bool covered = false;
+        for (const auto & span : coveredMs) {
+            if ((span.first <= mid) && (mid < span.second)) {
+                covered = true;
+                break;
+            }
+        }
+        if (!covered) {
+            withoutData.append(i);
+        }
+    }
+    return withoutData;
+}
+
 bool ResmedLoader::LoadEVE(Session *sess, const QString & path, qint64 graceEndMs)
 {
     QElapsedTimer time;
@@ -3535,7 +3664,9 @@ bool ResmedLoader::LoadBRP(Session *sess, const QString & path)
 
     for (auto & es : edf.edfsignals) {
         long recs = es.sampleCnt * edf.GetNumDataRecords();
-        if (recs < 0)
+        // No samples (a header record count of 0, or one that isn't a number): nothing to
+        // add, no data array, and the sample rate below would divide by zero.
+        if (recs <= 0)
             continue;
         ChannelID code;
 

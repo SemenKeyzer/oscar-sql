@@ -34,7 +34,11 @@ enum SteadyBreathingState { SB_OFF, SB_INACTIVE ,SB_ACTIVE};
 // ApplicationWideSettings Strings
 const QString STR_CS_UserEventPieChart = "UserEventPieChart";
 const QString STR_IS_Multithreading = "EnableMultithreading";
-const QString STR_AS_GraphHeight = "GraphHeight";
+const QString STR_AS_GraphHeight = "GraphHeight";            // Obsolete, split into the two below
+const QString STR_AS_DailyGraphHeight = "DailyGraphHeight";
+const QString STR_AS_OverviewGraphHeight = "OverviewGraphHeight";
+//! \brief Default normal (unscaled) height of a graph, in pixels, on the Daily and Overview pages
+const int DefaultGraphHeight = 150;
 const QString STR_AS_DailyPanelWidth = "DailyPanelWidth";
 const QString STR_AS_RightPanelWidth = "RightPanelWidth";
 const QString STR_AS_AntiAliasing = "UseAntiAliasing";
@@ -67,11 +71,13 @@ const QString STR_AS_GraphTooltips = "GraphTooltips";
 const QString STR_AS_UseFusionTheme = "UseFusionTheme";
 const QString STR_AS_UseNewWelcome = "UseNewWelcome";
 const QString STR_AS_WelcomeCardColour = "WelcomeCardColour";
+const QString STR_AS_ShowInsights = "ShowInsights";
 const QString STR_AS_ColorScheme = "ColorScheme";
 const QString STR_AS_UseSystemTooltipColors = "UseSystemTooltipColors";
 const QString STR_AS_LineThickness = "LineThickness";
 const QString STR_AS_GridLineOpacity = "GridLineOpacity";
 const QString STR_AS_LineCursorMode = "LineCursorMode";
+const QString STR_AS_ShowSettingsChanges = "ShowSettingsChanges";
 const QString STR_AS_CalendarVisible = "CalendarVisible";
 const QString STR_AS_RightSidebarVisible = "RightSidebarVisible";
 const QString STR_AS_RightSidebarPanel = "RightSidebarPanel";
@@ -92,6 +98,17 @@ const QString STR_US_RemoveCardReminder = "RemoveCardReminder";
 const QString STR_US_HasSDCardImport = "HasSDCardImport";
 const QString STR_US_NotifyMessagBoxOption = "NotifyMessagBoxOption";
 const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshots";
+const QString STR_US_ScreenshotSaveMode = "ScreenshotSaveMode";
+const QString STR_US_ScreenshotFolder = "ScreenshotFolder";
+const QString STR_US_ScreenshotToClipboard = "ScreenshotToClipboard";
+
+//! \brief Where a screenshot goes. The values are stored in the preferences, so they must not change.
+enum ScreenshotSaveMode {
+    SSM_ClipboardOnly = 0,  //!< Copied to the clipboard, no file written
+    SSM_Ask = 1,            //!< A save dialog is shown each time
+    SSM_DataFolder = 2,     //!< Saved in the Screenshots folder of the OSCAR Data folder
+    SSM_CustomFolder = 3    //!< Saved in the folder the user picked (screenshotFolder())
+};
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
 const QString STR_IS_CacheSessions = "MemoryHog";
 
@@ -130,7 +147,8 @@ public:
 
   bool m_usePixmapCaching, m_antiAliasing, m_squareWavePlots,m_graphTooltips, m_lineCursorMode, m_animations, m_useFusionTheme, m_useSystemTooltipColors;
   bool m_showPerformance, m_showDebug;
-  int m_tooltipTimeout, m_graphHeight, m_scrollDampening;
+  bool m_showSettingsChanges;
+  int m_tooltipTimeout, m_dailyGraphHeight, m_overviewGraphHeight, m_scrollDampening;
   int m_alternatingColorsCombo;
   bool m_multithreading, m_cacheSessions;
   float m_lineThickness;
@@ -162,8 +180,10 @@ public:
   bool calendarVisible() const { return getPref(STR_AS_CalendarVisible).toBool(); }
   inline int scrollDampening() const { return m_scrollDampening; }
   inline int tooltipTimeout() const { return m_tooltipTimeout; }
-  //! \brief Returns the normal (unscaled) height of a graph
-  inline int graphHeight() const { return m_graphHeight; }
+  //! \brief Returns the normal (unscaled) height of a Daily page graph
+  inline int dailyGraphHeight() const { return m_dailyGraphHeight; }
+  //! \brief Returns the normal (unscaled) height of an Overview page graph
+  inline int overviewGraphHeight() const { return m_overviewGraphHeight; }
   //! \brief Returns the normal (unscaled) height of a graph
   int dailyPanelWidth() const { return getPref(STR_AS_DailyPanelWidth).toInt(); }
   //! \brief Returns the normal (unscaled) height of a graph
@@ -199,6 +219,9 @@ public:
   WelcomeCardColour welcomeCardColour() const {
       return WelcomeCardColour(getPref(STR_AS_WelcomeCardColour).toInt());
   }
+  //! \brief Whether the Insights page can be reached: its tab, Welcome tile and View menu entry.
+  //!        The page calculates nothing until it is shown, so hiding these turns Insights off.
+  bool showInsights() const { return getPref(STR_AS_ShowInsights).toBool(); }
   //! \brief Whether the application is light, dark, or follows the operating system
   ColorSchemeChoice colorScheme() const {
       return ColorSchemeChoice(getPref(STR_AS_ColorScheme).toInt());
@@ -212,6 +235,8 @@ public:
   inline int gridLineOpacity() const { return m_gridLineOpacity; }
   //! \brief Whether to show line cursor
   inline bool lineCursorMode() const { return m_lineCursorMode; }
+  //! \brief Whether the Overview graphs mark each change of device settings with a dashed line
+  inline bool showSettingsChanges() const { return m_showSettingsChanges; }
   //! \brief Whether to show the right sidebar
   bool rightSidebarVisible() const { return getPref(STR_AS_RightSidebarVisible).toBool(); }
   //! \brief Index of the last-selected right sidebar panel (1=Bookmarks, 2=Records; 0 was the
@@ -241,6 +266,15 @@ public:
   bool hasSDCardImport() const { return getPref(STR_US_HasSDCardImport).toBool(); }
   bool notifyMessagBoxOption() const { return getPref(STR_US_NotifyMessagBoxOption).toBool(); }
   bool dontAskWhenSavingScreenshots() const { return getPref(STR_US_DontAskWhenSavingScreenshots).toBool(); }
+  //! \brief Where screenshots go, see ScreenshotSaveMode
+  ScreenshotSaveMode screenshotSaveMode() const {
+      int mode = getPref(STR_US_ScreenshotSaveMode).toInt();
+      return (mode < SSM_ClipboardOnly || mode > SSM_CustomFolder) ? SSM_Ask : ScreenshotSaveMode(mode);
+  }
+  //! \brief The folder screenshots are saved in when the mode is SSM_CustomFolder
+  QString screenshotFolder() const { return getPref(STR_US_ScreenshotFolder).toString(); }
+  //! \brief Whether a saved screenshot is copied to the clipboard as well
+  bool screenshotToClipboard() const { return getPref(STR_US_ScreenshotToClipboard).toBool(); }
   bool autoOpenLastUsed() const { return getPref(STR_GEN_AutoOpenLastUsed).toBool(); }
   //! \brief Whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   bool showDatabaseMenu() const { QSettings s; return s.value("ShowDatabaseMenu", false).toBool(); }
@@ -258,8 +292,10 @@ public:
   void setCalendarVisible(bool b) { setPref(STR_AS_CalendarVisible, b); }
   void setScrollDampening(int i) { setPref(STR_US_ScrollDampening, m_scrollDampening=i); }
   void setTooltipTimeout(int i) { setPref(STR_US_TooltipTimeout, m_tooltipTimeout=i); }
-  //! \brief Set the normal (unscaled) height of a graph.
-  void setGraphHeight(int height) { setPref(STR_AS_GraphHeight, m_graphHeight=height); }
+  //! \brief Set the normal (unscaled) height of a Daily page graph.
+  void setDailyGraphHeight(int height) { setPref(STR_AS_DailyGraphHeight, m_dailyGraphHeight=height); }
+  //! \brief Set the normal (unscaled) height of an Overview page graph.
+  void setOverviewGraphHeight(int height) { setPref(STR_AS_OverviewGraphHeight, m_overviewGraphHeight=height); }
   //! \brief Set the normal (unscaled) height of a graph.
   void setDailyPanelWidth(int width) { setPref(STR_AS_DailyPanelWidth, width); }
   //! \brief Set the normal (unscaled) height of a graph.
@@ -293,6 +329,8 @@ public:
   void setUseNewPages(bool b) { setPref(STR_AS_UseNewWelcome, b); }
   //! \brief Sets how the redesigned Welcome page colours its metric cards
   void setWelcomeCardColour(WelcomeCardColour c) { setPref(STR_AS_WelcomeCardColour, int(c)); }
+  //! \brief Sets whether the Insights page can be reached (tab, Welcome tile, View menu entry)
+  void setShowInsights(bool b) { setPref(STR_AS_ShowInsights, b); }
   //! \brief Sets whether the application is light, dark, or follows the operating system
   void setColorScheme(ColorSchemeChoice c) { setPref(STR_AS_ColorScheme, int(c)); }
   //! \brief Sets whether tooltips use the system's colors. ToolTipColors::apply() puts it into effect.
@@ -308,6 +346,8 @@ public:
   void setGridLineOpacity(int v) { setPref(STR_AS_GridLineOpacity, m_gridLineOpacity=v); }
   //! \brief Sets whether to display Line Cursor
   void setLineCursorMode(bool b) { setPref(STR_AS_LineCursorMode, m_lineCursorMode=b); }
+  //! \brief Sets whether the Overview graphs mark each change of device settings (their graph menu)
+  void setShowSettingsChanges(bool b) { setPref(STR_AS_ShowSettingsChanges, m_showSettingsChanges=b); }
   //! \brief Sets whether to display the right sidebar
   void setRightSidebarVisible(bool b) { setPref(STR_AS_RightSidebarVisible, b); }
   //! \brief Saves the index of the active right sidebar panel
@@ -321,6 +361,14 @@ public:
   void setHasSDCardImport(bool b) { setPref(STR_US_HasSDCardImport, b); }
   void setNotifyMessagBoxOption(bool b) { setPref(STR_US_NotifyMessagBoxOption, b); }
   void setDontAskWhenSavingScreenshots(bool b) { setPref(STR_US_DontAskWhenSavingScreenshots, b); }
+  //! \brief Sets where screenshots go. The older on/off setting is kept in step, for
+  //! earlier versions of OSCAR that open the same data folder.
+  void setScreenshotSaveMode(ScreenshotSaveMode mode) {
+      setPref(STR_US_ScreenshotSaveMode, int(mode));
+      setPref(STR_US_DontAskWhenSavingScreenshots, mode == SSM_DataFolder);
+  }
+  void setScreenshotFolder(const QString &folder) { setPref(STR_US_ScreenshotFolder, folder); }
+  void setScreenshotToClipboard(bool b) { setPref(STR_US_ScreenshotToClipboard, b); }
   void setShowPersonalData(bool b) { setPref(STR_US_ShowPersonalData, b); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   void setShowDatabaseMenu(bool b) { QSettings s; s.setValue("ShowDatabaseMenu", b); }

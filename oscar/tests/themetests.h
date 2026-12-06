@@ -16,6 +16,10 @@ private slots:
     void testWizardStatusColours();
     void testEveryRoleDefined();
     void testTintsSitBetweenSurfaceAndColour();
+    void testNeutralMarkStandsApartFromGood();
+    void testContrast();
+    void testAccentInkKeepsALegibleAccent();
+    void testAccentInkFixesPaleAccent();
     void testCss();
     void testFontScalesApplicationFont();
     void testRadiusMatchesWizard();

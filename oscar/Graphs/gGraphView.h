@@ -48,11 +48,21 @@
 #include <SleepLib/day.h>
 
 
+/*! \class MinMaxWidget
+    \brief The Y-axis scaling controls shown in a graph's menu.
+
+    Classic menu: a scaling mode list (Auto-Fit, Defaults, Override) with the Override Min and
+    Max, which are enabled once Override is picked.
+
+    Card look menu (overrideOnly): Min, Max and reset alone, under "Override scale...". Auto,
+    Default and Dynamic are items of the menu itself there, so there is no mode list: using
+    Min, Max or reset switches the graph to Override (see selectOverride()).
+ */
 class MinMaxWidget:public QWidget
 {
      Q_OBJECT
 public:
-    explicit MinMaxWidget(gGraph * graph, QWidget *parent);
+    explicit MinMaxWidget(gGraph * graph, QWidget *parent, bool overrideOnly = false);
      ~MinMaxWidget() {}
 
     void createLayout();
@@ -74,7 +84,19 @@ public slots:
     void onMaxChanged(double d);
     void onComboChanged(int idx);
     void onResetClicked();
+signals:
+    //! \brief Card look: the graph has just been switched to Override from this widget
+    void overrideSelected();
 protected:
+    //! \brief Card look: a mouse press in Min or Max selects Override with the values shown
+    bool eventFilter(QObject * watched, QEvent * event) override;
+    //! \brief Card look: makes the Min and Max shown the graph's Override range and switches
+    //! the graph to Override (which also switches Dynamic off)
+    void selectOverride();
+    //! \brief Sets the spin boxes' step to suit the range min..max
+    void setStepFor(double min, double max);
+
+    bool m_overrideOnly = false;    //!< Card look: no scaling mode list
     gGraph * graph;
     QComboBox *combobox;
 //    QCheckBox *checkbox;
@@ -100,10 +122,13 @@ public:
 
     void setFont(QFont & font);
     QFont & font() { return m_font; }
+    //! \brief Draws the text in \a color instead of the palette's text colour (an invalid colour goes back to the palette's)
+    void setTextColor(const QColor &color);
 
     virtual void paintEvent(QPaintEvent *);
 
     QFont m_font;
+    QColor m_textColor;     //!< See setTextColor(); invalid = the palette's text colour
     QString m_text;
     Qt::Alignment m_alignment;
     QElapsedTimer time;
@@ -364,6 +389,13 @@ class gGraphView
     //! \brief How this view frames its graphs (Classic unless set otherwise)
     GraphLook look() const { return m_look; }
 
+    //! \brief Sets the normal (unscaled) graph height this view uses for a reset layout and paging.
+    //! The Daily and Overview pages each have their own (Preferences > Appearance).
+    void setDefaultGraphHeight(int height) { m_defaultGraphHeight = height; }
+
+    //! \brief The normal (unscaled) graph height of this view (see setDefaultGraphHeight())
+    int defaultGraphHeight() const { return m_defaultGraphHeight; }
+
     //! \brief True when graphs are drawn as outlined cards with a header
     bool cardLook() const { return m_look == GraphLook::Card; }
 
@@ -453,7 +485,8 @@ public:
 
     QString settingsFilename (QString title,QString folderName="" ,QString ext=".shg");
 
-    //! \brief Serializes graph layout state (order, heights, min/max Y, pinning) to a raw byte array.
+    //! \brief Serializes graph layout state (order, heights, min/max Y, scaling mode, Dynamic
+    //! scale, pinning) to a raw byte array.
     QByteArray serializeSettings();
 
     //! \brief Deserializes graph layout state from a raw byte array. Returns false on format error.
@@ -597,11 +630,48 @@ public:
         The pixmap carries the widget's device pixel ratio. */
     QPixmap renderToRasterPixmap();
 
+    /*! \brief Readies the view for a full-height screenshot (see Daily::grabTall())
+
+        Call while the view is still shown, and pair with endTallCapture(). Until then:
+        - the graphs are drawn from the top of the list (the scroll offset is set aside);
+        - a graph that leaves its time scale to the page (setSharedXAxis()) draws its own,
+          and is that much taller so its plot keeps the height it has on screen;
+        - the scale that stretches a few graphs to fill the view is held as it is on screen,
+          even while the view is hidden for the capture. */
+    void beginTallCapture();
+
+    /*! \brief The height the graphs need in a full-height screenshot
+
+        The graph crossing \a needed is drawn whole and is the last one
+        (TallCapture::graphAreaHeight()). Valid between beginTallCapture() and endTallCapture().
+        \param needed The height at which the left sidebar is shown to its bottom
+        \return The height to draw the graphs at, never less than \a needed */
+    int tallCaptureHeight(int needed) const;
+
+    /*! \brief Renders the graphs to a raster pixmap of \a size, in the widget's coordinates
+        scaled by its device pixel ratio, without touching OpenGL
+
+        As renderToRasterPixmap(), but at a size other than the widget's own, so the view (a
+        QOpenGLWidget) never has to grow to the height of the screenshot. Valid between
+        beginTallCapture() and endTallCapture(). */
+    QPixmap renderTallRasterPixmap(const QSize &size);
+
+    //! \brief Puts back what beginTallCapture() changed and schedules a repaint
+    void endTallCapture();
+
     //! \brief Used internally by graph mousehandler to set modifier state
     void setMetaSelect(bool b) { m_metaselect = b; }
 
-    //! \brief The current time the mouse pointer is hovering over
+    /*! \brief The time the mouse pointer is hovering over, where the graphs draw the line
+        cursor; 0 while there is none (see hasCurrentTime()) */
     inline double currentTime() { return m_currenttime; }
+
+    /*! \brief Whether the line cursor has a time. It has none until the mouse has been over a
+        graph, and none again once the mouse has left the view (see leaveEvent()). */
+    inline bool hasCurrentTime() const { return m_currenttime > 1; }
+
+    //! \brief Forgets the line cursor's time, so that no graph draws the line
+    inline void clearCurrentTime() { m_currenttime = 0; }
 
     //! \brief Returns a context formatted text string with the currently selected time range in days
     QString getRangeInDaysString();
@@ -694,7 +764,12 @@ public:
     void mouseReleaseEvent(QMouseEvent *event) override;
     //! \brief Mouse Button Double Click Event somewhere in main gGraphArea, propagates to the individual graphs
     void mouseDoubleClickEvent(QMouseEvent *event) override;
-    //! \brief Mouse Wheel Event somewhere in main gGraphArea, propagates to the individual graphs
+    /*! \brief Mouse wheel or touchpad scroll somewhere in the main graph area.
+
+        With no modifier key, a vertical movement scrolls the list of graphs and a horizontal
+        movement (a two-finger sideways swipe, or a tilt wheel) pans the graphs in time. An
+        event is treated as horizontal when its horizontal movement is the larger of the two.
+        With Ctrl held, the event is passed to the graph under the pointer, which zooms. */
     void wheelEvent(QWheelEvent *event) override;
     //! \brief Keyboard event while main gGraphArea has focus.
     void keyPressEvent(QKeyEvent *event) override;
@@ -801,12 +876,19 @@ public:
 
     QAction * zoom100_action;
     QAction * reset_action;                 //!< "Reset Graph Heights"
+    /*! \brief "Show Settings Changes": ticked while the Overview graphs mark each change of
+        device settings with a dashed line (AppSetting->showSettingsChanges(), one setting for
+        all of them). Only in the menu of a graph that has those lines (gSettingsChangeLines). */
+    QAction * m_settingsChangesAction = nullptr;
 
     // Card look menu (built on first use by arrangeCardMenu)
     //! \brief Puts the menu's items in the card look's order, under its section headings (once)
     void arrangeCardMenu();
     //! \brief A section heading for the card menu: a small bold label that cannot be chosen
     QAction * menuHeading(const QString &text);
+    //! \brief Ticks the one Y-axis item that describes what graph g's axis is doing: Dynamic
+    //! while it is in effect, otherwise the scaling mode (Auto, Default or Override)
+    void updateScaleTicks(gGraph *g);
     bool m_cardMenuBuilt = false;
     QAction * m_headDisplay = nullptr;
     QAction * m_headYAxis = nullptr;
@@ -821,14 +903,33 @@ public:
 
     bool m_showAuthorMessage;
     GraphLook m_look = GraphLook::Classic;  //!< How graphs are framed (see setLook())
+    int m_defaultGraphHeight;               //!< See setDefaultGraphHeight()
     bool m_sharedXAxis = false;             //!< See setSharedXAxis()
+
+    // Full-height screenshot (beginTallCapture() .. endTallCapture())
+    bool m_tallCapture = false;             //!< Between beginTallCapture() and endTallCapture()
+    bool m_tallOwnAxes = false;             //!< The graphs draw the time scale they left to the page
+    int m_tallSavedOffsetY = 0;             //!< The scroll offset to put back
+    QSize m_canvas;                         //!< Size being drawn at; invalid = the widget's own
+
+    //! \brief The width the paint path draws at: the widget's, or that of renderTallRasterPixmap()
+    int viewWidth() const { return m_canvas.isValid() ? m_canvas.width() : width(); }
+    //! \brief The height the paint path draws at: the widget's, or that of renderTallRasterPixmap()
+    int viewHeight() const { return m_canvas.isValid() ? m_canvas.height() : height(); }
+
+    /*! \brief The height \a g is drawn at: its own height by the view's scale, plus, in a
+        full-height screenshot, the height of the time scale it normally leaves to the page */
+    float drawnHeight(gGraph *g) const;
 
   signals:
     //! \brief The view has just drawn itself
     void painted();
     //! \brief The user switched a summary chart's dotted line on or off
     void summaryLinesChanged();
+    //! \brief Sent on each paint while the line cursor has a time: that time, or 0 with no graphs drawn
     void updateCurrentTime(double);
+    /*! \brief Sent on each paint while there is no line cursor (it is switched off, or the mouse
+        is not over the graphs): the time range shown, the start 0 with no graphs drawn */
     void updateRange(double,double);
     void GraphsChanged();
     void XBoundsChanged(qint64 ,qint64);

@@ -18,6 +18,7 @@
 #include <QRunnable>
 #include <QThread>
 #include <QMutex>
+#include <QAtomicInt>
 #include <QSemaphore>
 
 #include <functional>
@@ -108,7 +109,8 @@ class Machine
     //!        number of sessions removed so far, for progress reporting.
     bool Purge(int secret, const std::function<void(int)> &onSessionPurged = nullptr);
 
-    //! \brief Unlink a session from any device related indexes
+    //! \brief Unlink a session from any device related indexes, clearing the cached hours of
+    //!        each day it is taken out of
     bool unlinkSession(Session * sess);
 
     bool unlinkDay(Day * day);
@@ -133,7 +135,7 @@ class Machine
     //! \brief True once the device has scored an obstructive or central hypopnea, i.e. it
     //! splits hypopneas by mechanism and OAHI/CAHI are meaningful for it. Derived from
     //! the data, never declared by a loader (GitLab #261). See
-    //! Notes/specs/2026-09-14-oh-ch-capability-gating-design.md.
+    //! Notes/Design/2026-09-14-oh-ch-capability-gating-design.md.
     inline bool reportsHypopneaMechanism() const {
         return hasReportedEvents(CPAP_ObstructiveHypopnea) || hasReportedEvents(CPAP_CentralHypopnea);
     }
@@ -165,6 +167,15 @@ class Machine
         \a s, which keeps the earliest part and its session ID.
         */
     bool AddSession(Session *s, bool allowOldSessions=false);
+
+    /*! rief Number of new sessions this device has accepted since it was loaded.
+
+        Counts AddSession() calls from imports (allowOldSessions false) that were accepted,
+        so the import code can tell which devices received sessions and stamp
+        last_imported on those alone (GitLab #344). Sessions loaded from the database
+        (allowOldSessions true) are not counted.
+        */
+    int sessionsAddedCount() const { return m_sessionsAdded.loadRelaxed(); }
 
     //! \brief Find the date this session belongs in, according to profile settings
     QDate pickDate(qint64 start);
@@ -219,8 +230,15 @@ class Machine
     inline void setSerial(QString value) { info.serial = value; }
     inline void setType(MachineType type) { info.type = type; }
     inline void setCap(quint32 value) { info.cap = value; }
-    inline void setPurgeDate(QDate value) {info.purgeDate = value; }
-    inline void clearPurgeDate() {info.purgeDate = QDate(); }
+    /*! \brief Sets the date the next import should go back to, and stores it.
+
+        A purge sets this so that the purged day is read from the card again. The date is
+        written to the device's database row at once, so that it survives a restart of
+        OSCAR (GitLab #415). A device that has no row yet keeps it in memory; it is stored
+        with the rest of the device when the row is created. */
+    void setPurgeDate(QDate value);
+    //! \brief Removes the purge date, in memory and in the database. Called after an import.
+    inline void clearPurgeDate() { setPurgeDate(QDate()); }
 
     //! \brief Returns the database primary key for this machine
     inline qint64 getDatabaseId() const { return m_database_id; }
@@ -241,8 +259,19 @@ class Machine
     //! \brief Save this machine to the database
     bool SaveToDatabase();
 
+    /*! \brief Writes info.properties into this device's database row, merged with what is
+        stored there.
+
+        Keys in info.properties replace stored ones; stored keys the loader does not supply
+        (capabilities, and timeoffsets or purgedate carried over from OSCAR 1.x) are kept.
+        Nothing is written when the merge changes nothing, so it is cheap to call after
+        every import. A device without a database row is left alone (GitLab #420).
+        \return false if the row could not be read or written, true otherwise. */
+    bool storeProperties();
+
     void setLoaderName(QString value);
 
+    //! \brief The channels of the given type(s) this device has data for, in ascending channel id
     QList<ChannelID> availableChannels(quint32 chantype);
 
     MachineLoader * loader() { return m_loader; }
@@ -251,6 +280,9 @@ class Machine
     const MachineInfo getInfo() { return info; }
 
     void updateChannels(Session * sess);
+    //! \brief Rebuild the available channel list from the sessions, dropping channels
+    //! that no session has any more (e.g. user flags after Custom User Flagging is turned off).
+    void rebuildChannels();
 
     QString getPixmapPath();
     QPixmap & getPixmap();
@@ -321,6 +353,10 @@ class Machine
     //! Guards m_reportedChannels: AddSession() is called from loader worker threads
     //! (ResMed, BMC), while the summary writers read the set (GitLab #313).
     mutable QMutex m_reportedChannelsMutex;
+
+    //! New sessions accepted by AddSession(); see sessionsAddedCount(). Atomic because
+    //! loader worker threads call AddSession().
+    QAtomicInt m_sessionsAdded;
 
     QString m_summaryPath;
     QString m_eventsPath;

@@ -19,14 +19,17 @@ enum class DeviceFamily {
     Classic,     // SleepU, Checkme O2, O2Ring, ...: supported
     O2RingS,     // O2Ring S and relatives: their own protocol (see O2RingSDialect)
     Emay,        // EMAY EMO-80: EMAY's own protocol (see EmayDownloader)
-    Unsupported, // recognised but not supported yet: Contec's Bluetooth models ("SpO2xx")
-                 // and EMAY's models that use Contec's protocol (SleepO2, EMO-90, EMO-100, ...)
+    Contec,      // Contec's Bluetooth LE models ("SpO2xx") and EMAY's models that use Contec's
+                 // protocol (SleepO2, EMO-90, EMO-100, ...): see ContecDownloader
+    Unsupported, // recognised but not supported yet (none at present); the import panel
+                 // can only read such a device's details for the log
 };
 
 //! True for the families OSCAR can download from.
 inline bool isSupported(DeviceFamily family)
 {
-    return family == DeviceFamily::Classic || family == DeviceFamily::O2RingS || family == DeviceFamily::Emay;
+    return family == DeviceFamily::Classic || family == DeviceFamily::O2RingS || family == DeviceFamily::Emay
+        || family == DeviceFamily::Contec;
 }
 
 } // namespace ViatomBle

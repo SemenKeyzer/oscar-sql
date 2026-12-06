@@ -96,6 +96,13 @@ public:
     bool deleteBySession(qint64 sessionId);
 
     /**
+     * @brief Delete all respiratory events of a profile
+     * @param profileId Database ID of the profile
+     * @return true if deletion successful
+     */
+    bool deleteByProfile(qint64 profileId);
+
+    /**
      * @brief Find sessions holding more respiratory_events rows than their event lists account for
      * @param profileId Database ID of the profile to check
      * @return Database IDs of the affected sessions (empty if none, or on error)

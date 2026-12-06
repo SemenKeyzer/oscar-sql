@@ -12,6 +12,7 @@
 
 #include <QGuiApplication>
 #include <QHeaderView>
+#include <QMenu>
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QFileInfo>
@@ -430,6 +431,7 @@ void ProfileSelector::updateProfileList()
 
 void ProfileSelector::updateProfileHighlight(QString name)
 {
+    if (!model || !proxy) return;
 
     // Clear the previous mark: plain font and no tag. Text colour comes from the stylesheet.
     QFont font = ui->profileView->font();
@@ -442,6 +444,10 @@ void ProfileSelector::updateProfileHighlight(QString name)
         }
         model->setData(model->index(row, 0, QModelIndex()), QVariant(), UiKit::TagDelegate::TagRole);
     }
+
+    // No profile is open. Stop here: a row left without a name (e.g. by a cancelled
+    // import) would otherwise match the empty name and be marked as open.
+    if (name.isEmpty()) return;
 
     // Mark the open profile: bold, with an "Open" tag after its name
     font.setBold(true);
@@ -476,12 +482,63 @@ Profile *ProfileSelector::SelectProfile(QString profname)
     return prof;
 }
 
+void ProfileSelector::selectRow(const QString &name)
+{
+    if (!proxy || name.isEmpty()) return;
+
+    for (int row = 0; row < proxy->rowCount(); row++) {
+        const QModelIndex idx = proxy->index(row, 0, QModelIndex());
+        if (proxy->data(idx, Qt::UserRole+2).toString() == name) {
+            ui->profileView->setCurrentIndex(idx);
+            ui->profileView->scrollTo(idx);
+            return;
+        }
+    }
+}
+
 void ProfileSelector::on_profileView_doubleClicked(const QModelIndex &index)
 {
     QModelIndex idx = proxy->index(index.row(), 0, QModelIndex());
     QString profname = proxy->data(idx, Qt::UserRole+2).toString();
 
     mainwin->OpenProfile(profname);
+}
+
+void ProfileSelector::on_profileView_customContextMenuRequested(const QPoint &pos)
+{
+    // The menu acts on the row under the pointer, so select it: the info panel and the
+    // buttons then show the same profile the menu is about.
+    const QModelIndex index = ui->profileView->indexAt(pos);
+    if (index.isValid()) ui->profileView->setCurrentIndex(index);
+
+    // As on_selectionChanged(): a listed profile that Profiles::Scan() did not load can be
+    // neither opened nor edited. Below the last row only New applies.
+    const QString name = index.isValid() ? selectedProfileName() : QString();
+    const bool loaded = index.isValid() && Profiles::profiles.contains(name);
+    const bool isOpen = loaded && p_profile && (Profiles::profiles.value(name) == p_profile);
+
+    QMenu menu(this);
+    QAction *newAction = menu.addAction(tr("New Profile"));
+    QAction *openAction = menu.addAction(tr("Open Profile"));
+    QAction *editAction = menu.addAction(tr("Edit Profile"));
+    QAction *closeAction = menu.addAction(tr("Close Profile"));
+    openAction->setEnabled(loaded && !isOpen);
+    editAction->setEnabled(loaded);
+    closeAction->setEnabled(isOpen);
+
+    const QAction *chosen = menu.exec(ui->profileView->viewport()->mapToGlobal(pos));
+    if (chosen == newAction) {
+        on_buttonNewProfile_clicked();
+    } else if (chosen == openAction) {
+        on_buttonOpenProfile_clicked();
+    } else if (chosen == editAction) {
+        on_buttonEditProfile_clicked();
+    } else if (chosen == closeAction) {
+        // Saving a large profile can take a moment; CloseProfile() also clears the "Open" tag
+        QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+        mainwin->CloseProfile();
+        QGuiApplication::restoreOverrideCursor();
+    }
 }
 
 void ProfileSelector::on_profileFilter_textChanged(const QString &arg1)
@@ -520,7 +577,7 @@ void ProfileSelector::on_buttonEditProfile_clicked()
 {
     if (ui->profileView->currentIndex().isValid()) {
         QString name = proxy->data(proxy->index(ui->profileView->currentIndex().row(), 0, QModelIndex()), Qt::UserRole+2).toString();
-        qDebug() << "Editing" << name;
+        qDebug() << "Profile: user requested edit of" << name;
 
         Profile * prof = Profiles::profiles[name];
         //SelectProfile(name); // may not be necessary...
@@ -529,7 +586,9 @@ void ProfileSelector::on_buttonEditProfile_clicked()
         newprof->edit(name);
         newprof->setWindowModality(Qt::ApplicationModal);
         newprof->setModal(true);
-        if (newprof->exec() != NewProfile::Rejected) {
+        const bool saved = (newprof->exec() != NewProfile::Rejected);
+        qDebug() << "Profile: edit of" << name << (saved ? "saved" : "cancelled");
+        if (saved) {
             QString usersname;
             if (!prof->user->lastName().isEmpty()) {
                 usersname = formattedName(prof->user->lastName(), prof->user->firstName());
@@ -537,7 +596,8 @@ void ProfileSelector::on_buttonEditProfile_clicked()
 
             proxy->setData(proxy->index(ui->profileView->currentIndex().row(), 5, QModelIndex()), usersname);
             proxy->setData(proxy->index(ui->profileView->currentIndex().row(), 5, QModelIndex()), nameSortKey(prof->user->lastName(), prof->user->firstName()), MySortFilterProxyModel2::NameSortRole);
-            if (prof == p_profile) updateProfileHighlight(name);
+            // The dialog may have renamed the profile, so ask the profile for its name
+            if (prof == p_profile) updateProfileHighlight(prof->user->userName());
         }
 
         delete newprof;
@@ -548,6 +608,7 @@ void ProfileSelector::on_buttonEditProfile_clicked()
 
 void ProfileSelector::on_buttonNewProfile_clicked()
 {
+    qDebug() << "Profile: user requested a new profile";
     if (p_profile)
         mainwin->CloseProfile();
 
@@ -556,6 +617,7 @@ void ProfileSelector::on_buttonNewProfile_clicked()
     newprof->setWindowModality(Qt::ApplicationModal);
     newprof->setModal(true);
     if (newprof->exec() == NewProfile::Accepted) {
+        qDebug() << "Profile: created new profile" << AppSetting->profileName();
         p_profile = Profiles::Get(AppSetting->profileName());
         if (p_profile != nullptr) {
             QString name = p_profile->user->userName();
@@ -571,6 +633,8 @@ void ProfileSelector::on_buttonNewProfile_clicked()
             p_profile=nullptr;
         }
         updateProfileList();
+    } else {
+        qDebug() << "Profile: new profile cancelled";
     }
     delete newprof;
 }
@@ -581,6 +645,7 @@ void ProfileSelector::on_buttonDestroyProfile_clicked()
         QString name = proxy->data(proxy->index(ui->profileView->currentIndex().row(), 0, QModelIndex()), Qt::UserRole+2).toString();
         // profiles.value() avoids inserting a null entry when the profile has a missing directory
         Profile * profile = Profiles::profiles.value(name, nullptr);
+        qDebug() << "Profile: user requested deletion of" << name;
 
         // For profiles whose directory is missing (e.g. a cancelled import that left a DB
         // row behind), profile is null. Resolve the path from the database instead.
@@ -628,10 +693,13 @@ void ProfileSelector::on_buttonDestroyProfile_clicked()
         confirmdlg.connect(&accept, SIGNAL(clicked()), &confirmdlg, SLOT(accept()));
         confirmdlg.connect(&lineedit, SIGNAL(returnPressed()), &confirmdlg, SLOT(accept()));
 
-        if (confirmdlg.exec() != QDialog::Accepted)
+        if (confirmdlg.exec() != QDialog::Accepted) {
+            qDebug() << "Profile: deletion of" << name << "cancelled";
             return;
+        }
 
         if (lineedit.text().compare(tr("DELETE"))!=0) {
+            qDebug() << "Profile: deletion of" << name << "not confirmed (DELETE not typed)";
             QMessageBox::information(NULL, tr("Sorry"), tr("You need to enter DELETE in capital letters."), QMessageBox::Ok);
             return;
         }

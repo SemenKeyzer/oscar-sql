@@ -121,7 +121,8 @@ GIT_INFO_FILE = $$relative_path($$_PRO_FILE_PWD_/git_info.h, $$OUT_PWD)
 gitinfotarget.target = $$GIT_INFO_FILE
 gitinfotarget.depends = FORCE
 
-win32 {
+# QMAKE_HOST.os (not win32, the *target*): a Linux host cross-compiling for win32 has no cmd.exe/xcopy.
+equals(QMAKE_HOST.os, Windows) {
     system("cmd /c \"$$_PRO_FILE_PWD_/update_gitinfo.bat\"")
     message("Updating gitinfo.h for Windows build")
     gitinfotarget.commands = "cmd /c \"$$_PRO_FILE_PWD_/update_gitinfo.bat\""
@@ -140,7 +141,7 @@ QMAKE_EXTRA_TARGETS += gitinfotarget
 # Regenerate exports/system_report_strings.cpp from docs/system_reports.orf when the .orf changes.
 orf_strings.target  = $$_PRO_FILE_PWD_/exports/system_report_strings.cpp
 orf_strings.depends = $$_PRO_FILE_PWD_/docs/system_reports.orf
-win32 {
+equals(QMAKE_HOST.os, Windows) {
     orf_strings.commands = python $$_PRO_FILE_PWD_/../Tools/gen_system_report_strings.py
 } else {
     orf_strings.commands = python3 $$_PRO_FILE_PWD_/../Tools/gen_system_report_strings.py
@@ -173,6 +174,7 @@ macx  {
   QMAKE_TARGET_BUNDLE_PREFIX = "org.oscar-team"
 # QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.13
   LIBS             += -lz
+  LIBS             += -framework IOKit -framework CoreFoundation   # Viatom/Checkme USB cable (HID)
   ICON              = icons/OSCAR.icns
 } else:haiku {
     LIBS            += -lz -lGLU
@@ -220,9 +222,9 @@ TRANSLATIONS = $$files($$PWD/../Translations/*.ts)
 # every Qt-internal string (QFileDialog labels, standard dialog buttons) stays in English.
 EXTRA_TRANSLATIONS = $$files($$PWD/../Translations/qt/*.ts)
 
-# qtPrepareTool(LRELEASE, lrelease)
-LRELEASE = $$[QT_INSTALL_BINS]/lrelease
-win32: LRELEASE = $${LRELEASE}.exe
+# qtPrepareTool (not QT_INSTALL_BINS+win32): resolves the build-machine's lrelease and adds
+# .exe only when the build machine itself is Windows, so cross-compiling from Linux works.
+qtPrepareTool(LRELEASE, lrelease, , system)
 
 ALL_TRANSLATIONS = $${TRANSLATIONS} $${EXTRA_TRANSLATIONS}
 
@@ -278,7 +280,7 @@ macx {
 
     TRANS_FILES = $${TRANSLATIONS_FILES}
 
-    win32 {
+    equals(QMAKE_HOST.os, Windows) {
         TRANS_FILES_WIN = $${TRANS_FILES}
         TRANS_FILES_WIN ~= s,/,\\,g
         DDIR ~= s,/,\\,g
@@ -341,6 +343,7 @@ SOURCES += \
     notifyMessageBox.cpp \
     overview.cpp \
     oximeterimport.cpp \
+    rs01page.cpp \
     preferencesdialog.cpp \
     profileselector.cpp \
     profileselectorstyle.cpp \
@@ -361,12 +364,14 @@ SOURCES += \
     version.cpp \
     welcome.cpp \
     welcomepage.cpp \
+    insightspage.cpp \
     uikit/theme.cpp \
     uikit/comparison.cpp \
     uikit/formatting.cpp \
     uikit/actiontile.cpp \
     uikit/eventbar.cpp \
     uikit/label.cpp \
+    uikit/buttontabs.cpp \
     uikit/lineicons.cpp \
     uikit/metriccard.cpp \
     uikit/panel.cpp \
@@ -391,6 +396,7 @@ SOURCES += \
     Graphs/graphtheme.cpp \
     Graphs/overviewbars.cpp \
     Graphs/graphcard.cpp \
+    Graphs/tallcapture.cpp \
     Graphs/summarylines.cpp \
     Graphs/rangefigures.cpp \
     overviewstats.cpp \
@@ -408,6 +414,7 @@ SOURCES += \
     Graphs/gPressureChart.cpp \
     Graphs/gSegmentChart.cpp \
     Graphs/gSessionTimesChart.cpp \
+    Graphs/gSettingsChangeLines.cpp \
     Graphs/gSleepStageChart.cpp \
     Graphs/gspacer.cpp \
     Graphs/gStatsLine.cpp \
@@ -420,6 +427,7 @@ SOURCES += \
     Graphs/MinutesAtPressure.cpp \
     SleepLib/appsettings.cpp \
     SleepLib/calcs.cpp \
+    SleepLib/insights.cpp \
     SleepLib/common.cpp \
     SleepLib/day.cpp \
     SleepLib/deviceconnection.cpp \
@@ -432,6 +440,7 @@ SOURCES += \
     SleepLib/loader_plugins/apexDataParsing.cpp \
     SleepLib/loader_plugins/apex_loader.cpp \
     SleepLib/loader_plugins/bmcDataParsing.cpp \
+    SleepLib/loader_plugins/bmc_archive.cpp \
     SleepLib/loader_plugins/bmcG3xDataParsing.cpp \
     SleepLib/loader_plugins/bmc_loader.cpp \
     SleepLib/loader_plugins/bmcg3x_loader.cpp \
@@ -442,6 +451,10 @@ SOURCES += \
     SleepLib/loader_plugins/icon_loader.cpp \
     SleepLib/loader_plugins/intellipap_loader.cpp \
     SleepLib/loader_plugins/md300w1_loader.cpp \
+    SleepLib/loader_plugins/rs01_reader.cpp \
+    SleepLib/loader_plugins/rs01_import.cpp \
+    SleepLib/loader_plugins/rs01_clock.cpp \
+    SleepLib/loader_plugins/rs01_clocksetter.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -467,6 +480,7 @@ SOURCES += \
     SleepLib/viatomble/viatomble_protocol.cpp \
     SleepLib/viatomble/viatomble_usb.cpp \
     SleepLib/viatomble/emay.cpp \
+    SleepLib/viatomble/contec.cpp \
     viatomimportpanel.cpp \
     SleepLib/loader_plugins/weinmann_loader.cpp \
     SleepLib/loader_plugins/yuwell_loader.cpp \
@@ -482,6 +496,10 @@ SOURCES += \
     SleepLib/serialoximeter.cpp \
     SleepLib/session.cpp \
     SleepLib/session_split.cpp \
+    SleepLib/card_archive.cpp \
+    SleepLib/channel_overrides.cpp \
+    SleepLib/channel_store.cpp \
+    SleepLib/shipped_channel_names.cpp \
     SleepLib/thirdparty/miniz.c \
     SleepLib/xmlreplay.cpp \
     database/database_manager.cpp \
@@ -558,6 +576,7 @@ HEADERS  += \
     dailySearchTab.h \
     daily.h \
     combocheckdelegate.h \
+    combostayopen.h \
     saveGraphLayoutSettings.h \
     overview.h \
     common_gui.h \
@@ -597,6 +616,7 @@ HEADERS  += \
     Graphs/overviewbars.h \
     Graphs/graphlook.h \
     Graphs/graphcard.h \
+    Graphs/tallcapture.h \
     Graphs/summarylines.h \
     Graphs/rangefigures.h \
     overviewstats.h \
@@ -618,6 +638,7 @@ HEADERS  += \
     Graphs/gTTIAChart.h \
     Graphs/gUsageChart.h \
     Graphs/gSessionTimesChart.h \
+    Graphs/gSettingsChangeLines.h \
     Graphs/gSleepStageChart.h \
     Graphs/gPressureChart.h \
     Graphs/gOverviewGraph.h \
@@ -625,6 +646,7 @@ HEADERS  += \
     Graphs/gYAxis.h \
     Graphs/layer.h \
     SleepLib/calcs.h \
+    SleepLib/insights.h \
     SleepLib/common.h \
     SleepLib/day.h \
     SleepLib/event.h \
@@ -638,11 +660,16 @@ HEADERS  += \
     SleepLib/schema.h \
     SleepLib/session.h \
     SleepLib/session_split.h \
+    SleepLib/card_archive.h \
+    SleepLib/channel_overrides.h \
+    SleepLib/channel_store.h \
+    SleepLib/shipped_channel_names.h \
     SleepLib/loader_plugins/applehealthDataParsing.h \
     SleepLib/loader_plugins/applehealth_loader.h \
     SleepLib/loader_plugins/apexDataParsing.h \
     SleepLib/loader_plugins/apex_loader.h \
     SleepLib/loader_plugins/bmcDataParsing.h \
+    SleepLib/loader_plugins/bmc_archive.h \
     SleepLib/loader_plugins/bmcG3xDataParsing.h \
     SleepLib/loader_plugins/bmc_loader.h \
     SleepLib/loader_plugins/bmcg3x_loader.h \
@@ -670,6 +697,7 @@ HEADERS  += \
     SleepLib/viatomble/viatomble_protocol.h \
     SleepLib/viatomble/viatomble_usb.h \
     SleepLib/viatomble/emay.h \
+    SleepLib/viatomble/contec.h \
     SleepLib/viatomble/viatomble_downloaderbase.h \
     SleepLib/viatomble/viatomble_family.h \
     viatomimportpanel.h \
@@ -693,10 +721,15 @@ HEADERS  += \
     overviewdetailspopup.h \
     colorscheme.h \
     oximeterimport.h \
+    rs01page.h \
     SleepLib/deviceconnection.h \
     SleepLib/xmlreplay.h \
     SleepLib/serialoximeter.h \
     SleepLib/loader_plugins/md300w1_loader.h \
+    SleepLib/loader_plugins/rs01_reader.h \
+    SleepLib/loader_plugins/rs01_import.h \
+    SleepLib/loader_plugins/rs01_clock.h \
+    SleepLib/loader_plugins/rs01_clocksetter.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -715,6 +748,7 @@ HEADERS  += \
     aboutdialog.h \
     welcome.h \
     welcomepage.h \
+    insightspage.h \
     welcomepagebase.h \
     uikit/theme.h \
     uikit/comparison.h \
@@ -723,6 +757,7 @@ HEADERS  += \
     uikit/buttonkeys.h \
     uikit/eventbar.h \
     uikit/label.h \
+    uikit/buttontabs.h \
     uikit/lineicons.h \
     uikit/metriccard.h \
     uikit/panel.h \
@@ -820,6 +855,7 @@ OTHER_FILES += \
     docs/schema.xml \
     docs/graphs.xml \
     docs/channels.xml \
+    docs/shipped_channel_names.txt \
     docs/startup_tips.txt \
     docs/countries.txt \
     docs/system_reports.orf \
@@ -950,10 +986,12 @@ no_bluetooth {
     DEFINES += OSCAR_HAVE_BLUETOOTH
     SOURCES += \
         SleepLib/viatomble/viatomble_device.cpp \
-        SleepLib/viatomble/viatomble_scanner.cpp
+        SleepLib/viatomble/viatomble_scanner.cpp \
+        SleepLib/viatomble/viatomble_probe.cpp
     HEADERS += \
         SleepLib/viatomble/viatomble_device.h \
-        SleepLib/viatomble/viatomble_scanner.h
+        SleepLib/viatomble/viatomble_scanner.h \
+        SleepLib/viatomble/viatomble_probe.h
     # Qt's BlueZ backend drops write-without-response; the device writes through BlueZ over D-Bus.
     unix:!macx {
         QT += dbus
@@ -994,21 +1032,36 @@ test {
         tests/viatomtests.cpp \
         tests/viatombletests.cpp \
         tests/emaytests.cpp \
+        tests/contectests.cpp \
         tests/csvoximetrytests.cpp \
         tests/deviceconnectiontests.cpp \
         tests/cryptotests.cpp \
         tests/dreemtests.cpp \
-        tests/eventstabtests.cpp \
+        tests/eventstreetests.cpp \
         tests/zeotests.cpp \
         tests/applehealthtests.cpp \
         tests/machinetests.cpp \
+        tests/insightstests.cpp \
+        tests/machinepurgedatetests.cpp \
+        tests/channeloverridestests.cpp \
+        tests/channelstoragetests.cpp \
+        tests/channelconversiontests.cpp \
+        tests/channelbackuptests.cpp \
+        tests/profilerenametests.cpp \
+        tests/machinepropertiestests.cpp \
         tests/portablemodetests.cpp \
         tests/sessionsplittests.cpp \
+        tests/cardarchivetests.cpp \
+        tests/bmcarchivetests.cpp \
         tests/prismaventtests.cpp \
         tests/prismalinetests.cpp \
         tests/respiratoryeventstests.cpp \
+        tests/summarystatisticstests.cpp \
         tests/bmcsessionendstests.cpp \
+        tests/clockdriftmigrationtests.cpp \
+        tests/profilescantests.cpp \
         tests/bmcusrsessionstests.cpp \
+        tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
         tests/oximetryeventstests.cpp \
         tests/oximetryrecalctests.cpp \
@@ -1017,15 +1070,33 @@ test {
         tests/welcomecardstests.cpp \
         tests/imagetrimtests.cpp \
         tests/profilepagetests.cpp \
+        tests/profileimporttests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
+        tests/buttontabstests.cpp \
+        tests/combostayopentests.cpp \
         tests/overviewbarstests.cpp \
+        tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
+        tests/tallcapturetests.cpp \
         tests/summarylinestests.cpp \
         tests/overviewstatstests.cpp \
         tests/daylabelstests.cpp \
+        tests/reporttreenametests.cpp \
         tests/sessiongaptests.cpp \
-        tests/dailydetailstests.cpp
+        tests/dailydetailstests.cpp \
+        tests/bmcg3xsettingstests.cpp \
+        tests/dv6eventtimetests.cpp \
+        tests/bmcg3xevtsessiontests.cpp \
+        tests/bmcg3xpressuretests.cpp \
+        tests/bmcnightreplacementtests.cpp \
+        tests/bmcg3xleaktests.cpp \
+        tests/minutesatpressuretests.cpp \
+        tests/flowparsertests.cpp \
+        tests/rs01readertests.cpp \
+        tests/rs01importtests.cpp \
+        tests/rs01clocktests.cpp \
+        tests/daytests.cpp
 
     HEADERS += \
         tests/AutoTest.h \
@@ -1040,21 +1111,36 @@ test {
         tests/viatomtests.h \
         tests/viatombletests.h \
         tests/emaytests.h \
+        tests/contectests.h \
         tests/csvoximetrytests.h \
         tests/deviceconnectiontests.h \
         tests/cryptotests.h \
         tests/dreemtests.h \
-        tests/eventstabtests.h \
+        tests/eventstreetests.h \
         tests/zeotests.h \
         tests/applehealthtests.h \
         tests/machinetests.h \
+        tests/insightstests.h \
+        tests/machinepurgedatetests.h \
+        tests/channeloverridestests.h \
+        tests/channelstoragetests.h \
+        tests/channelconversiontests.h \
+        tests/channelbackuptests.h \
+        tests/profilerenametests.h \
+        tests/machinepropertiestests.h \
         tests/portablemodetests.h \
         tests/sessionsplittests.h \
+        tests/cardarchivetests.h \
+        tests/bmcarchivetests.h \
         tests/prismaventtests.h \
         tests/prismalinetests.h \
         tests/respiratoryeventstests.h \
+        tests/summarystatisticstests.h \
         tests/bmcsessionendstests.h \
+        tests/clockdriftmigrationtests.h \
+        tests/profilescantests.h \
         tests/bmcusrsessionstests.h \
+        tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \
         tests/oximetryeventstests.h \
         tests/oximetryrecalctests.h \
@@ -1063,20 +1149,40 @@ test {
         tests/welcomecardstests.h \
         tests/imagetrimtests.h \
         tests/profilepagetests.h \
+        tests/profileimporttests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
+        tests/buttontabstests.h \
+        tests/combostayopentests.h \
         tests/overviewbarstests.h \
+        tests/settingschangelinestests.h \
         tests/graphcardtests.h \
+        tests/tallcapturetests.h \
         tests/summarylinestests.h \
         tests/overviewstatstests.h \
         tests/daylabelstests.h \
+        tests/reporttreenametests.h \
         tests/sessiongaptests.h \
-        tests/dailydetailstests.h
+        tests/dailydetailstests.h \
+        tests/bmcg3xsettingstests.h \
+        tests/dv6eventtimetests.h \
+        tests/bmcg3xevtsessiontests.h \
+        tests/bmcg3xpressuretests.h \
+        tests/bmcnightreplacementtests.h \
+        tests/bmcg3xleaktests.h \
+        tests/minutesatpressuretests.h \
+        tests/flowparsertests.h \
+        tests/rs01readertests.h \
+        tests/rs01importtests.h \
+        tests/rs01clocktests.h \
+        tests/rs01_synth.h \
+        tests/daytests.h
 }
 
 macx {
     app_bundle {
-        # On macOS put a custom Info.plist into the bundle that disables dark mode on Mojave.
+        # On macOS put a custom Info.plist into the bundle. It must not set
+        # NSRequiresAquaSystemAppearance: that forces the light appearance and breaks dark mode (#397).
         QMAKE_INFO_PLIST = "../Building/MacOS/Info.plist.in"
 
         # Add the git revision to the Info.plist.

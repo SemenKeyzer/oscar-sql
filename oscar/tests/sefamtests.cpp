@@ -3,7 +3,8 @@
  * Covers sessions that exist only in the memory image's archive: decoding each
  * block's start time and leak, choosing which blocks to import, and the session
  * built from one. Archive images here are synthetic byte-level fixtures; see
- * Notes/loaders/SEFAM_SBOX_CARD_ANALYSIS.md for the format.
+ * Notes/Formats/Sefam/SEFAM_SBOX_CARD_ANALYSIS.md for the format. Also covers where the
+ * events of a card's log are flagged.
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -183,8 +184,8 @@ void SefamTests::testArchiveOnlyNeedsCardRange()
     QVERIFY(findArchiveOnlySessions(archive, QDateTime(), QSet<qint64>()).isEmpty());
 }
 
-// The session is an ordinary one, not summary-only: a summary-only session would make
-// Day::summaryOnly() downgrade any detailed session sharing its day.
+// The session is an ordinary one, not summary-only: it has the same event records as a
+// recorded session.
 void SefamTests::testArchiveSessionContents()
 {
     const QDateTime start(QDate(2026, 11, 6), QTime(1, 18, 32));
@@ -254,4 +255,53 @@ void SefamTests::testArchiveSessionStoppedMinutes()
     QCOMPARE(session.eventlist[CPAP_Pressure].at(1)->first(),
              start.toMSecsSinceEpoch() + 3 * 60000);
     QVERIFY(qAbs(session.hours() - 4.0 / 60.0) < 0.0001);
+}
+
+// A log record is stamped at the end of its event. OSCAR flags an event at its end, with
+// the duration as the flag's value, so the flag sits at the record's time (GitLab #462).
+// It used to be moved back: an apnea by its duration, a hypopnea by a fixed 16 or 15 s.
+void SefamTests::testLogEventsFlaggedAtTheirEnd()
+{
+    const qint64 startMs  = QDateTime(QDate(2026, 11, 6), QTime(1, 0, 0)).toMSecsSinceEpoch();
+    const qint64 endMs    = startMs + 3600 * 1000LL;
+    const qint64 utcEpoch = 1794000000;      // the session's start as the log counts it
+
+    const auto record = [utcEpoch](int secondsIn, quint8 code, quint16 arg) {
+        LogRecord rec;
+        rec.utcSeconds = utcEpoch + secondsIn;
+        rec.code = code;
+        rec.arg = arg;
+        return rec;
+    };
+    const QVector<LogRecord> log = {
+        record( 600, kLogObstructiveApnea, 153),    // 15.3 s
+        record(1200, kLogCentralApnea,     120),    // 12.0 s
+        record(1800, kLogObstructiveHypop,   0),
+        record(2400, kLogCentralHypopnea,    0),
+        record(4000, kLogObstructiveApnea, 100),    // after the session: ignored
+        record(-100, kLogCentralApnea,     100)     // before it: ignored
+    };
+
+    Machine mach(nullptr, 3);
+    Session session(&mach, 1);
+    SefamLoader::addLogEvents(&session, log, utcEpoch, startMs, endMs);
+
+    EventList *oa = session.eventlist[CPAP_Obstructive].first();
+    QCOMPARE(oa->count(), 1U);
+    QCOMPARE(oa->time(0), startMs + 600 * 1000LL);
+    QCOMPARE(int(oa->raw(0)), 15);
+
+    EventList *ca = session.eventlist[CPAP_ClearAirway].first();
+    QCOMPARE(ca->count(), 1U);
+    QCOMPARE(ca->time(0), startMs + 1200 * 1000LL);
+    QCOMPARE(int(ca->raw(0)), 12);
+
+    EventList *oh = session.eventlist[CPAP_ObstructiveHypopnea].first();
+    QCOMPARE(oh->count(), 1U);
+    QCOMPARE(oh->time(0), startMs + 1800 * 1000LL);
+    QCOMPARE(int(oh->raw(0)), 0);
+
+    EventList *ch = session.eventlist[CPAP_CentralHypopnea].first();
+    QCOMPARE(ch->count(), 1U);
+    QCOMPARE(ch->time(0), startMs + 2400 * 1000LL);
 }

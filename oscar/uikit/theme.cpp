@@ -11,6 +11,8 @@
 #include <QApplication>
 #include <QGuiApplication>
 
+#include <cmath>
+
 namespace Theme {
 
 namespace {
@@ -39,12 +41,70 @@ const QColor kBreath(0x7a, 0x5b, 0xc7);
 const QColor kMask(0x2f, 0x80, 0xc8);
 const QColor kUsage(0xb5, 0x82, 0x1f);
 
+// Tinted alternate rows. Light: the Statistics report's pale green. Dark: the surface moved
+// towards a saturated green, since a pale green mixed in thinly comes out as a muddy grey.
+const QColor kRowTintLight(0xe8, 0xff, 0xe8);
+const QColor kRowTintDarkSource(0x22, 0x9d, 0x5e);
+constexpr qreal kRowTintDarkMix = 0.22;
+
 // How far each derived colour moves from the surface towards its source colour
 constexpr qreal kSoft = 0.14;   // icon boxes, chips
 constexpr qreal kTint = 0.07;   // card backgrounds
 constexpr qreal kLine = 0.30;   // card borders
 
+// Light-mode neutral for thin marks. Neutral (text 38% of the way to the surface) is about as
+// bright as the light Good green, so a gray arrow and a green arrow look alike; this gray is
+// clearly lighter while keeping 3:1 contrast with the comparison boxes' fill (Surface2).
+constexpr qreal kNeutralMarkLight = 0.52;
+
+// Minimum contrast of AccentInk against the surface: the usual minimum for text, which also
+// covers the icons and outlines drawn in it (3:1 needed)
+constexpr double kAccentInkContrast = 4.5;
+
+//! \brief WCAG relative luminance of \a c (0 = black, 1 = white)
+double luminance(const QColor &c)
+{
+    auto lin = [](double s) { return s <= 0.03928 ? s / 12.92 : std::pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(c.redF()) + 0.7152 * lin(c.greenF()) + 0.0722 * lin(c.blueF());
+}
+
+/*! \brief Returns \a c with its hue and saturation kept and its lightness moved away from
+           \a background until the two reach \a ratio contrast (or black / white is reached)
+
+    Works in HSL, so a pale colour keeps its colourfulness as it darkens: macOS's pale
+    selection blue #a5cdff becomes a clear blue (#0057c2-ish), where QColor::darker(), which
+    lowers HSV value only, would turn it grey-blue. */
+QColor withContrast(const QColor &c, const QColor &background, double ratio)
+{
+    const bool darken = luminance(background) > 0.18;    // about where black and white contrast equally
+    QColor hsl = c.toHsl();
+    const int hue = hsl.hslHue(), sat = hsl.hslSaturation();
+    for (int l = hsl.lightness(); l >= 0 && l <= 255; l += darken ? -1 : 1) {
+        QColor out = QColor::fromHsl(hue, sat, l);
+        if (contrast(out, background) >= ratio) return out.toRgb();
+    }
+    return darken ? QColor(Qt::black) : QColor(Qt::white);
+}
+
+/*! \brief Accent-coloured ink for text, icons and outlines on \a base
+
+    The usual darker (light) or lighter (dark) shade of the system accent where that is legible.
+    Where it isn't, as with macOS, whose Highlight is the pale text-selection colour, the accent's
+    own hue moved until it has enough contrast, so the user's accent colour still shows. */
+QColor accentInk(const QColor &accent, const QColor &base, bool dark)
+{
+    const QColor shade = dark ? accent.lighter(140) : accent.darker(130);
+    if (contrast(shade, base) >= kAccentInkContrast) return shade;
+    return withContrast(accent, base, kAccentInkContrast);
+}
+
 } // namespace
+
+double contrast(const QColor &a, const QColor &b)
+{
+    const double la = luminance(a), lb = luminance(b);
+    return (qMax(la, lb) + 0.05) / (qMin(la, lb) + 0.05);
+}
 
 bool isDark(const QPalette &palette)
 {
@@ -71,7 +131,7 @@ QColor color(Role role, const QPalette &p)
     case Role::Ink3:            return p.color(QPalette::PlaceholderText);
     case Role::Line:            return p.color(QPalette::Mid);
     case Role::Accent:          return accent;
-    case Role::AccentInk:       return dark ? accent.lighter(140) : accent.darker(130);
+    case Role::AccentInk:       return accentInk(accent, base, dark);
     case Role::AccentSoft:      return mix(base, accent, dark ? 0.22 : 0.12);
     case Role::OnAccent:        return p.color(QPalette::HighlightedText);
     case Role::Good:            return good;
@@ -84,6 +144,7 @@ QColor color(Role role, const QPalette &p)
     case Role::BadLine:         return mix(base, bad, kLine);
     case Role::Neutral:         return neutral;
     case Role::NeutralSoft:     return mix(base, text, 0.06);
+    case Role::NeutralMark:     return dark ? neutral : mix(text, base, kNeutralMarkLight);
     case Role::Warn:            return warn;
     case Role::WarnSoft:        return mix(base, warn, 0.12);
     case Role::WarnLine:        return mix(base, warn, 0.35);
@@ -93,6 +154,7 @@ QColor color(Role role, const QPalette &p)
     case Role::GroupMaskLine:   return mix(base, kMask, kLine);
     case Role::GroupUsage:      return mix(base, kUsage, kTint);
     case Role::GroupUsageLine:  return mix(base, kUsage, kLine);
+    case Role::RowTint:         return dark ? mix(base, kRowTintDarkSource, kRowTintDarkMix) : kRowTintLight;
     case Role::Shadow:          return QColor(0, 0, 0, dark ? 90 : 20);
     case Role::Count:           break;
     }

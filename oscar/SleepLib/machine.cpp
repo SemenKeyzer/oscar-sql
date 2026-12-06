@@ -18,6 +18,8 @@
 #include <QThreadPool>
 #include <QFile>
 #include <QDataStream>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 
 #include <QDialog>
@@ -29,6 +31,7 @@
 #include "progressdialog.h"
 
 #include <time.h>
+#include <algorithm>
 
 #include "machine.h"
 #include "profiles.h"
@@ -158,6 +161,9 @@ bool Machine::AddSession(Session *s, bool allowOldSessions)
     const QList<Session *> pieces = allowOldSessions ? QList<Session *>() : splitAtDayBoundaries(s);
 
     const bool added = addSessionImpl(s, allowOldSessions, false);
+    if (added && !allowOldSessions) {
+        m_sessionsAdded.ref();
+    }
     for (Session *piece : pieces) {
         addSessionImpl(piece, false, true);
     }
@@ -438,6 +444,7 @@ bool Machine::unlinkSession(Session * sess)
         d = days.at(i);
         if (d->sessions.removeAll(sess)) {
             b=true;
+            d->invalidate();   // the day's cached hours still count the session (#458)
             if (!d->searchMachine(mt)) {
                 d->machines.remove(mt);
                 day.remove(dates[i]);
@@ -653,6 +660,27 @@ static bool applyIdentityTo(MachineData & data, const MachineInfo & info, Machin
     return changed;
 }
 
+/*! \brief Merge a device's in-memory properties into its stored properties object.
+    \param stored The stored properties; updated in place.
+    \param props  The properties a loader has reported (Machine::info.properties).
+    \return true when \a stored changed and must be written back.
+
+    A key in \a props replaces the stored value; a stored key absent from \a props is kept,
+    since some stored keys (capabilities, and timeoffsets or purgedate from OSCAR 1.x) never
+    come from a loader. Values are compared as text because the in-memory copy is text: a
+    stored number such as capabilities is left alone when its text form is unchanged. */
+static bool mergeProperties(QJsonObject & stored, const QHash<QString, QString> & props)
+{
+    bool changed = false;
+    for (auto it = props.cbegin(); it != props.cend(); ++it) {
+        const QJsonValue current = stored.value(it.key());
+        if (!current.isUndefined() && current.toVariant().toString() == it.value()) continue;
+        stored[it.key()] = it.value();
+        changed = true;
+    }
+    return changed;
+}
+
 /*! \brief True when \a a and \a b differ in any field applyIdentityTo() would write. */
 static bool identityDiffers(const MachineInfo & a, const MachineInfo & b)
 {
@@ -691,6 +719,59 @@ void Machine::setInfo(MachineInfo inf)
                          << "data version" << storedVersion << "->" << data.dataVersion;
                 repo.update(data);
             }
+        }
+    }
+
+    // Properties (firmware version, model codes) are stored separately: update() does not
+    // write them, and a loader's set must be merged with the stored keys (GitLab #420).
+    if (m_database_id > 0 && oldInfo.properties != info.properties) {
+        storeProperties();
+    }
+}
+
+bool Machine::storeProperties()
+{
+    if (m_database_id <= 0) return true;
+
+    MachineRepository repo;
+    const MachineData data = repo.findById(m_database_id);
+    if (data.id <= 0) return false;
+
+    QJsonObject stored;
+    if (!data.properties.isEmpty()) {
+        const QJsonDocument doc = QJsonDocument::fromJson(data.properties.toUtf8());
+        if (!doc.isObject()) {
+            // Never replace a value we cannot read with a partial one.
+            qWarning() << "Machine::storeProperties(): unreadable stored properties for"
+                       << info.loadername << info.serial << "- left unchanged";
+            return false;
+        }
+        stored = doc.object();
+    }
+
+    if (!mergeProperties(stored, info.properties)) return true;
+
+    qDebug() << "Machine::storeProperties(): storing properties for" << info.loadername << info.serial;
+    return repo.updateProperties(m_database_id,
+                                 QString::fromUtf8(QJsonDocument(stored).toJson(QJsonDocument::Compact)));
+}
+
+void Machine::setPurgeDate(QDate value)
+{
+    if (info.purgeDate == value) {
+        return;         // nothing to store, e.g. clearing a date that was never set
+    }
+    info.purgeDate = value;
+
+    // Like an identity change in setInfo(), nothing else writes this back for a device that
+    // already has a database row: Profile::storeMachinesToDatabase() and SaveToDatabase()
+    // both skip such devices. Left in memory only, the date was lost when OSCAR closed, and
+    // the next import did not go back to the purged day (GitLab #415).
+    if (m_database_id > 0) {
+        MachineRepository repo;
+        if (!repo.updatePurgeDate(m_database_id, info.purgeDate)) {
+            qWarning() << "Machine::setPurgeDate(): could not store the purge date for"
+                       << info.loadername << info.serial;
         }
     }
 }
@@ -823,11 +904,8 @@ void Machine::queTask(ImportTask * task)
 void Machine::runTasks()
 {
     if (m_tasklist.isEmpty()) {
-        qDebug() << "Machine::runTasks(): No tasks in m_tasklist";
         return;
     }
-    qDebug() << "Machine::runTasks(): m_tasklist size is" << m_tasklist.size();
-    int taskNum = 0;
 
     QThreadPool * threadpool = QThreadPool::globalInstance();
 /***********************************************************
@@ -836,13 +914,10 @@ void Machine::runTasks()
     while ( ! m_tasklist.isEmpty()) {
         if (threadpool->tryStart(m_tasklist.at(0))) {
             m_tasklist.pop_front();
-            qDebug() << "Machine:runTasks running task" << ++taskNum;
 /************************************************************
 ***************************************************************/
         }
     }
-    int activeCount = threadpool->activeThreadCount();
-    qDebug() << "Machine::runTasks:" << activeCount << "threads running";
     threadpool->waitForDone(-1);
 }
 
@@ -860,10 +935,6 @@ bool Machine::hasModifiedSessions()
 
 bool Machine::Save()
 {
-    //int size;
-
-    qDebug() << "Machine::Save entered";
-
     QString path = getDataPath();
     QDir dir(path);
 
@@ -931,15 +1002,11 @@ bool Machine::Save()
         }
     }
 
-    qDebug() << "Machine::Save(): calling runTasks()";
     runTasks();
 
     // NOW save all sessions to database in a SINGLE TRANSACTION (machine now has a database ID)
     // Check again after SaveToDatabase() call above
     if (m_database_id > 0) {
-        qDebug() << "Machine::Save(): Machine database ID is" << m_database_id 
-                 << "- saving" << sessionlist.size() << "sessions to database";
-        
         // Check if we're already in a transaction (e.g., during profile import)
         // If so, don't create a nested transaction - just save the sessions
         DatabaseManager& dbMgr = DatabaseManager::instance();
@@ -953,12 +1020,12 @@ bool Machine::Save()
                 qWarning() << "Machine::Save(): Failed to begin transaction for batch session save";
             } else {
                 ownTransaction = true;
-                qDebug() << "Machine::Save(): Started transaction for batch session save";
             }
         }
         
         int savedCount = 0;
-        int skippedCount = 0;
+        int unchangedCount = 0;     // already stored and not modified since
+        int failedCount = 0;
         
         // Save all sessions (within existing or new transaction)
         for (s = sessionlist.begin(); s != sessionlist.end(); s++) {
@@ -971,26 +1038,31 @@ bool Machine::Save()
                 if (sess->StoreToDatabase()) {
                     savedCount++;
                 } else {
-                    skippedCount++;
+                    failedCount++;
                     // Don't fail the entire batch for one session failure
                     qWarning() << "Machine::Save(): Failed to save session" << sess->session() << "- continuing";
                 }
             } else {
-                skippedCount++;
+                // Includes sessions the SaveTask above has just stored: Session::Store()
+                // writes the row and clears the changed flag.
+                unchangedCount++;
             }
         }
-        
+
         // Commit our transaction if we started one
+        bool committed = true;
         if (ownTransaction) {
             SessionRepository sessionRepo;
-            if (sessionRepo.commitTransaction()) {
-                qDebug() << "Machine::Save(): Transaction committed -" << savedCount << "sessions saved to database," << skippedCount << "skipped/failed";
-            } else {
+            if (!sessionRepo.commitTransaction()) {
                 qWarning() << "Machine::Save(): Failed to commit transaction - rolling back";
                 sessionRepo.rollbackTransaction();
+                committed = false;
             }
-        } else {
-            qDebug() << "Machine::Save(): Saved" << savedCount << "sessions to database," << skippedCount << "skipped/failed (parent transaction will commit)";
+        }
+        if (committed) {
+            qDebug().nospace() << "Machine::Save(): " << loaderName() << " " << serial()
+                               << " (id " << m_database_id << "): " << savedCount << " sessions written, "
+                               << unchangedCount << " already stored, " << failedCount << " failed";
         }
     } else {
         qWarning() << "Machine::Save(): Machine database ID is 0, cannot save" << sessionlist.size() << "sessions to database";
@@ -1011,6 +1083,17 @@ void Machine::updateChannels(Session * sess)
     for (int i=0; i < size; ++i) {
         ChannelID code = sess->m_availableSettings.at(i);
         m_availableSettings[code] = true;
+    }
+}
+
+void Machine::rebuildChannels()
+{
+    m_availableChannels.clear();
+    for (Session * sess : std::as_const(sessionlist)) {
+        int size = sess->m_availableChannels.size();
+        for (int i=0; i < size; ++i) {
+            m_availableChannels[sess->m_availableChannels.at(i)] = true;
+        }
     }
 }
 
@@ -1060,6 +1143,9 @@ QList<ChannelID> Machine::availableChannels(quint32 chantype)
             list.push_back(code);
         }
     }
+    // m_availableChannels is a QHash, whose order changes from launch to launch in Qt 6.
+    // Return the channels in ascending id so callers see the same list every time (GitLab #387).
+    std::sort(list.begin(), list.end());
     return list;
 }
 
@@ -1202,6 +1288,7 @@ bool Machine::SaveToDatabase()
                      << "model:" << existing.model << "->" << updateData.model;
             repo.update(updateData);
         }
+        storeProperties();
 
         qDebug() << "Machine::SaveToDatabase(): Found existing machine"
                  << info.serial << "in profile" << profile->user->userName()
@@ -1224,8 +1311,13 @@ bool Machine::SaveToDatabase()
     data.loaderName = info.loadername;
     data.lastImported = info.lastimported.toString(Qt::ISODate);
 
-    // Store capabilities in properties field (JSON format)
-    data.properties = QString("{\"capabilities\":%1}").arg(info.cap);
+    // Properties field (JSON): the capabilities plus whatever the loader reported, so a row
+    // created here holds the same set as one created by Profile::storeMachinesToDatabase()
+    // (GitLab #420).
+    QJsonObject props;
+    props[QStringLiteral("capabilities")] = static_cast<qint64>(info.cap);
+    mergeProperties(props, info.properties);
+    data.properties = QString::fromUtf8(QJsonDocument(props).toJson(QJsonDocument::Compact));
 
     qint64 newId = repo.create(data);
     if (newId < 0) {

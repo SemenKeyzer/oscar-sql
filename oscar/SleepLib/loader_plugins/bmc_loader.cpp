@@ -13,10 +13,17 @@
 #include <algorithm>
 #include <cmath>
 #include <QMessageBox>
+#include <QApplication>
+#include <QElapsedTimer>
+#include <memory>
 #include "SleepLib/day.h"
 #include "SleepLib/loader_plugins/bmcDataParsing.h"
+#include "SleepLib/loader_plugins/bmc_archive.h"
 #include "SleepLib/loader_plugins/bmc_loader.h"
 #include "../../database/session_repository.h"
+#include "mainwindow.h"
+
+extern MainWindow *mainwin;
 
 
 ChannelID BMC_MODE, BMC_RESLEX, BMC_HUMIDIFIER, BMC_SMARTA, BMC_SMARTC, BMC_SMARTB,
@@ -34,6 +41,64 @@ ChannelID BMC_RESLEX_MODE, BMC_RESLEX_PATIENT;
 const QDate baseDate(2010 , 1, 1);
 
 
+void BmcKeepUserChoices(const Session *stored, Session *replacement)
+{
+    if (stored == nullptr || replacement == nullptr) {
+        return;
+    }
+    // enabled(true) is the stored flag itself. Without the argument, Clinical Mode reports
+    // every session as enabled, and a re-import in that mode would then lose the flag.
+    replacement->setEnabled(stored->enabled(true));
+}
+
+BmcReplacementPlan BmcPlanNightReplacement(const QList<BmcSessionSpan> & incoming,
+                                           const QList<BmcSessionSpan> & stored)
+{
+    BmcReplacementPlan plan;
+
+    // How long the sessions that have waveform are, in each copy of the night.
+    const auto waveformMs = [](const QList<BmcSessionSpan> & spans) {
+        qint64 total = 0;
+        for (const BmcSessionSpan & span : spans) {
+            if (span.hasWaveform && span.endMs > span.startMs) {
+                total += span.endMs - span.startMs;
+            }
+        }
+        return total;
+    };
+    const qint64 incomingWaveformMs = waveformMs(incoming);
+
+    if (incomingWaveformMs > 0) {
+        // The card has waveform for this night. It replaces the stored night unless the
+        // stored one clearly holds more (#472); then the stored night stays as it is,
+        // whole, and nothing of the card's copy is imported.
+        if (waveformMs(stored) > incomingWaveformMs + kBmcKeepStoredNightMarginMs) {
+            for (const BmcSessionSpan & have : stored) {
+                plan.keepStored.insert(have.id);
+            }
+            for (const BmcSessionSpan & in : incoming) {
+                plan.skipIncoming.insert(in.id);
+            }
+        }
+        return plan;
+    }
+
+    // The card has the night as events only (#419).
+    for (const BmcSessionSpan & have : stored) {
+        if (!have.hasWaveform) {
+            continue;
+        }
+        plan.keepStored.insert(have.id);
+        for (const BmcSessionSpan & in : incoming) {
+            if (in.startMs <= have.endMs && have.startMs <= in.endMs) {
+                plan.skipIncoming.insert(in.id);
+            }
+        }
+    }
+    return plan;
+}
+
+
 /*
   Import Task - This is the primary part of the loader: where sessions are added to OSCAR
     with machine settings, waveforms etc.
@@ -46,6 +111,26 @@ void BmcLoaderTask::run()
     {
         BmcDateSession bmcDateSession = bmc->ReadDateSession(this->bmcLink->UsrSession.StartTimestamp.date());
 
+        // The index lists this night, so it should hold at least one session with data. If
+        // none could be read (most often a damaged or missing data file), say so: such
+        // nights used to drop out of the import without a word.
+        {
+            bool anyUsable = false;
+            for (const BmcSession* bmcSession : std::as_const(bmcDateSession.Sessions)) {
+                if (bmcSession && !(bmcSession->Waveforms.isEmpty() &&
+                                    bmcSession->RespiratoryEvents.isEmpty() &&
+                                    bmcSession->PressureSnapshots.isEmpty())) {
+                    anyUsable = true;
+                    break;
+                }
+            }
+            if (!anyUsable) {
+                qWarning().noquote() << "BmcLoader: the night of"
+                                     << this->bmcLink->UsrSession.StartTimestamp.date().toString(Qt::ISODate)
+                                     << "is listed in the index but none of its data could be read; not imported";
+            }
+        }
+
         const auto computeSessionId = [this](BmcSession* bmcSession, int index) -> SessionID {
             const qint64 sessionStartSecs = bmcSession->StartTimestamp.toSecsSinceEpoch();
             if (sessionStartSecs > 0 &&
@@ -54,6 +139,70 @@ void BmcLoaderTask::run()
             }
             return (baseDate.daysTo(this->bmcLink->UsrSession.StartTimestamp.date()) * 64) + index;
         };
+
+        // The night on the card must not replace a stored night that holds more of it: a
+        // card that was formatted has the device's recent nights as events only (GitLab
+        // #419), and a card whose ring has wrapped, or a copy cut short, has less waveform
+        // than was imported before (GitLab #472). Work out which stored sessions stay and
+        // which sessions on the card are left out.
+        QList<BmcSessionSpan> incomingSpans;
+        bool incomingHasWaveform = false;
+        for (int j = 0; j < bmcDateSession.Sessions.length(); ++j) {
+            BmcSession* bmcSession = bmcDateSession.Sessions.at(j);
+            if (!bmcSession ||
+                (bmcSession->Waveforms.isEmpty() &&
+                 bmcSession->RespiratoryEvents.isEmpty() &&
+                 bmcSession->PressureSnapshots.isEmpty())) {
+                continue;
+            }
+            BmcSessionSpan span;
+            span.id          = computeSessionId(bmcSession, j);
+            span.startMs     = bmcSession->StartTimestamp.toMSecsSinceEpoch();
+            span.endMs       = bmcSession->EndTimestamp.addSecs(-1).toMSecsSinceEpoch();
+            span.hasWaveform = !bmcSession->Waveforms.isEmpty();
+            incomingHasWaveform = incomingHasWaveform || span.hasWaveform;
+            incomingSpans.append(span);
+        }
+
+        BmcReplacementPlan replacementPlan;
+        if (!incomingSpans.isEmpty()) {
+            qint64 nightStartMs = std::numeric_limits<qint64>::max();
+            qint64 nightEndMs = std::numeric_limits<qint64>::min();
+            for (const BmcSessionSpan & span : incomingSpans) {
+                nightStartMs = std::min(nightStartMs, span.startMs);
+                nightEndMs = std::max(nightEndMs, span.endMs);
+            }
+
+            QList<BmcSessionSpan> storedSpans;
+            {
+                QMutexLocker locker(&bmcLoader->sessionMutex);
+                for (auto it = mach->sessionlist.constBegin(); it != mach->sessionlist.constEnd(); ++it) {
+                    Session* stored = it.value();
+                    if (!stored || stored->realFirst() <= 0 || stored->realLast() <= 0 ||
+                        stored->realFirst() > nightEndMs || stored->realLast() < nightStartMs) {
+                        continue;
+                    }
+                    BmcSessionSpan span;
+                    span.id          = it.key();
+                    span.startMs     = stored->realFirst();
+                    span.endMs       = stored->realLast();
+                    // The stored sample count of the flow channel: above zero means a
+                    // waveform was imported (see BmcStoredNights()). No event data is loaded.
+                    span.hasWaveform = stored->count(CPAP_FlowRate) > 0;
+                    storedSpans.append(span);
+                }
+            }
+            replacementPlan = BmcPlanNightReplacement(incomingSpans, storedSpans);
+            if (!replacementPlan.keepStored.isEmpty()) {
+                qDebug() << "BmcLoaderTask::run() -"
+                         << this->bmcLink->UsrSession.StartTimestamp.date().toString(Qt::ISODate)
+                         << (incomingHasWaveform ? "has less waveform on the card than is stored;"
+                                                 : "is on the card as events only;")
+                         << "kept" << replacementPlan.keepStored.size()
+                         << "stored session(s), left out"
+                         << replacementPlan.skipIncoming.size() << "session(s) from the card";
+            }
+        }
 
         qint64 importStartMs = std::numeric_limits<qint64>::max();
         qint64 importEndMs = std::numeric_limits<qint64>::min();
@@ -66,6 +215,9 @@ void BmcLoaderTask::run()
             if (bmcSession->Waveforms.isEmpty() &&
                 bmcSession->RespiratoryEvents.isEmpty() &&
                 bmcSession->PressureSnapshots.isEmpty()) {
+                continue;
+            }
+            if (replacementPlan.skipIncoming.contains(computeSessionId(bmcSession, j))) {
                 continue;
             }
 
@@ -93,6 +245,9 @@ void BmcLoaderTask::run()
                     const bool isPlannedReplacement = plannedSessionIds.contains(existingSessionId);
                     if (!overlapsImportWindow || isPlannedReplacement) {
                         continue;
+                    }
+                    if (replacementPlan.keepStored.contains(existingSessionId)) {
+                        continue;   // the stored night holds more than the card (#419, #472)
                     }
 
                     if (sessionRepo.remove(dbSession.id)) {
@@ -127,6 +282,9 @@ void BmcLoaderTask::run()
                     }
                     if (removedSessionIds.contains(existingSession->session())) {
                         continue;
+                    }
+                    if (replacementPlan.keepStored.contains(existingSession->session())) {
+                        continue;   // the stored night holds more than the card (#419, #472)
                     }
 
                     const qint64 existingStartMs = existingSession->realFirst();
@@ -179,6 +337,10 @@ void BmcLoaderTask::run()
                 bmcSession->PressureSnapshots.isEmpty())
                 continue;
 
+            // The stored night holds more than the card does (#419, #472).
+            if (replacementPlan.skipIncoming.contains(sessionID))
+                continue;
+
             //Import the session
             Session* session = new Session(mach, sessionID);
 
@@ -222,6 +384,7 @@ void BmcLoaderTask::run()
             // We always re-import the final day since a session might still be in progress.
             // If this session id already exists for the day, remove it before adding replacement data.
             if (Session* existingSession = mach->SessionExists(sessionID)) {
+                BmcKeepUserChoices(existingSession, session);   // keep it disabled if it was (#466)
                 mach->unlinkSession(existingSession);
             }
 
@@ -420,6 +583,9 @@ void BmcLoader::setSessionRespiratoryEvents(BmcSession* bmcSession, Session* osc
                                ? oscarSession->AddEventList(CPAP_PB, EVL_Event)
                                : nullptr;
     EventList* oscarReraList = oscarSession->AddEventList(CPAP_RERA,        EVL_Event);
+    // Only the G3X parser produces snores (EVT type 0x0B, GitLab #398); created on the
+    // first one for the same reason as OH/CH above.
+    EventList* oscarSnoreList = nullptr;
 
     for (auto & bmcEvent : bmcSession->RespiratoryEvents)
     {
@@ -437,6 +603,10 @@ void BmcLoader::setSessionRespiratoryEvents(BmcSession* bmcSession, Session* osc
         case BmcRespiratoryEventType::UA:   oscarUaList->AddEvent(bmcEvent.EndTime.toMSecsSinceEpoch(),    bmcEvent.DurationSeconds); break;
         case BmcRespiratoryEventType::PB:   if (oscarPbList) oscarPbList->AddEvent(bmcEvent.EndTime.toMSecsSinceEpoch(),   bmcEvent.DurationSeconds); break;
         case BmcRespiratoryEventType::RERA: oscarReraList->AddEvent(bmcEvent.EndTime.toMSecsSinceEpoch(),  bmcEvent.DurationSeconds); break;
+        case BmcRespiratoryEventType::Snore:
+            // A point flag at the record time; the device reports no usable duration.
+            if (!oscarSnoreList) oscarSnoreList = oscarSession->AddEventList(CPAP_VSnore, EVL_Event);
+            oscarSnoreList->AddEvent(bmcEvent.StartTime.toMSecsSinceEpoch(), 0); break;
         default: qDebug() << "Unknown BMC respiratory event type not added to OSCAR";
         }
     }
@@ -467,24 +637,35 @@ void BmcLoader::setSessionRespiratoryEvents(BmcSession* bmcSession, Session* osc
 //Given a created session, we add the BMC waveforms for the session to the OSCAR session
 void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSession)
 {
-    // ---- EVT-only path: pressure snapshots only, no waveform ----
+    // ---- No-waveform path: pressure readings only ----
+    // G3X fills PressureSnapshots from EVT 0x42; legacy BMC from the USR pressure trend
+    // (GitLab #445).
     if (bmcSession->Waveforms.isEmpty() && !bmcSession->PressureSnapshots.isEmpty()) {
-        const double pressureGain = PressureChannelGain();
-        auto wPressure = oscarSession->AddEventList(CPAP_Pressure, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
-        auto wIPAP     = oscarSession->AddEventList(CPAP_IPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
-        auto wEPAP     = oscarSession->AddEventList(CPAP_EPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+        // Snapshots are hundredths of cmH2O whatever the model family.
+        const double pressureGain = kBmcSnapshotPressureGain;
+        // Lists are made on the first reading: an empty one would be stored as a
+        // zero-count channel (a legacy bilevel night has EPAP only).
+        EventList* wPressure = nullptr;
+        EventList* wIPAP = nullptr;
+        EventList* wEPAP = nullptr;
 
         for (const BmcPressureSnapshot& snap : bmcSession->PressureSnapshots) {
             const qint64 ts = snap.Timestamp.toMSecsSinceEpoch();
             if (snap.IpapHundredths > 0) {
+                if (!wPressure) {
+                    wPressure = oscarSession->AddEventList(CPAP_Pressure, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+                    wIPAP     = oscarSession->AddEventList(CPAP_IPAP,     EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
+                }
                 wPressure->AddEvent(ts, static_cast<qint16>(snap.IpapHundredths));
                 wIPAP->AddEvent(ts,     static_cast<qint16>(snap.IpapHundredths));
             }
             if (snap.EpapHundredths > 0) {
+                if (!wEPAP)
+                    wEPAP = oscarSession->AddEventList(CPAP_EPAP, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
                 wEPAP->AddEvent(ts, static_cast<qint16>(snap.EpapHundredths));
             }
         }
-        return; // No flow, no mask pressure, no other channels for EVT-only sessions.
+        return; // No flow, no mask pressure, no other channels without a waveform.
     }
     // ---- Normal waveform path continues below ----
 
@@ -497,13 +678,20 @@ void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSessio
     auto wIPAP = oscarSession->AddEventList(CPAP_IPAP, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
     auto wEPAP = oscarSession->AddEventList(CPAP_EPAP, EVL_Event, pressureGain, 0.0, 0.0, 0.0, 1000);
 
+    // G2S stores the pressure wave as a raw sensor reading, not tenths of cmH2O.  Its
+    // samples are converted one by one in the packet loop below, to hundredths of cmH2O,
+    // so the event lists take that gain instead of the model family's (GitLab #393).
+    const Machine* machine = oscarSession->machine();
+    const bool g2sPressureWave = machine && UsesG2sPressureWave(machine->model());
+    const double pressureWaveGain = g2sPressureWave ? kBmcG2sPressureWaveGain : PressureWaveformGain();
+
     auto wFlow = oscarSession->AddEventList(CPAP_FlowRate, EVL_Waveform, FlowWaveformGain(), 0.0, 0.0, 0.0, waveformSampleIntervalMs);
     EventList* wPressureWave = nullptr;
     EventList* wFlowAbnormality = nullptr;
     if (ExportPressureWaveform()) {
         wPressureWave = oscarSession->AddEventList(BMC_PressureWave,
                                                    EVL_Waveform,
-                                                   PressureWaveformGain(),
+                                                   pressureWaveGain,
                                                    0.0, 0.0, 0.0,
                                                    waveformSampleIntervalMs);
     }
@@ -515,9 +703,9 @@ void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSessio
                                                       waveformSampleIntervalMs);
     }
     // Mask pressure waveform. Both legacy BMC and G3X source from Raw.PressureWave.
-    // Legacy BMC: PressureWave[25] at packet offset 0x08 (gain 0.1 → cmH2O).
+    // Legacy BMC: PressureWave[25] at packet offset 0x08 (gain 0.1 → cmH2O; G2S converted, see above).
     // G3X: waveform offset 0x380, 50 samples/packet (confirmed correct; 0x24A was tried but noisy).
-    auto wMaskPressure = oscarSession->AddEventList(CPAP_MaskPressure, EVL_Waveform, PressureWaveformGain(), 0.0, 0.0, 0.0, waveformSampleIntervalMs);
+    auto wMaskPressure = oscarSession->AddEventList(CPAP_MaskPressure, EVL_Waveform, pressureWaveGain, 0.0, 0.0, 0.0, waveformSampleIntervalMs);
 
     // A leak reading of zero is a *valid measurement* — it means the mask is sealing
     // perfectly — so zero samples must be stored like any other.  Dropping them per-sample
@@ -542,6 +730,8 @@ void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSessio
     EventList* wIERatio = ExportTimingChannels() ? oscarSession->AddEventList(BMC_IE_Ratio,  EVL_Event, 0.1,   0.0, 0.0, 0.0, 1000) : nullptr;
     EventList* wSpO2 = nullptr;
     EventList* wPulse = nullptr;
+    EventStoreType lastSpO2 = 0;
+    EventStoreType lastPulse = 0;
     // Always create Ti/Te event lists so calcs.cpp doesn't attempt to derive them
     // from the flow waveform (which fails for BMC due to the non-zero baseline).
     // Events are only populated when ExportTimingChannels() confirms the source
@@ -568,10 +758,20 @@ void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSessio
         qint64 timestamp = bmcWaveform.Timestamp.toMSecsSinceEpoch();
 
         wFlow->AddWaveform(timestamp, bmcWaveform.Raw.Flow, waveformSamplesPerPacket, waveformPacketDurationMs);
-        if (wPressureWave) {
-            wPressureWave->AddWaveform(timestamp, bmcWaveform.Raw.PressureWave, waveformSamplesPerPacket, waveformPacketDurationMs);
+
+        qint16 g2sPressureWaveSamples[kBmcExtendedWaveformSamples];
+        qint16* pressureWaveSamples = bmcWaveform.Raw.PressureWave;
+        if (g2sPressureWave) {
+            const int sampleCount = std::min(waveformSamplesPerPacket, kBmcExtendedWaveformSamples);
+            for (int i = 0; i < sampleCount; ++i) {
+                g2sPressureWaveSamples[i] = BmcG2sPressureWaveToHundredths(bmcWaveform.Raw.PressureWave[i]);
+            }
+            pressureWaveSamples = g2sPressureWaveSamples;
         }
-        wMaskPressure->AddWaveform(timestamp, bmcWaveform.Raw.PressureWave, waveformSamplesPerPacket, waveformPacketDurationMs);
+        if (wPressureWave) {
+            wPressureWave->AddWaveform(timestamp, pressureWaveSamples, waveformSamplesPerPacket, waveformPacketDurationMs);
+        }
+        wMaskPressure->AddWaveform(timestamp, pressureWaveSamples, waveformSamplesPerPacket, waveformPacketDurationMs);
         if (wFlowAbnormality) {
             wFlowAbnormality->AddWaveform(timestamp, bmcWaveform.Raw.FlowAbnormality, waveformSamplesPerPacket, waveformPacketDurationMs);
         }
@@ -601,16 +801,10 @@ void BmcLoader::setSessionWaveforms(BmcSession* bmcSession, Session* oscarSessio
             wTidalVolume->AddEvent(timestamp, bmcWaveform.Raw.TidalVolume);
         if (bmcWaveform.Raw.MinuteVentilation > 0)
             wMinuteVentilation->AddEvent(timestamp, bmcWaveform.Raw.MinuteVentilation);
-        if (bmcWaveform.Raw.SpO2Pct > 0) {
-            if (!wSpO2)
-                wSpO2 = oscarSession->AddEventList(OXI_SPO2, EVL_Event, 1.0, 0.0, 0.0, 0.0, 1000);
-            wSpO2->AddEvent(timestamp, bmcWaveform.Raw.SpO2Pct);
-        }
-        if (bmcWaveform.Raw.PulseRate > 0) {
-            if (!wPulse)
-                wPulse = oscarSession->AddEventList(OXI_Pulse, EVL_Event, 1.0, 0.0, 0.0, 0.0, 1000);
-            wPulse->AddEvent(timestamp, bmcWaveform.Raw.PulseRate);
-        }
+        AddOximeterReading(oscarSession, wSpO2, lastSpO2, OXI_SPO2, timestamp,
+                           bmcWaveform.Raw.SpO2Pct, 1, 100);
+        AddOximeterReading(oscarSession, wPulse, lastPulse, OXI_Pulse, timestamp,
+                           bmcWaveform.Raw.PulseRate, 25, 250);
         if (bmcWaveform.Raw.RespiratoryRate > 0)
             wRespiratoryRate->AddEvent(timestamp, bmcWaveform.Raw.RespiratoryRate);
         if (wIEValue || wIERatio) {
@@ -760,7 +954,7 @@ void BmcLoader::initChannels()
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_RESLEX_MODE = BMC_CHANNEL_IDX + 2, SETTING, MT_CPAP,   SESSION,
                                              "ReslexMode", QObject::tr("Reslex Mode"), QObject::tr("Reslex Mode"), QObject::tr("Reslex Mode"), "", LOOKUP, Qt::green));
-    chan->addOption(0, "Full Time");
+    chan->addOption(0, QObject::tr("Full Time"));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_HUMIDIFIER = BMC_CHANNEL_IDX + 3, SETTING, MT_CPAP,   SESSION,
                                              // Displayed label standardised across loaders — see GitLab #263.
@@ -835,7 +1029,7 @@ void BmcLoader::initChannels()
 
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_RAMPTIME = BMC_CHANNEL_IDX + 13, SETTING, MT_CPAP,   SESSION,
-                                             "BmcRampTime", QObject::tr("BmcRampTime"), QObject::tr("Ramp Time "), QObject::tr("Ramp Time "), STR_UNIT_Minutes, INTEGER, Qt::green));
+                                             "BmcRampTime", QObject::tr("Ramp Time"), QObject::tr("Ramp Time"), QObject::tr("Ramp Time"), STR_UNIT_Minutes, INTEGER, Qt::green));
     // A ramp of zero minutes means ramp is disabled; PAP-Link reports it as "Off" and
     // "0 Minutes" reads as though a ramp were configured.  Other values fall through to
     // the normal "<n> Minutes" rendering.  The 0xFF (Auto) case is carried separately by
@@ -843,18 +1037,18 @@ void BmcLoader::initChannels()
     chan->addOption(0, STR_TR_Off);
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_RAMPTIME_AUTO = BMC_CHANNEL_IDX + 14, SETTING, MT_CPAP,   SESSION,
-                                             "BmcRampAuto", QObject::tr("BmcRampAuto"), QObject::tr("Ramp Time "), QObject::tr("Ramp Time "), "", LOOKUP, Qt::green));
+                                             "BmcRampAuto", QObject::tr("Ramp Time"), QObject::tr("Ramp Time"), QObject::tr("Ramp Time"), "", LOOKUP, Qt::green));
     chan->addOption(0, STR_TR_Auto);
 
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_INITIALP = BMC_CHANNEL_IDX + 15, SETTING, MT_CPAP,   SESSION,
-                                             "InitialP", QObject::tr("InitialP"), QObject::tr("Initial P"), QObject::tr("Initial P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "InitialP", QObject::tr("Initial P"), QObject::tr("Initial P"), QObject::tr("Initial P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_TREATP = BMC_CHANNEL_IDX + 16, SETTING, MT_CPAP,   SESSION,
-                                             "TreatP", QObject::tr("TreatP"), QObject::tr("Treat P"), QObject::tr("Treat P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "TreatP", QObject::tr("Treat P"), QObject::tr("Treat P"), QObject::tr("Treat P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_MANUALP = BMC_CHANNEL_IDX + 17, SETTING, MT_CPAP,   SESSION,
-                                             "ManualP", QObject::tr("ManualP"), QObject::tr("Manual P"), QObject::tr("Manual P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "ManualP", QObject::tr("Manual P"), QObject::tr("Manual P"), QObject::tr("Manual P"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_MIN_APAP = BMC_CHANNEL_IDX + 18, SETTING, MT_CPAP,   SESSION,
                                              "MinAPAP", QObject::tr("Min APAP"), QObject::tr("Min APAP"), QObject::tr("Min APAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
@@ -879,7 +1073,7 @@ void BmcLoader::initChannels()
     // not confirmed; values with no option registered still render as a bare number, so
     // legacy devices are unaffected.
     channel.add(GRP_CPAP, chan = new Channel(BMC_ISENS = BMC_CHANNEL_IDX + 24, SETTING, MT_CPAP,   SESSION,
-                                             "ISens", QObject::tr("ISens"), QObject::tr("I Sens"), QObject::tr("I Sens"), "", LOOKUP, Qt::green));
+                                             "ISens", QObject::tr("I Sens"), QObject::tr("I Sens"), QObject::tr("I Sens"), "", LOOKUP, Qt::green));
     chan->addOption(0, STR_TR_Auto);
     chan->addOption(1, QObject::tr("Very Low"));
     chan->addOption(2, QObject::tr("Low"));
@@ -890,7 +1084,7 @@ void BmcLoader::initChannels()
     chan->addOption(7, QObject::tr("Very High"));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_ESENS = BMC_CHANNEL_IDX + 25, SETTING, MT_CPAP,   SESSION,
-                                             "ESens", QObject::tr("ESens"), QObject::tr("E Sens"), QObject::tr("E Sens"), "", LOOKUP, Qt::green));
+                                             "ESens", QObject::tr("E Sens"), QObject::tr("E Sens"), QObject::tr("E Sens"), "", LOOKUP, Qt::green));
     chan->addOption(0, STR_TR_Auto);
     chan->addOption(1, QObject::tr("Very Low"));
     chan->addOption(2, QObject::tr("Low"));
@@ -901,27 +1095,27 @@ void BmcLoader::initChannels()
     chan->addOption(7, QObject::tr("Very High"));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_RISE_TIME = BMC_CHANNEL_IDX + 26, SETTING, MT_CPAP,   SESSION,
-                                             "RiseTime", QObject::tr("RiseTime"), QObject::tr("Rise Time"), QObject::tr("Rise Time"), STR_UNIT_Seconds, DOUBLE, Qt::green));
+                                             "RiseTime", QObject::tr("Rise Time"), QObject::tr("Rise Time"), QObject::tr("Rise Time"), STR_UNIT_Seconds, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_TI_MIN = BMC_CHANNEL_IDX + 27, SETTING, MT_CPAP,   SESSION,
-                                             "TiMin", QObject::tr("TiMin"), QObject::tr("Ti Min"), QObject::tr("Ti Min"), STR_UNIT_Seconds, DOUBLE, Qt::green));
+                                             "TiMin", QObject::tr("Ti Min"), QObject::tr("Ti Min"), QObject::tr("Ti Min"), STR_UNIT_Seconds, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_TI_MAX = BMC_CHANNEL_IDX + 28, SETTING, MT_CPAP,   SESSION,
-                                             "TiMax", QObject::tr("TiMax"), QObject::tr("Ti Max"), QObject::tr("Ti Max"), STR_UNIT_Seconds, DOUBLE, Qt::green));
+                                             "TiMax", QObject::tr("Ti Max"), QObject::tr("Ti Max"), QObject::tr("Ti Max"), STR_UNIT_Seconds, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_BACKUP_RR = BMC_CHANNEL_IDX + 29, SETTING, MT_CPAP,   SESSION,
-                                             "BackupRR", QObject::tr("BackupRR"), QObject::tr("Backup RR"), QObject::tr("Backup RR"), "", LOOKUP, Qt::green));
+                                             "BackupRR", QObject::tr("Backup RR"), QObject::tr("Backup RR"), QObject::tr("Backup RR"), "", LOOKUP, Qt::green));
     chan->addOption(0, STR_TR_Off);
     chan->addOption(1, STR_TR_On);
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_MIN_EPAP = BMC_CHANNEL_IDX + 30, SETTING, MT_CPAP,   SESSION,
-                                             "MinEPAP", QObject::tr("MinEPAP"), QObject::tr("Min EPAP"), QObject::tr("Min EPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "MinEPAP", QObject::tr("Min EPAP"), QObject::tr("Min EPAP"), QObject::tr("Min EPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_MIN_IPAP = BMC_CHANNEL_IDX + 31, SETTING, MT_CPAP,   SESSION,
-                                             "MinIPAP", QObject::tr("MinIPAP"), QObject::tr("Min IPAP"), QObject::tr("Min IPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "MinIPAP", QObject::tr("Min IPAP"), QObject::tr("Min IPAP"), QObject::tr("Min IPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_MAX_IPAP = BMC_CHANNEL_IDX + 32, SETTING, MT_CPAP,   SESSION,
-                                             "BmcMaxIPAP", QObject::tr("MaxIPAP"), QObject::tr("Max IPAP"), QObject::tr("Max IPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
+                                             "BmcMaxIPAP", QObject::tr("Max IPAP"), QObject::tr("Max IPAP"), QObject::tr("Max IPAP"), STR_UNIT_CMH2O, DOUBLE, Qt::green));
 
 
     channel.add(GRP_CPAP, chan = new Channel(BMC_RESLEX_PATIENT = BMC_CHANNEL_IDX + 33, SETTING, MT_CPAP,   SESSION,
@@ -956,20 +1150,7 @@ int BmcLoader::Open(const QString & dirpath)
 {
     this->sessionsLoaded = 0;
 
-
-    //#region Open the BMC data files and ready out
-    //******************************************************************************
-    QCoreApplication::processEvents();
-    emit updateMessage(QObject::tr("Reading data..."));
-    QCoreApplication::processEvents();
-
     const auto machine_info = PeekInfo(dirpath);
-    std::unique_ptr<BmcDataParser> parser = std::make_unique<BmcData>(dirpath);
-    parser->ReadData();
-
-    //******************************************************************************
-    //#endregion
-
 
 
     //#region Find or create the OSCAR machine and determine the date to import from
@@ -1015,29 +1196,102 @@ int BmcLoader::Open(const QString & dirpath)
     //******************************************************************************
     //#endregion
 
+    return importFromFolder(dirpath, mach, firstImportDay);
+}
 
-    //#region Create backup
-    //******************************************************************************
+/*
+  Base Class Implementation. What a rebuild from this device's backup would lose.
 
-    QString backupPath = mach->getBackupPath();
-    if (QDir::cleanPath(dirpath) == QDir::cleanPath(backupPath)) {
-        qDebug() << "BmcLoader::Open: input is the backup directory, skipping backup creation";
-    } else if (!p_profile->session->backupCardData()) {
-        // User turned off "Create SD Card Backups during Import"; leave any existing backup as is.
-        qDebug() << "BmcLoader::Open: SD card backups disabled in preferences, skipping backup creation";
-    } else {
-        emit updateMessage(QObject::tr("Creating data backup..."));
-        QCoreApplication::processEvents();
-
-        QDir backupDir(backupPath);
-        if (backupDir.exists(backupPath))
-            backupDir.removeRecursively();
-
-        backupDir.mkpath(backupPath);
-
-        copyPath(dirpath, backupPath);
+  A rebuild purges the database and imports the backup. The backup can only restore the
+  waveforms it holds, so nights whose waveform was overwritten on the card before the
+  night archive existed would come back as events and statistics only. The rebuild
+  prompts show this text so that is known before the purge, not discovered after it.
+*/
+QString BmcLoader::rebuildLossWarning(Machine *mach)
+{
+    if (mach == nullptr) {
+        return QString();
+    }
+    const QString backupDir = mach->getBackupPath();
+    if (!QDir(backupDir).exists() || !Detect(backupDir)) {
+        return QString();       // no usable backup: the existing prompts already say so
     }
 
+    const std::unique_ptr<BmcDataParser> probe = createParser(backupDir);
+    CardArchive archive(backupDir);
+    archive.load();
+    archive.setReadOnly(true);      // this only asks; it must not change the backup
+
+    // A backup that holds ring files whose conversion has not finished is a full copy of
+    // the card as it was at the last import. What it lacks cannot be listed cheaply.
+    if (!CardArchive::isArchive(backupDir)
+        || (probe && BmcHasRingFiles(*probe, backupDir) && !archive.conversionComplete())) {
+        return BmcRebuildCardCopyText();
+    }
+    if (probe) {
+        // Count segments whose manifest entry was lost as held: the rebuild will too.
+        const BmcDataParser* describer = probe.get();
+        archive.adoptOrphans(describer->PacketSize(),
+            [describer](const QByteArray& packets, QDateTime& first, QDateTime& last) {
+                return describer->DescribePackets(packets, first, last);
+            });
+    }
+    if (mach->day.isEmpty()) {
+        // The device's sessions are not loaded: the upgrade prompt asks before loading
+        // them. Say what the archive alone shows.
+        return BmcRebuildLossTextFromArchive(archive);
+    }
+    return BmcRebuildLossText(BmcNightsNotInArchive(BmcStoredNights(mach), archive));
+}
+
+/*
+  Makes the parser for a folder of this loader's card data. The G3X loader overrides it.
+*/
+std::unique_ptr<BmcDataParser> BmcLoader::createParser(const QString & dirpath) const
+{
+    return std::make_unique<BmcData>(dirpath);
+}
+
+/*
+  The part of Open() that the legacy and G3X loaders share: read the folder, import its
+  nights, and bring the device's backup up to date.
+
+  The folder is either a card or a night archive (OSCAR's own backup of the card, or a copy
+  of one). An archive may hold more than one set of index files; each has its own parser,
+  and a night is imported from the first set that lists it.
+
+  The methodology was changed to allow for multithreaded importing so the importing of
+  sessions is added as tasks which are all run by OSCAR's machine class instance.
+
+  Backup (GitLab #380): the card is no longer copied whole on every import. Only nights the
+  backup does not yet hold are stored, each as its own segment, so a rebuild from backup
+  restores every night ever captured and not just those still on the card. A backup left
+  by an earlier version as a full card copy is converted the first time through.
+*/
+int BmcLoader::importFromFolder(const QString & dirpath, Machine * mach, const QDate & firstImportDay)
+{
+    const QString backupPath = mach->getBackupPath();
+    // Compare QDirs rather than strings: separators and a trailing slash may differ.
+    const bool sourceIsBackup = (QDir(dirpath) == QDir(backupPath));
+    const BmcParserFactory factory = [this](const QString & dir) { return createParser(dir); };
+
+
+    //#region Open the BMC data files and read them
+    //******************************************************************************
+    QCoreApplication::processEvents();
+    emit updateMessage(QObject::tr("Reading data..."));
+    QCoreApplication::processEvents();
+
+    BmcImportSource source = BmcOpenImportSource(dirpath, sourceIsBackup, factory);
+    if (source.parsers.empty()) {
+        // An error, not "nothing new": a missing or unreadable index used to return 0, so the
+        // GUI said "Already up to date" and a batch import reported success with no data.
+        qWarning() << "BmcLoader: no readable BMC data in" << dirpath;
+        return -1;
+    }
+    if (source.isArchive) {
+        qDebug() << "BmcLoader: importing from a night archive with" << source.parsers.size() << "index set(s)";
+    }
     //******************************************************************************
     //#endregion
 
@@ -1045,29 +1299,31 @@ int BmcLoader::Open(const QString & dirpath)
     //#region Determine the set of sessions to import and set the progress bar values
     //******************************************************************************
 
+    // One task per night. With more than one index set, a night already taken from an
+    // earlier set is not imported again from a later one.
     QList<BmcDataLink> linksToImport;
-    const QList<BmcDataLink>& parserLinks = parser->GetSessionLinks();
-    for (auto & link : parserLinks)
+    QList<BmcDataParser*> linkParsers;
+    QSet<QDate> datesFromEarlierSets;
+    for (const auto & parser : source.parsers)
     {
-        if (link.UsrSession.StartTimestamp.date() >= firstImportDay){
-            linksToImport.append(link);
+        QSet<QDate> datesFromThisSet;
+        const QList<BmcDataLink>& parserLinks = parser->GetSessionLinks();
+        for (const auto & link : parserLinks)
+        {
+            const QDate date = link.UsrSession.StartTimestamp.date();
+            if (date >= firstImportDay && !datesFromEarlierSets.contains(date)){
+                linksToImport.append(link);
+                linkParsers.append(parser.get());
+                datesFromThisSet.insert(date);
+            }
         }
+        datesFromEarlierSets.unite(datesFromThisSet);
     }
 
     emit updateMessage(QObject::tr("Starting import..."));
     emit setProgressMax(linksToImport.length());    // add one to include Save in progress.
     emit setProgressValue(0);
     QCoreApplication::processEvents();
-
-    //32-bit users import an entire SD card of data may get a bad memory allocation exception
-    //while OSCAR tries to store the session.
-    /*if (linksToImport.length() > 10 && QSysInfo::WordSize == 32){
-        QMessageBox::warning(nullptr, QObject::tr("Import Warning"),
-                             QObject::tr("You are about to import a large number of sessions and may run out of memory.")+"\n\n"+
-                             QObject::tr("Please try switching to 64-bit OSCAR or setting your preferences to ignore older sessions."),
-                             QMessageBox::Ok);
-    }*/
-
 
     //******************************************************************************
     //#endregion
@@ -1079,13 +1335,104 @@ int BmcLoader::Open(const QString & dirpath)
         BmcDataLink *link;
         link = (BmcDataLink*)&linksToImport.at(i);
 
-        queTask(new BmcLoaderTask(this, mach, parser.get(), link, linksToImport.length(), i));
+        queTask(new BmcLoaderTask(this, mach, linkParsers.at(i), link, linksToImport.length(), i));
     }
 
 
     runTasks();
 
+
+    //#region After an import from an archive, say what it could not supply
+    //******************************************************************************
+    if (source.isArchive && !isAborted()) {
+        // Nights whose segment is damaged came in without waveform, and a segment no
+        // index lists was not imported at all. Neither may pass silently: after a rebuild
+        // the archive is the only copy there is.
+        const BmcArchiveReadReport report = BmcFinishArchiveImport(source);
+        const QString warning = BmcArchiveReadWarning(report);
+        if (!warning.isEmpty()) {
+            qWarning().noquote() << "BmcLoader: backup read check:" << warning;
+            if (!(mainwin && mainwin->isBatchMode())) {
+                QMessageBox::warning(QApplication::activeWindow(), QObject::tr("BMC Backup"),
+                                     warning, QMessageBox::Ok);
+            }
+        }
+    }
+    //******************************************************************************
+    //#endregion
+
+
+    //#region Bring the backup up to date
+    //******************************************************************************
+    if (sourceIsBackup) {
+        qDebug() << "BmcLoader: input is the backup directory, nothing to back up";
+    } else if (!p_profile->session->backupCardData()) {
+        // User turned off "Create SD Card Backups during Import"; leave any existing backup as is.
+        qDebug() << "BmcLoader: SD card backups disabled in preferences, skipping backup";
+    } else if (isAborted()) {
+        qDebug() << "BmcLoader: import cancelled, skipping backup";
+    } else {
+        emit updateMessage(QObject::tr("Backing up new nights..."));
+        emit setProgressMax(1);
+        emit setProgressValue(0);
+        QCoreApplication::processEvents();
+
+        QElapsedTimer sinceEvents;
+        sinceEvents.start();
+        BmcBackupOutcome outcome = BmcBackUpImportSource(
+            source, backupPath, factory,
+            [this](const QString & dir) { return Detect(dir); },
+            loaderName(),
+            [this](int done, int total) {
+                // Processing events here is what lets a click on Cancel be seen.
+                emit setProgressMax(std::max(total, 1));
+                emit setProgressValue(done);
+                QCoreApplication::processEvents();
+            },
+            [this, &sinceEvents]() {
+                // The reads poll this every few megabytes. Cancel only registers when
+                // events are processed, so do that here too, but not on every poll.
+                if (sinceEvents.elapsed() > 100) {
+                    QCoreApplication::processEvents();
+                    sinceEvents.restart();
+                }
+                return isAborted();
+            });
+
+        outcome.cancelledByUser = isAborted();
+        // Tell the user, not only the log: the card goes on overwriting its oldest nights,
+        // so a backup that keeps failing has to be seen.
+        const QString backupWarning = BmcBackupWarning(outcome);
+        if (!backupWarning.isEmpty()) {
+            qWarning().noquote() << "BmcLoader: backup warning:" << backupWarning;
+            if (!(mainwin && mainwin->isBatchMode())) {
+                QMessageBox::warning(QApplication::activeWindow(), QObject::tr("BMC Backup"),
+                                     backupWarning, QMessageBox::Ok);
+            }
+        }
+        if (!outcome.ok()) {
+            // The import itself succeeded; only the backup is behind. It catches up on
+            // the next import, since nights already stored are not read again.
+            qWarning() << "BmcLoader: the backup is not up to date -"
+                       << "converted old copy:" << outcome.migrated
+                       << "(failed" << outcome.migration.failed << "cancelled" << outcome.migration.aborted << ")"
+                       << "card: stored" << outcome.capture.stored << "failed" << outcome.capture.failed
+                       << "cancelled or held back" << outcome.capture.aborted;
+        }
+    }
+    //******************************************************************************
+    //#endregion
+
+
     //When everything is imported, we can finish up and return the number of new sessions imported.
+
+    // The purge date made this import start at a purged day. That is done now, so later
+    // imports start at the last day again. It is kept after a cancelled import, which may
+    // not have reached the purged day. The date is stored with the device (GitLab #415),
+    // so leaving it set would make every later import start there. (Shared with BMC G3X.)
+    if (!isAborted()) {
+        mach->clearPurgeDate();
+    }
 
     mach->Save();
 

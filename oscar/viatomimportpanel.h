@@ -35,6 +35,7 @@ namespace ViatomBle {
 class DownloaderBase;
 class Link;
 class Scanner;
+class Probe;
 }
 
 /*! \brief Downloads recordings from an oximeter over Bluetooth LE (Viatom/Wellue, EMAY
@@ -46,7 +47,7 @@ class Scanner;
  *  The Oximetry Wizard's import step for these oximeters: choose a device, choose
  *  recordings, download. Files are kept in <profile folder>/Oximetry_Data/<serial>/ and,
  *  if the user wants, each one is imported as soon as it has arrived.
- *  See Notes/specs/2026-10-27-viatom-ble-import-design.md.
+ *  See Notes/Design/2026-10-27-viatom-ble-import-design.md.
  */
 class ViatomImportPanel : public QWidget
 {
@@ -73,6 +74,9 @@ class ViatomImportPanel : public QWidget
 
     //! Devices of these families are listed first (the brand chosen in the wizard).
     void setPreferredFamilies(const QList<ViatomBle::DeviceFamily> &families) { m_preferred = families; }
+    //! Which USB cables are listed: Viatom/Wellue's (the default), Contec's Version 2 cable, or none.
+    enum class Cables { Viatom, Contec, None };
+    void setUsbCables(Cables cables) { m_cables = cables; }
     //! The connected device's details, e.g. for importing what it sent.
     const ViatomBle::DeviceInfo &deviceInfo() const { return m_info; }
     //! The family of the connected device (Classic for the USB cable).
@@ -132,6 +136,8 @@ class ViatomImportPanel : public QWidget
     int bluetoothCount() const;
 #ifdef OSCAR_HAVE_BLUETOOTH
     QString deviceLabel(const QBluetoothDeviceInfo &info) const;
+    //! For an oximeter OSCAR can't download from: reads what it offers into the log.
+    void readDetails(const QBluetoothDeviceInfo &info);
 #endif
 
     std::function<bool(const QString &)> m_importFile;
@@ -174,10 +180,13 @@ class ViatomImportPanel : public QWidget
     QPushButton *m_searchAgainButton = nullptr;
 
     ViatomBle::Scanner *m_scanner = nullptr;    // null without Bluetooth
+    ViatomBle::Probe *m_probe = nullptr;        // reading an unsupported oximeter's details
     ViatomBle::Link *m_link = nullptr;          // a Device or a UsbLink
     ViatomBle::DownloaderBase *m_downloader = nullptr;
     QList<ViatomBle::DeviceFamily> m_preferred;
     ViatomBle::DeviceFamily m_connectedFamily = ViatomBle::DeviceFamily::Classic;
+    QString m_folderPrefix;     // of a Contec-protocol device's folder
+    Cables m_cables = Cables::Viatom;
     ViatomBle::DeviceInfo m_info;
     QString m_folder;
     QString m_clockNote;

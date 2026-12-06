@@ -170,7 +170,7 @@ gGraph::gGraph(QString name, gGraphView *graphview, QString title, QString units
       m_visible(true)
 {
     if (height == 0) {
-        height = AppSetting->graphHeight();
+        height = graphview ? graphview->defaultGraphHeight() : DefaultGraphHeight;
         Q_UNUSED(height)
     }
 
@@ -615,7 +615,7 @@ void gGraph::paint(QPainter &painter, const QRegion &region)
 
 }
 
-QPixmap gGraph::renderPixmap(int w, int h, bool printing)
+QPixmap gGraph::renderPixmap(int w, int h, bool printing, bool transparent)
 {
 
     QFont *_defaultfont = defaultfont;
@@ -646,13 +646,15 @@ QPixmap gGraph::renderPixmap(int w, int h, bool printing)
     bigfont = &fc;
 
     QPixmap pm(w,h);
-
+    // A clear background takes the colour of whatever the image is shown on. The graphs' own
+    // background colour is not the colour of the panels around them in dark mode.
+    if (transparent) pm.fill(Qt::transparent);
 
     bool pixcaching = AppSetting->usePixmapCaching();
     graphView()->setUsePixmapCache(false);
     AppSetting->setUsePixmapCaching(false);
     QPainter painter(&pm);
-    painter.fillRect(0,0,w,h,QBrush(GraphTheme::background()));
+    if (!transparent) painter.fillRect(0,0,w,h,QBrush(GraphTheme::background()));
     QRegion region(0,0,w,h);
     paint(painter, region);
     DrawTextQue(painter);
@@ -748,7 +750,9 @@ void gGraph::dynamicScaling(EventDataType &miny, EventDataType &maxy) {
 // YAxis Autoscaling code
 void gGraph::roundY(EventDataType &miny, EventDataType &maxy)
 {
-    if (dynamicScalingOn) {
+    // Dynamic is a saved setting (#202), so it can be on in a graph while the "Allow YAxis
+    // Scaling" preference is off: it then has no effect, and the graph keeps its scaling mode.
+    if (dynamicScalingOn && isDynamicScalingEnabled()) {
         dynamicScaling(miny, maxy) ;
         if (maxy > miny) return;
     };
@@ -763,6 +767,12 @@ void gGraph::roundY(EventDataType &miny, EventDataType &maxy)
         maxy = physMaxY();
         if (maxy > miny) return; // Not Autoscaling
     }
+    autoFitRange(miny, maxy);
+}
+
+// The Auto-Fit range: the data's range, rounded outward
+void gGraph::autoFitRange(EventDataType &miny, EventDataType &maxy)
+{
     miny = MinY();
     maxy = MaxY();
     int m, t;

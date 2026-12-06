@@ -15,6 +15,7 @@
 #include <QDir>
 #include <QSet>
 #include <QThreadPool>
+#include <QElapsedTimer>
 
 #include "session.h"
 #include "machine_loader.h"
@@ -56,10 +57,7 @@ void MachineLoader::addSession(Session * sess)
 void MachineLoader::finishAddingSessions()
 {
     PERF_TIMER_SCOPE("MachineLoader::finishAddingSessions");
-    
-    // Track session count for the report
-    int sessionCount = new_sessions.size();
-    
+
     // CRITICAL: Ensure machine is saved to database BEFORE adding sessions
     // Sessions need the machine's database_id for foreign key relationship
     if (!new_sessions.empty()) {
@@ -97,17 +95,15 @@ void MachineLoader::finishAddingSessions()
     if (p_profile) {
         p_profile->calculateDailySummaries();
         m_dailySummariesCalculated = true;
-        qDebug() << "MachineLoader::finishAddingSessions: Calculated daily summaries for imported data";
     }
 
     new_sessions.clear();
-    
-    // Report performance metrics when import completes
-    qDebug() << "========================================";
-    qDebug() << "SD Card Import Completed -" << sessionCount << "sessions imported";
-    qDebug() << "========================================";
+
+    // Report performance metrics when import completes (prints nothing unless the
+    // performance timer is compiled in). The import's session count is logged by the
+    // caller, MainWindow::importCPAPDataCards(): only the legacy addSession() loaders
+    // fill new_sessions, so a count taken here would be 0 for most loaders.
     PERF_TIMER_REPORT();
-    qDebug() << "========================================";
 }
 
 QPixmap & MachineLoader::getPixmap(QString series)
@@ -137,18 +133,22 @@ void MachineLoader::runTasks(bool threaded)
 {
 
     m_totalMLtasks = m_MLtasklist.size();
-    qDebug() << "MachineLoader::runTasks MLtasklist size is" << m_totalMLtasks;
-    if (m_totalMLtasks == 0) 
+    if (m_totalMLtasks == 0) {
+        qDebug() << "MachineLoader::runTasks: no import tasks";
         return;
+    }
     emit setProgressMax(m_totalMLtasks);
     m_currentMLtask=0;
 
     threaded=AppSetting->multithreading();
-    qDebug() << "MachineLoader::runTasks" << (threaded ? "is" : "is not") << "multithreading";
+
+    // One summary line at the end instead of a line per task and per stored session.
+    QElapsedTimer timer;
+    timer.start();
+    Session::storeTally().reset();
 
     if ( ! threaded) {
         while (!m_MLtasklist.isEmpty() && !m_abort) {
-            qDebug() << "MachineLoader:runTasks running task" << m_currentMLtask+1;
             ImportTask * task = m_MLtasklist.takeFirst();
             task->run();
 
@@ -184,6 +184,14 @@ void MachineLoader::runTasks(bool threaded)
         }
         QThreadPool::globalInstance()->waitForDone(-1);
     }
+
+    const Session::StoreTally & tally = Session::storeTally();
+    qDebug().nospace() << "MachineLoader::runTasks: " << m_totalMLtasks << " import tasks"
+                       << (threaded ? " (multithreaded)" : "") << (m_abort ? ", ABORTED" : "")
+                       << " in " << timer.elapsed() << " ms; stored " << tally.sessions.load()
+                       << " sessions (" << tally.summaryOnly.load() << " summary-only), "
+                       << tally.respiratoryEvents.load() << " respiratory events";
+
     if (m_abort) {
         // delete remaining tasks and clear task list
         for (auto & task : m_MLtasklist) {
@@ -416,9 +424,13 @@ bool compressFile(QString infile, QString outfile)
 
 int MachineLoader::Open(const QStringList & paths)
 {
-    int i = 0;
+    // One bad file used to end the loop, so every file after it went unimported (a damaged
+    // night in a folder of oximetry files lost all the later nights). Carry on instead, and
+    // keep a list of the failures for the caller to report.
+    m_failedFiles.clear();
+    int opened = 0;
     int size = paths.size();
-    for (i=0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         if (isAborted()) {
             break;
         }
@@ -426,15 +438,20 @@ int MachineLoader::Open(const QStringList & paths)
 
         int res = OpenFile(filename);
         if (res < 0) {
-            break;
+            qWarning().noquote() << "MachineLoader::Open: could not import" << filename << "- continuing with the remaining files";
+            m_failedFiles << filename;
+            emit setProgressValue(i+1);
+            QCoreApplication::processEvents();
+            continue;
         }
         // A file that imported nothing before the abort (e.g. a dismissed
         // chooser) doesn't count as opened.
         if (res == 0 && isAborted()) {
             break;
         }
+        opened++;
         emit setProgressValue(i+1);
         QCoreApplication::processEvents();
     }
-    return i;
+    return opened;
 }

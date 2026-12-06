@@ -17,8 +17,16 @@
 #include <QProcess>
 #include <QDesktopServices>
 #include <QFileDialog>
+#include <QStandardPaths>
+#include <QDir>
+#include <QGuiApplication>
 #include <QTextStream>
 #include <QCalendarWidget>
+#include <QMenu>
+#include <QPainter>
+#include <QScopedValueRollback>
+#include <QTextDocument>
+#include <QTimer>
 //#include <QMenuBar>
 #include <QDebug>
 
@@ -28,15 +36,18 @@
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "uikit/theme.h"
 #include "version.h"
 
 #include <Graphs/gGraphView.h>
 #include <mainwindow.h>
 #include "ui_preferencesdialog.h"
+#include "translation.h"
 #include "SleepLib/machine_common.h"
 #include "SleepLib/common.h"
 
 #include "daily.h"
+#include "uikit/buttontabs.h"
 
 extern QFont *defaultfont;
 extern QFont *mediumfont;
@@ -47,6 +58,54 @@ typedef QMessageBox::StandardButton StandardButton;
 typedef QMessageBox::StandardButtons StandardButtons;
 
 QHash<schema::ChanType, QString> channeltype;
+
+namespace {
+//! Role holding a cell's own tooltip, so the "Default:" line can be added and removed again.
+constexpr int kBaseToolTipRole = Qt::UserRole + 2;
+
+/*! \brief A small filled dot in the widget's text colour, marking a customized channel row.
+    Drawn in code with the palette so it reads in light and dark mode. */
+QIcon makeCustomizedDot(const QWidget *widget)
+{
+    const int side = 16;      // the item views' default decoration size
+    const qreal diameter = 7;
+    const qreal dpr = widget->devicePixelRatioF();
+    QPixmap pm(QSize(side, side) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(Qt::NoPen);
+    p.setBrush(widget->palette().color(QPalette::Text));
+    p.drawEllipse(QRectF((side - diameter) / 2, (side - diameter) / 2, diameter, diameter));
+    p.end();
+    return QIcon(pm);
+}
+
+//! Threshold text as the Waveforms tab shows it.
+QString thresholdText(double value)
+{
+    return QString::number(value, 'f', 1);
+}
+
+// Column layouts of the two channel tabs (see InitChanInfo() and InitWaveInfo()).
+constexpr int kEventsColor = 1, kEventsOverview = 2, kEventsFlagType = 3, kEventsLabel = 4,
+              kEventsDetails = 5;
+constexpr int kWavesColor = 1, kWavesOverview = 2, kWavesLower = 3, kWavesUpper = 4,
+              kWavesLabel = 5, kWavesDetails = 6;
+
+/*! \brief The channel type a Flag Type cell shows: the reverse of the channeltype names.
+    Text that matches none of them reads as a minor flag. */
+schema::ChanType flagTypeFromText(const QString &text)
+{
+    for (auto it = channeltype.constBegin(); it != channeltype.constEnd(); ++it) {
+        if (it.value() == text) {
+            return it.key();
+        }
+    }
+    return schema::MINOR_FLAG;
+}
+} // namespace
 
 QString PreferencesDialog::clinicalHelp() {
     QStringList str; str
@@ -139,6 +198,10 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     }
 
 
+
+    // Buttons for tabs with the Modern pages, like the main window. The dialog is modal and a
+    // new colour scheme is applied only when it closes, so the colours are set once here.
+    UiKit::setButtonTabs(ui->tabWidget, AppSetting->useNewPages());
 
     if (profile == nullptr) {
         qCritical() << "Preferences dialog created without legit profile object";
@@ -310,8 +373,40 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->enableMultithreading->setVisible(false);
     ui->removeCardNotificationCheckbox->setChecked(AppSetting->removeCardReminder());
     ui->notifyMessageBoxCheckbox->setChecked(AppSetting->notifyMessagBoxOption());
-    ui->dontAskWhenSavingScreenshotsCheckbox->setChecked(AppSetting->dontAskWhenSavingScreenshots());
+    // Screenshot location. The combo box rows are in ScreenshotSaveMode order.
+    ui->screenshotSaveMode->setCurrentIndex(int(AppSetting->screenshotSaveMode()));
+    ui->screenshotFolder->setText(QDir::toNativeSeparators(AppSetting->screenshotFolder()));
+    ui->screenshotToClipboard->setChecked(AppSetting->screenshotToClipboard());
+#ifdef Q_OS_LINUX
+    // On Linux the clipboard's contents belong to the program that copied them: without a
+    // clipboard manager (most desktops run one) they are gone once OSCAR closes.
+    const QString clipboardNote = "\n" + tr("On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.");
+    ui->screenshotSaveMode->setToolTip(ui->screenshotSaveMode->toolTip() + clipboardNote);
+    ui->screenshotToClipboard->setToolTip(ui->screenshotToClipboard->toolTip() + clipboardNote);
+#endif
+    const auto screenshotModeChanged = [this](int mode) {
+        const bool custom = (mode == SSM_CustomFolder);
+        ui->screenshotFolderLabel->setEnabled(custom);
+        ui->screenshotFolder->setEnabled(custom);
+        ui->screenshotFolderBrowse->setEnabled(custom);
+        // "Clipboard only" copies to the clipboard by definition
+        ui->screenshotToClipboard->setEnabled(mode != SSM_ClipboardOnly);
+    };
+    connect(ui->screenshotSaveMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, screenshotModeChanged);
+    screenshotModeChanged(ui->screenshotSaveMode->currentIndex());
+    connect(ui->screenshotFolderBrowse, &QPushButton::clicked, this, [this]() {
+        QString start = QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed());
+        if (start.isEmpty() || !QDir(start).exists()) {
+            start = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+        }
+        const QString folder = QFileDialog::getExistingDirectory(this, tr("Choose the folder for screenshots"),
+                                                                 start, QFileDialog::ShowDirsOnly | nativeDialogOption());
+        if (!folder.isEmpty()) {
+            ui->screenshotFolder->setText(QDir::toNativeSeparators(folder));
+        }
+    });
     ui->showDatabaseMenuCheckbox->setChecked(AppSetting->showDatabaseMenu());
+    ui->showInsights->setChecked(AppSetting->showInsights());
     ui->cacheSessionData->setChecked(AppSetting->cacheSessions());
     ui->preloadSummaries->setChecked(profile->session->preloadSummaries());
     ui->animationsAndTransitionsCheckbox->setChecked(AppSetting->animations());
@@ -331,11 +426,20 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->createSDBackups->setChecked(bcd);
     ui->compressSDBackups->setEnabled(bcd);
     ui->compressSDBackups->setChecked(profile->session->compressBackupData());
+    // only the Weinmann loader prunes its card backups so far
+    bool haveWeinmann = false;
+    for (Machine *m : profile->GetMachines(MT_CPAP)) {
+        haveWeinmann = haveWeinmann || (m->loaderName() == STR_MACH_Weinmann);
+    }
+    ui->pruneCardBackups->setVisible(haveWeinmann);
+    ui->pruneCardBackups->setEnabled(bcd);
+    ui->pruneCardBackups->setChecked(profile->session->pruneCardBackups());
     ui->compressSessionData->setChecked(profile->session->compressSessionData());
     ui->ignoreOlderSessionsCheck->setChecked(profile->session->ignoreOlderSessions());
     ui->ignoreOlderSessionsDate->setDate(profile->session->ignoreOlderSessionsDate().date());
 
-    ui->graphHeight->setValue(AppSetting->graphHeight());
+    ui->dailyGraphHeight->setValue(AppSetting->dailyGraphHeight());
+    ui->overviewGraphHeight->setValue(AppSetting->overviewGraphHeight());
 
 #ifndef NO_CHECKUPDATES
     ui->automaticallyCheckUpdates->setChecked(AppSetting->updatesAutoCheck());
@@ -366,6 +470,12 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->apneaFlowRestriction2->setValue(profile->cpap->userEventRestriction2());
     ui->userEventDuplicates->setChecked(profile->cpap->userEventDuplicates());
     ui->userEventDuplicates->setVisible(false);
+    // Resyncing only happens while device events suppress user flags, so it does nothing
+    // when duplicates are allowed. (Turning off the group box disables it as well.)
+    ui->resyncMachineDetectedEvents->setEnabled(!ui->userEventDuplicates->isChecked());
+    connect(ui->userEventDuplicates, &QCheckBox::toggled, this, [this](bool checked) {
+        ui->resyncMachineDetectedEvents->setEnabled(!checked);
+    });
 
     ui->showUserFlagsInPie->setChecked(AppSetting->userEventPieChart());
 
@@ -387,12 +497,19 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
             shortformat.replace("yy","yyyy");
         }*/
 
+    m_customizedDot = makeCustomizedDot(ui->chanView);
+
     chanFilterModel = new MySortFilterProxyModel(this);
     chanModel = new QStandardItemModel(this);
     chanFilterModel->setSourceModel(chanModel);
     chanFilterModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
     chanFilterModel->setFilterKeyColumn(0);
     ui->chanView->setModel(chanFilterModel);
+
+    m_eventsTab = { chanModel, chanFilterModel, ui->chanView, ui->resetOneChannel,
+                    { kEventsColor, kEventsOverview, kEventsLabel, kEventsDetails, -1, -1,
+                      kEventsFlagType } };
+    setupChannelTab(m_eventsTab);
 
     InitChanInfo();
 
@@ -402,6 +519,12 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     waveFilterModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
     waveFilterModel->setFilterKeyColumn(0);
     ui->waveView->setModel(waveFilterModel);
+
+    m_wavesTab = { waveModel, waveFilterModel, ui->waveView, ui->resetOneWaveform,
+                   { kWavesColor, kWavesOverview, kWavesLabel, kWavesDetails, kWavesLower, kWavesUpper,
+                     -1 } };
+    setupChannelTab(m_wavesTab);
+
     InitWaveInfo();
 
     ui->waveView->setSortingEnabled(true);
@@ -658,6 +781,8 @@ void PreferencesDialog::InitChanInfo()
         }
     }
 
+    updateAllMarkers(m_eventsTab);
+
     ui->chanView->expandAll();
     ui->chanView->setSortingEnabled(true);
 }
@@ -714,6 +839,17 @@ void PreferencesDialog::InitWaveInfo()
     }
 
     ui->waveView->setAlternatingRowColors(true);
+
+    // The Events and Waveforms lists' alternate rows: in dark mode the desktop's palette can make
+    // them a vivid accent colour (Windows uses its darkest accent shade), so they take the theme's
+    // green row tint, as Daily's Events list does. The scheme only changes when the dialog is
+    // saved, so setting it once here is enough.
+    if (Theme::isDark(QGuiApplication::palette())) {
+        const QString rowTint = QString("QAbstractItemView { alternate-background-color: %1; }")
+                                    .arg(Theme::css(Theme::Role::RowTint));
+        ui->chanView->setStyleSheet(rowTint);
+        ui->waveView->setStyleSheet(rowTint);
+    }
 
     // ui->graphView->setFirstColumnSpanned(0,daily->index(),true); // Crashes on windows.. Why do I need this again?
 
@@ -787,6 +923,8 @@ void PreferencesDialog::InitWaveInfo()
             waveModel->removeRow(i.value()->row());
         }
     }
+
+    updateAllMarkers(m_wavesTab);
 
     ui->waveView->expandAll();
     ui->waveView->setSortingEnabled(true);
@@ -864,6 +1002,31 @@ bool PreferencesDialog::Save()
         recalc_events = true;
     }
 
+    // Resync only has an effect while Custom User Flagging is on and duplicates aren't allowed.
+    bool resync_was_active = profile->cpap->userEventFlagging() && !profile->cpap->userEventDuplicates()
+            && profile->cpap->resyncFromUserFlagging();
+    bool resync_now_active = ui->customEventGroupbox->isChecked() && !ui->userEventDuplicates->isChecked()
+            && ui->resyncMachineDetectedEvents->isChecked();
+    if (ui->customEventGroupbox->isChecked()
+            && (profile->cpap->resyncFromUserFlagging() != ui->resyncMachineDetectedEvents->isChecked())) {
+        recalc_events = true;
+    }
+    if (resync_now_active && !resync_was_active
+            && profile->countDays(MT_CPAP, profile->FirstDay(), profile->LastDay()) > 0) {
+        if (QMessageBox::question(this, tr("Resync Device Detected Events"),
+                                  tr("Resyncing moves device detected events and changes their durations, and the changes are saved with your data.\n\n"
+                                     "Turning this option off later will not restore the original positions and durations. Only purging the data and re-importing it from the SD card or OSCAR's backup will.\n\n"
+                                     "Are you sure you want to turn it on?"),
+                                  QMessageBox::Yes, QMessageBox::No) == QMessageBox::No) {
+            return false;
+        }
+    } else if (resync_was_active && !resync_now_active
+            && profile->countDays(MT_CPAP, profile->FirstDay(), profile->LastDay()) > 0) {
+        QMessageBox::information(this, tr("Resync Device Detected Events"),
+                                 tr("Device detected events that have already been resynced keep their changed positions and durations.\n\n"
+                                    "To restore them, purge the data and re-import it from the SD card or OSCAR's backup."));
+    }
+
     if (profile->session->compressSessionData() != ui->compressSessionData->isChecked()) {
         recompress_events = true;
     }
@@ -884,8 +1047,13 @@ bool PreferencesDialog::Save()
             || ((new_base_method == SBM_Rolling) && (profile->oxi->spO2BaselineWindow() != new_base_window))
             || (new_base_static && (profile->oxi->spO2BaselinePercentile() != new_base_percentile))
             || ((new_base_method == SBM_Manual) && (profile->oxi->spO2ManualBaseline() != new_base_manual));
-    if (recalc_oximetry) {
-        recalc_events = true;
+    if (recalc_oximetry && !profile->hasOximetryData()) {
+        recalc_oximetry = false;        // nothing stored to recalculate
+    }
+    // The "Apply Changes To" choice on the Oximetry tab: recalculate what is already
+    // stored, or use the new settings only for data imported from now on.
+    if (recalc_oximetry && ui->oxiApplyNewOnly->isChecked()) {
+        recalc_oximetry = false;
     }
 
     if (recompress_events) {
@@ -899,9 +1067,6 @@ bool PreferencesDialog::Save()
     }
     if (recalc_events) {
         int days = profile->countDays(MT_CPAP, profile->FirstDay(), profile->LastDay());
-        if (recalc_oximetry) {
-            days += profile->countDays(MT_OXIMETER, profile->FirstDay(), profile->LastDay());
-        }
         if (days > 0) {
             if (QMessageBox::question(this, tr("Data Reindex Required"),
                                       tr("A data reindexing procedure is required to apply these changes. This operation may take a couple of minutes to complete.\n\nAre you sure you want to make these changes?"),
@@ -1009,8 +1174,12 @@ bool PreferencesDialog::Save()
     AppSetting->setMultithreading(ui->enableMultithreading->isChecked());
     AppSetting->setRemoveCardReminder(ui->removeCardNotificationCheckbox->isChecked());
     AppSetting->setNotifyMessagBoxOption(ui->notifyMessageBoxCheckbox->isChecked());
-    AppSetting->setDontAskWhenSavingScreenshots(ui->dontAskWhenSavingScreenshotsCheckbox->isChecked());
+    AppSetting->setScreenshotSaveMode(ScreenshotSaveMode(ui->screenshotSaveMode->currentIndex()));
+    AppSetting->setScreenshotFolder(QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed()));
+    AppSetting->setScreenshotToClipboard(ui->screenshotToClipboard->isChecked());
     AppSetting->setShowDatabaseMenu(ui->showDatabaseMenuCheckbox->isChecked());
+    // MainWindow shows or hides the Insights tab, tile and menu entry when this changes.
+    AppSetting->setShowInsights(ui->showInsights->isChecked());
 
     AppSetting->setCacheSessions(ui->cacheSessionData->isChecked());
     profile->session->setPreloadSummaries(ui->preloadSummaries->isChecked());
@@ -1021,9 +1190,13 @@ bool PreferencesDialog::Save()
 
     profile->cpap->setComplianceHours(ui->complianceHours->value());
 
-    if (ui->graphHeight->value() != AppSetting->graphHeight()) {
-        AppSetting->setGraphHeight(ui->graphHeight->value());
+    // A changed height resets only that page's graph heights
+    if (ui->dailyGraphHeight->value() != AppSetting->dailyGraphHeight()) {
+        AppSetting->setDailyGraphHeight(ui->dailyGraphHeight->value());
         mainwin->getDaily()->ResetGraphLayout();
+    }
+    if (ui->overviewGraphHeight->value() != AppSetting->overviewGraphHeight()) {
+        AppSetting->setOverviewGraphHeight(ui->overviewGraphHeight->value());
         mainwin->getOverview()->ResetGraphLayout();
     }
 
@@ -1034,6 +1207,7 @@ bool PreferencesDialog::Save()
     profile->general->setCalculateRDI((ui->eventIndexCombo->currentIndex() == 1));
     profile->session->setBackupCardData(ui->createSDBackups->isChecked());
     profile->session->setCompressBackupData(ui->compressSDBackups->isChecked());
+    profile->session->setPruneCardBackups(ui->pruneCardBackups->isChecked());
     profile->session->setCompressSessionData(ui->compressSessionData->isChecked());
 
     profile->session->setCombineCloseSessions(ui->combineSlider->value());
@@ -1133,6 +1307,9 @@ bool PreferencesDialog::Save()
 
     saveChanInfo();
     saveWaveInfo();
+    // Write the channel edits now, not only when the profile closes, so a backup or an
+    // external script sees them and they survive an abnormal exit (#431).
+    profile->saveChannels();
 
     p_pref->Save();
     profile->Save();
@@ -1153,9 +1330,9 @@ bool PreferencesDialog::Save()
     } else
         if (recompress_events) {
             mainwin->recompressEvents();
-        } else if (recalc_events) {
+        } else if (recalc_events || recalc_oximetry) {
             // send a signal instead?
-            mainwin->reprocessEvents(needs_restart);
+            mainwin->reprocessEvents(needs_restart, recalc_events, recalc_oximetry);
         } else if (needs_reload) {
             QTimer::singleShot(0, mainwin, SLOT(reloadProfile()));
         } else if (needs_restart) {
@@ -1195,15 +1372,7 @@ void PreferencesDialog::saveChanInfo()
             chan.setFullname(item->text());
             chan.setDefaultColor(QColor(topitem->child(j,1)->data(Qt::UserRole).toUInt()));
             chan.setShowInOverview(topitem->child(j,2)->checkState() == Qt::Checked);
-            QString ts = topitem->child(j,3)->text();
-            schema::ChanType type = schema::MINOR_FLAG;
-            for (QHash<schema::ChanType, QString>::iterator it = channeltype.begin(); it!= channeltype.end(); ++it) {
-                if (it.value() == ts) {
-                    type = it.key();
-                    break;
-                }
-            }
-            chan.setType(type);
+            chan.setType(flagTypeFromText(topitem->child(j, kEventsFlagType)->text()));
             chan.setLabel(topitem->child(j,4)->text());
             chan.setDescription(topitem->child(j,5)->text());
         }
@@ -1276,10 +1445,49 @@ bool MySortFilterProxyModel::filterAcceptsRow(int source_row,
     if (source_parent == qobject_cast<QStandardItemModel *>
             (sourceModel())->invisibleRootItem()->index()) {
         // always accept children of rootitem, since we want to filter their children
-        return true;
+        if (!m_customizedOnly) {
+            return true;
+        }
+        // ...except when showing customized rows only: then a group header stays only
+        // while at least one of its channel rows is shown.
+        const QModelIndex header = sourceModel()->index(source_row, 0, source_parent);
+        const int children = sourceModel()->rowCount(header);
+        for (int r = 0; r < children; ++r) {
+            if (filterAcceptsRow(r, header)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent);
+    if (!QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent)) {
+        return false;
+    }
+    if (m_customizedOnly) {
+        const QModelIndex name = sourceModel()->index(source_row, 0, source_parent);
+        return name.data(CustomizedRole).toBool();
+    }
+    return true;
+}
+
+void MySortFilterProxyModel::setCustomizedOnly(bool on)
+{
+    m_customizedOnly = on;
+    invalidateFilter();
+}
+
+void MySortFilterProxyModel::scheduleRefilter()
+{
+    if (!m_customizedOnly || m_refilterPending) {
+        return;
+    }
+    m_refilterPending = true;
+    QTimer::singleShot(0, this, [this]() {
+        m_refilterPending = false;
+        if (m_customizedOnly) {
+            invalidateFilter();
+        }
+    });
 }
 
 // Might still be useful..
@@ -1325,6 +1533,7 @@ void PreferencesDialog::on_createSDBackups_toggled(bool checked)
     if (!checked) { ui->compressSDBackups->setChecked(false); }
 
     ui->compressSDBackups->setEnabled(checked);
+    ui->pruneCardBackups->setEnabled(checked);
 }
 
 void PreferencesDialog::on_okButton_clicked()
@@ -1483,11 +1692,19 @@ void PreferencesDialog::on_chanView_doubleClicked(const QModelIndex &index)
 
         a.setCurrentColor(QColor((QRgb)color));
 
+        // Resolve the source cell before the modal loop: the proxy can refilter while the
+        // colour dialog is open, leaving the proxy index stale. A persistent source index
+        // follows the row; the first change can also hide the row from the proxy (Show
+        // customized only), so both roles are set on the source item.
+        const QPersistentModelIndex source(chanFilterModel->mapToSource(index));
+
         if (a.exec() == QColorDialog::Accepted) {
             quint32 cv = a.currentColor().rgba();
 
-            chanFilterModel->setData(index, cv, Qt::UserRole);
-            chanFilterModel->setData(index, a.currentColor(), Qt::BackgroundRole);
+            QStandardItem *cell = source.isValid() ? chanModel->itemFromIndex(source) : nullptr;
+            if (!cell) return;
+            cell->setData(a.currentColor(), Qt::BackgroundRole);
+            cell->setData(cv, Qt::UserRole);
 
         }
 
@@ -1518,15 +1735,330 @@ void PreferencesDialog::on_waveView_doubleClicked(const QModelIndex &index)
 
         a.setCurrentColor(QColor((QRgb)color));
 
+        // Resolve the source cell before the modal loop: the proxy can refilter while the
+        // colour dialog is open, leaving the proxy index stale. A persistent source index
+        // follows the row; the first change can also hide the row from the proxy (Show
+        // customized only), so both roles are set on the source item.
+        const QPersistentModelIndex source(waveFilterModel->mapToSource(index));
+
         if (a.exec() == QColorDialog::Accepted) {
             quint32 cv = a.currentColor().rgba();
 
-            waveFilterModel->setData(index, cv, Qt::UserRole);
-            waveFilterModel->setData(index, a.currentColor(), Qt::BackgroundRole);
+            QStandardItem *cell = source.isValid() ? waveModel->itemFromIndex(source) : nullptr;
+            if (!cell) return;
+            cell->setData(a.currentColor(), Qt::BackgroundRole);
+            cell->setData(cv, Qt::UserRole);
 
         }
 
     }
+}
+
+// ---------------------------------------------------------------------------------------
+// Customized channels on the Events and Waveforms tabs: marker, Reset Channel and filter.
+// A row is "customized" when ChannelOverrides::diffFrom() finds a field of its current
+// cells that differs from the channel's code defaults, i.e. what OK would store as an
+// override. Everything here works on the dialog's model only; OK saves it, Cancel drops it.
+// ---------------------------------------------------------------------------------------
+
+namespace {
+//! The channel a tree row describes, or nullptr when it is unknown or has no recorded defaults.
+schema::Channel *rowChannel(QStandardItem *nameItem)
+{
+    bool ok = false;
+    const ChannelID id = nameItem->data(Qt::UserRole).toUInt(&ok);
+    if (!ok) {
+        return nullptr;
+    }
+    schema::Channel &chan = schema::channel[id];
+    if (chan.isNull() || !chan.hasDefaults()) {
+        return nullptr;
+    }
+    return &chan;
+}
+} // namespace
+
+void PreferencesDialog::setupChannelTab(ChannelTab &tab)
+{
+    ChannelTab *t = &tab;   // a member of this dialog, so it outlives the connections
+    connect(tab.model, &QStandardItemModel::itemChanged, this,
+            [this, t](QStandardItem *item) { channelItemChanged(*t, item); });
+    connect(tab.view->selectionModel(), &QItemSelectionModel::currentChanged, this,
+            [this, t]() { updateResetButton(*t); });
+
+    tab.view->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(tab.view, &QWidget::customContextMenuRequested, this,
+            [this, t](const QPoint &pos) { showChannelMenu(*t, pos); });
+
+    // A group header that the filter hides and shows again comes back collapsed.
+    QTreeView *view = tab.view;
+    MySortFilterProxyModel *proxy = tab.proxy;
+    connect(proxy, &QAbstractItemModel::rowsInserted, view,
+            [view, proxy](const QModelIndex &parent, int first, int last) {
+        if (parent.isValid()) {
+            return;
+        }
+        for (int r = first; r <= last; ++r) {
+            view->expand(proxy->index(r, 0));
+        }
+    });
+}
+
+QStandardItem *PreferencesDialog::channelRowAt(const ChannelTab &tab, const QModelIndex &proxyIndex) const
+{
+    if (!proxyIndex.isValid()) {
+        return nullptr;
+    }
+    const QModelIndex source = tab.proxy->mapToSource(proxyIndex);
+    if (!source.isValid() || !source.parent().isValid()) {
+        return nullptr;   // a group header row
+    }
+    return tab.model->itemFromIndex(source.siblingAtColumn(0));
+}
+
+QStandardItem *PreferencesDialog::rowCell(QStandardItem *nameItem, int col)
+{
+    if (col < 0 || !nameItem || !nameItem->parent()) {
+        return nullptr;
+    }
+    return nameItem->parent()->child(nameItem->row(), col);
+}
+
+ChannelOverrides::Values PreferencesDialog::rowValues(const ChannelTab &tab, QStandardItem *nameItem) const
+{
+    // Read the cells exactly as saveChanInfo() / saveWaveInfo() do.
+    const ChannelColumns &c = tab.cols;
+    ChannelOverrides::Values v;
+    v.enabled = nameItem->checkState() == Qt::Checked;
+    v.fullname = nameItem->text();
+    if (QStandardItem *cell = rowCell(nameItem, c.color)) {
+        v.color = QColor(QRgb(cell->data(Qt::UserRole).toUInt()));
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.overview)) {
+        v.showInOverview = cell->checkState() == Qt::Checked;
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.label)) {
+        v.label = cell->text();
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.details)) {
+        v.description = cell->text();
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.lower)) {
+        v.lowerThreshold = cell->text().toDouble();
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.upper)) {
+        v.upperThreshold = cell->text().toDouble();
+    }
+    if (QStandardItem *cell = rowCell(nameItem, c.flagType)) {
+        v.type = flagTypeFromText(cell->text());
+    }
+    return v;
+}
+
+ChannelOverrides::Values PreferencesDialog::rowOverrides(const ChannelTab &tab, QStandardItem *nameItem) const
+{
+    const schema::Channel *chan = rowChannel(nameItem);
+    if (!chan) {
+        return ChannelOverrides::Values();
+    }
+    return ChannelOverrides::diffFrom(chan->id(), ChannelOverrides::codeType(*chan), chan->defaults(),
+                                      rowValues(tab, nameItem));
+}
+
+void PreferencesDialog::updateRowMarkers(const ChannelTab &tab, QStandardItem *nameItem)
+{
+    if (!nameItem || !nameItem->parent()) {
+        return;
+    }
+    const schema::Channel *chan = rowChannel(nameItem);
+    const schema::ChannelDefaults defaults = chan ? chan->defaults() : schema::ChannelDefaults();
+    const ChannelOverrides::Values ov = rowOverrides(tab, nameItem);
+    const bool customized = !ov.isEmpty();
+    const ChannelColumns &c = tab.cols;
+
+    // Bold and a "Default:" tooltip line on an overridden text cell; plain and the cell's
+    // own tooltip otherwise. The cell's text is never touched: it is what OK saves.
+    auto mark = [](QStandardItem *cell, bool overridden, const QString &defaultText) {
+        if (!cell) {
+            return;
+        }
+        QVariant base = cell->data(kBaseToolTipRole);
+        if (!base.isValid()) {
+            base = cell->toolTip();
+            cell->setData(base, kBaseToolTipRole);
+        }
+        QString tip = base.toString();
+        if (overridden) {
+            // An empty default would leave "Default: " with nothing after it.
+            const QString shown = defaultText.isEmpty() ? PreferencesDialog::tr("(empty)") : defaultText;
+            const QString line = PreferencesDialog::tr("Default: %1").arg(shown);
+            tip += Qt::mightBeRichText(tip) ? QStringLiteral("<br/>") + line.toHtmlEscaped()
+                                            : QStringLiteral("\n") + line;
+        }
+        cell->setToolTip(tip);
+        if (overridden) {
+            QFont bold;   // only the weight is set, so the view's own font supplies the rest
+            bold.setBold(true);
+            cell->setFont(bold);
+        } else if (cell->data(Qt::FontRole).isValid()) {
+            cell->setData(QVariant(), Qt::FontRole);
+        }
+    };
+
+    {
+        // Each change below emits itemChanged again; channelItemChanged() ignores it.
+        const QScopedValueRollback<bool> guard(m_updatingMarkers, true);
+        if (customized) {
+            nameItem->setData(m_customizedDot, Qt::DecorationRole);
+        } else if (nameItem->data(Qt::DecorationRole).isValid()) {
+            nameItem->setData(QVariant(), Qt::DecorationRole);
+        }
+        nameItem->setData(customized, MySortFilterProxyModel::CustomizedRole);
+
+        mark(nameItem, ov.fullname.has_value(), defaults.fullname);
+        mark(rowCell(nameItem, c.label), ov.label.has_value(), defaults.label);
+        mark(rowCell(nameItem, c.details), ov.description.has_value(), defaults.description);
+        mark(rowCell(nameItem, c.lower), ov.lowerThreshold.has_value(),
+             thresholdText(defaults.lowerThreshold));
+        mark(rowCell(nameItem, c.upper), ov.upperThreshold.has_value(),
+             thresholdText(defaults.upperThreshold));
+        mark(rowCell(nameItem, c.flagType), ov.type.has_value(), channeltype.value(defaults.type));
+    }
+
+    // The proxy re-filters this row itself; group headers need a full pass.
+    tab.proxy->scheduleRefilter();
+    updateResetButton(tab);
+}
+
+void PreferencesDialog::updateAllMarkers(const ChannelTab &tab)
+{
+    for (int i = 0; i < tab.model->rowCount(); ++i) {
+        QStandardItem *header = tab.model->item(i, 0);
+        if (!header) {
+            continue;
+        }
+        for (int j = 0; j < header->rowCount(); ++j) {
+            updateRowMarkers(tab, header->child(j, 0));
+        }
+    }
+    tab.proxy->scheduleRefilter();
+    updateResetButton(tab);
+}
+
+void PreferencesDialog::resetRow(const ChannelTab &tab, QStandardItem *nameItem)
+{
+    if (!nameItem || !nameItem->parent()) {
+        return;
+    }
+    const schema::Channel *chan = rowChannel(nameItem);
+    if (!chan) {
+        return;
+    }
+    const schema::ChannelDefaults &d = chan->defaults();
+    const ChannelID id = chan->id();
+    const schema::ChanType type = ChannelOverrides::codeType(*chan);
+    auto may = [id, type](ChannelOverrides::Field field) {
+        return ChannelOverrides::overridable(id, type, field);
+    };
+    const ChannelColumns &c = tab.cols;
+
+    {
+        // Markers are recomputed once below, not after every cell.
+        const QScopedValueRollback<bool> guard(m_updatingMarkers, true);
+        if (may(ChannelOverrides::Enabled)) {
+            nameItem->setCheckState(d.enabled ? Qt::Checked : Qt::Unchecked);
+        }
+        if (may(ChannelOverrides::Fullname)) {
+            nameItem->setText(d.fullname);
+        }
+        QStandardItem *cell = rowCell(nameItem, c.color);
+        if (cell && may(ChannelOverrides::Color)) {
+            cell->setBackground(QBrush(d.color));
+            cell->setData(d.color.rgba(), Qt::UserRole);
+        }
+        cell = rowCell(nameItem, c.overview);
+        if (cell && may(ChannelOverrides::ShowInOverview)) {
+            cell->setCheckState(d.showInOverview ? Qt::Checked : Qt::Unchecked);
+        }
+        cell = rowCell(nameItem, c.label);
+        if (cell && may(ChannelOverrides::Label)) {
+            cell->setText(d.label);
+        }
+        cell = rowCell(nameItem, c.details);
+        if (cell && may(ChannelOverrides::Description)) {
+            cell->setText(d.description);
+        }
+        // Thresholds that a preference drives (leak, oximetry) are left alone.
+        cell = rowCell(nameItem, c.lower);
+        if (cell && may(ChannelOverrides::LowerThreshold)) {
+            cell->setText(thresholdText(d.lowerThreshold));
+        }
+        cell = rowCell(nameItem, c.upper);
+        if (cell && may(ChannelOverrides::UpperThreshold)) {
+            cell->setText(thresholdText(d.upperThreshold));
+        }
+        cell = rowCell(nameItem, c.flagType);
+        if (cell && may(ChannelOverrides::Type)) {
+            cell->setText(channeltype.value(d.type));
+        }
+    }
+    updateRowMarkers(tab, nameItem);
+}
+
+void PreferencesDialog::updateResetButton(const ChannelTab &tab)
+{
+    QStandardItem *nameItem = channelRowAt(tab, tab.view->currentIndex());
+    tab.resetButton->setEnabled(nameItem
+                                && nameItem->data(MySortFilterProxyModel::CustomizedRole).toBool());
+}
+
+void PreferencesDialog::channelItemChanged(const ChannelTab &tab, QStandardItem *item)
+{
+    if (m_updatingMarkers || !item || !item->parent()) {
+        return;   // our own marker edits, or a group header row
+    }
+    updateRowMarkers(tab, item->parent()->child(item->row(), 0));
+}
+
+void PreferencesDialog::showChannelMenu(const ChannelTab &tab, const QPoint &pos)
+{
+    const QModelIndex index = tab.view->indexAt(pos);
+    QStandardItem *nameItem = channelRowAt(tab, index);
+    if (!nameItem) {
+        return;
+    }
+    // Make the row the menu acts on the current one, so it is highlighted.
+    tab.view->setCurrentIndex(index.siblingAtColumn(0));
+
+    const QPersistentModelIndex row(nameItem->index());
+    QMenu menu(this);
+    QAction *reset = menu.addAction(tr("Reset Channel"));
+    reset->setEnabled(nameItem->data(MySortFilterProxyModel::CustomizedRole).toBool());
+    if (menu.exec(tab.view->viewport()->mapToGlobal(pos)) == reset && row.isValid()) {
+        resetRow(tab, tab.model->itemFromIndex(row));
+    }
+}
+
+void PreferencesDialog::on_resetOneChannel_clicked()
+{
+    resetRow(m_eventsTab, channelRowAt(m_eventsTab, ui->chanView->currentIndex()));
+}
+
+void PreferencesDialog::on_resetOneWaveform_clicked()
+{
+    resetRow(m_wavesTab, channelRowAt(m_wavesTab, ui->waveView->currentIndex()));
+}
+
+void PreferencesDialog::on_chanCustomizedOnly_toggled(bool checked)
+{
+    chanFilterModel->setCustomizedOnly(checked);
+    updateResetButton(m_eventsTab);
+}
+
+void PreferencesDialog::on_waveCustomizedOnly_toggled(bool checked)
+{
+    waveFilterModel->setCustomizedOnly(checked);
+    updateResetButton(m_wavesTab);
 }
 
 void PreferencesDialog::on_maskLeaks4Slider_valueChanged(int value)

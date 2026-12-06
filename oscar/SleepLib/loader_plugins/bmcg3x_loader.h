@@ -15,6 +15,7 @@ public:
     virtual bool Detect(const QString& path) override;
     virtual MachineInfo PeekInfo(const QString& path) override;
     virtual int Open(const QString& path) override;
+    virtual std::unique_ptr<BmcDataParser> createParser(const QString& dirpath) const override;
     virtual void initChannels() override;
 
     static void Register();
@@ -29,6 +30,9 @@ public:
     // G3X pressure-wave bytes appear to be in finer units than legacy BMC packets.
     // Start with a conservative scale to put the plotted range near clinical values.
     virtual double PressureWaveformGain() const override { return 0.01; }
+    /// The G2S conversion belongs to the legacy 256-byte packet; G3X reads its pressure
+    /// wave from its own packet layout, so it never applies whatever the model name.
+    virtual bool UsesG2sPressureWave(const QString&) const override { return false; }
     virtual double PressureChannelGain() const override { return 0.01; }
     virtual double WaveformSampleIntervalMs() const override { return 20.0; }
     virtual int WaveformSamplesPerPacket() const override { return 50; }
@@ -96,7 +100,7 @@ public:
         // No sustained flow anywhere — use full session start.
         return bmcSession->StartTimestamp.toMSecsSinceEpoch();
     }
-    // Leak is now sourced from waveform packet offset 0x52A (raw × 0.16 → L/min).
+    // Leak is sourced from waveform packet offset 0x52A (raw × 0.10 → L/min).
     // The old EVT-based leak source (0x0C) was discarded; see bmcG3xDataParsing.cpp.
     virtual bool ExportLeakRate() const override { return true; }
     /// 0x074 and 0x07E are not confirmed Ti/Te: their sum is near-constant

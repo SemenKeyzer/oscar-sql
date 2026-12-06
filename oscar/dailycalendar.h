@@ -1,8 +1,8 @@
 /* Daily calendar
  *
- * The Daily page's calendar. On the Modern page the selected day and today's date are marked
- * with an outline rather than a filled cell, so the colour, shading and lines that mark what
- * each day holds stay readable on them.
+ * The Daily page's calendar. On the Modern page the selected day is marked with an outline
+ * rather than a filled cell, so the colour, shading and lines that mark what each day holds
+ * stay readable on it. Today's date is not marked.
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -16,16 +16,15 @@
 #include <QCalendarWidget>
 
 /*! \class DailyCalendar
-    \brief QCalendarWidget that can mark the selected day and today with outlines */
+    \brief QCalendarWidget that can mark the selected day with an outline */
 class DailyCalendar : public QCalendarWidget
 {
     Q_OBJECT
 public:
     explicit DailyCalendar(QWidget *parent = nullptr);
 
-    /*! \brief Off (the default): paints exactly as QCalendarWidget. On: the selected day and
-        today's date are drawn from their text formats as the other days are, with a 2 px
-        accent outline on the selected day and a 1 px one on today's date. */
+    /*! \brief Off (the default): paints exactly as QCalendarWidget. On: the selected day is
+        drawn from its text formats as the other days are, with a 2 px accent outline. */
     void setOutlineSelection(bool on);
     bool outlineSelection() const { return m_outline; }
 

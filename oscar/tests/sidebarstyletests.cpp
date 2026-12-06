@@ -86,7 +86,7 @@ void SidebarStyleTests::testModernAndClassicDiffer()
     // Modern panels are rounded cards; Classic panels are square
     QVERIFY(SidebarStyle::styleSheet(p, true).contains(QString("border-radius: %1px").arg(Theme::Radius)));
     QVERIFY(!SidebarStyle::styleSheet(p, false).contains(QString("border-radius: %1px").arg(Theme::Radius)));
-    // The tabs are left to the platform style in both looks, like the main tab bar
+    // The tabs are styled on the tab bar itself (UiKit::setButtonTabs), not from here
     QVERIFY(!SidebarStyle::styleSheet(p, true).contains("QTabBar"));
     QVERIFY(!SidebarStyle::styleSheet(p, false).contains("QTabBar"));
 }

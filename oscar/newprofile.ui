@@ -49,11 +49,6 @@
              <property name="autoFormatting">
               <set>QTextEdit::AutoFormattingFlag::AutoNone</set>
              </property>
-             <property name="source">
-              <url>
-               <string>about:blank</string>
-              </url>
-             </property>
              <property name="searchPaths">
               <stringlist notr="true"/>
              </property>

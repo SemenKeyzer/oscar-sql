@@ -45,7 +45,7 @@ QString styleSheet(const QPalette &palette, bool modern)
     const int radius = modern ? Theme::Radius : 0;
     const int smallRadius = modern ? Theme::SmallRadius : 0;
 
-    // The tab bar has no rule here, so the tabs are the platform's own, like the main tab bar
+    // The tab bar has no rule here: UiKit::setButtonTabs() styles the tabs on the tab bar itself
     QString sheet;
     sheet += QString("QWidget#bookmarksPage, QWidget#recordsPage { background: %1; border: none; }"
                      "QFrame#frame_2 { background: transparent; border: none; }")
@@ -58,7 +58,7 @@ QString styleSheet(const QPalette &palette, bool modern)
                      " border-radius: %4px; padding: 3px 6px; }")
                  .arg(Theme::css(c.panel), Theme::css(c.text), Theme::css(c.border)).arg(smallRadius);
     sheet += QString("QLineEdit#filterBookmarks:focus { border: 1px solid %1; }")
-                 .arg(Theme::css(Theme::color(Theme::Role::Accent, palette)));
+                 .arg(Theme::css(Theme::color(Theme::Role::AccentInk, palette)));
     sheet += QString("QToolButton#filterBookmarksButton { background: transparent; border: none;"
                      " color: %1; padding: 0px 6px; }")
                  .arg(Theme::css(c.muted));

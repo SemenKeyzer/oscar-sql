@@ -30,6 +30,17 @@
 extern "C" {
 #include <hidsdi.h>
 }
+#elif defined(Q_OS_MACOS)
+// AssertMacros.h (pulled in by IOKit) otherwise defines check(), verify() and require().
+#define __ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES 0
+#include <CoreFoundation/CoreFoundation.h>
+#include <IOKit/IOKitLib.h>
+#include <IOKit/hid/IOHIDDevice.h>
+#include <IOKit/hid/IOHIDKeys.h>
+#include <IOKit/hid/IOHIDManager.h>
+#include <IOKit/IOCFPlugIn.h>
+#include <IOKit/usb/IOUSBLib.h>
+#include <mach/mach_error.h>
 #endif
 
 namespace ViatomBle {
@@ -37,6 +48,19 @@ namespace ViatomBle {
 namespace Usb {
 
 static const char *const tr_context = "ViatomBle::UsbLink";
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+//! Contec's newer oximeters (Version 2: CMS50E/F, Pulox PO-400, ...) have a USB HID cable,
+//! 28e9:028a. Said once in the log, so a report shows it was there.
+static void noteContecHidCable(const QString &where)
+{
+    static bool said = false;
+    if (!said) {
+        said = true;
+        qDebug().noquote() << "ViatomUsb: a Contec Version 2 oximeter cable (28e9:028a) is plugged in at" << where;
+    }
+}
+#endif
 
 QList<QByteArray> toReports(const QByteArray &frame, int reportSize)
 {
@@ -63,6 +87,23 @@ QByteArray fromReport(const QByteArray &report, int reportSize)
     return report.mid(1, len);
 }
 
+QList<QByteArray> toReports(const QByteArray &frame, Cable cable)
+{
+    if (cable != Cable::ContecHid) {
+        return toReports(frame, reportSize(cable));
+    }
+    QList<QByteArray> reports;
+    for (int i = 0; i < frame.size(); i += CHECKME_REPORT_SIZE) {
+        reports.append(frame.mid(i, CHECKME_REPORT_SIZE).leftJustified(CHECKME_REPORT_SIZE, '\0'));
+    }
+    return reports;
+}
+
+QByteArray fromReport(const QByteArray &report, Cable cable)
+{
+    return cable == Cable::ContecHid ? report.left(CHECKME_REPORT_SIZE) : fromReport(report, reportSize(cable));
+}
+
 QByteArray bridgeSetupReport()
 {
     // Captured from O2 Insight Pro. The leading 0xFF can't be a data length, which is
@@ -74,7 +115,9 @@ QByteArray bridgeSetupReport()
 
 const char *const UDEV_RULE =
     "SUBSYSTEM==\"usb\", ATTR{idVendor}==\"1a86\", ATTR{idProduct}==\"e010\", MODE=\"0660\", TAG+=\"uaccess\"\n"
-    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"1915\", ATTRS{idProduct}==\"f33d\", MODE=\"0660\", TAG+=\"uaccess\"";
+    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"1915\", ATTRS{idProduct}==\"f33d\", MODE=\"0660\", TAG+=\"uaccess\"\n"
+    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"28e9\", ATTRS{idProduct}==\"028a\", MODE=\"0660\", TAG+=\"uaccess\"\n"
+    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"28e9\", ATTRS{idProduct}==\"01f3\", MODE=\"0660\", TAG+=\"uaccess\"";
 const char *const UDEV_RULE_FILE = "/etc/udev/rules.d/60-oscar-viatom-usb.rules";
 
 bool canInstallPermission()
@@ -123,11 +166,16 @@ static QString readSysfs(const QString &dir, const char *name)
     return QString::fromLatin1(file.readAll()).trimmed();
 }
 
-QList<Port> findPorts()
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
     QList<Port> ports;
+    if (contecCable) {
+        *contecCable = false;
+    }
     const QString root = QStringLiteral("/sys/bus/usb/devices");
-    const QStringList entries = QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    // The RS01 is a HID device (below), never the WCH bridge.
+    const QStringList entries = rs01 ? QStringList()
+                                     : QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
     for (const QString &entry : entries) {
         const QString dir = root + QLatin1Char('/') + entry;
         bool okVendor = false, okProduct = false;
@@ -161,11 +209,23 @@ QList<Port> findPorts()
         const QString id = QStringLiteral("HID_ID=0003:%1:%2")
                                .arg(CHECKME_VENDOR_ID, 8, 16, QLatin1Char('0'))
                                .arg(CHECKME_PRODUCT_ID, 8, 16, QLatin1Char('0')).toUpper();
-        if (!text.contains(id)) {
+        if (rs01) {
+            if (!text.contains(QStringLiteral("HID_ID=0003:000028E9:000001F3"))) {
+                continue;
+            }
+        }
+        const bool contec = !rs01 && text.contains(QStringLiteral("HID_ID=0003:000028E9:0000028A"));
+        if (contec) {
+            noteContecHidCable(entry);
+            if (contecCable) {
+                *contecCable = true;
+            }
+        }
+        if (!rs01 && !contec && !text.contains(id)) {
             continue;
         }
         Port port;
-        port.cable = Cable::Checkme;
+        port.cable = contec || rs01 ? Cable::ContecHid : Cable::Checkme;
         port.path = QStringLiteral("/dev/") + entry;
         port.location = QCoreApplication::translate(tr_context, "USB (%1)").arg(entry);
         port.accessible = ::access(QFile::encodeName(port.path).constData(), R_OK | W_OK) == 0;
@@ -181,9 +241,12 @@ bool supported()
     return true;
 }
 
-QList<Port> findPorts()
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
     QList<Port> ports;
+    if (contecCable) {
+        *contecCable = false;
+    }
     GUID hidGuid;
     HidD_GetHidGuid(&hidGuid);
     HDEVINFO set = SetupDiGetClassDevsW(&hidGuid, nullptr, nullptr, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
@@ -219,9 +282,19 @@ QList<Port> findPorts()
         const bool checkme = ok && attributes.VendorID == CHECKME_VENDOR_ID
                              && attributes.ProductID == CHECKME_PRODUCT_ID;
         CloseHandle(h);
-        if (wch || checkme) {
+        const bool contec = ok && attributes.VendorID == CONTEC_HID_VENDOR_ID
+                            && attributes.ProductID == CONTEC_HID_PRODUCT_ID;
+        if (contec && !rs01) {
+            noteContecHidCable(path);
+            if (contecCable) {
+                *contecCable = true;
+            }
+        }
+        const bool rs01Device = ok && attributes.VendorID == CONTEC_HID_VENDOR_ID
+                                && attributes.ProductID == CONTEC_RS01_PRODUCT_ID;
+        if (rs01 ? rs01Device : (wch || checkme || contec)) {
             Port port;
-            port.cable = checkme ? Cable::Checkme : Cable::WchBridge;
+            port.cable = contec || rs01Device ? Cable::ContecHid : checkme ? Cable::Checkme : Cable::WchBridge;
             port.path = path;
             port.location = ports.isEmpty() ? QCoreApplication::translate(tr_context, "USB")
                                             : QCoreApplication::translate(tr_context, "USB %1").arg(ports.size() + 1);
@@ -233,6 +306,90 @@ QList<Port> findPorts()
     return ports;
 }
 
+#elif defined(Q_OS_MACOS)
+
+bool supported()
+{
+    return true;
+}
+
+static int intProperty(IOHIDDeviceRef device, CFStringRef key)
+{
+    int value = 0;
+    CFTypeRef ref = IOHIDDeviceGetProperty(device, key);
+    if (ref && CFGetTypeID(ref) == CFNumberGetTypeID()) {
+        CFNumberGetValue(static_cast<CFNumberRef>(ref), kCFNumberIntType, &value);
+    }
+    return value;
+}
+
+static CFDictionaryRef matchingFor(int vendor, int product)
+{
+    CFMutableDictionaryRef dict = CFDictionaryCreateMutable(kCFAllocatorDefault, 2, &kCFTypeDictionaryKeyCallBacks,
+                                                            &kCFTypeDictionaryValueCallBacks);
+    CFNumberRef v = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &vendor);
+    CFNumberRef p = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &product);
+    CFDictionarySetValue(dict, CFSTR(kIOHIDVendorIDKey), v);
+    CFDictionarySetValue(dict, CFSTR(kIOHIDProductIDKey), p);
+    CFRelease(v);
+    CFRelease(p);
+    return dict;
+}
+
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
+{
+    QList<Port> ports;
+    if (contecCable) {
+        *contecCable = false;
+    }
+    IOHIDManagerRef manager = IOHIDManagerCreate(kCFAllocatorDefault, kIOHIDOptionsTypeNone);
+    if (!manager) {
+        return ports;
+    }
+    // The three cables, or the RS01 alone (three times over, to keep one code path).
+    CFDictionaryRef wanted[3] = {
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(VENDOR_ID, PRODUCT_ID),
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(CHECKME_VENDOR_ID, CHECKME_PRODUCT_ID),
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_HID_PRODUCT_ID) };
+    CFArrayRef matching = CFArrayCreate(kCFAllocatorDefault, reinterpret_cast<const void **>(wanted), 3,
+                                        &kCFTypeArrayCallBacks);
+    IOHIDManagerSetDeviceMatchingMultiple(manager, matching);
+    CFRelease(matching);
+    CFRelease(wanted[0]);
+    CFRelease(wanted[1]);
+    CFRelease(wanted[2]);
+
+    CFSetRef set = IOHIDManagerCopyDevices(manager);
+    if (set) {
+        const CFIndex count = CFSetGetCount(set);
+        QList<const void *> devices(int(count), nullptr);
+        CFSetGetValues(set, devices.data());
+        for (const void *ref : devices) {
+            IOHIDDeviceRef device = static_cast<IOHIDDeviceRef>(const_cast<void *>(ref));
+            const int vendor = intProperty(device, CFSTR(kIOHIDVendorIDKey));
+            if (vendor == CONTEC_HID_VENDOR_ID && contecCable && !rs01) {
+                *contecCable = true;
+            }
+            uint64_t entryId = 0;
+            if (IORegistryEntryGetRegistryEntryID(IOHIDDeviceGetService(device), &entryId) != KERN_SUCCESS) {
+                continue;
+            }
+            Port port;
+            port.cable = vendor == CONTEC_HID_VENDOR_ID ? Cable::ContecHid
+                       : vendor == CHECKME_VENDOR_ID    ? Cable::Checkme : Cable::WchBridge;
+            // The registry entry ID finds the same device again in UsbLink::open().
+            port.path = QString::number(entryId);
+            port.location = QCoreApplication::translate(tr_context, "USB (location %1)")
+                                .arg(uint(intProperty(device, CFSTR(kIOHIDLocationIDKey))), 8, 16, QLatin1Char('0'));
+            port.accessible = true;   // macOS asks no permission for an oximeter's HID device
+            ports.append(port);
+        }
+        CFRelease(set);
+    }
+    CFRelease(manager);
+    return ports;
+}
+
 #else
 
 bool supported()
@@ -240,12 +397,27 @@ bool supported()
     return false;
 }
 
-QList<Port> findPorts()
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
+    Q_UNUSED(rs01)
+    if (contecCable) {
+        *contecCable = false;
+    }
     return QList<Port>();
 }
 
 #endif
+
+QList<Port> findPorts(bool *contecCable)
+{
+    return findPortsImpl(contecCable, false);
+}
+
+QList<Port> findRs01Ports()
+{
+    return findPortsImpl(nullptr, true);
+}
+
 
 } // namespace Usb
 
@@ -302,7 +474,7 @@ void UsbLink::startReader()
 
 void UsbLink::deliver(const QByteArray &report)
 {
-    const QByteArray data = Usb::fromReport(report, m_reportSize);
+    const QByteArray data = Usb::fromReport(report, m_cable);
     if (!data.isEmpty()) {
         QMetaObject::invokeMethod(this, [this, data]() {
             if (m_open) {
@@ -328,7 +500,7 @@ void UsbLink::open(const Usb::Port &port)
     const QString path = port.path;
     m_cable = port.cable;
     m_reportSize = Usb::reportSize(port.cable);
-    m_hidraw = (port.cable == Usb::Cable::Checkme);
+    m_hidraw = (port.cable != Usb::Cable::WchBridge);
     m_fd = ::open(QFile::encodeName(path).constData(), O_RDWR | O_CLOEXEC);
     if (m_fd < 0) {
         const int err = errno;
@@ -338,8 +510,9 @@ void UsbLink::open(const Usb::Port &port)
     }
     m_open = true;
     if (m_hidraw) {
-        // A Checkme cable: its HID driver does the rest; no setup report.
-        qDebug().noquote() << "ViatomUsb: opened" << path << "(Checkme cable, hidraw)";
+        // A Checkme or Contec cable: its HID driver does the rest; no setup report.
+        qDebug().noquote() << "ViatomUsb: opened" << path
+                           << (port.cable == Usb::Cable::ContecHid ? "(Contec cable, hidraw)" : "(Checkme cable, hidraw)");
         startReader();
         return;
     }
@@ -433,7 +606,7 @@ void UsbLink::send(const QByteArray &frame)
         return;
     }
     bool first = true;
-    for (QByteArray report : Usb::toReports(frame, m_reportSize)) {
+    for (QByteArray report : Usb::toReports(frame, m_cable)) {
         if (!first) {
             QThread::msleep(Usb::REPORT_GAP_MS);   // see REPORT_GAP_MS
         }
@@ -530,9 +703,10 @@ void UsbLink::open(const Usb::Port &port)
     }
     m_inputSize = caps.InputReportByteLength ? caps.InputReportByteLength : m_reportSize + 1;
     m_outputSize = caps.OutputReportByteLength ? caps.OutputReportByteLength : m_reportSize + 1;
-    if (m_cable == Usb::Cable::Checkme) {
-        // A Checkme cable: no setup report.
-        qDebug().noquote() << "ViatomUsb: opened" << path << "(Checkme cable) input" << m_inputSize
+    if (m_cable != Usb::Cable::WchBridge) {
+        // A Checkme or Contec cable: no setup report.
+        qDebug().noquote() << "ViatomUsb: opened" << path
+                           << (m_cable == Usb::Cable::ContecHid ? "(Contec cable) input" : "(Checkme cable) input") << m_inputSize
                            << "output" << m_outputSize;
         startReader();
         return;
@@ -600,7 +774,7 @@ void UsbLink::send(const QByteArray &frame)
     ov.hEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     QString error;
     bool first = true;
-    for (const QByteArray &report : Usb::toReports(frame, m_reportSize)) {
+    for (const QByteArray &report : Usb::toReports(frame, m_cable)) {
         if (!first) {
             QThread::msleep(Usb::REPORT_GAP_MS);   // see REPORT_GAP_MS
         }
@@ -644,6 +818,223 @@ void UsbLink::close()
     if (m_handle) {
         CloseHandle(m_handle);
         m_handle = nullptr;
+    }
+}
+
+#elif defined(Q_OS_MACOS)
+
+static QString errorText(IOReturn err)
+{
+    const char *text = mach_error_string(err);
+    return text ? QStringLiteral("%1 (0x%2)").arg(QString::fromLatin1(text)).arg(uint(err), 8, 16, QLatin1Char('0'))
+                : QStringLiteral("0x%1").arg(uint(err), 8, 16, QLatin1Char('0'));
+}
+
+// IOKit calls these on the reader thread's run loop; context is the UsbLink.
+static void inputReportCallback(void *context, IOReturn result, void *, IOHIDReportType, uint32_t,
+                                uint8_t *report, CFIndex length)
+{
+    if (result == kIOReturnSuccess && length > 0) {
+        static_cast<UsbLink *>(context)->deliverReport(QByteArray(reinterpret_cast<const char *>(report), int(length)));
+    }
+}
+
+static void removalCallback(void *context, IOReturn, void *)
+{
+    static_cast<UsbLink *>(context)->deviceRemoved();
+}
+
+void UsbLink::deliverReport(const QByteArray &report)
+{
+    deliver(report);
+}
+
+//! The USB device (not its HID interface) that the HID device belongs to; released by the caller.
+static io_service_t usbDeviceOf(IOHIDDeviceRef hid)
+{
+    io_registry_entry_t entry = IOHIDDeviceGetService(hid);
+    IOObjectRetain(entry);
+    while (entry != IO_OBJECT_NULL) {
+        if (IOObjectConformsTo(entry, "IOUSBHostDevice") || IOObjectConformsTo(entry, "IOUSBDevice")) {
+            return entry;
+        }
+        io_registry_entry_t parent = IO_OBJECT_NULL;
+        const kern_return_t kr = IORegistryEntryGetParentEntry(entry, kIOServicePlane, &parent);
+        IOObjectRelease(entry);
+        entry = (kr == KERN_SUCCESS) ? parent : IO_OBJECT_NULL;
+    }
+    return IO_OBJECT_NULL;
+}
+
+static IOReturn controlRequest(IOUSBDeviceInterface **dev, UInt8 bRequest, UInt16 wValue, QByteArray *data)
+{
+    IOUSBDevRequest request {};
+    request.bmRequestType = 0x21;   // host to device, class, interface 0
+    request.bRequest = bRequest;
+    request.wValue = wValue;
+    request.wIndex = 0;
+    request.wLength = data ? UInt16(data->size()) : 0;
+    request.pData = data ? data->data() : nullptr;
+    return (*dev)->DeviceRequest(dev, &request);
+}
+
+/*! Sends the WCH bridge its setup as a SET_REPORT control transfer on the device's default
+ *  pipe, as O2 Insight Pro does (IOHIDDeviceSetReport() would use the interrupt OUT endpoint,
+ *  which the bridge doesn't take as setup). Logs each step. */
+static IOReturn sendBridgeSetup(IOHIDDeviceRef hid)
+{
+    io_service_t usb = usbDeviceOf(hid);
+    if (usb == IO_OBJECT_NULL) {
+        qWarning().noquote() << "ViatomUsb: no USB device above the cable's HID device";
+        return kIOReturnNoDevice;
+    }
+    IOCFPlugInInterface **plugin = nullptr;
+    SInt32 score = 0;
+    const kern_return_t kr = IOCreatePlugInInterfaceForService(usb, kIOUSBDeviceUserClientTypeID,
+                                                               kIOCFPlugInInterfaceID, &plugin, &score);
+    IOObjectRelease(usb);
+    if (kr != KERN_SUCCESS || !plugin) {
+        qWarning().noquote() << "ViatomUsb: no USB device interface:" << errorText(kr);
+        return kr != KERN_SUCCESS ? kr : kIOReturnError;
+    }
+    IOUSBDeviceInterface **dev = nullptr;
+    const HRESULT hr = (*plugin)->QueryInterface(plugin, CFUUIDGetUUIDBytes(kIOUSBDeviceInterfaceID),
+                                                 reinterpret_cast<LPVOID *>(&dev));
+    IODestroyPlugInInterface(plugin);
+    if (hr != S_OK || !dev) {
+        qWarning().noquote() << "ViatomUsb: no USB device interface (QueryInterface" << hr << ")";
+        return kIOReturnError;
+    }
+
+    QByteArray setup = Usb::bridgeSetupReport();
+    IOReturn idle = controlRequest(dev, 0x0A, 0, nullptr);          // SET_IDLE
+    IOReturn result = controlRequest(dev, 0x09, 0x0200, &setup);   // SET_REPORT, output report 0
+    qDebug().noquote() << "ViatomUsb: setup without opening the device: SET_IDLE" << errorText(idle)
+                       << "SET_REPORT" << errorText(result);
+    if (result != kIOReturnSuccess) {
+        // Some macOS versions want the device open for requests on its default pipe.
+        const IOReturn opened = (*dev)->USBDeviceOpen(dev);
+        qDebug().noquote() << "ViatomUsb: opening the USB device:" << errorText(opened);
+        if (opened == kIOReturnSuccess) {
+            idle = controlRequest(dev, 0x0A, 0, nullptr);
+            result = controlRequest(dev, 0x09, 0x0200, &setup);
+            qDebug().noquote() << "ViatomUsb: setup with the device open: SET_IDLE" << errorText(idle)
+                               << "SET_REPORT" << errorText(result);
+            (*dev)->USBDeviceClose(dev);
+        }
+    }
+    (*dev)->Release(dev);
+    return result;
+}
+
+void UsbLink::deviceRemoved()
+{
+    const QString reason = tr("The USB cable stopped working: %1").arg(tr("unplugged"));
+    QMetaObject::invokeMethod(this, [this, reason]() { lose(reason); }, Qt::QueuedConnection);
+}
+
+void UsbLink::open(const Usb::Port &port)
+{
+    close();
+    m_cable = port.cable;
+    m_reportSize = Usb::reportSize(port.cable);
+    bool ok = false;
+    const uint64_t entryId = port.path.toULongLong(&ok);
+    io_service_t service = ok ? IOServiceGetMatchingService(kIOMainPortDefault, IORegistryEntryIDMatching(entryId))
+                              : IO_OBJECT_NULL;
+    if (service == IO_OBJECT_NULL) {
+        fail(tr("The USB cable is no longer connected."));
+        return;
+    }
+    IOHIDDeviceRef device = IOHIDDeviceCreate(kCFAllocatorDefault, service);
+    IOObjectRelease(service);
+    if (!device) {
+        fail(tr("Could not open the USB cable."));
+        return;
+    }
+    const IOReturn err = IOHIDDeviceOpen(device, kIOHIDOptionsTypeNone);
+    if (err != kIOReturnSuccess) {
+        CFRelease(device);
+        fail(err == kIOReturnExclusiveAccess || err == kIOReturnBusy
+                 ? tr("The USB cable is in use by another program, such as O2 Insight Pro. Close it and try again.")
+                 : tr("Could not open the USB cable: %1").arg(errorText(err)));
+        return;
+    }
+    m_device = device;
+    m_open = true;
+    // IOKit fills this buffer with each input report; it must outlive the registration.
+    m_inputBuffer = QByteArray(qMax(m_reportSize, Usb::intProperty(device, CFSTR(kIOHIDMaxInputReportSizeKey))), '\0');
+    IOHIDDeviceRegisterInputReportCallback(device, reinterpret_cast<uint8_t *>(m_inputBuffer.data()),
+                                           m_inputBuffer.size(), inputReportCallback, this);
+    IOHIDDeviceRegisterRemovalCallback(device, removalCallback, this);
+    const bool checkme = (m_cable != Usb::Cable::WchBridge);   // no setup report either way
+    qDebug().noquote() << "ViatomUsb: opened" << port.location
+                       << (m_cable == Usb::Cable::ContecHid ? "(Contec cable)" : checkme ? "(Checkme cable)" : "(WCH bridge)")
+                       << "input" << m_inputBuffer.size() << "output"
+                       << Usb::intProperty(device, CFSTR(kIOHIDMaxOutputReportSizeKey));
+    if (!checkme) {
+        const IOReturn setup = sendBridgeSetup(device);
+        if (setup != kIOReturnSuccess) {
+            fail(tr("The USB cable did not accept its setup: %1").arg(errorText(setup)));
+            return;
+        }
+    }
+    startReader();
+}
+
+void UsbLink::readLoop()
+{
+    // The device's callbacks run on this thread's run loop until close().
+    IOHIDDeviceRef device = static_cast<IOHIDDeviceRef>(m_device);
+    IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetCurrent(), kCFRunLoopDefaultMode);
+    while (!m_stop) {
+        CFRunLoopRunInMode(kCFRunLoopDefaultMode, READ_POLL_MS / 1000.0, false);
+    }
+    IOHIDDeviceUnscheduleFromRunLoop(device, CFRunLoopGetCurrent(), kCFRunLoopDefaultMode);
+}
+
+void UsbLink::send(const QByteArray &frame)
+{
+    if (!m_open) {
+        return;
+    }
+    IOHIDDeviceRef device = static_cast<IOHIDDeviceRef>(m_device);
+    bool first = true;
+    for (const QByteArray &report : Usb::toReports(frame, m_cable)) {
+        if (!first) {
+            QThread::msleep(Usb::REPORT_GAP_MS);   // see REPORT_GAP_MS
+        }
+        first = false;
+        // Report ID 0: the device has none, so the report goes without an ID byte. The
+        // Checkme cable has no OUT endpoint, so macOS sends it as a SET_REPORT control
+        // transfer; the WCH bridge's goes over its interrupt OUT endpoint, as on Linux.
+        const IOReturn err = IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput, 0,
+                                                  reinterpret_cast<const uint8_t *>(report.constData()),
+                                                  report.size());
+        if (err != kIOReturnSuccess) {
+            lose(tr("Could not send to the USB cable: %1").arg(errorText(err)));
+            return;
+        }
+    }
+}
+
+void UsbLink::close()
+{
+    if (m_reader) {
+        m_stop = true;
+        m_reader->wait();
+        delete m_reader;
+        m_reader = nullptr;
+    }
+    m_open = false;
+    if (m_device) {
+        IOHIDDeviceRef device = static_cast<IOHIDDeviceRef>(m_device);
+        IOHIDDeviceRegisterInputReportCallback(device, reinterpret_cast<uint8_t *>(m_inputBuffer.data()),
+                                               m_inputBuffer.size(), nullptr, nullptr);
+        IOHIDDeviceRegisterRemovalCallback(device, nullptr, nullptr);
+        IOHIDDeviceClose(device, kIOHIDOptionsTypeNone);
+        CFRelease(device);
+        m_device = nullptr;
     }
 }
 

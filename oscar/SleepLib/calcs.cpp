@@ -64,7 +64,11 @@ bool SearchEvent(Session * session, ChannelID code, qint64 time, int dur, bool u
                     bool overlap = (start1 <= end2) && (start2 <= end1);
 
                     if (overlap) {
-                        if (update) {
+                        // Only resync events the device gave a duration. Some devices (ResMed
+                        // hypopneas, for example) report none, and resyncing would invent one.
+                        // A zero-duration event still counts as a match, so the user flag
+                        // isn't duplicated on top of it.
+                        if (update && (*dptr > 0)) {
                             qint32 delta = time-start;
                             if (delta >= 0) {
                                 *tptr = delta;
@@ -515,10 +519,16 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
 
         et = start + timeval;
 
+        // An inspiration longer than 10 s is not a breath. It appears when the flow stays above the zero line for a
+        // long time, e.g. while the baseline catches up with a sudden change of leak, and summing the flow over the
+        // whole period would give a tidal volume of several litres. Such breaths get no inspiratory or expiratory
+        // time, no tidal volume and no minute ventilation, and stay out of the smoothing of the following values.
+        const bool implausibleBreath = (mt - st) > 10000.0;
+
         /////////////////////////////////////////////////////////////////////
         // Calculate Inspiratory Time (Ti) for this breath
         /////////////////////////////////////////////////////////////////////
-        if (calcTi) {
+        if (calcTi && !implausibleBreath) {
             // Ti is simply the time between the start of a breath and it's midpoint
 
             // Note the 50.0 is the gain value, to give it better resolution
@@ -538,7 +548,7 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
         /////////////////////////////////////////////////////////////////////
         // Calculate Expiratory Time (Te) for this breath
         /////////////////////////////////////////////////////////////////////
-        if (calcTe) {
+        if (calcTe && !implausibleBreath) {
             // Te is simply the time between the second half of the breath
             te = ((et - mt) / 1000.0) * 50.0;
 
@@ -553,7 +563,7 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
         /////////////////////////////////////////////////////////////////////
         // Calculate TidalVolume
         /////////////////////////////////////////////////////////////////////
-        if (calcTv) {
+        if (calcTv && !implausibleBreath) {
             val1 = 0, val2 = 0;
 
             // Scan the upper breath
@@ -644,29 +654,36 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
                 rr += b;
             }
 
-            if (len2 < minute) {
-                rr *= minute / len2;
+            // At the start of a flow block there is less than a minute of breaths, and the count is scaled up to a
+            // minute. With too little of it a single short breath becomes an impossible rate (one breath of 1.2 s,
+            // the shortest accepted at 5 Hz, gives 50/min), so wait until half a minute of breaths is available.
+            if (len2 < minute / 2) {
+                rr = -1;
+            } else {
+                if (len2 < minute) {
+                    rr *= minute / len2;
+                }
+
+                // Calculate min & max
+                if (rr < minrr) {
+                    minrr = rr;
+                }
+
+                if (rr > maxrr) {
+                    maxrr = rr;
+                }
+
+                // Add manually.. (much quicker)
+                *rr_tptr++ = timeval;
+
+                // Use the same gains as ResMed..
+
+                *rr_dptr++ = rr * 5.0;
+                rr_count++;
             }
-
-            // Calculate min & max
-            if (rr < minrr) {
-                minrr = rr;
-            }
-
-            if (rr > maxrr) {
-                maxrr = rr;
-            }
-
-            // Add manually.. (much quicker)
-            *rr_tptr++ = timeval;
-
-            // Use the same gains as ResMed..
-
-            *rr_dptr++ = rr * 5.0;
-            rr_count++;
         }
 
-        if (calcMv && calcResp && calcTv) {
+        if (calcMv && calcResp && calcTv && rr >= 0 && !implausibleBreath) {
             // Minute Ventilation is tidal volume times respiratory rate
             mv = (tv / 1000.0) * rr;
 
@@ -685,6 +702,9 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
         RR->setFirst(start);
         RR->setLast(et);
         RR->setCount(rr_count);
+        // Breaths at the start of the block and implausible breaths have no value: drop the unused entries
+        RR->getData().resize(rr_count);
+        RR->getTime().resize(rr_count);
     }
 
     /////////////////////////////////////////////////////////////////////
@@ -697,6 +717,8 @@ void FlowParser::calc(bool calcResp, bool calcTv, bool calcTi, bool calcTe, bool
         TV->setFirst(start);
         TV->setLast(et);
         TV->setCount(tv_count);
+        TV->getData().resize(tv_count);
+        TV->getTime().resize(tv_count);
     }
 }
 

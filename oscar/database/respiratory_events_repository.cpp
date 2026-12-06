@@ -233,6 +233,28 @@ bool RespiratoryEventsRepository::deleteBySession(qint64 sessionId)
     return true;
 }
 
+bool RespiratoryEventsRepository::deleteByProfile(qint64 profileId)
+{
+    QSqlDatabase db = DatabaseManager::instance().database();
+    if (!db.isOpen()) {
+        qWarning() << "RespiratoryEventsRepository::deleteByProfile() - Database not open";
+        return false;
+    }
+
+    QSqlQuery query(db);
+    query.prepare("DELETE FROM respiratory_events WHERE profile_id = ?");
+    query.addBindValue(profileId);
+
+    if (!query.exec()) {
+        qWarning() << "RespiratoryEventsRepository::deleteByProfile() - Failed:"
+                   << query.lastError().text();
+        DatabaseManager::instance().checkQueryError("RespiratoryEventsRepository::deleteByProfile", query);
+        return false;
+    }
+
+    return true;
+}
+
 QList<qint64> RespiratoryEventsRepository::findSessionsWithExcessRows(qint64 profileId)
 {
     QList<qint64> sessionIds;

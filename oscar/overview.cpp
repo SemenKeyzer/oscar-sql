@@ -30,6 +30,7 @@
 #include <QScopedValueRollback>
 #include "ui_overview.h"
 #include "combocheckdelegate.h"
+#include "combostayopen.h"
 #include "common_gui.h"
 #include "Graphs/gXAxis.h"
 #include "Graphs/gLineChart.h"
@@ -39,6 +40,8 @@
 #include "Graphs/gAHIChart.h"
 #include "Graphs/gUsageChart.h"
 #include "Graphs/gTTIAChart.h"
+#include "Graphs/gSettingsChangeLines.h"
+#include "statistics.h"
 #include "Graphs/summarylines.h"
 #include "uikit/theme.h"
 #include "overviewstats.h"
@@ -144,6 +147,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     // The redesigned page draws its graphs as cards; the original page keeps the 2.1 look
     GraphView->setLook(AppSetting->useNewPages() ? GraphLook::Card : GraphLook::Classic);
     GraphView->setSharedXAxis(AppSetting->useNewPages());
+    GraphView->setDefaultGraphHeight(AppSetting->overviewGraphHeight());
     GraphView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     GraphView->setEmptyText(STR_Empty_NoData);
@@ -190,6 +194,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     icon_warning = new QIcon(":/icons/warning.png");
 
     ui->graphCombo->view()->setItemDelegate(new ComboCheckDelegate(this));
+    new ComboStayOpenFilter(ui->graphCombo);    // switching a row leaves the list open; the combo box owns it
 
     GraphView->resetLayout();
     GraphView->SaveDefaultSettings();
@@ -410,8 +415,41 @@ void Overview::CreateAllGraphs() {
     ZOMBIE->setTitleColor(schema::channel[Journal_ZombieMeter].defaultColor());
     #endif
 
+    addSettingsChangeLines();
     connectgSummaryCharts();
     loadDottedLines();
+}
+
+void Overview::addSettingsChangeLines()
+{
+    for (int i = 0; i < GraphView->size(); ++i) {
+        gGraph *graph = (*GraphView)[i];
+        // A clone already has the layer, copied from the graph it was made from
+        if (graph->isSnapshot()) continue;
+        graph->AddLayer(new gSettingsChangeLines(m_settingsChanges));
+    }
+}
+
+void Overview::refreshSettingsChanges()
+{
+    // Worked out whether or not the lines are turned on (the graph menu's Show settings
+    // changes), so that turning them on from any graph, a pop-out included, shows them at once
+    m_settingsChangesStale = false;
+    QVector<QDate> changes;
+    // As the Insights page: nothing to work out, and no progress bar, without CPAP data
+    if (p_profile && p_profile->LastDay(MT_CPAP).isValid()) {
+        // Only the periods' start dates are used. The periods themselves can name days that
+        // have since been purged (RXChanges.cache), so their Day pointers are left alone.
+        changes = SettingsChanges::changeDates(Statistics().settingsPeriods().keys());
+    }
+    *m_settingsChanges = changes;
+    GraphView->timedRedraw(0);
+}
+
+void Overview::showEvent(QShowEvent *event)
+{
+    if (m_settingsChangesStale) refreshSettingsChanges();
+    QWidget::showEvent(event);
 }
 
 void Overview::buildRangeStrip()
@@ -598,7 +636,7 @@ void Overview::styleRangeStrip()
         "QPushButton:hover, QToolButton:hover { border-color: %4; }"
         "QPushButton:pressed, QToolButton:pressed { background: %5; }")
         .arg(Theme::css(GraphTheme::outline()), Theme::css(Theme::Role::Surface), Theme::css(Theme::Role::Ink),
-             Theme::css(Theme::Role::Accent), Theme::css(Theme::Role::AccentSoft));
+             Theme::css(Theme::Role::AccentInk), Theme::css(Theme::Role::AccentSoft));
     ui->zoomButton->setStyleSheet(box);
     ui->layout->setStyleSheet(box);
     ui->graphHelp->setStyleSheet(box);
@@ -680,6 +718,10 @@ void Overview::RebuildGraphs(bool reset)
     GraphView->LoadSettings("Overview");
     settingsLoaded = true;
     if (m_statsRow) m_statsRow->refresh();      // preferences the figures depend on may have changed
+
+    // So may the grouping of the settings periods; worked out now only if the page is on screen
+    m_settingsChangesStale = true;
+    if (isVisible()) refreshSettingsChanges();
 }
 
 // Create an overview graph, adding it to the overview gGraphView object
@@ -687,7 +729,7 @@ void Overview::RebuildGraphs(bool reset)
 // param QString units The units of measurements to show in the popup
 gGraph *Overview::createGraph(QString code, QString name, QString units, YTickerType yttype)
 {
-    int default_height = AppSetting->graphHeight();
+    int default_height = AppSetting->overviewGraphHeight();
     gGraph *g = new gGraph(code, GraphView, name, units, default_height, 0);
 
     gYAxis *yt;
@@ -828,8 +870,13 @@ void Overview::ReloadGraphs()
     }
     if (m_dateAxis) m_dateAxis->setVisible(hasData);
 
-    // A reload keeps the same range (it follows a light/dark switch, a journal edit or an
-    // import), so the details popups stay open
+    // The settings-change lines follow the data; worked out now only if the page is on screen,
+    // otherwise when it is next shown (a reload also follows every journal edit)
+    m_settingsChangesStale = true;
+    if (isVisible()) refreshSettingsChanges();
+
+    // A reload keeps the same range (it follows a journal edit or an import), so the details
+    // popups stay open
     const QScopedValueRollback<bool> keep(m_keepDetailPopups, true);
     on_rangeCombo_activated(ui->rangeCombo->currentIndex());
 }
@@ -1072,6 +1119,7 @@ void Overview::on_zoomButton_clicked()
 
 void Overview::ResetGraphLayout()
 {
+    GraphView->setDefaultGraphHeight(AppSetting->overviewGraphHeight());
     GraphView->resetLayout();
 }
 
@@ -1318,7 +1366,9 @@ void Overview::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        // A click in the open list leaves it open (ComboStayOpenFilter). The wheel and arrow
+        // keys on the closed combo box also switch a row: open the list to show which.
+        if (!ui->graphCombo->view()->isVisible()) ui->graphCombo->showPopup();
     }
 
     ui->graphCombo->setCurrentIndex(0);

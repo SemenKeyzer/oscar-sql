@@ -155,13 +155,18 @@ class MainWindow : public QMainWindow
     void JumpDaily();
     void JumpOverview();
     void JumpStatistics();
+    //! \brief Shows the Insights tab; does nothing while it is disabled (no profile or no devices)
+    void JumpInsights();
     void JumpImport();
     void JumpOxiWizard();
 
     void sendStatsUrl(QString msg) { on_recordsBox_anchorClicked(QUrl(msg)); }
 
     //! \brief Sets up recalculation of all event summaries and flags
-    void reprocessEvents(bool restart = false);
+    //! \brief Recalculate stored data after a preference change
+    //! \param events    reindex every session (user flags, AHI graph, leaks, summaries)
+    //! \param oximetry  recalculate the SpO2 drop and pulse change flags with the current settings
+    void reprocessEvents(bool restart = false, bool events = true, bool oximetry = true);
     void recompressEvents();
 
 
@@ -198,7 +203,7 @@ class MainWindow : public QMainWindow
     //! \param files List of file paths to import.
     //! \param silent If true, suppresses progress dialogs, notifications, and interactive modals.
     //! \return true if all files were imported successfully, false if any file failed or was aborted.
-    bool importNonCPAPFiles(MachineLoader &loader, const QStringList &files, bool silent = false, bool requireComplete = false);
+    bool importNonCPAPFiles(MachineLoader &loader, const QStringList &files, bool silent = false);
 
     /*! \brief Run the imports another OSCAR process asked for ("OSCAR --import" started while
         this instance has the data folder open, see importhandover.h).
@@ -234,8 +239,12 @@ class MainWindow : public QMainWindow
     /// Returns the username highlighted in the profile selector screen, or empty if none.
     QString selectedProfileName() const;
 
-    /// Rebuilds the profile selector list (e.g. after renaming a non-open profile).
+    /// Rebuilds the profile selector list.
     void refreshProfileSelector();
+
+    /*! rief Shows a profile's new name after Profiles::Rename(): in the title bar when it
+               is the open profile, and in the profile list, where its row stays selected. */
+    void profileRenamed(Profile *profile);
 
   protected:
     void closeEvent(QCloseEvent *) override;
@@ -331,8 +340,11 @@ class MainWindow : public QMainWindow
     //! \brief Selects the next view tab
     void on_action_CycleTabs_triggered();
 
-    //! \brief Opens the User Guide at the wiki in the welcome browser.
+    //! \brief Opens the online How-To Guide (Apnea Board wiki) in the default browser.
     void on_actionOnline_Users_Guide_triggered();
+
+    //! \brief Opens the OSCAR 2 Reference Guide (sleepfiles.com) in the default browser.
+    void on_actionOSCAR2_Reference_Manual_triggered();
 
     //! \brief Opens the Frequently Asked Questions at the wiki in the welcome browser.
     void on_action_Frequently_Asked_Questions_triggered();
@@ -356,7 +368,14 @@ class MainWindow : public QMainWindow
     void on_action_Sidebar_Toggle_toggled(bool arg1);
     void on_sidebarTabs_currentChanged(int index);
 
+    //! \brief View > View Daily (F5): brings the Daily page to the front
+    void on_actionView_Daily_triggered();
+    //! \brief View > View Overview (F6): brings the Overview page to the front
+    void on_actionView_Overview_triggered();
+    //! \brief View > View Statistics (F4): brings the Statistics page to the front
     void on_actionView_Statistics_triggered();
+    //! \brief View > View Insights (no shortcut): brings the Insights page to the front
+    void on_actionView_Insights_triggered();
 
 
 
@@ -399,6 +418,8 @@ class MainWindow : public QMainWindow
     void on_reportModeMonthly_clicked();
 
     void on_reportModeStandard_clicked();
+
+    void on_reportMode90Day_clicked();
 
     void init_reportModeUi();
     void reset_reportModeUi();
@@ -496,6 +517,12 @@ private:
     QString m_bookmarksBody;        //!< Bookmarks panel content as built, without colours
     QString m_sidebarThemeKey;      //!< Palette colours and page look applySidebarTheme() last used
 
+    /*! \brief Draws the main tabs as buttons with the Modern pages, or as the platform's tabs
+        with the Classic pages, in the current colours. Does nothing if neither the palette
+        nor the page look has changed since the last call. */
+    void applyTabBarTheme();
+    QString m_tabBarThemeKey;       //!< Palette colours and page look applyTabBarTheme() last used
+
     /*! \brief Adds the Classic/Modern button and the moon/sun button at the right end of the main
         tabs (moon/sun on Qt 6.8+ only; older Qt can't switch the colour scheme while OSCAR runs) */
     void setupColorSchemeButton();
@@ -549,6 +576,14 @@ private:
     //! \brief Replaces the Welcome tab's page after the Preferences choice changes
     void rebuildWelcomePage();
 
+    /*! \brief Shows or hides the Insights tab and View menu entry
+     *
+     *  Follows AppWideSetting::showInsights(). While Insights is shown, its tab is visible and
+     *  enabled exactly when the Statistics tab is: hidden until a profile is open, disabled
+     *  while the profile has no devices. Call after changing the Statistics tab's state.
+     */
+    void updateInsightsAccess();
+
     /*! \brief Replaces the Daily and Overview tabs with new ones, after the Classic/Modern
      *         setting changes
      *
@@ -563,6 +598,7 @@ private:
     Overview *overview;
     ProfileSelector *profileSelector;
     WelcomePageBase * welcome;
+    class InsightsPage *insights = nullptr;
 #ifndef helpless
     Help * help;
 #endif
@@ -576,12 +612,39 @@ private:
 //    gGraphView *SnapshotGraph;
     QString bookmarkFilter;
     bool m_restartRequired;
+    bool m_reprocessEvents = true;
+    bool m_reprocessOximetry = true;
     bool m_clinicalMode = false;
     bool m_geometryCorrected = false;
     bool m_batchMode = false;
     int m_importsRunning = 0;   //!< imports in progress (they process events, so more can be asked for)
+    bool m_tallScreenshot = false;  //!< The screenshot being taken is the full-height one of the Daily page
+
+    /*! \brief Grabs the window's client area as displayed, for a screenshot
+
+        The graph views are drawn without OpenGL (see the comments in the function, #237).
+        \return The client area, carrying the display's device pixel ratio */
+    QPixmap grabClientArea();
+
+    /*! \brief Grabs the client area with the Daily page at full height, for a screenshot
+
+        Used when Daily::tallCaptureAvailable(). The right sidebar is closed for the grab and
+        put back before this returns. The tall page (Daily::grabTall()) is joined to an
+        ordinary grab of the window: the grab is lengthened at the page's bottom edge
+        (TallCapture::insertRows()) and the page is painted over its place in it, so the menu
+        bar and page tabs stay above it and anything under the page moves down. The whole
+        capture is one pass that never runs the event loop, so nothing of it reaches the screen.
+        \return The lengthened client area, carrying the display's device pixel ratio */
+    QPixmap grabClientAreaTall();
 
     void PopulatePurgeMenu();
+
+    /*! \brief Returns the window to its no-profile state, as at startup before a profile opens.
+        Empties what belonged to the closed profile and would act on it if clicked: the
+        Rebuild and Purge device menus, the Statistics page (its tab is hidden) and the
+        Records and Bookmarks panels. Also clears the "Open" mark in the profile list.
+        Called by CloseProfile() and when OpenProfile() gives up part-way. */
+    void resetNoProfileUi();
 
     //! \brief Rebuild a CPAP device's data from OSCAR's backup, asking first
     //! \return true if it was rebuilt

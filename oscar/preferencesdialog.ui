@@ -480,7 +480,7 @@
                  <property name="verticalSpacing">
                   <number>4</number>
                  </property>
-                 <item row="5" column="0">
+                 <item row="6" column="0">
                   <widget class="QLabel" name="label_41">
                    <property name="font">
                     <font>
@@ -496,6 +496,19 @@
                   </widget>
                  </item>
                  <item row="3" column="0">
+                  <widget class="QCheckBox" name="pruneCardBackups">
+                   <property name="toolTip">
+                    <string>OSCAR keeps a copy of each Weinmann card it imports, about 1.6 MB a day.
+A copy is removed when the other copies hold all of its nights,
+so Rebuild CPAP Data still restores the same nights.
+Turn this off to keep every card.</string>
+                   </property>
+                   <property name="text">
+                    <string>Remove Weinmann card backups that other backups make redundant</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
                   <widget class="QCheckBox" name="compressSDBackups">
                    <property name="toolTip">
                     <string>Compress ResMed (EDF) backups to save disk space.
@@ -525,7 +538,7 @@ To use it with ResScan will require the .gz files to be uncompressed first..</st
                    </property>
                   </widget>
                  </item>
-                 <item row="4" column="0">
+                 <item row="5" column="0">
                   <widget class="QCheckBox" name="compressSessionData">
                    <property name="toolTip">
                     <string>This makes OSCAR's data take around half as much space.
@@ -553,7 +566,7 @@ OSCAR can keep a copy of this data if you ever need to reinstall.
                    </property>
                   </widget>
                  </item>
-                 <item row="6" column="0">
+                 <item row="7" column="0">
                   <layout class="QHBoxLayout" name="horizontalLayout_18">
                    <property name="leftMargin">
                     <number>0</number>
@@ -997,7 +1010,9 @@ This option must be enabled before import, otherwise a purge is required.</strin
                    <item row="6" column="0" colspan="4">
                     <widget class="QCheckBox" name="resyncMachineDetectedEvents">
                      <property name="toolTip">
-                      <string>This experimental option attempts to use OSCAR's event flagging system to improve device detected event positioning.</string>
+                      <string>This experimental option attempts to use OSCAR's event flagging system to improve device detected event positioning.
+
+It only applies to device events that have a duration, and only while duplicates near device events are not allowed. The changed positions and durations are saved with your data: turning the option off does not restore them, only purging and re-importing the data does.</string>
                      </property>
                      <property name="text">
                       <string>Resync Device Detected Events (Experimental)</string>
@@ -2088,6 +2103,51 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
                   </widget>
                  </item>
                  <item row="3" column="0" colspan="2">
+                  <widget class="QGroupBox" name="oxiApplyGroup">
+                   <property name="title">
+                    <string>Apply Changes To</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>SpO2 drop and pulse change flags are calculated when data is imported and are saved with it. Choose whether changes to the settings above also recalculate the data you already have.</string>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_oxiApply">
+                    <item>
+                     <widget class="QRadioButton" name="oxiApplyNewOnly">
+                      <property name="text">
+                       <string>New data only</string>
+                      </property>
+                      <property name="toolTip">
+                       <string>Existing data keeps the flags it has. The new settings are used for data imported from now on.</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QRadioButton" name="oxiApplyRecalculate">
+                      <property name="text">
+                       <string>Existing data too (recalculate)</string>
+                      </property>
+                      <property name="toolTip">
+                       <string>Recalculates the SpO2 drop and pulse change flags of all your existing oximetry data with the new settings.</string>
+                      </property>
+                      <property name="checked">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="oxiApplyNote">
+                      <property name="text">
+                       <string>Note: depending on how much oximetry data you have, recalculating may take a while.</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item row="4" column="0" colspan="2">
                   <spacer name="verticalSpacer_6">
                    <property name="orientation">
                     <enum>Qt::Vertical</enum>
@@ -2100,7 +2160,7 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
                    </property>
                   </spacer>
                  </item>
-                 <item row="4" column="0">
+                 <item row="5" column="0">
                   <widget class="QPushButton" name="resetOxiMetryDefaults">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
@@ -2178,6 +2238,13 @@ p, li { white-space: pre-wrap; }
                 <item>
                  <widget class="QLineEdit" name="channelSearch"/>
                 </item>
+                <item>
+                 <widget class="QCheckBox" name="chanCustomizedOnly">
+                  <property name="text">
+                   <string>Show customized only</string>
+                  </property>
+                 </widget>
+                </item>
                </layout>
               </item>
               <item>
@@ -2192,6 +2259,19 @@ p, li { white-space: pre-wrap; }
               </item>
               <item>
                <layout class="QHBoxLayout" name="horizontalLayout_20">
+                <item>
+                 <widget class="QPushButton" name="resetOneChannel">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Reset Channel</string>
+                  </property>
+                 </widget>
+                </item>
                 <item>
                  <widget class="QPushButton" name="resetChannelDefaults">
                   <property name="sizePolicy">
@@ -2257,6 +2337,13 @@ p, li { white-space: pre-wrap; }
                 <item>
                  <widget class="QLineEdit" name="waveSearch"/>
                 </item>
+                <item>
+                 <widget class="QCheckBox" name="waveCustomizedOnly">
+                  <property name="text">
+                   <string>Show customized only</string>
+                  </property>
+                 </widget>
+                </item>
                </layout>
               </item>
               <item>
@@ -2271,6 +2358,19 @@ p, li { white-space: pre-wrap; }
               </item>
               <item>
                <layout class="QHBoxLayout" name="horizontalLayout_22">
+                <item>
+                 <widget class="QPushButton" name="resetOneWaveform">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Reset Channel</string>
+                  </property>
+                 </widget>
+                </item>
                 <item>
                  <widget class="QPushButton" name="resetWaveformChannels">
                   <property name="sizePolicy">
@@ -2364,11 +2464,104 @@ Mainly affects the importer.</string>
                     </widget>
                    </item>
                    <item row="4" column="1">
-                    <widget class="QCheckBox" name="dontAskWhenSavingScreenshotsCheckbox">
-                     <property name="text">
-                      <string>Always save screenshots in the OSCAR Data folder</string>
-                     </property>
-                    </widget>
+                    <layout class="QVBoxLayout" name="screenshotLayout">
+                     <item>
+                      <layout class="QHBoxLayout" name="screenshotModeLayout">
+                       <item>
+                        <widget class="QLabel" name="screenshotSaveModeLabel">
+                         <property name="text">
+                          <string>Save screenshots to:</string>
+                         </property>
+                         <property name="buddy">
+                          <cstring>screenshotSaveMode</cstring>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QComboBox" name="screenshotSaveMode">
+                         <property name="toolTip">
+                          <string>Where a screenshot (F12) goes.
+Clipboard only: nothing is saved, paste the picture where you need it.
+Ask each time: choose the file name and folder for every screenshot.
+OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
+A folder I choose: saved in the folder named below.</string>
+                         </property>
+                         <item>
+                          <property name="text">
+                           <string>Clipboard only</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>Ask each time</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>OSCAR Data folder</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>A folder I choose</string>
+                          </property>
+                         </item>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="screenshotModeSpacer">
+                         <property name="orientation">
+                          <enum>Qt::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>20</width>
+                           <height>10</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="screenshotFolderLayout">
+                       <item>
+                        <widget class="QLabel" name="screenshotFolderLabel">
+                         <property name="text">
+                          <string>Folder:</string>
+                         </property>
+                         <property name="buddy">
+                          <cstring>screenshotFolder</cstring>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLineEdit" name="screenshotFolder">
+                         <property name="toolTip">
+                          <string>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="screenshotFolderBrowse">
+                         <property name="text">
+                          <string>Browse...</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QCheckBox" name="screenshotToClipboard">
+                       <property name="toolTip">
+                        <string>Copies each saved screenshot to the clipboard as well, ready to paste.</string>
+                       </property>
+                       <property name="text">
+                        <string>Also copy the screenshot to the clipboard</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
                    </item>
                    <item row="5" column="1">
                     <widget class="QCheckBox" name="showDatabaseMenuCheckbox">
@@ -2378,6 +2571,16 @@ Intended for support staff and developers.</string>
                      </property>
                      <property name="text">
                       <string>Add database menu items</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="6" column="1">
+                    <widget class="QCheckBox" name="showInsights">
+                     <property name="toolTip">
+                      <string>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</string>
+                     </property>
+                     <property name="text">
+                      <string>Show Insights page</string>
                      </property>
                     </widget>
                    </item>
@@ -2742,7 +2945,7 @@ Intended for support staff and developers.</string>
                    <item row="6" column="0">
                     <widget class="QLabel" name="label_26">
                      <property name="text">
-                      <string>Graph Height</string>
+                      <string>Daily Graph Height</string>
                      </property>
                      <property name="alignment">
                       <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -2765,7 +2968,7 @@ Intended for support staff and developers.</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="7" column="0">
+                   <item row="8" column="0">
                     <widget class="QLabel" name="label_48">
                      <property name="text">
                       <string>Line Thickness</string>
@@ -2799,7 +3002,7 @@ Intended for support staff and developers.</string>
                      </item>
                     </widget>
                    </item>
-                   <item row="7" column="1" colspan="2">
+                   <item row="8" column="1" colspan="2">
                     <layout class="QHBoxLayout" name="horizontalLayout_10">
                      <item>
                       <widget class="QSlider" name="lineThicknessSlider">
@@ -2825,7 +3028,7 @@ Intended for support staff and developers.</string>
                      </item>
                     </layout>
                    </item>
-                   <item row="8" column="0">
+                   <item row="9" column="0">
                     <widget class="QLabel" name="label_45">
                      <property name="text">
                       <string>Tooltip Timeout</string>
@@ -2835,7 +3038,7 @@ Intended for support staff and developers.</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="9" column="0">
+                   <item row="10" column="0">
                     <widget class="QLabel" name="label_46">
                      <property name="text">
                       <string>Scroll Dampening</string>
@@ -2845,7 +3048,7 @@ Intended for support staff and developers.</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="8" column="1" colspan="2">
+                   <item row="9" column="1" colspan="2">
                     <layout class="QHBoxLayout" name="horizontalLayout_17">
                      <item>
                       <widget class="QSlider" name="tooltipTimeoutSlider">
@@ -2927,7 +3130,7 @@ Intended for support staff and developers.</string>
                     </widget>
                    </item>
                    <item row="6" column="1">
-                    <widget class="QSpinBox" name="graphHeight">
+                    <widget class="QSpinBox" name="dailyGraphHeight">
                      <property name="sizePolicy">
                       <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                        <horstretch>0</horstretch>
@@ -2935,7 +3138,7 @@ Intended for support staff and developers.</string>
                       </sizepolicy>
                      </property>
                      <property name="toolTip">
-                      <string>Default display height of graphs in pixels</string>
+                      <string>Default display height of Daily graphs in pixels</string>
                      </property>
                      <property name="minimum">
                       <number>50</number>
@@ -2947,11 +3150,46 @@ Intended for support staff and developers.</string>
                       <number>10</number>
                      </property>
                      <property name="value">
-                      <number>180</number>
+                      <number>150</number>
                      </property>
                     </widget>
                    </item>
-                   <item row="9" column="1" colspan="2">
+                   <item row="7" column="0">
+                    <widget class="QLabel" name="labelOverviewGraphHeight">
+                     <property name="text">
+                      <string>Overview Graph Height</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="7" column="1">
+                    <widget class="QSpinBox" name="overviewGraphHeight">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="toolTip">
+                      <string>Default display height of Overview graphs in pixels</string>
+                     </property>
+                     <property name="minimum">
+                      <number>50</number>
+                     </property>
+                     <property name="maximum">
+                      <number>600</number>
+                     </property>
+                     <property name="singleStep">
+                      <number>10</number>
+                     </property>
+                     <property name="value">
+                      <number>150</number>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="10" column="1" colspan="2">
                     <layout class="QHBoxLayout" name="horizontalLayout_16">
                      <item>
                       <widget class="QSlider" name="scrollDampeningSlider">
@@ -3018,7 +3256,7 @@ Intended for support staff and developers.</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="10" column="0">
+                   <item row="11" column="0">
                     <widget class="QLabel" name="label_gridLineOpacity">
                      <property name="text">
                       <string>Grid Line Darkness</string>
@@ -3028,7 +3266,7 @@ Intended for support staff and developers.</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="10" column="1" colspan="2">
+                   <item row="11" column="1" colspan="2">
                     <layout class="QHBoxLayout" name="horizontalLayout_gridOpacity">
                      <item>
                       <widget class="QSlider" name="gridLineOpacitySlider">

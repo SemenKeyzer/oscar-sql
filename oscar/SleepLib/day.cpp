@@ -11,6 +11,7 @@
 #include <test_macros.h>
 
 #include <QMultiMap>
+#include <QSet>
 
 #include <algorithm>
 #include <cmath>
@@ -123,10 +124,15 @@ void Day::addSession(Session *s)
     auto mi = machines.find(s->type());
     if (mi != machines.end()) {
         if (mi.value() != s->machine()) {
+            // A device without a serial number is named by its folder, <loader>_<id in hex>,
+            // so the message says which device each is even then.
+            auto name = [](Machine *m) {
+                return m->serial().isEmpty() ? (m->loaderName() + "_" + m->hexid()) : m->serial();
+            };
             qDebug() << "OSCAR can't add session" << s->session()
                      << "["+QDateTime::fromSecsSinceEpoch(s->session()).toString("MMM dd, yyyy hh:mm:ss")+"]"
-                     << "from machine" << mi.value()->serial() << "to machine" << s->machine()->serial()
-                     << "to this day record, as it already contains a different machine of the same MachineType" << s->type();
+                     << "of machine" << name(s->machine()) << "to this day record, as it already contains"
+                     << "machine" << name(mi.value()) << "of the same MachineType" << s->type();
             return;
         }
     } else {
@@ -650,8 +656,11 @@ EventDataType Day::wavg(ChannelID code)
     double s0 = 0, s1 = 0, s2 = 0;
     qint64 d;
 
+    // A session that recorded nothing on the channel (none, or one a loader created and
+    // never filled, stored with all-zero summaries) is no part of the average: its 0
+    // would pull it down (GitLab #438).
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_wavg.contains(code)) {
+        if (sess->enabled() && sess->m_wavg.contains(code) && sess->channelHasRecordedData(code)) {
             d = sess->length();
             s0 = double(d) / 3600000.0;
 
@@ -932,7 +941,8 @@ EventDataType Day::Min(ChannelID code)
     bool first = true;
 
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_min.contains(code)) {
+        // A session that recorded nothing on the channel would give 0 (GitLab #438).
+        if (sess->enabled() && sess->m_min.contains(code) && sess->channelHasRecordedData(code)) {
 
             tmp = sess->Min(code);
 
@@ -1043,7 +1053,8 @@ EventDataType Day::Max(ChannelID code)
     bool first = true;
 
     for (auto & sess : sessions) {
-        if (sess->enabled() && sess->m_max.contains(code)) {
+        // A session that recorded nothing on the channel would give 0 (GitLab #438).
+        if (sess->enabled() && sess->m_max.contains(code) && sess->channelHasRecordedData(code)) {
 
             tmp = sess->Max(code);
 
@@ -1122,14 +1133,17 @@ EventDataType Day::count(ChannelID code)
     for (auto & sess : sessions) {
 
         if (sess->enabled() && sess->m_cnt.contains(code)) {
-            total += sess->count(code);
-//            if (f != static_cast<int>(f) && code!=4097) // 4097 = 0x1001 or Clear Airway flag
-//            if (total != static_cast<int>(total) && code!=4097)
-//                qWarning() << "Day::count() total+= for" << code << "is now" << qSetRealNumberPrecision(9) << total
+            const EventDataType cnt = sess->count(code);
+            total += cnt;
+            // Summary-only sessions carry estimated counts (index x hours, e.g. ResMed STR),
+            // which are fractional by design; session_channels keeps them fractional, while the
+            // count columns of session_summaries and daily_summaries hold them rounded. A
+            // fractional count from a session with detail data is unexpected (GitLab #236).
+            if (!sess->summaryOnly() && cnt != static_cast<int>(cnt)) {
+                qWarning() << "Day::count for code" << code << "session" << sess->session()
+                           << "has non-integer count" << qSetRealNumberPrecision(9) << cnt;
+            }
         }
-    }
-    if (total != static_cast<int>(total)) {
-        qWarning() << "Day::count for code" << code << "returning" << qSetRealNumberPrecision(9) << total;
     }
     return total;
 }
@@ -1150,17 +1164,24 @@ bool Day::noSettings(Machine * mach)
 
 bool Day::summaryOnly(Machine * mach)
 {
+    // A day is summary-only for a kind of device (CPAP, oximeter...) when that device has
+    // sessions on the day and none of them has detail. One summary-only session beside
+    // sessions with detail (e.g. a ResMed session recorded with the SD card out, #425) does
+    // not downgrade the night, and neither does another kind of device's recording.
+    QSet<MachineType> summaryTypes;
+    QSet<MachineType> detailTypes;
     for (auto & sess : sessions) {
-        if ((mach == nullptr) && sess->summaryOnly()) {
-            // If this day generally has just summary data.
-            return true;
-        } else if ((mach == sess->machine())  && sess->summaryOnly()) {
-            // Focus only on device match
-            qDebug() << "Day::summaryOnly() reports summary only day for machine" << mach->brand() << mach->model();
-            return true;
+        if ((mach != nullptr) && (sess->machine() != mach)) {
+            continue;   // Focus only on device match
+        }
+        if (sess->summaryOnly()) {
+            summaryTypes.insert(sess->type());
+        } else {
+            detailTypes.insert(sess->type());
         }
     }
-    return false;
+    summaryTypes.subtract(detailTypes);
+    return !summaryTypes.isEmpty();
 }
 
 bool Day::settingExists(ChannelID id)
@@ -1226,6 +1247,52 @@ bool Day::channelHasData(ChannelID id)
     return false;
 }
 
+bool Day::channelHasRecordedData(ChannelID id)
+{
+    for (auto & sess : sessions) {
+        if (sess->enabled() && sess->channelHasRecordedData(id)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+//! \brief True if \a sess is enabled and recorded SpO2 or pulse rate
+static bool sessionRecordedOximetry(Session * sess)
+{
+    return sess->enabled()
+        && (sess->channelHasRecordedData(OXI_SPO2) || sess->channelHasRecordedData(OXI_Pulse));
+}
+
+bool Day::hasRecordedOximetry()
+{
+    for (auto & sess : sessions) {
+        if (sessionRecordedOximetry(sess)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+EventDataType Day::oximetryHours()
+{
+    QList<MachineType> types;
+    for (auto & sess : sessions) {
+        if (sessionRecordedOximetry(sess) && !types.contains(sess->type())) {
+            types.append(sess->type());
+        }
+    }
+
+    EventDataType total = 0;
+    for (MachineType type : std::as_const(types)) {
+        total += hours(type);
+    }
+
+    return total;
+}
+
 void Day::OpenEvents()
 {
     PERF_TIMER_SCOPE("Day::OpenEvents()");
@@ -1254,16 +1321,18 @@ void Day::CloseEvents()
     d_events_open = false;
 }
 
-QList<ChannelID> Day::getSortedMachineChannels(MachineType type, quint32 chantype)
-{
-    QList<ChannelID> available;
-    auto mi_end = machines.end();
-    for (auto mi = machines.begin(); mi != mi_end; mi++) {
-        if (mi.key() != type) continue;
-        available.append(mi.value()->availableChannels(chantype));
-    }
+/*! \brief Sort \a available by schema channel order, for getSortedMachineChannels().
 
-    QMultiMap<int, ChannelID> order;
+    The sort is stable: channels with the same order value (255 unless the schema sets one,
+    which covers every waveform and the oximetry flags) keep the order they arrive in. The
+    callers supply them device type by device type, each device's channels in ascending
+    channel id, so the result is the same on every launch (GitLab #387). Steady breathing
+    channels are dropped unless that feature is active.
+  */
+static QList<ChannelID> sortedByChannelOrder(const QList<ChannelID> & available)
+{
+    QList<ChannelID> channels;
+    channels.reserve(available.size());
     for (const auto code : available) {
         #if defined(STEADY_BREATHING)
             if (p_profile->cpap->steadyBreathing()!=SB_ACTIVE) {
@@ -1272,46 +1341,36 @@ QList<ChannelID> Day::getSortedMachineChannels(MachineType type, quint32 chantyp
                 }
             }
         #endif
-        order.insert(schema::channel[code].order(), code);
-    }
-
-    QList<ChannelID> channels;
-    for (auto it = order.begin(); it != order.end(); ++it) {
-        ChannelID code = it.value();
         channels.append(code);
     }
+
+    std::stable_sort(channels.begin(), channels.end(), [](ChannelID a, ChannelID b) {
+        return schema::channel[a].order() < schema::channel[b].order();
+    });
     return channels;
+}
+
+QList<ChannelID> Day::getSortedMachineChannels(MachineType type, quint32 chantype)
+{
+    QList<ChannelID> available;
+    auto mi = machines.find(type);
+    if (mi != machines.end()) {
+        available = mi.value()->availableChannels(chantype);
+    }
+    return sortedByChannelOrder(available);
 }
 
 
 QList<ChannelID> Day::getSortedMachineChannels(quint32 chantype)
 {
+    // machines is a QMap, so the devices are visited in MachineType order
     QList<ChannelID> available;
     auto mi_end = machines.end();
     for (auto mi = machines.begin(); mi != mi_end; mi++) {
         if (mi.key() == MT_JOURNAL) continue;
         available.append(mi.value()->availableChannels(chantype));
     }
-
-    QMultiMap<int, ChannelID> order;
-
-    for (auto code : available) {
-        #if defined(STEADY_BREATHING)
-            if (p_profile->cpap->steadyBreathing()!=SB_ACTIVE) {
-                if (code == CPAP_SteadyBreathing || code == CPAP_SteadyBreathingFlag)  {
-                    continue;
-                }
-            }
-        #endif
-        order.insert(schema::channel[code].order(), code);
-    }
-
-    QList<ChannelID> channels;
-    for (auto it = order.begin(); it != order.end(); ++it) {
-        ChannelID code = it.value();
-        channels.append(code);
-    }
-    return channels;
+    return sortedByChannelOrder(available);
 }
 
 qint64 Day::first(MachineType type)
@@ -1400,6 +1459,8 @@ bool Day::removeSession(Session *sess)
     sess->machine()->sessionlist.remove(sess->session());
     MachineType mt = sess->type();
     bool b = sessions.removeAll(sess) > 0;
+    // The cached hours still count the session (#458)
+    if (b) invalidate();
     if (!searchMachine(mt)) {
         machines.remove(mt);
     }

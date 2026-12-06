@@ -41,7 +41,7 @@ QString styleSheet(const QPalette &palette)
         "QLabel#profileInfoLabel, QLabel#diskSpaceInfo, QLabel#filterLabel { color: %9; }"
         "QLabel#OSCAR_Label { color: %3; }"
         "QLabel#versionLabel { color: %7; }")
-        .arg(c(Role::Surface), c(Role::Surface2), c(Role::Ink), c(Role::Line), c(Role::Accent),
+        .arg(c(Role::Surface), c(Role::Surface2), c(Role::Ink), c(Role::Line), c(Role::AccentInk),
              c(Role::AccentSoft), c(Role::Ink3), radius, c(Role::Ink2));
 }
 

@@ -10,6 +10,9 @@
 #include "SleepLib/loader_plugins/bmcDataParsing.h"
 #include "SleepLib/loader_plugins/bmcG3xDataParsing.h"
 #include "SleepLib/loader_plugins/bmcg3x_loader.h"
+#include "mainwindow.h"
+
+extern MainWindow *mainwin;
 
 BmcG3xLoader::BmcG3xLoader()
     : BmcLoader()
@@ -59,13 +62,7 @@ int BmcG3xLoader::Open(const QString& dirpath)
 {
     this->sessionsLoaded = 0;
 
-    QCoreApplication::processEvents();
-    emit updateMessage(QObject::tr("Reading data..."));
-    QCoreApplication::processEvents();
-
     const auto machine_info = PeekInfo(dirpath);
-    auto parser = std::make_unique<BmcG3xData>(dirpath);
-    parser->ReadData();
 
     QCoreApplication::processEvents();
     emit updateMessage(QObject::tr("Find sessions to import..."));
@@ -90,7 +87,9 @@ int BmcG3xLoader::Open(const QString& dirpath)
 
     // Warn if the firmware version has not been tested with this loader.
     // Tested user-facing versions: G3-2.11.x.x (SC.72), G3-2.12.x.x (SC.74/SC.75/SC.76),
-    // E5-1.02.x.x on the E5 B25A Plus and P5-1.02.x.x on the P5 B20A Plus.
+    // E5-1.02.x.x on the E5 B25A Plus, P5-1.02.x.x on the P5 B20A Plus and E6-1.00.x.x on
+    // the E6 B25A Plus (its IDX build string has the same form, "E6-1.00.02.03", so it
+    // needs no separate fallback test).
     // The version string comes from the .log file (e.g. "G3-2.11.02.33", "E5-1.02.05.02")
     // and matches what PAP-Link and the device display report.  If the .log was
     // unavailable, the fallback is the IDX internal build string, which has an "SC" field
@@ -102,6 +101,7 @@ int BmcG3xLoader::Open(const QString& dirpath)
                                    fwVersion.startsWith("G3-2.12.") ||
                                    fwVersion.startsWith("E5-1.02.") ||
                                    fwVersion.startsWith("P5-1.02.") ||
+                                   fwVersion.startsWith("E6-1.00.") ||
                                    fwVersion.contains("SC.72") ||        // IDX fallback
                                    fwVersion.contains("SC.74") ||        // IDX fallback
                                    fwVersion.contains("SC.75") ||        // IDX fallback
@@ -115,23 +115,30 @@ int BmcG3xLoader::Open(const QString& dirpath)
                        << "- model" << machine_info.model
                        << "serial" << machine_info.serial
                        << "- import will continue";
-            QMessageBox::information(QApplication::activeWindow(),
-                QObject::tr("BMC G3X — Untested Firmware"),
-                QObject::tr("Your BMC G3X device is running firmware \"%1\", which has not been tested with this version of OSCAR.").arg(fwVersion) + "\n\n" +
-                QObject::tr("It may be similar enough to known firmware versions that import works correctly, but the OSCAR developers would like a .zip copy of this device's SD card to verify support. Import will continue."),
-                QMessageBox::Ok);
+            // No one can answer a message box in batch mode: the import would wait for ever.
+            if (!(mainwin && mainwin->isBatchMode())) {
+                QMessageBox::information(QApplication::activeWindow(),
+                    QObject::tr("BMC G3X — Untested Firmware"),
+                    QObject::tr("Your BMC G3X device is running firmware \"%1\", which has not been tested with this version of OSCAR.").arg(fwVersion) + "\n\n" +
+                    QObject::tr("It may be similar enough to known firmware versions that import works correctly, but the OSCAR developers would like a .zip copy of this device's SD card to verify support. Import will continue."),
+                    QMessageBox::Ok);
+            }
         }
     }
 
     // Warn if the model has not been tested with this loader.
     // Tested models (from IDX product name field 0x0100): "G3 A20", "G3 B20A",
-    // "E5 B25A Plus" (bilevel; AutoS settings verified against PAP-Link) and
-    // "P5 B20A Plus" (events, pressure and leak verified against the IDX nightly statistics).
+    // "E5 B25A Plus" (bilevel; AutoS settings verified against PAP-Link),
+    // "P5 B20A Plus" (events, pressure and leak verified against the IDX nightly statistics)
+    // and "E6 B25A Plus" (AutoS settings, events, pressure and leak verified against the IDX
+    // nightly statistics and against PAP-Link 4.04.01 reading the card as an E5 B25A Plus;
+    // its EVT span records 0x11-0x14 are not decoded).
     const QString model = machine_info.model;
     if (!model.isEmpty()) {
         const bool knownModel = model == QLatin1String("G3 A20") ||
                                 model == QLatin1String("G3 B20A") ||
                                 model == QLatin1String("E5 B25A Plus") ||
+                                model == QLatin1String("E6 B25A Plus") ||
                                 model == QLatin1String("P5 B20A Plus");
         if (!knownModel) {
             // Also record this in the debug log — see the firmware check above.
@@ -139,11 +146,14 @@ int BmcG3xLoader::Open(const QString& dirpath)
                        << "- firmware" << fwVersion
                        << "serial" << machine_info.serial
                        << "- import will continue";
-            QMessageBox::information(QApplication::activeWindow(),
-                QObject::tr("BMC G3X — Untested Model"),
-                QObject::tr("Your BMC G3X device model \"%1\" has not been tested with this version of OSCAR.").arg(model) + "\n\n" +
-                QObject::tr("It may be similar enough to known models that import works correctly, but the OSCAR developers would like a .zip copy of this device's SD card to verify support. Import will continue."),
-                QMessageBox::Ok);
+            // No one can answer a message box in batch mode: the import would wait for ever.
+            if (!(mainwin && mainwin->isBatchMode())) {
+                QMessageBox::information(QApplication::activeWindow(),
+                    QObject::tr("BMC G3X — Untested Model"),
+                    QObject::tr("Your BMC G3X device model \"%1\" has not been tested with this version of OSCAR.").arg(model) + "\n\n" +
+                    QObject::tr("It may be similar enough to known models that import works correctly, but the OSCAR developers would like a .zip copy of this device's SD card to verify support. Import will continue."),
+                    QMessageBox::Ok);
+            }
         }
     }
 
@@ -164,47 +174,15 @@ int BmcG3xLoader::Open(const QString& dirpath)
         }
     }
 
-    QString backupPath = mach->getBackupPath();
-    if (QDir::cleanPath(dirpath) == QDir::cleanPath(backupPath)) {
-        qDebug() << "BmcG3xLoader::Open: input is the backup directory, skipping backup creation";
-    } else if (!p_profile->session->backupCardData()) {
-        // User turned off "Create SD Card Backups during Import"; leave any existing backup as is.
-        qDebug() << "BmcG3xLoader::Open: SD card backups disabled in preferences, skipping backup creation";
-    } else {
-        emit updateMessage(QObject::tr("Creating data backup..."));
-        QCoreApplication::processEvents();
+    // Reading the folder, importing its nights and bringing the backup up to date are the
+    // same as for the legacy loader, apart from the parser (see createParser()).
+    return importFromFolder(dirpath, mach, firstImportDay);
+}
 
-        QDir backupDir(backupPath);
-        if (backupDir.exists(backupPath)) {
-            backupDir.removeRecursively();
-        }
-        backupDir.mkpath(backupPath);
-        copyPath(dirpath, backupPath);
-    }
-
-    QList<BmcDataLink> linksToImport;
-    const QList<BmcDataLink>& parserLinks = parser->GetSessionLinks();
-    for (auto& link : parserLinks) {
-        if (link.UsrSession.StartTimestamp.date() >= firstImportDay) {
-            linksToImport.append(link);
-        }
-    }
-
-    emit updateMessage(QObject::tr("Starting import..."));
-    emit setProgressMax(linksToImport.length());
-    emit setProgressValue(0);
-    QCoreApplication::processEvents();
-
-    for (int i = 0; i < linksToImport.length(); i++) {
-        BmcDataLink* link = (BmcDataLink*)&linksToImport.at(i);
-        queTask(new BmcLoaderTask(this, mach, parser.get(), link, linksToImport.length(), i));
-    }
-
-    runTasks();
-    mach->Save();
-    QCoreApplication::processEvents();
-
-    return this->sessionsLoaded;
+/// Makes the G3X parser for a folder of card data.
+std::unique_ptr<BmcDataParser> BmcG3xLoader::createParser(const QString& dirpath) const
+{
+    return std::make_unique<BmcG3xData>(dirpath);
 }
 
 void BmcG3xLoader::initChannels()

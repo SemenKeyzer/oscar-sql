@@ -156,7 +156,7 @@ void DailyToolbar::restyle()
         "QToolButton:hover { border-color: %4; }"
         "QToolButton:pressed { background: %5; }")
         .arg(Theme::css(GraphTheme::outline()), Theme::css(Theme::Role::Surface), Theme::css(Theme::Role::Ink),
-             Theme::css(Theme::Role::Accent), Theme::css(Theme::Role::AccentSoft));
+             Theme::css(Theme::Role::AccentInk), Theme::css(Theme::Role::AccentSoft));
     m_layout->setStyleSheet(box);
     m_help->setStyleSheet(box);
     m_layout->setIcon(layoutIcon(Theme::color(Theme::Role::Ink), devicePixelRatioF()));

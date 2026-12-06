@@ -26,6 +26,8 @@ class BmcSessionEndsTests : public QObject
 private slots:
     void initTestCase();
     void testRepairTrimsStretchedSessions();
+    //! \brief A session that replaces a stored one keeps the stored one's disabled flag (#466)
+    void testReplacementKeepsDisabledFlag();
     void cleanupTestCase();
 
 private:

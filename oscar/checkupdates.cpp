@@ -250,6 +250,9 @@ void CheckUpdates::checkForUpdates(bool showWhenCurrent)
     connect(manager, SIGNAL(finished(QNetworkReply*)),
             this, SLOT(replyFinished(QNetworkReply*)));
 
+    // Logged before the request: in a manual check the progress dialog below blocks until
+    // the reply has arrived and its message box has been dismissed.
+    qDebug() << "Starting" << (showIfCurrent ? "manual" : "automatic") << "update check:" << OSCAR_Version_File;
     manager->get(QNetworkRequest(QUrl(OSCAR_Version_File)));
 
     if (showIfCurrent) {
@@ -263,8 +266,6 @@ void CheckUpdates::checkForUpdates(bool showWhenCurrent)
         checkingBox->setWindowTitle(getAppName());
         checkingBox->exec();
     }
-
-    qDebug() << "Starting network request for" << OSCAR_Version_File;
 
     return;
 }

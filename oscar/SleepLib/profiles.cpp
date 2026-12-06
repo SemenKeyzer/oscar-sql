@@ -49,10 +49,15 @@
 #include "calcs.h"
 #include "../database/channel_repository.h"
 #include "../database/channel_options_repository.h"
+#include "channel_overrides.h"
+#include "channel_store.h"
 #include "../database/daily_summary_repository.h"
 #include "../database/device_time_correction_repository.h"
+#include "../database/event_data_repository.h"
 #include "../database/respiratory_events_repository.h"
 #include "../database/session_repository.h"
+#include "../database/session_summaries_repository.h"
+#include "../database/session_channels_repository.h"
 #include "loader_plugins/bmc_loader.h"
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -121,16 +126,16 @@ Profile::Profile(QString path, bool open)
 
         OpenMachines();
 
-        // IMPORTANT: Handle migration from Profile.xml to database
-        // If Profile.xml exists, this is an old-style profile that needs migration
+        // A folder with Profile.xml is an OSCAR 1.x profile, opened as the source of an import
+        // (ProfileImporter, MigrationManager) so its preferences can be copied into the
+        // database. Open() above has read them from the XML. The database must not be read
+        // here: a row with this name is the import's destination, or another profile, and its
+        // values would replace the 1.x ones. OSCAR 2 profile folders have no Profile.xml.
         QString profileXmlPath = p_path + "Profile.xml";
         bool hasProfileXml = QFile::exists(profileXmlPath);
-        
+
         if (hasProfileXml) {
-            qDebug() << "Profile::Profile(): Profile.xml exists, XML data loaded - will migrate to database on Save()";
-            // XML data is already loaded by Open() above
-            // We'll save it to database when Save() is called, then delete Profile.xml
-            // Don't call loadExtendedDataFromDatabase() - would overwrite XML data with wrong profile
+            qDebug() << "Profile::Profile(): OSCAR 1.x profile, preferences read from Profile.xml";
         } else {
             // No Profile.xml, so this is a database-only profile
             ProfileRepository profileRepo;
@@ -205,24 +210,34 @@ bool Profile::Save(QString filename)
         
         // Save extended data to database
         if (saveExtendedDataToDatabase()) {
-            // IMPORTANT: Only delete Profile.xml from THIS profile's directory after migration
-            // Never delete from source directories during import - old OSCAR versions still need them
-            // This is safe because:
-            // 1. Import creates new directories WITHOUT Profile.xml (only machines.xml is copied)
-            // 2. Source profiles opened during import are never saved (no Save() call)
-            // 3. This only deletes Profile.xml from in-place migrations of existing profiles
+            // A 1.x profile folder is never saved: import sources are only read, OSCAR 2
+            // refuses a 1.x data folder (#201), and Profiles::Scan() loads only profiles listed
+            // in the database (#448). A Profile.xml found here is therefore a stray copy in an
+            // OSCAR 2 profile folder (left by in-place use before #201, or copied by hand). It
+            // makes the constructor read the XML instead of the database, so remove it once
+            // its values are in the database.
             QString profileXmlPath = p_path + "Profile.xml";
             if (QFile::exists(profileXmlPath)) {
                 if (QFile::remove(profileXmlPath)) {
-                    qDebug() << "Profile::Save() - Deleted Profile.xml after migrating to database";
+                    qDebug() << "Profile::Save() - Removed stray Profile.xml";
                 } else {
-                    qWarning() << "Profile::Save() - Failed to delete Profile.xml after migration";
+                    qWarning() << "Profile::Save() - Failed to remove stray Profile.xml";
                 }
             }
         }
         
         return xmlSuccess && machinesSuccess;
     } else return false;
+}
+
+void Profile::setFolder(const QString &path)
+{
+    // Same form as the constructor leaves: a trailing separator on the folder
+    p_path = path;
+    if (!p_path.endsWith("/")) {
+        p_path += "/";
+    }
+    p_filename = p_path + p_name + STR_ext_XML;
 }
 
 bool Profile::removeLock()
@@ -347,7 +362,10 @@ bool Profile::loadMachinesFromDatabase()
             if (doc.isObject()) {
                 QJsonObject props = doc.object();
                 for (auto it = props.begin(); it != props.end(); ++it) {
-                    info.properties[it.key()] = it.value().toString();
+                    // toVariant() first: toString() gives "" for a number such as
+                    // capabilities, which a later Machine::storeProperties() would then
+                    // write back over the stored value (GitLab #420).
+                    info.properties[it.key()] = it.value().toVariant().toString();
                 }
             }
         }
@@ -528,9 +546,11 @@ bool Profile::storeMachinesToDatabase()
 
     // Update/insert each machine
     for (Machine* m : m_machlist) {
-        // Skip if machine already has a database ID (already saved by Machine::SaveToDatabase)
+        // A machine with a database ID already has its row (Machine::SaveToDatabase). Only its
+        // properties may still need storing: some loaders (ResMed, Intellipap) write them into
+        // info.properties directly, and this runs after every import (GitLab #420).
         if (m->getDatabaseId() > 0) {
-            qDebug() << "Profile::storeMachinesToDatabase: Machine" << m->serial() << m->brand() << m->model() << "already in database with ID" << m->getDatabaseId();
+            m->storeProperties();
             continue;
         }
         
@@ -579,6 +599,8 @@ bool Profile::storeMachinesToDatabase()
             machineRepo.update(machineData);
             // IMPORTANT: Set the database ID so the machine knows it's already in DB
             m->setDatabaseId(existing.id);
+            // update() leaves the properties column alone; merge them in separately.
+            m->storeProperties();
         } else {
             // Insert new
             qint64 newId = machineRepo.create(machineData);
@@ -883,6 +905,15 @@ void Profile::DataFormatError(Machine *m)
     if (backups) {
         msg = msg + QObject::tr("<b>OSCAR maintains a backup of your devices data card that it uses for this purpose.</b>")+ "<br/><br/>";
         msg = msg + QObject::tr("<i>Your old device data should be regenerated provided this backup feature has not been disabled in preferences during a previous data import.</i>") + "<br/><br/>";
+        // Some loaders can tell what their backup cannot restore in full; say so before
+        // the purge. Empty for every loader that has nothing to add.
+        MachineLoader * lossLoader = lookupLoader(m);
+        const QString lossWarning = lossLoader ? lossLoader->rebuildLossWarning(m) : QString();
+        qDebug() << "Profile::DataFormatError:" << m->loaderName() << "backup loss warning:"
+                 << (lossWarning.isEmpty() ? QStringLiteral("none") : lossWarning);
+        if (!lossWarning.isEmpty()) {
+            msg = msg + lossWarning.toHtmlEscaped() + "<br/><br/>";
+        }
         backups = true;
     } else {
         msg = msg + "<font size=+1>"+STR_MessageBox_Warning+":</font> "+QObject::tr("OSCAR does not yet have any automatic card backups stored for this device.") + "<br/><br/>";
@@ -981,6 +1012,16 @@ void Profile::UnloadMachineData()
 
     removeLock();
 }
+//! \brief Whether a day produces a daily_summaries row. Mirrors calculateDailySummaries():
+//!        only CPAP, oximetry, sleep-stage and position days do.
+static bool isSummaryEligible(Day *day)
+{
+    return day && (day->hasEnabledSessions(MT_CPAP) ||
+                   day->hasEnabledSessions(MT_OXIMETER) ||
+                   day->hasEnabledSessions(MT_SLEEPSTAGE) ||
+                   day->hasEnabledSessions(MT_POSITION));
+}
+
 void Profile::LoadMachineData(ProgressDialog *progress)
 {
     addLock();
@@ -1093,20 +1134,14 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             // scan of daylist; the heavier database read and per-day recalculation run
             // only when a gap is actually detected.
             //
-            // "Summary-eligible" mirrors calculateDailySummaries(): only CPAP, oximetry,
-            // sleep-stage and position days ever produce a row. Days with only enabled
-            // Journal (or other non-eligible) sessions are ignored so they cannot make
-            // the count perpetually mismatch and re-trigger this scan on every load.
-            auto isEligible = [](Day *day) -> bool {
-                return day && (day->hasEnabledSessions(MT_CPAP) ||
-                               day->hasEnabledSessions(MT_OXIMETER) ||
-                               day->hasEnabledSessions(MT_SLEEPSTAGE) ||
-                               day->hasEnabledSessions(MT_POSITION));
-            };
-
+            // "Summary-eligible" (isSummaryEligible()) mirrors calculateDailySummaries():
+            // only CPAP, oximetry, sleep-stage and position days ever produce a row. Days
+            // with only enabled Journal (or other non-eligible) sessions are ignored so
+            // they cannot make the count perpetually mismatch and re-trigger this scan on
+            // every load.
             int expected = 0;
             for (auto it = daylist.begin(), end = daylist.end(); it != end; ++it) {
-                if (isEligible(it.value())) expected++;
+                if (isSummaryEligible(it.value())) expected++;
             }
 
             if (expected > existingCount) {
@@ -1121,7 +1156,7 @@ void Profile::LoadMachineData(ProgressDialog *progress)
                 int filled = 0;
                 for (auto it = daylist.begin(), end = daylist.end(); it != end; ++it) {
                     Day *day = it.value();
-                    if (!isEligible(day)) continue;
+                    if (!isSummaryEligible(day)) continue;
                     if (haveSummary.contains(it.key().toString(Qt::ISODate))) continue;
                     if (summaryRepo.calculateAndStoreFromDay(day, profileData.id)) filled++;
                 }
@@ -1129,6 +1164,15 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             } else {
                 qDebug() << "Profile::LoadMachineData() - Found" << existingCount << "existing daily summaries";
             }
+        }
+
+        // Rebuild of the respiratory_events rows when what they hold has changed (see
+        // kRespiratoryEventRowsVersion: event times #461, event_type #464, SpO2 drop depth
+        // #470); retried only if it failed. It comes before the #335 repair, which then finds
+        // nothing left to do, because every row has just been rebuilt.
+        if ((*this)[STR_PREF_RespiratoryEventRowsVersion].toInt() < kRespiratoryEventRowsVersion
+                && repairRespiratoryEventTimes(profileData.id, progress)) {
+            Set(STR_PREF_RespiratoryEventRowsVersion, kRespiratoryEventRowsVersion);
         }
 
         // One-time repair of rows duplicated before #335 was fixed. The flag is only set once
@@ -1142,6 +1186,22 @@ void Profile::LoadMachineData(ProgressDialog *progress)
         if (!(*this)[STR_PREF_BmcSessionEndsRepaired].toBool()
                 && repairBmcSessionEnds(profileData.id, progress)) {
             Set(STR_PREF_BmcSessionEndsRepaired, true);
+        }
+
+        // One-time rewrite of the summary tables' leak and percentile columns, which the
+        // two tables used to fill differently (#212); retried only if it failed. It follows
+        // the BMC repair, which re-saves sessions and so rewrites their summary rows.
+        if (!(*this)[STR_PREF_SummaryStatisticsRepaired].toBool()
+                && repairSummaryStatistics(profileData.id, progress)) {
+            Set(STR_PREF_SummaryStatisticsRepaired, true);
+        }
+
+        // One-time rewrite of summary-only sessions' event counts in session_channels, which
+        // were stored as whole numbers (0.28 events as 0); retried only if it failed. It
+        // follows the #212 repair, which also rewrites daily summaries.
+        if (!(*this)[STR_PREF_SessionChannelCountsRepaired].toBool()
+                && repairSessionChannelCounts(profileData.id, progress)) {
+            Set(STR_PREF_SessionChannelCountsRepaired, true);
         }
 
         // One-time switch to the rolling SpO2 baseline. A profile with a fixed baseline set keeps
@@ -1160,6 +1220,11 @@ void Profile::LoadMachineData(ProgressDialog *progress)
         qWarning() << "Profile::LoadMachineData() - Cannot check daily summaries, profile not in database";
     }
 
+    migrateLegacyClockDrift();
+}
+
+void Profile::migrateLegacyClockDrift()
+{
     // Migrate legacy clockDrift preference to a single open-ended offset row (one-time, Bug 8 fix)
     if (cpap->clockDrift() != 0) {
         Machine* cpapMach = nullptr;
@@ -1179,8 +1244,14 @@ void Profile::LoadMachineData(ProgressDialog *progress)
             migRow.reason    = "Migrated from legacy clockDrift preference";
             if (corrRepo.create(migRow) >= 0) {
                 cpap->setClockDrift(0);
+                // Save now, not at profile close: after a crash or kill the next start would
+                // still read the old value and add the offset again (#441).
+                if (!PreferencesRepository().savePreference(cpapMach->getProfileId(), "profile",
+                                                            STR_CS_ClockDrift, 0)) {
+                    qWarning() << "Profile::migrateLegacyClockDrift() - Failed to save ClockDrift";
+                }
                 Machine::reloadCorrectionsFromDb(cpapMach);
-                qDebug() << "Profile::LoadMachineData() - Migrated clockDrift" << driftMs
+                qDebug() << "Profile::migrateLegacyClockDrift() - Migrated clockDrift" << driftMs
                          << "ms to open-ended offset row from" << earliest.toString(Qt::ISODate);
             }
         }
@@ -1628,6 +1699,61 @@ Profile *Create(QString name, const QString* in_path)
     return p_profile;
 }
 
+RenameResult Rename(Profile *profile, const QString &newName)
+{
+    if (!profile || newName.isEmpty()) {
+        return RenameFolderFailed;
+    }
+    const QString oldName = profile->user->userName();
+    if (oldName == newName) {
+        return RenameOk;
+    }
+
+    QDir profilesDir(p_pref->Get("{home}/Profiles/"));
+    ProfileRepository profileRepo;
+    if (profilesDir.exists(newName) || profileRepo.findByUsername(newName).id != 0) {
+        return RenameNameInUse;
+    }
+
+    // The folder goes first: it is the step most likely to fail (a file inside it open in
+    // another program, no write permission), and it is easy to put back.
+    if (!profilesDir.exists(oldName) || !profilesDir.rename(oldName, newName)) {
+        qWarning() << "Profiles::Rename(): could not rename folder" << oldName << "to" << newName
+                   << "in" << profilesDir.absolutePath();
+        return RenameFolderFailed;
+    }
+
+    // A profile that was never saved has no row yet; its next Save() creates one under
+    // the new name.
+    ProfileData profileData = profileRepo.findByUsername(oldName);
+    if (profileData.id != 0) {
+        profileData.username = newName;
+        profileData.dataFolder = QString("%PROFDIR%/") + newName;
+        if (!profileRepo.update(profileData)) {
+            qWarning() << "Profiles::Rename(): could not update the database row of" << oldName;
+            if (!profilesDir.rename(newName, oldName)) {
+                qWarning() << "Profiles::Rename(): could not put folder" << newName << "back to" << oldName;
+            }
+            return RenameDatabaseFailed;
+        }
+    }
+
+    // Device data paths and database lookups are built from the user name on each use, so
+    // these three are all the in-memory state there is. The lockfile of an open profile
+    // moved with the folder.
+    profile->user->setUserName(newName);
+    profile->setFolder(profilesDir.filePath(newName));
+    profiles.remove(profiles.key(profile, oldName));
+    profiles[newName] = profile;
+
+    if (AppSetting->profileName() == oldName) {
+        AppSetting->setProfileName(newName);
+    }
+
+    qDebug() << "Profiles::Rename(): renamed profile" << oldName << "to" << newName;
+    return RenameOk;
+}
+
 Profile *Get()
 {
     // username lookup
@@ -1671,13 +1797,22 @@ int CleanupProfile(Profile *prof)
 /**
  * @brief Scan Profile directory loading user profiles
  * 
- * Database-first approach: Loads profiles from database if available,
- * falls back to directory scanning if database is empty.
+ * Loads the profiles listed in the database. A profile whose folder has gone is marked
+ * "missing" and not loaded; a folder without a database row is ignored.
  */
 void Scan()
 {
     QString path = p_pref->Get("{home}/Profiles");
     profiles.clear();
+
+    // Keep channel_defaults equal to this build's code defaults before any profile is used,
+    // then turn any pre-v20 stored channel copies (from an upgrade, a restore or a 1.x
+    // import) into overrides, for every profile. This runs before the Profile objects are
+    // made below, so each reads the ChannelsDatImported mark the conversion may have set.
+    if (DatabaseManager::instance().isOpen()) {
+        ChannelStore::syncDefaults();
+        ChannelStore::convertLegacyRows();
+    }
 
     // Try database first
     ProfileRepository profileRepo;
@@ -1732,53 +1867,10 @@ void Scan()
         qDebug() << "Profiles::Scan() - Loaded" << profiles.size() << "profiles from database";
         return;
     }
-    
-    // Fall back to directory scanning if database is empty
-    qDebug() << "Profiles::Scan() - Database empty, falling back to directory scan";
-    
-    QDir dir(path);
-    if (!dir.exists(path)) {
-        return;
-    }
 
-    if (!dir.isReadable()) {
-        qWarning() << "Profiles::scan(): Can't open " << path;
-        return;
-    }
-
-    dir.setFilter(QDir::Dirs | QDir::NoDotAndDotDot);
-
-    QFileInfoList list = dir.entryInfoList();
-
-    int cleanup = 0;
-
-    // Iterate through subdirectories and load profiles..
-    for (auto & fi : list) {
-        QString npath = fi.canonicalFilePath();
-        QDir profilePath(npath);
-        if (profilePath.isEmpty())  // skip any empty folders
-            continue;
-        Profile *prof = new Profile(npath);
-
-        // validate user name in profile.
-        QString dbname = prof->user->userName();
-        QString fname = QFileInfo(fi).fileName();
-        if (fname != dbname) {
-            prof->user->setUserName(fname);
-            QString message = "Profiles::scan(): " + QString("%1 %2 %3 %4").arg("Changing Profile Name").arg(dbname).arg("==>").arg(fname);
-            qDebug() << message;
-        }
-
-        profiles[fi.fileName()] = prof;
-
-        // Migrate any old settings
-        cleanup += CleanupProfile(prof);
-    }
-
-    if (cleanup > 0) {
-        qDebug() << "Profiles::scan(): Saving preferences after migration";
-        p_pref->Save();
-    }
+    // The profile list is the database's. A folder under Profiles without a row is not a
+    // profile: it is left over (a failed delete, a copy made by hand) and is not loaded (#448).
+    qDebug() << "Profiles::Scan() - No profiles in database";
 }
 
 
@@ -2130,8 +2222,12 @@ EventDataType Profile::calcWavg(ChannelID code, MachineType mt, QDate start, QDa
         Day *day = GetGoodDay(date, mt);
 
         if (day) {
-            if (!day->summaryOnly() || day->hasData(code, ST_WAVG)) {
-                tmph = day->hours();
+            // A night that recorded nothing on the channel is left out: it added its hours
+            // to the divisor and nothing to the total, so the average fell (GitLab #438).
+            if ((!day->summaryOnly() || day->hasData(code, ST_WAVG)) && day->channelHasRecordedData(code)) {
+                // Weight by the hours of the device type asked for. day->hours() also
+                // counts other devices used that night (an oximeter beside the CPAP).
+                tmph = (mt == MT_UNKNOWN) ? day->hours() : day->hours(mt);
                 tmp = day->wavg(code);
                 val += tmp * tmph;
                 hours += tmph;
@@ -2173,7 +2269,8 @@ EventDataType Profile::calcMin(ChannelID code, MachineType mt, QDate start, QDat
         Day *day = GetGoodDay(date, mt);
 
         if (day) {
-            if (!day->summaryOnly() || day->hasData(code, ST_MIN)) {
+            // A night that recorded nothing on the channel would give 0 (GitLab #438).
+            if ((!day->summaryOnly() || day->hasData(code, ST_MIN)) && day->channelHasRecordedData(code)) {
                 tmp = day->Min(code);
 
                 if (first || (min > tmp)) {
@@ -2212,7 +2309,8 @@ EventDataType Profile::calcMax(ChannelID code, MachineType mt, QDate start, QDat
         Day *day = GetGoodDay(date, mt);
 
         if (day) {
-            if (!day->summaryOnly() || day->hasData(code, ST_MAX)) {
+            // As calcMin(): only nights that recorded the channel (GitLab #438).
+            if ((!day->summaryOnly() || day->hasData(code, ST_MAX)) && day->channelHasRecordedData(code)) {
                 tmp = day->Max(code);
 
                 if (first || (max < tmp)) {
@@ -2584,6 +2682,44 @@ bool Profile::channelAvailable(ChannelID code)
     return false;
 }
 
+bool Profile::channelHasRecordedData(ChannelID code, MachineType mt, QDate start, QDate end)
+{
+    if (!start.isValid() || !end.isValid()) {
+        return false;
+    }
+
+    // Newest first: a channel in current use is found on the first day looked at.
+    for (QDate date = end; date >= start; date = date.addDays(-1)) {
+        Day *day = GetGoodDay(date, mt);
+        if ((day != nullptr) && day->channelHasRecordedData(code)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+QList<Day *> Profile::oximetryDays(QDate start, QDate end)
+{
+    QList<Day *> days;
+    if (!start.isValid() || !end.isValid()) {
+        return days;
+    }
+
+    for (auto it = daylist.lowerBound(start); (it != daylist.end()) && (it.key() <= end); ++it) {
+        Day *day = it.value();
+        if (day == nullptr) {
+            continue;
+        }
+        day->OpenSummary();
+        if (day->hasRecordedOximetry()) {
+            days.append(day);
+        }
+    }
+
+    return days;
+}
+
 bool Profile::hasChannel(ChannelID code)
 {
     QDate d = LastDay();
@@ -2618,17 +2754,54 @@ bool Profile::hasChannel(ChannelID code)
 
 const quint16 chandata_version = 1;
 
-// New wrapper method - saves to database only
+/*
+ * Saves the profile's channel overrides: for every channel, the overridable fields that
+ * differ from the code defaults (ChannelOverrides::diff). A channel with no differences
+ * has no row, so an override set back to its default is removed. Rows of channels this
+ * build does not know, or that have no defaults snapshot yet, are kept. Also mirrors the
+ * code-defined option labels of LOOKUP channels into channel_options, as before, for SQL
+ * scripts and backups.
+ */
 void Profile::saveChannels()
 {
-    // Save to database only - channels.dat file no longer created
-    if (saveChannelsToDatabase()) {
-        qDebug() << "Profile: Channels saved to database";
-    } else {
-        qWarning() << "Profile: Failed to save channels to database";
+    ProfileRepository profileRepo;
+    const qint64 profileId = profileRepo.findByUsername(user->userName()).id;
+    if (profileId == 0) {
+        qWarning() << "Profile: Cannot save channels, profile not in database";
+        return;
     }
-    
-    // saveChannelsToDat();  // Disabled - channels.dat not needed (data in database)
+
+    ChannelOptionsRepository optionsRepo;
+    QList<ChannelOverrideRow> rows;
+    QSet<ChannelID> knownIds;
+    QSet<QString> knownCodes;
+    for (schema::Channel *chan : std::as_const(schema::channel.channels)) {
+        if (!chan->m_options.isEmpty()) {
+            optionsRepo.saveBatch(chan->id(), chan->m_options);
+        }
+
+        // Without a defaults snapshot diff() cannot tell an override from a default and
+        // reports none; listing such a channel as known would delete its stored override.
+        if (!chan->hasDefaults()) {
+            continue;
+        }
+        knownIds.insert(chan->id());
+        knownCodes.insert(chan->code());
+
+        ChannelOverrideRow row;
+        row.channelId = chan->id();
+        row.channelCode = chan->code();
+        row.values = ChannelOverrides::diff(*chan);
+        if (!row.values.isEmpty()) {
+            rows.append(row);
+        }
+    }
+
+    if (ChannelRepository().replaceOverrides(profileId, rows, knownIds, knownCodes)) {
+        qDebug() << "Profile: Saved" << rows.size() << "channel overrides to database";
+    } else {
+        qWarning() << "Profile: Failed to save channel overrides to database";
+    }
 }
 
 // Original file-based implementation
@@ -2671,271 +2844,123 @@ void Profile::saveChannelsToDat()
 
 }
 
-// New database implementation
-bool Profile::saveChannelsToDatabase()
+/*
+ * Imports an OSCAR 1.x channels.dat (from channelsDatDir, or the profile's data folder)
+ * through the same path as the pre-v20 database copies: its rows are stored in
+ * channels_legacy for this profile and ChannelStore::convertLegacyRows() turns them into
+ * overrides (which also marks the profile ChannelsDatImported). No schema::Channel is
+ * changed, so neither the open profile nor any other profile picks up these values.
+ * Returns false when there is no readable file, the profile has no database row, the
+ * rows cannot be stored, or this profile's conversion failed (its rows then stay in
+ * channels_legacy and are converted at a later start).
+ */
+bool Profile::migrateChannelsToDatabase(const QString& channelsDatDir)
 {
-    ProfileRepository profileRepo;
-    ProfileData profileData = profileRepo.findByUsername(user->userName());
-
-    if (profileData.id == 0) {
-        qWarning() << "Profile: Cannot save channels, profile not in database";
+    const QString dir = channelsDatDir.isEmpty() ? Get("{DataFolder}") : channelsDatDir;
+    const QList<ChannelData> rows = readChannelsDat(dir);
+    if (rows.isEmpty()) {
+        qDebug() << "Profile: No channels.dat to import in" << dir;
         return false;
     }
 
-    // Record the language the channel names are in, so loadChannelsFromDatabase()
-    // can detect a language change on the next run and fall back to schema defaults.
-    (*p_profile)[STR_PREF_Language] = currentLanguage();
-    
-    ChannelRepository channelRepo;
-    ChannelOptionsRepository optionsRepo;
-    
-    QList<ChannelData> channels;
-    
-    // Convert schema::channel to ChannelData
-    for (auto it = schema::channel.channels.begin();
-         it != schema::channel.channels.end(); ++it) {
-        schema::Channel* chan = it.value();
-
-        ChannelData data;
-        data.profileId = profileData.id;
-        data.channelId = chan->id();
-        data.channelCode = chan->code();
-        data.type = chan->type();  // Store channel type from schema
-        data.enabled = chan->enabled();
-        data.defaultColor = chan->defaultColor();
-        data.fullname = chan->fullname();
-        data.label = chan->label();
-        data.description = chan->description();
-        data.lowerThreshold = chan->lowerThreshold();
-        data.lowerThresholdColor = chan->lowerThresholdColor();
-        data.upperThreshold = chan->upperThreshold();
-        data.upperThresholdColor = chan->upperThresholdColor();
-        data.showInOverview = chan->showInOverview();
-
-        channels.append(data);
-        
-        // Save channel options if present
-        if (!chan->m_options.isEmpty()) {
-            optionsRepo.saveBatch(chan->id(), chan->m_options);
-        }
-    }
-    
-    return channelRepo.saveBatch(profileData.id, channels);
-}
-
-// New database implementation
-bool Profile::loadChannelsFromDatabase()
-{
-    ProfileRepository profileRepo;
-    ProfileData profileData = profileRepo.findByUsername(user->userName());
-    
-    if (profileData.id == 0) {
+    const qint64 profileId = ProfileRepository().findByUsername(user->userName()).id;
+    if (profileId == 0) {
+        qDebug() << "Profile: Cannot import channels.dat, profile not in database yet";
         return false;
     }
-    
-    ChannelRepository channelRepo;
-    ChannelOptionsRepository optionsRepo;
-    
-    QList<ChannelData> channels = channelRepo.findByProfile(profileData.id);
-    
-    if (channels.isEmpty()) {
-        return false;  // No channels in database yet
-    }
-    
-    qDebug() << "Profile: Loading" << channels.size() << "channels from database";
-    
-    // Detect language changes
-    bool changing_language = false;
-    QSettings settings;
-    QString language = Get(STR_PREF_Language);
-    if (settings.value(LangSetting, "").toString() != language) {
-        qDebug() << "Language change detected, using default channel names";
-        changing_language = true;
-    }
 
-    // Apply channel data from database
-    for (const ChannelData& data : channels) {
-        schema::Channel* chan = &schema::channel[data.channelId];
-        
-        if (chan->isNull()) {
-            // Try lookup by name
-            chan = &schema::channel[data.channelCode];
-            if (chan->isNull()) {
-                qDebug() << "Unknown channel:" << data.channelCode;
-                continue;
-            }
-        }
-        
-        chan->setEnabled(data.enabled);
-        chan->setDefaultColor(data.defaultColor);
-        
-        if (!changing_language) {
-            chan->setFullname(data.fullname);
-            chan->setLabel(data.label);
-            chan->setDescription(data.description);
-        }
-        
-        chan->setLowerThreshold(data.lowerThreshold);
-        chan->setLowerThresholdColor(data.lowerThresholdColor);
-        chan->setUpperThreshold(data.upperThreshold);
-        chan->setUpperThresholdColor(data.upperThresholdColor);
-        chan->setShowInOverview(data.showInOverview);
-        
-        // Option labels (e.g. mode names) are defined by the loaders and only
-        // mirrored here, so the code's labels win: a renamed or retranslated
-        // label would otherwise never replace the copy saved by an older build.
-        if (chan->m_options.isEmpty() && optionsRepo.hasOptions(data.channelId)) {
-            chan->m_options = optionsRepo.getOptionsHash(data.channelId);
-        }
+    qDebug() << "Profile: Importing" << rows.size() << "channels from channels.dat";
+    if (!ChannelRepository().insertLegacy(profileId, rows)) {
+        qWarning() << "Profile: Failed to store the channels.dat rows for conversion";
+        return false;
     }
-    
+    QSet<qint64> failed;
+    // The bundled names list; if it cannot be used, nothing is converted and this profile is
+    // reported as failed, so it stays unmarked.
+    ChannelStore::convertLegacyRows(ChannelOverrides::ShippedLookup(), &failed);
+    if (failed.contains(profileId)) {
+        qWarning() << "Profile: Converting the channels.dat rows failed; they are kept for the next start";
+        return false;
+    }
     return true;
 }
 
-// One-time migration from channels.dat to database
-bool Profile::migrateChannelsToDatabase(const QString& channelsDatDir)
-{
-    ProfileRepository profileRepo;
-    ProfileData profileData = profileRepo.findByUsername(user->userName());
-
-    if (profileData.id == 0) {
-        qDebug() << "Profile: Cannot migrate channels, profile not in database yet";
-        return false;
-    }
-
-    // Check if channels table already has data for this profile
-    ChannelRepository channelRepo;
-    QList<ChannelData> existing = channelRepo.findByProfile(profileData.id);
-
-    if (!existing.isEmpty()) {
-        qDebug() << "Profile: Channels already migrated to database (" << existing.size() << "channels found), skipping migration";
-        return false;  // Already migrated
-    }
-
-    // Check if channels.dat file exists
-    QString dir = channelsDatDir.isEmpty() ? Get("{DataFolder}/") : (channelsDatDir + "/");
-    QString filename = dir + "channels.dat";
-    QFile f(filename);
-    if (!f.exists()) {
-        qDebug() << "Profile: No channels.dat file to migrate";
-        return false;
-    }
-
-    qDebug() << "Profile: Migrating channels from channels.dat to database...";
-
-    // Load from file
-    loadChannelsFromDat(channelsDatDir);
-    
-    // Save to database
-    if (saveChannelsToDatabase()) {
-        qDebug() << "Profile: Successfully migrated channels to database";
-        return true;
-    } else {
-        qWarning() << "Profile: Failed to migrate channels to database";
-        return false;
-    }
-}
-
-// New wrapper - tries database first, falls back to file, handles migration
+/*
+ * Loads the profile's channel settings: every channel back to its code defaults, then
+ * the profile's overrides on top, matched as ChannelStore::findChannel() does. An
+ * override row for a channel this build does not know is skipped (and kept in the
+ * database). Channels with no option labels in code take any stored in channel_options.
+ * Finally the preference-driven thresholds are re-applied.
+ *
+ * A profile not yet marked ChannelsDatImported first imports a channels.dat from its own
+ * data folder, once: the mark is set whether or not a file was found. A profile whose
+ * database copies were converted is already marked, so a stale file there is ignored.
+ */
 void Profile::loadChannels()
 {
-    // Try database first
-    if (loadChannelsFromDatabase()) {
-        qDebug() << "Profile: Channels loaded from database";
-        resetOxiChannelPref();
-        return;
+    ProfileRepository profileRepo;
+    const qint64 profileId = profileRepo.findByUsername(user->userName()).id;
+
+    // Not marked while the profile has no database row, so the import is not lost then.
+    // Marked when there is nothing to import or the import succeeded; when storing or
+    // converting the rows fails the mark stays off, so the next open tries again.
+    if (profileId != 0
+        && (!contains(STR_PREF_ChannelsDatImported) || !(*this)[STR_PREF_ChannelsDatImported].toBool())) {
+        const bool nothingToImport = readChannelsDat(Get("{DataFolder}")).isEmpty();
+        if (nothingToImport || migrateChannelsToDatabase()) {
+            Set(STR_PREF_ChannelsDatImported, true);
+        } else {
+            qWarning() << "Profile: channels.dat import failed; it will be retried when the profile is next opened";
+        }
     }
-    
-    // Database doesn't have data - try one-time migration from file
-    qDebug() << "Profile: No channels in database, attempting migration from channels.dat";
-    if (migrateChannelsToDatabase()) {
-        qDebug() << "Profile: Migration complete, channels now in database";
-        resetOxiChannelPref();
-        return;
+
+    schema::resetChannelsToDefaults();
+
+    if (profileId != 0) {
+        const QList<ChannelOverrideRow> rows = ChannelRepository().findOverrides(profileId);
+        for (const ChannelOverrideRow &row : rows) {
+            // The same matching as the conversion of old rows: by id, unless the stored code
+            // is known and the id's channel has a different code.
+            schema::Channel *chan = ChannelStore::findChannel(row.channelId, row.channelCode);
+            if (chan == nullptr) {
+                qDebug() << "Profile: Skipping override for unknown channel" << row.channelCode;
+                continue;
+            }
+            ChannelOverrides::apply(*chan, row.values);
+        }
+        qDebug() << "Profile: Applied" << rows.size() << "channel overrides";
+    } else {
+        qWarning() << "Profile: Cannot load channel overrides, profile not in database";
     }
-    
-    // No file to migrate - initialize from schema::channel registry
-    qDebug() << "Profile: No channels.dat file, initializing channels from schema registry";
-    if (initializeChannelsFromSchema()) {
-        qDebug() << "Profile: Channels initialized from schema registry";
-        resetOxiChannelPref();
-        return;
+
+    // Option labels (e.g. mode names) are defined by the loaders and only
+    // mirrored here, so the code's labels win: a renamed or retranslated
+    // label would otherwise never replace the copy saved by an older build.
+    // Stored labels are used only for a channel that defines none in code (#333).
+    // channel_options is global, so this applies to every channel in the registry.
+    ChannelOptionsRepository optionsRepo;
+    for (schema::Channel *chan : std::as_const(schema::channel.channels)) {
+        if (chan->m_options.isEmpty() && optionsRepo.hasOptions(chan->id())) {
+            chan->m_options = optionsRepo.getOptionsHash(chan->id());
+        }
     }
-    
-    // Last resort - fall back to loading from file if it exists
-    qDebug() << "Profile: Loading channels from channels.dat (no migration)";
-    loadChannelsFromDat();
+
     resetOxiChannelPref();
 }
 
-// Initialize channels table from schema::channel registry
-bool Profile::initializeChannelsFromSchema()
+/*
+ * Reads an OSCAR 1.x channels.dat from dir into channels_legacy-shaped rows: channelId is
+ * the stored id and channelCode the stored name. Parsing only; no channel is changed. A
+ * missing, unreadable or foreign file gives no rows; a truncated file gives the rows read
+ * before the damage.
+ */
+QList<ChannelData> Profile::readChannelsDat(const QString &dir)
 {
-    ProfileRepository profileRepo;
-    ProfileData profileData = profileRepo.findByUsername(user->userName());
-    
-    if (profileData.id == 0) {
-        qDebug() << "Profile: Cannot initialize channels, profile not in database yet";
-        return false;
-    }
-    
-    ChannelRepository channelRepo;
-    QList<ChannelData> channels;
-    
-    qDebug() << "Profile: Initializing" << schema::channel.channels.size() << "channels from schema registry";
-    
-    // Convert all schema::channel entries to ChannelData
-    for (auto it = schema::channel.channels.begin(); 
-         it != schema::channel.channels.end(); ++it) {
-        schema::Channel* chan = it.value();
-        
-        ChannelData data;
-        data.profileId = profileData.id;
-        data.channelId = chan->id();
-        data.channelCode = chan->code();
-        data.type = chan->type();
-        data.enabled = chan->enabled();
-        data.defaultColor = chan->defaultColor();
-        data.fullname = chan->fullname();
-        data.label = chan->label();
-        data.description = chan->description();
-        data.lowerThreshold = chan->lowerThreshold();
-        data.lowerThresholdColor = chan->lowerThresholdColor();
-        data.upperThreshold = chan->upperThreshold();
-        data.upperThresholdColor = chan->upperThresholdColor();
-        data.showInOverview = chan->showInOverview();
-        
-        channels.append(data);
-        
-        // Save channel options if present
-        if (!chan->m_options.isEmpty()) {
-            ChannelOptionsRepository optionsRepo;
-            optionsRepo.saveBatch(chan->id(), chan->m_options);
-        }
-    }
-    
-    // Batch save all channels
-    if (channelRepo.saveBatch(profileData.id, channels)) {
-        qDebug() << "Profile: Successfully initialized" << channels.size() << "channels in database";
-        return true;
-    } else {
-        qWarning() << "Profile: Failed to initialize channels in database";
-        return false;
-    }
-}
-
-// Original file-based implementation
-void Profile::loadChannelsFromDat(const QString& channelsDatDir)
-{
-    bool changing_language = false;
-
-    QString dir = channelsDatDir.isEmpty() ? Get("{DataFolder}/") : (channelsDatDir + "/");
-    QString filename = dir + "channels.dat";
-    QFile f(filename);
+    QList<ChannelData> rows;
+    QFile f(QDir(dir).filePath(QStringLiteral("channels.dat")));
     if (!f.open(QFile::ReadOnly)) {
-        return;
+        return rows;
     }
-    qDebug() << "Loading channel.dat States";
 
     QDataStream in(&f);
     in.setVersion(QDataStream::Qt_4_6);
@@ -2943,86 +2968,59 @@ void Profile::loadChannelsFromDat(const QString& channelsDatDir)
 
     quint32 mag;
     in >> mag;
-
-    if (magic != mag)  {
-        qDebug() << "LoadChannels: Faulty data";
-        return;
+    if (magic != mag) {
+        qDebug() << "Profile: channels.dat in" << dir << "is not a channels file";
+        return rows;
     }
     quint16 version;
     in >> version;
-
-    QSettings settings;
-    QString language = Get(STR_PREF_Language);
-    if (settings.value(LangSetting, "").toString() != language) {
-        qDebug() << "Language change detected, resetting default channel names";
-        changing_language = true;
-    }
-
     quint16 size;
     in >> size;
 
-    QString name;
-    ChannelID code;
-    bool enabled;
-    QColor color;
-    EventDataType lowerThreshold;
-    QColor lowerThresholdColor;
-    EventDataType upperThreshold;
-    QColor upperThresholdColor;
+    for (int i = 0; i < size; i++) {
+        ChannelID id;
+        QString name;
+        bool enabled;
+        QColor color;
+        EventDataType lowerThreshold;
+        QColor lowerThresholdColor;
+        EventDataType upperThreshold;
+        QColor upperThresholdColor;
+        QString fullname;
+        QString label;
+        QString description;
+        bool showOverview = false;
 
-    QString fullname;
-    QString label;
-    QString description;
-    bool showOverview = false;
-
-    for (int i=0; i < size; i++) {
-        in >> code;
-        schema::Channel * chan = &schema::channel[code];
-        in >> name;
-        if (chan->code() != name) {
-            qDebug() << "Looking up channel" << name << "by name, as it's ChannedID must have changed";
-            chan = &schema::channel[name];
-        }
-        in >> enabled;
-        in >> color;
-        in >> fullname;
-        in >> label;
-        in >> description;
-        in >> lowerThreshold;
-        in >> lowerThresholdColor;
-        in >> upperThreshold;
-        in >> upperThresholdColor;
+        in >> id >> name >> enabled >> color >> fullname >> label >> description
+           >> lowerThreshold >> lowerThresholdColor >> upperThreshold >> upperThresholdColor;
         if (version >= 1) {
             in >> showOverview;
         }
-
-        if (chan->isNull()) {
-            qDebug() << "loadChannels has no idea about channel" << name;
-            if (in.atEnd()) break;
-            continue;
-        }
-        chan->setEnabled(enabled);
-        chan->setDefaultColor(color);
-
-        // Don't import channel descriptions if event renaming is turned off. (helps pick up new translations)
-        if (changing_language) {
-            // Nothing
-        } else {
-            chan->setFullname(fullname);
-            chan->setLabel(label);
-            chan->setDescription(description);
+        if (in.status() != QDataStream::Ok) {
+            qWarning() << "Profile: channels.dat in" << dir << "is truncated after" << rows.size() << "channels";
+            break;
         }
 
-        chan->setLowerThreshold(lowerThreshold);
-        chan->setLowerThresholdColor(lowerThresholdColor);
-        chan->setUpperThreshold(upperThreshold);
-        chan->setUpperThresholdColor(upperThresholdColor);
+        ChannelData row;
+        row.channelId = id;
+        row.channelCode = name;
+        row.enabled = enabled;
+        row.defaultColor = color;
+        row.fullname = fullname;
+        row.label = label;
+        row.description = description;
+        row.lowerThreshold = lowerThreshold;
+        row.lowerThresholdColor = lowerThresholdColor;
+        row.upperThreshold = upperThreshold;
+        row.upperThresholdColor = upperThresholdColor;
+        row.showInOverview = showOverview;
+        rows.append(row);
 
-        chan->setShowInOverview(showOverview);
-        if (in.atEnd()) break;
+        if (in.atEnd()) {
+            break;
+        }
     }
-    f.close();
-    resetOxiChannelPref();
+    return rows;
 }
 
 void Profile::resetOxiChannelPref() {
@@ -3034,8 +3032,6 @@ void Profile::resetOxiChannelPref() {
 // Calculate and store daily summaries for all loaded days
 void Profile::calculateDailySummaries()
 {
-    qDebug() << "Profile::calculateDailySummaries() - CALLED";
-    
     ProfileRepository profileRepo;
     ProfileData profileData = profileRepo.findByUsername(user->userName());
     
@@ -3095,8 +3091,7 @@ void Profile::calculateDailySummaries()
 #endif
 
             if (!day->hasEnabledSessions()) {
-                skippedNoSessions++;
-                qDebug() << "Profile::calculateDailySummaries() - Skipping day" << day->date() << "- no enabled sessions";
+                skippedNoSessions++;    // counted in the summary line below
                 continue;  // Skip days without enabled sessions
             }
             
@@ -3115,7 +3110,9 @@ void Profile::calculateDailySummaries()
                 qDebug() << "Profile::calculateDailySummaries() - SUCCESS for day" << day->date();
 #endif
             } else {
-                qWarning() << "Profile::calculateDailySummaries() - Failed to store summary for day" << day->date();
+                // calculateAndStoreFromDay() also returns false when it skips a day with no
+                // session hours on purpose; it logs its own warning when storing really fails.
+                qDebug() << "Profile::calculateDailySummaries() - No summary stored for day" << day->date();
             }
         }
     }
@@ -3123,6 +3120,130 @@ void Profile::calculateDailySummaries()
     qDebug() << "Profile::calculateDailySummaries() - Summary: calculated" << calculatedCount
              << "days, totalDays" << totalDays << ", skipped (noDay" << skippedNoDay
              << ", noSessions" << skippedNoSessions << ", notCPAP" << skippedNotCPAP << ")";
+}
+
+/**
+ * @brief Rebuild every respiratory_events row of a profile from its stored event lists.
+ *
+ * Until #461 a row held the event's flag time as start_time and the flag time plus the
+ * duration as end_time. The flag marks the END of an event, so both were one duration
+ * late. The rows are derived data: this deletes them and writes them again from the event
+ * lists in the database, with Session::appendRespiratoryEvents(). The same rebuild corrects
+ * event_type, which was 1 for RERA until #464, and fills in the depth of SpO2 drops (#470).
+ *
+ * The rows are rebuilt, not shifted in SQL, so that running twice does no harm: the
+ * preference STR_PREF_RespiratoryEventRowsVersion is saved with the profile, later than
+ * this commit, and a crash in between makes the next load repeat the repair. Only the
+ * event lists of flag and span channels are read (no waveform), straight from the database,
+ * so no session has to be opened. Restoring a backup made before the fix restores its
+ * preferences without the flag, and the restored rows are rebuilt on the next load.
+ *
+ * @param profileId Database ID of the profile
+ * @param progress  Load progress dialog (may be null)
+ * @return true once the rebuild is committed; false if the database refused a statement
+ *         (nothing is changed then), so the caller retries on the next load. An event list
+ *         whose data cannot be read is left out and does not fail the repair.
+ */
+bool Profile::repairRespiratoryEventTimes(qint64 profileId, ProgressDialog *progress)
+{
+    DatabaseManager &dbm = DatabaseManager::instance();
+
+    // The event lists that can hold events. Read them all before loading any data, so
+    // that no other statement runs while this one is open.
+    struct ListRow {
+        qint64 id;
+        qint64 sessionRowId;
+        ChannelID channel;
+        qint64 first;
+        qint64 last;
+        quint32 count;
+        EventDataType gain;
+        bool secondField;
+    };
+    QVector<ListRow> lists;
+    {
+        QSqlQuery query(dbm.database());
+        query.prepare(QStringLiteral(
+            "SELECT id, session_id, channel_id, first_time, last_time, count, gain, has_second_field "
+            "FROM event_lists WHERE profile_id = ? AND event_type = ? "
+            "ORDER BY session_id, channel_id, eventlist_index"));
+        query.addBindValue(profileId);
+        query.addBindValue(static_cast<int>(EVL_Event));
+        if (!query.exec()) {
+            qWarning() << "Profile::repairRespiratoryEventTimes() - could not list the event lists:"
+                       << query.lastError().text();
+            return false;
+        }
+        while (query.next()) {
+            const ChannelID channel = static_cast<ChannelID>(query.value(2).toUInt());
+            const schema::ChanType type = schema::channel[channel].type();
+            if (!(type & (schema::FLAG | schema::MINOR_FLAG | schema::SPAN))) continue;
+            lists.append({ query.value(0).toLongLong(), query.value(1).toLongLong(), channel,
+                           query.value(3).toLongLong(), query.value(4).toLongLong(),
+                           query.value(5).toUInt(), static_cast<EventDataType>(query.value(6).toDouble()),
+                           query.value(7).toBool() });
+        }
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - rebuilding the respiratory events of"
+             << lists.size() << "event lists";
+    if (progress && !lists.isEmpty()) {
+        progress->setMessage(QObject::tr("Repairing Respiratory Event Records"));
+        progress->setProgressMax(lists.size());
+        progress->setProgressValue(0);
+    }
+
+    // One transaction: all rows are replaced, or none.
+    const bool ownTransaction = !dbm.inTransaction() && dbm.transaction();
+    const auto fail = [&](const char *what) {
+        if (ownTransaction) dbm.rollback();
+        qWarning() << "Profile::repairRespiratoryEventTimes() -" << what
+                   << "- nothing changed, will retry on the next load";
+        return false;
+    };
+
+    RespiratoryEventsRepository respRepo;
+    if (!respRepo.deleteByProfile(profileId)) return fail("could not delete the old rows");
+
+    EventDataRepository dataRepo;
+    QList<RespiratoryEventData> rows;
+    int done = 0, written = 0, unreadable = 0;
+    for (const ListRow &row : lists) {
+        if (row.count > 0) {
+            EventList list(EVL_Event, row.gain, 0.0, 0.0, 0.0, 0.0, row.secondField);
+            list.setFirst(row.first);
+            list.setLast(row.last);
+            list.setCount(row.count);
+            // A list whose data is missing or damaged cannot be shown in Daily either. It is
+            // left out; failing here would repeat the repair, and fail, on every load.
+            if (dataRepo.loadEventListData(row.id, &list)) {
+                Session::appendRespiratoryEvents(rows, row.sessionRowId, profileId, row.channel, &list);
+            } else {
+                ++unreadable;
+            }
+        }
+        // Write in batches to keep memory flat on a profile with years of data.
+        if (rows.size() >= 5000) {
+            if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+            written += rows.size();
+            rows.clear();
+        }
+        if (progress && (++done % 200 == 0)) {
+            progress->setProgressValue(done);
+            QApplication::processEvents();
+        }
+    }
+    if (!respRepo.createBatch(rows)) return fail("could not write the new rows");
+    written += rows.size();
+
+    if (ownTransaction && !dbm.commit()) {
+        qWarning() << "Profile::repairRespiratoryEventTimes() - commit failed; nothing changed";
+        return false;
+    }
+
+    qDebug() << "Profile::repairRespiratoryEventTimes() - wrote" << written << "rows;"
+             << unreadable << "event lists could not be read";
+    return true;
 }
 
 /**
@@ -3210,6 +3331,128 @@ bool Profile::repairRespiratoryEvents(qint64 profileId, ProgressDialog *progress
     qDebug() << "Profile::repairRespiratoryEvents() - rebuilt" << repaired << "sessions,"
              << failed << "failed," << notLoaded << "not loaded";
     return failed == 0 && notLoaded == 0;
+}
+
+/**
+ * @brief Rewrite summary-table columns stored before the two tables were made consistent (#212).
+ *
+ * session_summaries took its leak columns from CPAP_LeakTotal and a 95th percentile, while
+ * daily_summaries took them from CPAP_Leak and a 90th percentile, and averaged a flag
+ * channel into leak_unintentional_avg. Both now store the unintentional leak and the 95th
+ * percentile, and leak_unintentional_avg is unused. Existing rows are brought into line:
+ *  - session_summaries: the leak columns are refilled in SQL from session_channels
+ *    (SessionSummariesRepository::refillLeakFromChannels()); no events are loaded.
+ *  - daily_summaries: every day's row is recalculated from the loaded summaries.
+ *
+ * LoadMachineData() runs it until it succeeds once, then records
+ * STR_PREF_SummaryStatisticsRepaired in the profile preferences. Restoring a backup made
+ * before the fix also restores its preferences without that flag, so the restored rows are
+ * repaired on the next load.
+ *
+ * @param profileId Database ID of the profile
+ * @param progress  Load progress dialog (may be null)
+ * @return true once the rewrite is committed; false to retry on the next load. A day that
+ *         yields no row (no session hours) is not a failure.
+ */
+bool Profile::repairSummaryStatistics(qint64 profileId, ProgressDialog *progress)
+{
+    DatabaseManager &dbm = DatabaseManager::instance();
+    QSqlDatabase db = dbm.database();
+
+    // One transaction for both tables: far faster than committing per day, and a failure
+    // leaves the rows as they were for the retry.
+    const bool ownTransaction = !dbm.inTransaction() && dbm.transaction();
+
+    if (!SessionSummariesRepository::refillLeakFromChannels(db, profileId)) {
+        if (ownTransaction) dbm.rollback();
+        qWarning() << "Profile::repairSummaryStatistics() - session_summaries refill failed; will retry on next load";
+        return false;
+    }
+
+    if (progress) {
+        progress->setMessage(QObject::tr("Calculating Daily Summaries"));
+        progress->setProgressMax(daylist.size());
+        progress->setProgressValue(0);
+    }
+
+    DailySummaryRepository summaryRepo;
+    int rewritten = 0, done = 0;
+    for (auto it = daylist.begin(), end = daylist.end(); it != end; ++it) {
+        Day *day = it.value();
+        if (isSummaryEligible(day) && summaryRepo.calculateAndStoreFromDay(day, profileId)) rewritten++;
+        if (progress && (++done % 50 == 0)) {
+            progress->setProgressValue(done);
+            QApplication::processEvents();
+        }
+    }
+
+    if (ownTransaction && !dbm.commit()) {
+        qWarning() << "Profile::repairSummaryStatistics() - commit failed; will retry on next load";
+        return false;
+    }
+
+    qDebug() << "Profile::repairSummaryStatistics() - rewrote" << rewritten << "daily summaries";
+    return true;
+}
+
+/**
+ * @brief Rewrite the event counts of summary-only sessions stored as whole numbers.
+ *
+ * A summary-only session's event counts are estimated as index x hours (ResMed STR), which
+ * is fractional: 0.1/h over 2.8 h is 0.28 events. session_channels.count used to be written
+ * rounded (and before that truncated) to a whole number, so SQL sums over the column lost
+ * events, e.g. a night of five sessions at 0.1-0.2/h summed to 0 instead of 4. The rows are
+ * rewritten from cph x hours (SessionChannelsRepository::restoreSummaryOnlyCounts()).
+ *
+ * The loaded sessions already hold the fractional counts (LoadFromDatabase() restores them
+ * from cph), so the days with a summary-only session have their daily_summaries row
+ * recalculated from them; those rows were calculated from the rounded counts.
+ *
+ * LoadMachineData() runs it until it succeeds once, then records
+ * STR_PREF_SessionChannelCountsRepaired in the profile preferences.
+ *
+ * @param profileId Database ID of the profile
+ * @param progress  Load progress dialog (may be null)
+ * @return true once the rewrite is committed; false to retry on the next load
+ */
+bool Profile::repairSessionChannelCounts(qint64 profileId, ProgressDialog *progress)
+{
+    DatabaseManager &dbm = DatabaseManager::instance();
+    QSqlDatabase db = dbm.database();
+
+    const bool ownTransaction = !dbm.inTransaction() && dbm.transaction();
+
+    int rows = 0;
+    if (!SessionChannelsRepository::restoreSummaryOnlyCounts(db, profileId, &rows)) {
+        if (ownTransaction) dbm.rollback();
+        qWarning() << "Profile::repairSessionChannelCounts() - session_channels rewrite failed; will retry on next load";
+        return false;
+    }
+
+    if (progress) {
+        progress->setMessage(QObject::tr("Calculating Daily Summaries"));
+    }
+
+    DailySummaryRepository summaryRepo;
+    int rewritten = 0;
+    for (auto it = daylist.begin(), end = daylist.end(); it != end; ++it) {
+        Day *day = it.value();
+        if (!isSummaryEligible(day)) continue;
+        bool hasSummaryOnly = false;
+        for (Session *sess : day->sessions) {
+            if (sess && sess->enabled() && sess->summaryOnly()) { hasSummaryOnly = true; break; }
+        }
+        if (hasSummaryOnly && summaryRepo.calculateAndStoreFromDay(day, profileId)) rewritten++;
+    }
+
+    if (ownTransaction && !dbm.commit()) {
+        qWarning() << "Profile::repairSessionChannelCounts() - commit failed; will retry on next load";
+        return false;
+    }
+
+    qDebug() << "Profile::repairSessionChannelCounts() - rewrote" << rows << "session_channels rows and"
+             << rewritten << "daily summaries";
+    return true;
 }
 
 /**
@@ -3397,6 +3640,20 @@ bool Profile::repairBmcSessionEnds(qint64 profileId, ProgressDialog *progress)
     qDebug() << "Profile::repairBmcSessionEnds() - trimmed" << repaired << "sessions,"
              << failed << "failed," << notLoaded << "candidates not loaded";
     return allSaved;
+}
+
+bool Profile::hasOximetryData() const
+{
+    for (Day *day : std::as_const(daylist)) {
+        if (!day) continue;
+        for (Session *sess : day->sessions) {
+            if (sess && (sess->m_availableChannels.contains(OXI_SPO2)
+                         || sess->m_availableChannels.contains(OXI_Pulse))) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool Profile::recalculateOximetryEvents(ProgressDialog *progress, MachineType mt)

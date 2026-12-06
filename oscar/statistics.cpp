@@ -83,12 +83,12 @@ QString resizeHTMLPixmap(QPixmap &pixmap, int width, int height) {
     return QString("<img src='data:image/png;base64,"+byteArray.toBase64()+"' ALT='logo'>");
 }
 
+// Decimal hours as hh:mm, rounded to the nearest minute. Truncating showed 7.99 hours
+// (07:59.4) as 07:59 and 6.865 hours (06:51.9) as 06:51.
 QString formatTime(float time)
 {
-    int hours = time;
-    int seconds = time * 3600.0;
-    int minutes = (seconds / 60) % 60;
-    return QString::asprintf("%02i:%02i", hours, minutes); //,seconds);
+    const int totalMinutes = qRound(double(time) * 60.0);
+    return QString::asprintf("%02i:%02i", totalMinutes / 60, totalMinutes % 60);
 }
 
 
@@ -156,6 +156,23 @@ QDataStream & operator<<(QDataStream & out, const RXItem & rx)
 void Statistics::loadRXChanges()
 {
     QString path = p_profile->Get("{" + STR_GEN_DataFolder + "}/RXChanges.cache" );
+
+    // The cache holds mode, relief and pressure as translated text, so one written in
+    // another language is deleted here and rebuilt by updateRXChanges() (GitLab #258).
+    // A profile with no language recorded yet has its cache deleted once: that cache may
+    // have been written before the language was recorded.
+    const QString language = AppSetting->language();
+    if ((*p_profile)[STR_PREF_RxCacheLanguage].toString() != language) {
+        if (QFile::exists(path) && !QFile::remove(path)) {
+            // Not loaded and not recorded, so the next call tries again.
+            qWarning() << "Could not delete" << path << "after a language change";
+            return;
+        }
+        qDebug() << "Deleted" << path << "- written in another language than" << language;
+        p_profile->Set(STR_PREF_RxCacheLanguage, language);
+        return;
+    }
+
     QFile file(path);
     if (!file.open(QFile::ReadOnly)) {
         qDebug() << "Could not open" << path << "for reading, error code" << file.error() << file.errorString();
@@ -222,7 +239,9 @@ QDate firstGoodDay() {
     QDate first1  = p_profile->FirstGoodDay(MT_OXIMETER);
     if (!first2.isValid()) return first1;
     if (!first1.isValid()) return first2;
-    return qMax(first2,first1);
+    // The earlier of the two: this is where the Date Range report starts by default, and
+    // the later one left out the CPAP nights recorded before the first oximetry night.
+    return qMin(first2,first1);
 }
 
 QDate lastGoodDay() {
@@ -469,12 +488,10 @@ void Statistics::updateRXChanges()
                     rx1.machine = mach;
                     rx1.dates[date] = day;
 
-                    // Insert new entry into rx cache
-                    rxitems.insert(date, rx1);
+                    // rx1 is inserted after the split below: inserting it here would
+                    // overwrite rx itself when rx starts on this date (GitLab #447).
 
-                    // now zonk it so we can reuse the variable later
-
-                    // Now that's out of the way, we need to splitting the old rx into two,
+                    // Now we need to split the old rx into two,
                     // and recalculate everything before and after today
 
                     // Copy the old rx.dates, which contains the list of Day records
@@ -501,10 +518,16 @@ void Statistics::updateRXChanges()
                     // Now go through day list and recalculate according to split
                     for (di = datecopy.begin(); di != datecopy.end(); ++di) {
 
+                        // The cache can name dates that no longer have a CPAP day (sessions
+                        // purged or moved to another day since it was written): leave them out
+                        // rather than dereference the missing day (GitLab #447).
+                        Day * dy = p_profile->GetDay(di.key(), MT_CPAP);
+                        if (dy == nullptr)
+                            continue;
+
                         // Split everything before date
                         if (di.key() < date) {
-                            // Get the day record for this date
-                            Day * dy = rx.dates[di.key()] = p_profile->GetDay(di.key(), MT_CPAP);
+                            rx.dates[di.key()] = dy;
 
                             // Update AHI/RDI counts
                             tmp = dy->count(AllAhiChannels);
@@ -531,8 +554,7 @@ void Statistics::updateRXChanges()
 
                         // Split everything after date
                         if (di.key() > date) {
-                            // Get the day record for this date
-                            Day * dy = rx2.dates[di.key()] = p_profile->GetDay(di.key(), MT_CPAP);
+                            rx2.dates[di.key()] = dy;
 
                             // Update AHI/RDI counts
                             tmp = dy->count(AllAhiChannels);
@@ -570,8 +592,16 @@ void Statistics::updateRXChanges()
                     rx2.relief = rx.relief;
                     rx2.machine = rx.machine;
 
-                    // Insert the newly split rx record
-                    rxitems.insert(rx2.start, rx2);  // hmmm. this was previously set to the end date.. that was a silly plan.
+                    // A part left with no days (all its dates on one side of this one, or
+                    // gone from the profile) is dropped rather than kept as an empty record
+                    // with zero hours. ri is not used after this, as the loop ends below.
+                    if (rx.dates.isEmpty())
+                        rxitems.erase(ri);
+
+                    // Insert this day's record, then the part after it
+                    rxitems.insert(date, rx1);
+                    if (!rx2.dates.isEmpty())
+                        rxitems.insert(rx2.start, rx2);
                     fnd = true;
 
                     break;
@@ -660,7 +690,7 @@ void Statistics::updateRXChanges()
                 rx.s_sum[code] = day->sum(code);
             }
 
-            rx.hours = day->hours();
+            rx.hours = day->hours(MT_CPAP);   // CPAP hours only, as in the other branches
 
             // Store settings, etc..
             rx.relief = relief;
@@ -1270,7 +1300,6 @@ bool machineCompareFirstDay(Machine* left, Machine *right) {
 
 QString Statistics::GenerateMachineList()
 {
-    qDebug() << "Statistics::GenerateMachineList: entered";
     QList<Machine *> cpap_machines = p_profile->GetMachines(MT_CPAP);
     QList<Machine *> oximeters = p_profile->GetMachines(MT_OXIMETER);
     QList<Machine *> mach;
@@ -1333,7 +1362,6 @@ QString Statistics::GenerateRXChanges()
     if (cpap_machines.isEmpty())
         return "";
 
-    qDebug() << "Statistics::GenerateRXChanges: entered";
     // do the actual data sorting...
     updateRXChanges();
 
@@ -1450,11 +1478,32 @@ QString Statistics::getRDIorAHIText() {
     return STR_TR_AHI;
 }
 
+/*! \brief True for the row types that report a measured value of a channel
+    \details Averages, extremes, percentiles and time beyond a threshold. Event rows
+    (count or time per hour) are not measurements in this sense: no events in a period
+    is a result worth showing, whereas a measurement with nothing recorded is not.
+    \param calc row type to test */
+static bool isMeasurementRow(StatCalcType calc)
+{
+    switch (calc) {
+    case SC_MEDIAN:
+    case SC_AVG:
+    case SC_WAVG:
+    case SC_90P:
+    case SC_MIN:
+    case SC_MAX:
+    case SC_ABOVE:
+    case SC_BELOW:
+        return true;
+    default:
+        return false;
+    }
+}
+
 // Create the HTML for CPAP and Oximetry usage
 QString Statistics::GenerateCPAPUsage()
 {
     PERF_TIMER_SCOPE("Statistics::GenerateCPAPUsage()");
-    qDebug() << "Statistics::GenerateCPAPUsage: entered";
 
     summaryInfo.clear(p_profile->FirstDay(),p_profile->LastDay());
     QList<Machine *> cpap_machines = p_profile->GetMachines(MT_CPAP);
@@ -1518,6 +1567,9 @@ QString Statistics::GenerateCPAPUsage()
     } else if (p_profile->general->statReportMode() == STAT_MODE_STANDARD) {
         firstcpap = lastcpap.addYears(-1).addDays(1);
         adjustRange(firstcpap,lastcpap);
+    } else if (p_profile->general->statReportMode() == STAT_MODE_90DAY) {
+        firstcpap = lastcpap.addDays(-89);
+        adjustRange(firstcpap,lastcpap);
     } else if (p_profile->general->statReportMode() == STAT_MODE_RANGE) {
         firstcpap = p_profile->general->statReportRangeStart();
         lastcpap = p_profile->general->statReportRangeEnd();
@@ -1527,21 +1579,21 @@ QString Statistics::GenerateCPAPUsage()
     first = lastcpap;
     QList<Period> periods;
 
-    // Determine the machine type that actually holds oximetry data for this profile.
-    // Devices with built-in oximetry (e.g. some BMC or Viatom machines) store OXI_
-    // channels inside MT_CPAP sessions rather than in a dedicated MT_OXIMETER machine.
-    MachineType oxiSourceType = MT_OXIMETER;
-    if (p_profile->countDays(MT_OXIMETER, firstcpap, lastcpap) == 0) {
-        ChannelID spo2id  = schema::channel["SPO2"].id();
-        ChannelID pulseid = schema::channel["Pulse"].id();
-        if ((spo2id  != NoChannel && p_profile->channelAvailable(spo2id))
-                || (pulseid != NoChannel && p_profile->channelAvailable(pulseid))) {
-            oxiSourceType = MT_CPAP;
-        }
-    }
+    // The Oximeter section works from the nights that have SpO2 or pulse recorded, whichever
+    // device recorded them: an oximeter, or a CPAP device with a sensor attached or built
+    // in, whose OXI_ channels are in its MT_CPAP sessions (Profile::oximetryDays()). Going
+    // by device type instead either misses the CPAP devices, or, with CPAP days standing in
+    // for oximeter days, reports every CPAP night as a night of oximetry (GitLab #439).
 
     bool skipsection = false;;
     int alternatingColorCounter = 0 ;
+    // First and last day covered by the columns of the current section, and per channel
+    // whether anything was recorded in that range (GitLab #436).
+    QDate shownStart, shownEnd;
+    QHash<ChannelID, bool> recordedInRange;
+    // A subheading is held back until a row is written under it, so that a group whose
+    // rows are all left out does not leave its subheading behind.
+    QString pendingSubheading;
     // Loop through all rows of the Statistics report
     for (QList<StatisticsRow>::iterator i = rows.begin(); i != rows.end(); ++i) {
         StatisticsRow &row = (*i);
@@ -1578,6 +1630,12 @@ QString Statistics::GenerateCPAPUsage()
                 for (; j < number_periods; ++j) {
                     periods.push_back(Period(last,last, ""));
                 }
+            } else if (p_profile->general->statReportMode() == STAT_MODE_90DAY) {
+                // Three cumulative columns, each ending on the report date.
+                bool finished = false;  // used to detect end of data - when less than 90 days of data.
+                periods.push_back(Period(first,last,finished, -29,false, tr("Last 30 Days")));
+                periods.push_back(Period(first,last,finished, -59,false, tr("Last 60 Days")));
+                periods.push_back(Period(first,last,finished, -89,false, tr("Last 90 Days")));
             } else {  // STAT_MODE_STANDARD or STAT_MODE_RANGE
                 // note add days or addmonths returns the start of the next day or the next month.
                 // must shorten one day for each. Month executed in Period method
@@ -1593,8 +1651,26 @@ QString Statistics::GenerateCPAPUsage()
                 }
             }
 
-            MachineType sectionType = (row.type == MT_OXIMETER) ? oxiSourceType : row.type;
-            int days = p_profile->countDays(sectionType, first, last);
+            // The range the columns cover between them. Columns without a header are
+            // placeholders and show nothing.
+            shownStart = QDate();
+            shownEnd = QDate();
+            for (const Period & period : periods) {
+                if (period.header.isEmpty()) {
+                    continue;
+                }
+                if (!shownStart.isValid() || (period.start < shownStart)) {
+                    shownStart = period.start;
+                }
+                if (!shownEnd.isValid() || (period.end > shownEnd)) {
+                    shownEnd = period.end;
+                }
+            }
+            recordedInRange.clear();
+            pendingSubheading.clear();
+
+            int days = (row.type == MT_OXIMETER) ? p_profile->oximetryDays(first, last).size()
+                                                 : p_profile->countDays(row.type, first, last);
             skipsection = (days == 0);
             if (days > 0) {
                 html+=QString("<tr bgcolor='%1'><th colspan=%2 align=center><font size='+2'>%3</font></th></tr>").
@@ -1642,12 +1718,22 @@ QString Statistics::GenerateCPAPUsage()
             html += "</tr>";
             continue;
         } else if (row.calc == SC_DAYS_HEADER) {
-            MachineType headerLookupType = (row.type == MT_OXIMETER) ? oxiSourceType : row.type;
-            QDate first=p_profile->FirstDay(headerLookupType);
-            QDate last=p_profile->LastDay(headerLookupType);
             // there no relationship to reports date. It just specifies the number of days used for a cetain range of dates.
+            QDate first, last;
+            int value;
+            if (row.type == MT_OXIMETER) {
+                const QList<Day *> all = p_profile->oximetryDays(p_profile->FirstDay(), p_profile->LastDay());
+                value = all.size();
+                if (value > 0) {
+                    first = all.first()->date();
+                    last = all.last()->date();
+                }
+            } else {
+                first = p_profile->FirstDay(row.type);
+                last = p_profile->LastDay(row.type);
+                value = p_profile->countDays(row.type, first, last);
+            }
             QString & machine = machinenames[row.type];
-            int value=p_profile->countDays(headerLookupType, first, last );
 
             if (value == 0) {
                 html+=QString("<tr><td colspan=%1 align=center>%2</td></tr>").arg(periods.size()+1).
@@ -1669,7 +1755,7 @@ QString Statistics::GenerateCPAPUsage()
             continue;
         } else if (row.calc == SC_SUBHEADING) {  // subheading..
             alternatingColorCounter = 0 ;
-            html+=QString("<tr bgcolor='%1'><td colspan=%2 align=center><b>%3</b></td></tr>").
+            pendingSubheading = QString("<tr bgcolor='%1'><td colspan=%2 align=center><b>%3</b></td></tr>").
                     arg(subheading_color).arg(periods.size()+1).arg(row.src);
             continue;
         } else if (row.calc == SC_UNDEFINED) {
@@ -1686,6 +1772,7 @@ QString Statistics::GenerateCPAPUsage()
             continue;
         } else if (row.calc == SC_SPACE) {
             // if (CPAP HAS rows and OXI has rows then add space
+            pendingSubheading.clear();
             html+=QString("<tr bgcolor='%1'><th colspan=%2 align=center><font size='+2'>%3</font></th></tr>").
                         arg(heading_color).arg(periods.size()+1).arg(row.src);
             continue;
@@ -1693,6 +1780,21 @@ QString Statistics::GenerateCPAPUsage()
             ChannelID id = schema::channel[row.src].id();
             if ((id == NoChannel) || (!p_profile->channelAvailable(id))) {
                 continue;
+            }
+            // A CPAP measurement the columns have nothing for would be a row of zeros,
+            // e.g. Pressure beside Pressure Set in a profile that has had devices of two
+            // makes: leave it out (GitLab #436). Event rows stay, zero events is a result.
+            // The same for SpO2 or pulse when the nights shown have only the other one;
+            // oximetry is looked for on every day, whatever device the day has (#439).
+            if (isMeasurementRow(row.calc)) {
+                if (!recordedInRange.contains(id)) {
+                    const MachineType dayType = (row.type == MT_OXIMETER) ? MT_UNKNOWN : row.type;
+                    recordedInRange.insert(id,
+                        p_profile->channelHasRecordedData(id, dayType, shownStart, shownEnd));
+                }
+                if (!recordedInRange.value(id)) {
+                    continue;
+                }
             }
             name = calcnames[row.calc].arg(schema::channel[id].fullname());
         }
@@ -1711,6 +1813,12 @@ QString Statistics::GenerateCPAPUsage()
             dataWidth = 6;
             headerWidth = 22;
         }
+        else if (p_profile->general->statReportMode() == STAT_MODE_90DAY)
+        {
+            // header column and 3 data columns for a total of 100
+            dataWidth = 20;
+            headerWidth = 40;
+        }
         QString bgColor = alternatingColor(alternatingColorCounter);
         line += QString("<tr class=datarow bgcolor='%3'><td width='%1%'>%2</td>").arg(headerWidth).arg(name).arg(bgColor);
 
@@ -1718,13 +1826,20 @@ QString Statistics::GenerateCPAPUsage()
             width = j < np-1 ? dataWidth : 100 - (headerWidth + dataWidth*(np-1));
             line += QString("<td width='%1%' align='right'>").arg(width);
             if (!periods.at(j).header.isEmpty()) {
-                MachineType rowLookupType = (row.type == MT_OXIMETER) ? oxiSourceType : MT_UNKNOWN;
-                line += row.value(periods.at(j).start, periods.at(j).end, rowLookupType);
+                const QDate start = periods.at(j).start;
+                const QDate end = periods.at(j).end;
+                if (row.type == MT_OXIMETER) {
+                    line += row.oximetryValue(p_profile->oximetryDays(start, end), start, end);
+                } else {
+                    line += row.value(start, end);
+                }
             } else {
                 line +="&nbsp;";
             }
             line += "</td>";
         }
+        html += pendingSubheading;
+        pendingSubheading.clear();
         html += line;
         html += "</tr>";
     }
@@ -1739,7 +1854,6 @@ QString Statistics::GenerateCPAPUsage()
 QString Statistics::GenerateHTML()
 {
     PERF_TIMER_SCOPE("Statistics::GenerateHTML()");
-    qDebug() << "Statistics::GenerateHTML: entered";
     initAlternatingColor();
     htmlReportHeader = generateHeader(true);
     htmlReportHeaderPrint = generateHeader(false);
@@ -2116,21 +2230,100 @@ QString Statistics::UpdateRecordsBox()
     return html;
 }
 
-QString StatisticsRow::value(QDate start, QDate end, MachineType typeOverride)
+QString StatisticsRow::oximetryValue(const QList<Day *> & days, QDate start, QDate end)
+{
+    const int decimals = 2;
+    const int totalDays = 1 + start.daysTo(end);
+
+    if (calc == SC_TOTAL_DAYS) {
+        return QString::number(totalDays);
+    }
+    if ((calc == SC_DAYS_W_DATA) || (calc == SC_DAYS_HEADER)) {
+        return QString::number(days.size());
+    }
+    if (days.isEmpty()) {
+        return "-";
+    }
+    if (calc == SC_DAYS_WO_DATA) {
+        return QString::number(totalDays - days.size());
+    }
+
+    ChannelID code = channel();
+    if (code == NoChannel) {
+        return "-";
+    }
+
+    // The same sums as Profile::calcWavg(), calcMin(), calcMax(), calcCount(), calcSum()
+    // and calcHours() make over the days of a device type, here over the oximetry days.
+    double weighted = 0, weight = 0;    // average: each day weighted by its hours
+    double hours = 0;                   // hours of oximetry, for the indices
+    double count = 0, seconds = 0;
+    EventDataType lowest = 0, highest = 0;
+    bool recorded = false;
+    for (Day * day : days) {
+        hours += day->oximetryHours();
+        count += day->count(code);
+        seconds += day->sum(code);
+        // A night can have one of SpO2 and pulse without the other: it is no part of the
+        // average, minimum or maximum of the one it does not have.
+        if (!day->channelHasRecordedData(code)) {
+            continue;
+        }
+        // Weighted by the hours of the device that recorded the oximetry, not by the
+        // hours of every device that was used that night.
+        const EventDataType dayHours = day->oximetryHours();
+        weighted += day->wavg(code) * dayHours;
+        weight += dayHours;
+        const EventDataType dayMin = day->Min(code);
+        const EventDataType dayMax = day->Max(code);
+        if (!recorded || (dayMin < lowest)) { lowest = dayMin; }
+        if (!recorded || (dayMax > highest)) { highest = dayMax; }
+        recorded = true;
+    }
+
+    QString fmt = "%1";
+    double val = 0;
+    switch (calc) {
+    case SC_WAVG:
+        if (weight <= 0) { return "-"; }
+        val = weighted / weight;
+        break;
+    case SC_MIN:
+        if (!recorded) { return "-"; }
+        val = lowest;
+        break;
+    case SC_MAX:
+        if (!recorded) { return "-"; }
+        val = highest;
+        break;
+    case SC_CPH:
+        if (hours <= 0) { return "-"; }
+        val = count / hours;
+        break;
+    case SC_SPH:
+        if (hours <= 0) { return "-"; }
+        fmt += "%";
+        val = 100.0 / hours * seconds / 3600.0;
+        break;
+    default:
+        // No Oximeter Statistics row uses the other calculations.
+        return "-";
+    }
+
+    return fmt.arg(val, 0, 'f', decimals);
+}
+
+QString StatisticsRow::value(QDate start, QDate end)
 {
     const int decimals=2;
     QString value;
     float percentile=p_profile->general->prefCalcPercentile()/100.0;    // Pholynyk, 10Mar2016
     EventDataType percent = percentile;                                 // was 0.90F
 
-    // typeOverride allows the caller to substitute a different machine type (e.g. MT_CPAP
-    // when oximetry data lives in CPAP sessions rather than a dedicated oximeter).
-    MachineType effectiveType = (typeOverride != MT_UNKNOWN) ? typeOverride : type;
-
     float  daysUsed=0;
     { // hide days to prevent divide by zero crashes.
         // Use integer values here
-        int  days = p_profile->countDays(effectiveType, start, end);
+        int  days = p_profile->countDays(type, start, end);
 
         //  HAndle number of days
        //  with no divide - avoid divide by zero
@@ -2181,62 +2374,78 @@ QString StatisticsRow::value(QDate start, QDate end, MachineType typeOverride)
         value = QString::number((1+start.daysTo(end)) - daysUsed);
     } else if (calc == SC_USED_DAY_PERCENT) {
         value = QString("%1%").arg( ( (
-            ((100.0*(EventDataType)p_profile->countCompliantDays(effectiveType, start, end )) / (EventDataType)daysUsed) )
+            ((100.0*(EventDataType)p_profile->countCompliantDays(type, start, end )) / (EventDataType)daysUsed) )
             ), 0, 'f', decimals);
     } else if (calc == SC_DAYS_LT_COMPLAINCE_HOURS) {
-        int value1 =  ( daysUsed - p_profile->countCompliantDays(effectiveType, start, end ) );
+        int value1 =  ( daysUsed - p_profile->countCompliantDays(type, start, end ) );
         if (value1<0) value1 =0;
         value = QString::number(value1);
     } else if (calc == SC_HOURS) {
-        value = formatTime(p_profile->calcHours(effectiveType, start, end) / daysUsed);
+        value = formatTime(p_profile->calcHours(type, start, end) / daysUsed);
     } else if (calc == SC_TOTAL_DAYS_PERCENT) {
-        float daysCompliant = p_profile->countCompliantDays(effectiveType, start, end );
+        float daysCompliant = p_profile->countCompliantDays(type, start, end );
         int daysTotal = 1+start.daysTo(end);
         float p = (100.0 *daysCompliant / (float)daysTotal) ;
         value = QString("%1%").arg(p, 0, 'f', 2);
     } else if (calc == SC_DAYS_GE_COMPLIANCE_HOURS) {
-        value =  QString::number(p_profile->countCompliantDays(effectiveType, start, end ));
+        value =  QString::number(p_profile->countCompliantDays(type, start, end ));
     } else if ((calc == SC_COLUMNHEADERS) || (calc == SC_SUBHEADING) || (calc == SC_UNDEFINED))  {
     } else {
         //
         ChannelID code=channel();
+
+        // A measurement with nothing recorded in this column's period has no value to show;
+        // "-" rather than 0.00, as the Oximeter section does (GitLab #438).
+        if ((code != NoChannel) && isMeasurementRow(calc)
+                && !p_profile->channelHasRecordedData(code, type, start, end)) {
+            return "-";
+        }
 
         EventDataType val = 0;
         QString fmt = "%1";
         if (code != NoChannel) {
             switch(calc) {
             case SC_AVG:
-                val = p_profile->calcAvg(code, effectiveType, start, end);
+                val = p_profile->calcAvg(code, type, start, end);
                 break;
             case SC_WAVG:
-                val = p_profile->calcWavg(code, effectiveType, start, end);
+                val = p_profile->calcWavg(code, type, start, end);
                 break;
             case SC_MEDIAN:
-                val = p_profile->calcPercentile(code, 0.5F, effectiveType, start, end);
+                val = p_profile->calcPercentile(code, 0.5F, type, start, end);
                 break;
             case SC_90P:
-                val = p_profile->calcPercentile(code, percent, effectiveType, start, end);
+                val = p_profile->calcPercentile(code, percent, type, start, end);
                 break;
             case SC_MIN:
-                val = p_profile->calcMin(code, effectiveType, start, end);
+                val = p_profile->calcMin(code, type, start, end);
                 break;
             case SC_MAX:
-                val = p_profile->calcMax(code, effectiveType, start, end);
+                val = p_profile->calcMax(code, type, start, end);
                 break;
             case SC_CPH:
-                val = p_profile->calcCount(code, effectiveType, start, end) / p_profile->calcHours(effectiveType, start, end);
+                val = p_profile->calcCount(code, type, start, end) / p_profile->calcHours(type, start, end);
                 break;
             case SC_SPH:
                 fmt += "%";
-                val = 100.0 / p_profile->calcHours(effectiveType, start, end) * p_profile->calcSum(code, effectiveType, start, end) / 3600.0;
+                val = 100.0 / p_profile->calcHours(type, start, end) * p_profile->calcSum(code, type, start, end) / 3600.0;
                 break;
-            case SC_ABOVE:
+            case SC_ABOVE: {
                 fmt += "%";
-                val = 100.0 / p_profile->calcHours(effectiveType, start, end) * (p_profile->calcAboveThreshold(code, schema::channel[code].upperThreshold(), effectiveType, start, end) / 60.0);
+                // The leak redline preference, not the Leak channel's upper threshold: the
+                // Daily page sets that threshold only while the redline is shown, and leaves
+                // it 0 otherwise, which made every reading count as above it.
+                const EventDataType threshold = (code == CPAP_Leak) ? p_profile->cpap->leakRedline()
+                                                                    : schema::channel[code].upperThreshold();
+                if (threshold <= 0) {
+                    return "-";
+                }
+                val = 100.0 / p_profile->calcHours(type, start, end) * (p_profile->calcAboveThreshold(code, threshold, type, start, end) / 60.0);
                 break;
+            }
             case SC_BELOW:
                 fmt += "%";
-                val = 100.0 / p_profile->calcHours(effectiveType, start, end) * (p_profile->calcBelowThreshold(code, schema::channel[code].lowerThreshold(), effectiveType, start, end) / 60.0);
+                val = 100.0 / p_profile->calcHours(type, start, end) * (p_profile->calcBelowThreshold(code, schema::channel[code].lowerThreshold(), type, start, end) / 60.0);
                 break;
             default:
                 break;

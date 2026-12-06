@@ -20,17 +20,19 @@ gPressureChart::gPressureChart()
     addCalc(CPAP_Pressure, ST_MID);
     addCalc(CPAP_Pressure, ST_90P);
     addCalc(CPAP_PressureMin, ST_SETMIN);
-    addCalc(CPAP_PressureMax, ST_SETMAX);
 
     addCalc(CPAP_EPAP, ST_SETMAX);
     addCalc(CPAP_IPAP, ST_SETMAX);
     addCalc(CPAP_EPAPLo, ST_SETMAX);
     addCalc(CPAP_IPAPHi, ST_SETMAX);
+    addCalc(CPAP_EEPAPLo, ST_SETMAX);   // Löwenstein TriLevel floor (#444)
 
     addCalc(CPAP_EPAP, ST_MID);
     addCalc(CPAP_EPAP, ST_90P);
     addCalc(CPAP_IPAP, ST_MID);
     addCalc(CPAP_IPAP, ST_90P);
+    addCalc(CPAP_EEPAP, ST_MID);
+    addCalc(CPAP_EEPAP, ST_90P);
 
     // PRS1 reports pressure adjustments instead of observed pressures on some machines
     addCalc(CPAP_PressureSet, ST_MID);
@@ -61,7 +63,15 @@ int gPressureChart::addCalc(ChannelID code, SummaryType type)
 
 SummaryCalcItem* gPressureChart::getCalc(ChannelID code, SummaryType type)
 {
-    return &calcitems[m_calcs[code][type]];
+    // value() rather than operator[]: operator[] would silently insert index 0 for a pair the
+    // constructor never registered, and that pair would then feed the CPAP Pressure item (#444).
+    const int index = m_calcs.value(code).value(type, -1);
+    if (index < 0) {
+        qWarning() << "gPressureChart: no calc registered for channel" << Qt::hex << code
+                   << Qt::dec << "type" << type << "- add it in the constructor";
+        return &calcitems[0];
+    }
+    return &calcitems[index];
 }
 
 
@@ -91,12 +101,12 @@ void gPressureChart::afterDraw(QPainter &, gGraph &graph, QRectF rect)
         if (getCalc(CPAP_PressureSet, ST_MID)->cnt > 0) {
             pressure = CPAP_PressureSet;
         }
-        presstr.append(QString("%1 %2/%3/%4/%5").
+        // min setting / median / percentile; the max setting isn't drawn, so isn't listed (#443)
+        presstr.append(QString("%1 %2/%3/%4").
                 arg(STR_TR_APAP).
                 arg(getCalc(CPAP_PressureMin, ST_SETMIN)->min,0,'f',1).
                 arg(getCalc(pressure, ST_MID)->mid(), 0, 'f', 1).
-                arg(getCalc(pressure, ST_90P)->mid(),0,'f',1).
-                arg(getCalc(CPAP_PressureMax, ST_SETMAX)->max, 0, 'f', 1));
+                arg(getCalc(pressure, ST_90P)->mid(),0,'f',1));
 
     }
 
@@ -120,6 +130,10 @@ void gPressureChart::afterDraw(QPainter &, gGraph &graph, QRectF rect)
 
     if (getCalc(CPAP_EPAPLo)->cnt > 0) {
         presstr.append(channelRange(CPAP_EPAPLo, STR_TR_EPAPLo));
+    }
+
+    if (getCalc(CPAP_EEPAPLo)->cnt > 0) {
+        presstr.append(channelRange(CPAP_EEPAPLo, STR_TR_EEPAPLo));
     }
 
     if (getCalc(CPAP_IPAPHi)->cnt > 0) {
@@ -256,6 +270,9 @@ void gPressureChart::populate(Day * day, int idx)
         addSlice(CPAP_Pressure);
 
     } else if (mode == MODE_APAP) {
+        // Min setting -> median -> percentile. The max pressure setting is deliberately not
+        // drawn (#443): no other auto mode shows its ceiling setting, and it left an empty
+        // segment above the pressures actually delivered.
         addSlice(CPAP_PressureMin, ST_SETMIN);
         if (!day->summaryOnly()) {
             // Handle PRS1 pressure adjustments reported separately from average (EPAP) pressure
@@ -266,7 +283,6 @@ void gPressureChart::populate(Day * day, int idx)
             addSlice(pressure, ST_MID);
             addSlice(pressure, ST_90P);
         }
-        addSlice(CPAP_PressureMax, ST_SETMAX);
 
     } else if (mode == MODE_BILEVEL_FIXED) {
         addSlice(CPAP_EPAP);

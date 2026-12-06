@@ -10,6 +10,8 @@
 #ifndef DAY_H
 #define DAY_H
 
+#include <QMap>
+
 #include "SleepLib/common.h"
 #include "SleepLib/machine_common.h"
 #include "SleepLib/event.h"
@@ -52,6 +54,7 @@ class Day
     EventDataType rangePercentile(ChannelID code, float p, qint64 st, qint64 et);
 
     //! \brief Returns the count of all this days sessions' events for this day
+    //! May be fractional when summary-only sessions contribute estimated counts (index x hours).
     EventDataType count(ChannelID code);
 
     //! \brief Returns the Minimum of all this sessions' events for this day
@@ -187,7 +190,12 @@ class Day
     //! \brief Return the end session record as a QVector<Session*>::iterator
     QList<Session *>::iterator end() { return sessions.end(); }
 
-    //! \brief Check if day contains SummaryOnly records
+    //! \brief Check if the day has summary data only
+    //!
+    //! True when a kind of device (CPAP, oximeter...) has sessions on the day and every one
+    //! of them is summary-only. A summary-only session beside sessions with detail leaves the
+    //! day a detailed one; ask Session::summaryOnly() about individual sessions.
+    //! \param mach Consider only this device's sessions; nullptr considers every device
     bool summaryOnly(Machine * mach = nullptr);
 
     //! \brief Check if day has missing Summary/Settings records
@@ -223,16 +231,37 @@ class Day
     //! \brief Returns true if this Day contains loaded Event Data or a cached count for this channel
     bool channelHasData(ChannelID id);
 
+    /*! \brief Returns true if an enabled session of this Day recorded something on channel \a id
+        \details Stricter than channelHasData(), which is also true for a channel a loader
+        created but never filled. See Session::channelHasRecordedData(). */
+    bool channelHasRecordedData(ChannelID id);
+
+    /*! \brief Returns true if an enabled session of this Day recorded SpO2 or pulse rate
+        \details The device type is not looked at. Oximetry comes from oximeters and from
+        CPAP devices with a sensor attached or built in, and can be filed under a device
+        of another type. */
+    bool hasRecordedOximetry();
+
+    /*! \brief Hours of use of the device types that recorded oximetry on this Day
+        \details For a night from an oximeter this is hours(MT_OXIMETER); for a CPAP device
+        that records its own oximetry, hours(MT_CPAP). 0 if hasRecordedOximetry() is false. */
+    EventDataType oximetryHours();
+
     //! \brief Returns true if this day contains the supplied settings Channel id
     bool settingExists(ChannelID id);
 
-    //! \brief Removes a session from this day
+    //! \brief Removes a session from this day and clears the cached hours. The caller owns \a sess.
     bool removeSession(Session *sess);
 
-    //! \brief Returns a list of channels of supplied types, according to channel orders
+    /*! \brief Returns a list of channels of supplied types, according to channel orders
+
+        Channels that share a schema order value (255 unless the schema sets one) follow in
+        device type order and then by channel id, so the list is the same on every launch.
+      */
     QList<ChannelID> getSortedMachineChannels(quint32 chantype);
 
-    //! \brief Returns a list of device specific channels of supplied types, according to channel orders
+    //! \brief Returns a list of device specific channels of supplied types, according to channel orders.
+    //! Channels that share a schema order value follow by channel id.
     QList<ChannelID> getSortedMachineChannels(MachineType type, quint32 chantype);
 
     // Some ugly CPAP specific stuff
@@ -323,7 +352,14 @@ class Day
     //! \brief A QList containing all Sessions objects for this day
     QList<Session *> sessions;
 
-    QHash<MachineType, Machine *> machines;
+    /*! \brief The day's devices, one per device type.
+
+        A QMap, not a QHash, so that walking it always visits the types in MachineType order
+        (CPAP, oximeter, sleep stage, journal, position). Qt 6 seeds QHash differently on every
+        launch, which made the Daily page list its session groups and event rows in an order
+        that changed from one launch to the next (GitLab #387).
+      */
+    QMap<MachineType, Machine *> machines;
 
     void incUseCounter() { d_useCounter++; }
     void decUseCounter() { d_useCounter--; if (d_useCounter<0) d_useCounter = 0; }

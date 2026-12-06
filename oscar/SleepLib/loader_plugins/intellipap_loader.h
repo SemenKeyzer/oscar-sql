@@ -42,6 +42,41 @@ extern ChannelID INTP_SmartFlexLevel;
 
 const QString intellipap_class_name = STR_MACH_Intellipap;
 
+/*! \name DV6 event types
+    The event_type byte of an E.BIN record.
+    @{ */
+constexpr int DV6_EVENT_CentralApnea      = 1;
+constexpr int DV6_EVENT_ObstructiveApnea  = 2;
+constexpr int DV6_EVENT_Hypopnea          = 4;
+constexpr int DV6_EVENT_RERA              = 5;
+constexpr int DV6_EVENT_Snore             = 8;
+constexpr int DV6_EVENT_ExhalePuff        = 9;
+constexpr int DV6_EVENT_FlowLimitation    = 10;
+constexpr int DV6_EVENT_PeriodicBreathing = 11;
+constexpr int DV6_EVENT_LargeLeak         = 12;
+constexpr int DV6_EVENT_PressureChange    = 13;
+constexpr int DV6_EVENT_SessionStart      = 14;
+/*! @} */
+
+/*! \brief How far a DV6 apnea or hypopnea record runs behind the flow, in seconds.
+
+    Measured on three machines (GitLab #462): the stretch of stopped or reduced breathing
+    starts 38 to 41 s before the begin time of its E.BIN record and ends as long before the
+    record's end, whatever the event's length.  Flow limitation and snore records are on
+    time to the second.  See Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md. */
+constexpr int DV6_RespiratoryEventLagSeconds = 40;
+
+/*! \brief Where a DV6 event from E.BIN is flagged, in milliseconds since the Unix epoch.
+
+    OSCAR flags an event at its end, with the duration as the flag's value.  That is the
+    record's end time, less DV6_RespiratoryEventLagSeconds for apneas and hypopneas.
+
+    \param eventType  The record's event_type (DV6_EVENT_...)
+    \param begin      The record's begin time, Unix seconds
+    \param end        The record's end time, Unix seconds
+    \return The flag time */
+qint64 dv6EventFlagTimeMs(int eventType, unsigned int begin, unsigned int end);
+
 /*! \class IntellipapLoader
     \brief Loader for DeVilbiss Intellipap Auto data
     This is only relatively recent addition and still needs more work

@@ -152,6 +152,7 @@ void DailyDetailsPanel::setPage(const Page &page)
     const bool sameDay = page.date.isValid() && page.date == m_date;
     const int scroll = verticalScrollBar()->value();
     m_date = page.date;
+    m_cards.clear();    // the cards they point to go when setWidget() replaces the column below
 
     auto *body = new QWidget();
     body->setObjectName("dailyDetailsBody");
@@ -312,7 +313,21 @@ QWidget *DailyDetailsPanel::collapsible(DailyCard which, const QString &title, Q
         m_cardsOpen = DailyDetails::setCardOpen(m_cardsOpen, which, open);
         emit cardToggled(which, open);
     });
+    m_cards.append({which, card});
     return card;
+}
+
+void DailyDetailsPanel::setCaptureOpen(bool capture)
+{
+    const int bits = capture ? DailyDetails::captureCardsOpen(m_cardsOpen) : m_cardsOpen;
+    for (const auto &entry : std::as_const(m_cards)) {
+        entry.second->setOpen(DailyDetails::cardOpen(bits, entry.first));
+    }
+}
+
+int DailyDetailsPanel::contentHeight() const
+{
+    return widget() ? widget()->height() : 0;
 }
 
 QWidget *DailyDetailsPanel::deviceCard(const Device &device)
@@ -409,8 +424,11 @@ QWidget *DailyDetailsPanel::eventBreakdownCard(const Page &page)
     column->setContentsMargins(0, 0, 0, 4);
     auto *image = new QLabel(content);
     image->setAlignment(Qt::AlignCenter);
-    // The pie, or the "0.0" image when the device scores these events but recorded none
-    image->setPixmap(page.pie.isNull() ? QPixmap(":/docs/0.0.gif") : page.pie);
+    // The pie, or the "0.0" image when the device scores these events but recorded none. Both
+    // have a clear background, so the card's colour shows behind them in light and dark mode.
+    image->setPixmap(page.pie.isNull()
+                         ? QPixmap::fromImage(zeroEventsImage(Theme::color(Theme::Role::Ink)))
+                         : page.pie);
     column->addWidget(image);
     return collapsible(DC_EventBreakdown, classic(QT_TRANSLATE_NOOP("Daily", "Event Breakdown")), content);
 }

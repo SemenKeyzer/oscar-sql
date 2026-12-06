@@ -33,6 +33,13 @@ private slots:
     void testRollingBaselineSpansDataGaps();
     void testPulseChangeRecordsLargestChange();
     void testPulseChangeIgnoresDropouts();
+    void testTimeBelowThresholdStopsAtGaps();
+    void testTimeAboveThresholdStopsAtGaps();
+    void testTimeAboveThresholdSummaryStopsAtGaps();
+    void testBmcOximeterDropoutsLeaveGaps();
+    void testPrismaVentOximetryDropoutsLeaveGaps();
+    void testCsvOximetryDropoutsLeaveGaps();
+    void testYuwellStyleReadingsLeaveGaps();
     void cleanupTestCase();
 };
 

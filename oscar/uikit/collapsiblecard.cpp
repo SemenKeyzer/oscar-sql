@@ -53,7 +53,7 @@ protected:
             painter.drawRoundedRect(box, 6, 6);
         }
         if (hasFocus()) {
-            painter.setPen(QPen(Theme::color(Theme::Role::Accent), 1.5));
+            painter.setPen(QPen(Theme::color(Theme::Role::AccentInk), 1.5));
             painter.setBrush(Qt::NoBrush);
             painter.drawRoundedRect(box, 6, 6);
         }

@@ -24,7 +24,7 @@ namespace ViatomBle {
 class Link;
 
 /*! \brief The EMAY EMO-80's Bluetooth LE protocol, worked out from EMAY's Android app
- *  (see Notes/loaders/EMAY_EMO80_BLE.md). Not yet tried on a device.
+ *  (see Notes/Formats/Oximeters/EMAY_EMO80_BLE.md). Not yet tried on a device.
  *
  *  Frames are "E2 cmd type lenHi lenLo payload E3 xor" in both directions; xor covers
  *  everything between E2 and E3. Requests have type '/', acknowledgements type 'O'.
@@ -132,6 +132,8 @@ class EmayDownloader : public DownloaderBase
     void onLinkLost(const QString &reason);
     void handle(const Emay::Frame &frame);
     void send(State state, quint8 cmd, quint8 type, const QByteArray &payload);
+    //! Sends m_lastFrame, and logs it.
+    void sendLastFrame();
     void acknowledge(quint8 cmd);
     void requestList();
     void requestPackage();

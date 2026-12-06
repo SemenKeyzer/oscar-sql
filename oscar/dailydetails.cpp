@@ -442,17 +442,21 @@ static QVector<TextRow> viatomSummary(Day * day, Machine * oxi)
         return rows;
     }
 
-    auto hm = [](qint64 secs) {
-        return QString("%1:%2").arg(secs / 3600).arg((secs % 3600) / 60, 2, 10, QChar('0'));
+    // hh:mm:ss, the same form as the ramp times in Statistics. Seconds are shown because a
+    // short time below 90% would otherwise read as zero, and the three fields need no unit.
+    auto hms = [](qint64 secs) {
+        return QString("%1:%2:%3").arg(secs / 3600, 2, 10, QChar('0'))
+                                  .arg((secs / 60) % 60, 2, 10, QChar('0'))
+                                  .arg(secs % 60, 2, 10, QChar('0'));
     };
     rows.append(textRow(QCoreApplication::translate("Daily", "Reported by the oximeter"), QString(), TextRow::Subheading));
     if (hours > 0) {
         rows.append(textRow(QCoreApplication::translate("Daily", "O2 Score"), QString("%1").arg(scoreWeighted / hours,0,'f',1), TextRow::Line));
     }
     rows.append(textRow(QCoreApplication::translate("Daily", "3% / 4% Drops"), QString("%1 / %2").arg(drops3).arg(drops4), TextRow::Line));
-    rows.append(textRow(QCoreApplication::translate("Daily", "Time below 90%"), hm(below90), TextRow::Line));
+    rows.append(textRow(QCoreApplication::translate("Daily", "Time below 90%"), hms(below90), TextRow::Line));
     if (asleep > 0) {
-        rows.append(textRow(QCoreApplication::translate("Daily", "Asleep"), hm(asleep), TextRow::Line));
+        rows.append(textRow(QCoreApplication::translate("Daily", "Asleep"), hms(asleep), TextRow::Line));
     }
     if (steps > 0) {
         rows.append(textRow(QCoreApplication::translate("Daily", "Steps"), QString("%1").arg(steps), TextRow::Line));
@@ -651,10 +655,9 @@ QVector<SessionGroup> sessions(Day *day)
     QVector<SessionGroup> groups;
     if (!day) return groups;
 
-    QHash<MachineType, Machine *>::iterator mach_end = day->machines.end();
-    QHash<MachineType, Machine *>::iterator mi;
-
-    for (mi = day->machines.begin(); mi != mach_end; ++mi) {
+    // Day::machines is a QMap, so the groups come out in MachineType order on every launch
+    // (CPAP, oximetry, sleep stage, position).
+    for (auto mi = day->machines.begin(), mach_end = day->machines.end(); mi != mach_end; ++mi) {
         if (mi.key() == MT_JOURNAL) continue;
         SessionGroup group;
         group.type = mi.key();
@@ -702,6 +705,22 @@ double pieTotal(const QVector<EventRow> &events)
         if (row.link && pie.contains(row.code)) total += EventDataType(row.value);
     }
     return total;
+}
+
+QImage zeroEventsImage(const QColor &ink)
+{
+    // The source is black text on white: how dark a pixel is becomes how solid the ink is
+    const QImage source = QImage(":/docs/0.0.gif").convertToFormat(QImage::Format_Grayscale8);
+    if (source.isNull()) return QImage();
+    QImage image(source.size(), QImage::Format_ARGB32);
+    for (int y = 0; y < source.height(); ++y) {
+        const uchar *in = source.constScanLine(y);
+        QRgb *out = reinterpret_cast<QRgb *>(image.scanLine(y));
+        for (int x = 0; x < source.width(); ++x) {
+            out[x] = qRgba(ink.red(), ink.green(), ink.blue(), 255 - in[x]);
+        }
+    }
+    return image;
 }
 
 DayKind classify(bool hasCpap, double cpapHours, int sessionCount, bool brick, bool hasOximeterOrPosition)

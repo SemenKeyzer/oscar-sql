@@ -85,16 +85,19 @@ class gGraph : public QObject
     //! \brief Starts the singleshot Timer running, for ms milliseconds
     void Trigger(int ms);
 
-    /*! \fn QPixmap renderPixmap(int width, int height, float fontscale=1.0);
+    /*! \fn QPixmap renderPixmap(int width, int height, bool printing = false, bool transparent = false);
         \brief Returns a QPixmap containing a snapshot of the graph rendered at size widthxheight
         \param int width    Width of graph 'screenshot'
         \param int height   Height of graph 'screenshot'
-        \param float fontscale Scaling value to adjust DPI (when used for HighRes printing)
+        \param bool printing Render for a printed page: light colours and print-sized fonts
+        \param bool transparent Leave the background clear instead of filling it with the graphs'
+               background colour, for an image shown on a panel of another colour (the event
+               breakdown pie in the Daily page's Details tab)
 
         Note if width or height is more than the OpenGL system allows, it could result in a crash
         Keeping them under 2048 is a reasonably safe value.
         */
-    QPixmap renderPixmap(int width, int height, bool printing = false);
+    QPixmap renderPixmap(int width, int height, bool printing = false, bool transparent = false);
 
     //! \brief Set Graph visibility status
     void setVisible(bool b) { m_visible = b; }
@@ -158,6 +161,10 @@ class gGraph : public QObject
     //! \brief Rounds Y scale values to make them look nice..
     //         Applies the Graph Preference min/max settings.
     void roundY(EventDataType &miny, EventDataType &maxy);
+
+    //! \brief The range Auto-Fit scaling gives this graph: its data's min and max, rounded
+    //! outward. Unlike roundY() it does not depend on the graph's scaling mode or Dynamic.
+    void autoFitRange(EventDataType &miny, EventDataType &maxy);
 
 //    //! \brief Process all Layers GLBuffer (Vertex) objects, drawing the actual OpenGL stuff.
 
@@ -323,6 +330,9 @@ class gGraph : public QObject
 
     Layer *getLineChart();
     Layer *m_lineChart_layer =nullptr ;
+    //! \brief True when the user has switched Dynamic scale on for this graph. It is saved with
+    //! the graph layout, and takes effect only while isDynamicScalingEnabled() is true.
+    //! setZoomY() switches it off.
     bool dynamicScalingOn =false;
     QTimer *timer;
 

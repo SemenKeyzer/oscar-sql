@@ -46,6 +46,7 @@
 #include "SleepLib/viatomble/viatomble_availability.h"
 #include "SleepLib/viatomble/viatomble_usb.h"
 #include "mainwindow.h"
+#include "rs01page.h"
 #include "viatomimportpanel.h"
 
 extern MainWindow * mainwin;
@@ -55,10 +56,11 @@ QList<SerialOximeter *> GetOxiLoaders();
 
 // The oximeter types, as stored in the profile (STR_OS_OximeterType). The values never
 // change, whatever order the wizard shows the devices in.
-enum OximeterTypeId { OXI_CMS50F37 = 0, OXI_CMS50 = 1, OXI_MD300W1 = 2, OXI_VIATOM = 3, OXI_EMAY = 4, OXI_CSV = 5 };
+enum OximeterTypeId { OXI_CMS50F37 = 0, OXI_CMS50 = 1, OXI_MD300W1 = 2, OXI_VIATOM = 3, OXI_EMAY = 4, OXI_CSV = 5,
+                      OXI_RS01 = 6 };
 
 // The device cards' order on the first page.
-static const int DEVICE_ORDER[] = { OXI_VIATOM, OXI_EMAY, OXI_CMS50F37, OXI_CMS50, OXI_MD300W1, OXI_CSV };
+static const int DEVICE_ORDER[] = { OXI_VIATOM, OXI_EMAY, OXI_CMS50F37, OXI_CMS50, OXI_RS01, OXI_MD300W1, OXI_CSV };
 
 //! The name given to the last CSV oximeter, offered again next time.
 static const QString PREF_CsvDeviceName = QStringLiteral("CsvOximetryDeviceName");
@@ -71,9 +73,10 @@ static QString methodPref(int type)
 
 //! Oximeters whose recordings carry their own start time and are downloaded in the
 //! import panel (over Bluetooth, or a Viatom/Wellue cable).
-static bool downloadsInPanel(int type)
+//! The cards whose Bluetooth oximeters use EMAY's or Contec's protocol (see ViatomImportPanel).
+static bool hasContecBluetooth(int type)
 {
-    return type == OXI_VIATOM || type == OXI_EMAY;
+    return type == OXI_EMAY || type == OXI_CMS50F37 || type == OXI_CMS50;
 }
 
 //! A dark theme: a few colours (badges, notes) need lighter shades on it.
@@ -139,6 +142,19 @@ class PageStack : public QStackedWidget
     }
 };
 
+/*! The wizard's size: 1150 x 700 (seven device cards side by side), or less on a small
+ *  screen: at most 95% of the width and 90% of the height the screen has free (the pages
+ *  scroll if they need more height, and the device cards go on two rows). */
+static QSize wizardSize(const QWidget *parent)
+{
+    QSize size(1150, 700);
+    if (QScreen *screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) {
+        const QRect free = screen->availableGeometry();
+        size = size.boundedTo(QSize(free.width() * 95 / 100, free.height() * 90 / 100));
+    }
+    return size;
+}
+
 OximeterImport::OximeterImport(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::OximeterImport)
@@ -177,10 +193,12 @@ OximeterImport::OximeterImport(QWidget *parent) :
     m_methodPage = buildMethodPage();
     m_summaryPage = buildSummaryPage();
     m_serialPage = buildSerialPage();
+    m_rs01Page = buildRs01Page();
     ui->stackedWidget->addWidget(m_devicePage);
     ui->stackedWidget->addWidget(m_methodPage);
     ui->stackedWidget->addWidget(m_summaryPage);
     ui->stackedWidget->addWidget(m_serialPage);
+    ui->stackedWidget->addWidget(m_rs01Page);
 
     // CPAP-sync page
     Qt::DayOfWeek dow = firstDayOfWeekFromLocale();
@@ -221,14 +239,7 @@ OximeterImport::OximeterImport(QWidget *parent) :
     updateCableBadge();
     showPage(m_devicePage, DeviceStep);
 
-    // 1000 x 700, or less on a small screen: at most 95% of the width and 90% of the
-    // height the screen has free (the pages scroll if they need more).
-    QSize size(1000, 700);
-    if (QScreen *screen = parent ? parent->screen() : QGuiApplication::primaryScreen()) {
-        const QRect free = screen->availableGeometry();
-        size = size.boundedTo(QSize(free.width() * 95 / 100, free.height() * 90 / 100));
-    }
-    resize(size);
+    resize(wizardSize(parent));
 }
 
 OximeterImport::~OximeterImport()
@@ -266,6 +277,9 @@ bool OximeterImport::importedAny() const
     if (m_viatomPanel && m_viatomPanel->importedAny()) {
         return true;
     }
+    if (m_rs01Panel && m_rs01Panel->importedAny()) {
+        return true;
+    }
     return m_importedFiles;
 }
 
@@ -285,8 +299,9 @@ QString OximeterImport::deviceName(int type) const
     switch (type) {
     case OXI_VIATOM:   return tr("Viatom/Wellue");
     case OXI_EMAY:     return tr("EMAY");
-    case OXI_CMS50F37: return tr("Contec CMS50F v3.7+");
-    case OXI_CMS50:    return tr("Contec CMS50D+/E/F");
+    case OXI_CMS50F37: return tr("Contec CMS50 Series (Current Models)");
+    case OXI_CMS50:    return tr("Contec CMS50 Series (Older/Obsolete Models)");
+    case OXI_RS01:     return tr("Contec RS01");
     case OXI_MD300W1:  return tr("ChoiceMMed MD300W1");
     case OXI_CSV:      return tr("Other oximeter (CSV)");
     }
@@ -380,13 +395,16 @@ void OximeterImport::updateStepBar()
 
     // What was chosen replaces a finished step's title; the last step depends on the device.
     QStringList titles = { tr("Oximeter"), tr("Method"), tr("Import"),
-                           (downloadsInPanel(oximeterType()) && method() != FilesMethod)
-                               || oximeterType() == OXI_CSV ? tr("Summary") : tr("Match to CPAP") };
+                           (oximeterType() == OXI_VIATOM && method() != FilesMethod)
+                               || (hasContecBluetooth(oximeterType()) && method() == BluetoothMethod)
+                               || (oximeterType() == OXI_CMS50F37 && method() == UsbMethod)
+                               || oximeterType() == OXI_CSV || oximeterType() == OXI_RS01 ? tr("Summary") : tr("Match to CPAP") };
     if (m_step > DeviceStep) {
         titles[0] = deviceName(oximeterType());
     }
     if (m_step > MethodStep) {
-        titles[1] = method() == UsbMethod ? tr("USB cable") : method() == BluetoothMethod ? tr("Bluetooth")
+        titles[1] = oximeterType() == OXI_RS01 ? tr("Data files")   // read as files, from its disk or a copy
+                  : method() == UsbMethod ? tr("USB cable") : method() == BluetoothMethod ? tr("Bluetooth")
                   : method() == SerialMethod ? tr("Serial cable") : tr("Data files");
     }
 
@@ -418,9 +436,10 @@ void OximeterImport::updateFooter()
     QWidget *page = ui->stackedWidget->currentWidget();
     m_backButton->setVisible(m_step != DeviceStep && page != m_summaryPage
                              && !(page == m_serialPage && m_serialBusy));
+    m_backButton->setEnabled(!m_rs01Busy);
     m_nextButton->setEnabled(true);
-    // During a serial upload the oximeter can't be interrupted.
-    m_cancelButton->setEnabled(!(m_serialBusy && oximodule && oximodule->isStreaming()));
+    // During a serial upload the oximeter can't be interrupted, nor an RS01 import.
+    m_cancelButton->setEnabled(!(m_serialBusy && oximodule && oximodule->isStreaming()) && !m_rs01Busy);
     if (page == ui->syncPage) {
         m_nextButton->setText(tr("Save"));
     } else if (page == m_summaryPage) {
@@ -433,6 +452,11 @@ void OximeterImport::updateFooter()
     } else if (page == m_serialPage) {
         m_nextButton->setText(tr("Next"));
         m_nextButton->setEnabled(false);   // the wizard moves on when the upload is complete
+    } else if (page == m_rs01Page) {
+        // Import while recordings are ticked; then on to the summary.
+        const bool import = m_rs01Panel->canImport();
+        m_nextButton->setText(import ? tr("Import") : tr("Next"));
+        m_nextButton->setEnabled(!m_rs01Busy && (import || m_rs01Panel->importedCount() + m_rs01Panel->failedCount() > 0));
     } else if (m_viatomPanel && page == m_viatomPage) {
         m_nextButton->setText(m_viatomPanel->primaryActionText());
         m_nextButton->setEnabled(m_viatomPanel->primaryActionEnabled());
@@ -475,24 +499,31 @@ QWidget *OximeterImport::buildDevicePage()
     const QList<Card> cards = {
         { OXI_VIATOM, ":/icons/wellue.png", tr("O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2"),
           tr("USB cable · Bluetooth · Data files") },
-        { OXI_EMAY, ":/icons/emay.png", tr("EMO-80 (Bluetooth sleep oximeter)"),
+        { OXI_EMAY, ":/icons/emay.png", tr("EMO-80, SleepO2, EMO-90, EMO-100"),
           tr("Bluetooth") },
-        { OXI_CMS50F37, ":/icons/cms50f.png", tr("CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500"),
-          tr("Serial cable · Data files") },
-        { OXI_CMS50, ":/icons/oximeter.png", tr("CMS50D+, CMS50E, CMS50F, Pulox PO-200/300"),
-          tr("Serial cable · Data files") },
+        { OXI_CMS50F37, ":/icons/cms50f.png", tr("CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500"),
+          tr("USB cable · Serial cable · Bluetooth · Data files") },
+        { OXI_CMS50, ":/icons/oximeter.png", tr("CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300"),
+          tr("Serial cable · Bluetooth · Data files") },
+        { OXI_RS01, ":/icons/rs01.png", tr("Sleep apnea screen meter: SpO2, pulse and nasal airflow"),
+          tr("USB cable · Data files") },
         { OXI_MD300W1, ":/icons/cm300.png", tr("Data files (.dat) saved by its own software"), tr("Data files") },
         { OXI_CSV, QString(), tr("A CSV file with the date and time, SpO2 and pulse on each row"), tr("Data files") },
     };
 
     m_devices = new QButtonGroup(this);
-    auto *grid = new QHBoxLayout;
+    auto *grid = new QGridLayout;
     grid->setSpacing(14);
+    // One row where the wizard is wide enough for every card, else two.
+    const int cardWidth = 140;
+    const int oneRow = int(cards.size()) * cardWidth + (int(cards.size()) - 1) * 14 + 64;
+    const int columns = wizardSize(parentWidget()).width() >= oneRow ? int(cards.size()) : (int(cards.size()) + 1) / 2;
+    int at = 0;
     for (const Card &c : cards) {
         auto *card = new QPushButton(page);
         card->setObjectName("wizardCard");
         card->setCheckable(true);
-        card->setMinimumSize(140, 300);   // six side by side in the wizard's 1000 px
+        card->setMinimumSize(cardWidth, 320);   // seven side by side in the wizard's 1150 px
         card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         card->setAccessibleName(deviceName(c.type));
         auto *v = new QVBoxLayout(card);
@@ -507,6 +538,10 @@ QWidget *OximeterImport::buildDevicePage()
         v->addLayout(badgeRow);
         if (c.type == OXI_VIATOM) {
             m_cableBadge = badge;
+        } else if (c.type == OXI_CMS50F37) {
+            m_contecCableBadge = badge;
+        } else if (c.type == OXI_RS01) {
+            m_rs01Badge = badge;
         }
 
         QLabel *picture = passiveLabel(QString(), card);
@@ -517,8 +552,12 @@ QWidget *OximeterImport::buildDevicePage()
             : devicePicture(c.picture, QSize(140, 112), this));
         v->addWidget(picture);
 
-        // No break at a slash (a word joiner after it), so "Contec CMS50D+/E/F" wraps at the space.
-        QLabel *name = passiveLabel(deviceName(c.type).replace(QLatin1Char('/'), QStringLiteral("/\u2060")), card);
+        // The two Contec cards share a first line and differ on the second.
+        const QString title = c.type == OXI_CMS50F37 ? tr("Contec CMS50 Series\nCurrent Models")
+                            : c.type == OXI_CMS50    ? tr("Contec CMS50 Series\nOlder/Obsolete Models")
+                                                     : deviceName(c.type);
+        // No break at a slash (a word joiner after it), so "Older/Obsolete" stays together.
+        QLabel *name = passiveLabel(QString(title).replace(QLatin1Char('/'), QStringLiteral("/\u2060")), card);
         QFont nf = name->font();
         nf.setBold(true);
         nf.setPointSizeF(nf.pointSizeF() * 1.15);
@@ -535,7 +574,9 @@ QWidget *OximeterImport::buildDevicePage()
         v->addWidget(methods);
 
         m_devices->addButton(card, c.type);
-        grid->addWidget(card, 1);
+        grid->addWidget(card, at / columns, at % columns);
+        grid->setColumnStretch(at % columns, 1);
+        ++at;
     }
     layout->addLayout(grid);
 
@@ -545,7 +586,7 @@ QWidget *OximeterImport::buildDevicePage()
         updateStepBar();
     });
 
-    layout->addWidget(new QLabel(tr("Not sure which one? Plug in your oximeter's cable: a Viatom/Wellue cable is marked when OSCAR finds it."), page));
+    layout->addWidget(new QLabel(tr("Not sure which one? Plug in your oximeter's cable: a Viatom/Wellue cable, a Contec Version 2 cable and an RS01 are marked when OSCAR finds them."), page));
     layout->addStretch();
     return page;
 }
@@ -555,9 +596,29 @@ void OximeterImport::updateCableBadge()
     if (!m_cableBadge) {
         return;
     }
-    const bool found = viatomUsbBuilt() && !ViatomBle::Usb::findPorts().isEmpty();
+    bool contec = false;
+    bool found = false;
+    if (viatomUsbBuilt()) {
+        for (const ViatomBle::Usb::Port &port : ViatomBle::Usb::findPorts(&contec)) {
+            found = found || ViatomBle::Usb::isViatom(port.cable);
+        }
+    }
+    const QString good = QString("color: %1; font-weight: bold;").arg(goodColor(this));
     m_cableBadge->setText(found ? QString(QChar(0x2713)) + QLatin1Char(' ') + tr("Cable found") : QString());
-    m_cableBadge->setStyleSheet(found ? QString("color: %1; font-weight: bold;").arg(goodColor(this)) : QString());
+    m_cableBadge->setStyleSheet(found ? good : QString());
+    // A Contec Version 2 cable says which of the two Contec cards is the oximeter's.
+    if (m_contecCableBadge) {
+        contec = contec && viatomUsbBuilt();
+        m_contecCableBadge->setText(contec ? QString(QChar(0x2713)) + QLatin1Char(' ') + tr("Cable found")
+                                           : QString());
+        m_contecCableBadge->setStyleSheet(contec ? good : QString());
+    }
+    // The RS01 shows up as a disk.
+    if (m_rs01Badge) {
+        const bool rs01 = !RS01Page::findDevice().isEmpty();
+        m_rs01Badge->setText(rs01 ? QString(QChar(0x2713)) + QLatin1Char(' ') + tr("Device found") : QString());
+        m_rs01Badge->setStyleSheet(rs01 ? good : QString());
+    }
 }
 
 // ----------------------------------------------------------------------------------------
@@ -609,9 +670,7 @@ QWidget *OximeterImport::buildMethodPage()
         return button;
     };
 
-    QLabel *usbDetail = nullptr;
-    m_usbOption = option(UsbMethod, tr("Through the USB cable"), &usbDetail, &m_usbNote);
-    usbDetail->setText(tr("Use the cable that came with the oximeter. Close O2 Insight Pro first."));
+    m_usbOption = option(UsbMethod, tr("Through the USB cable"), &m_usbDetail, &m_usbNote);
     m_bluetoothOption = option(BluetoothMethod, tr("Over Bluetooth"), &m_bluetoothDetail, &m_bluetoothNote);
     m_serialOption = option(SerialMethod, tr("Through its serial cable"), &m_serialDetail, nullptr);
     m_serialSyncClock = new QCheckBox(tr("Set the oximeter's clock to this computer's time when connecting"), page);
@@ -686,8 +745,14 @@ void OximeterImport::refreshMethods()
     m_methodSubtitle->setText(type == OXI_CSV ? tr("From a CSV file.")
                                               : tr("From your %1 oximeter.").arg(deviceName(type)));
 
-    m_usbOption->setVisible(viatom);
-    m_bluetoothOption->setVisible(viatom || emay);
+    // The cable OSCAR reads directly: Viatom/Wellue's, and that of Contec's Version 2 models.
+    const bool contecCableCard = (type == OXI_CMS50F37);
+    m_usbOption->setVisible(viatom || contecCableCard);
+    m_usbDetail->setText(contecCableCard
+        ? tr("For Version 2 models (CMS50E/F, Pulox PO-400, Beurer PO 80 and others whose cable is a plain "
+             "USB cable). Switch the oximeter on and close Contec's software first. New: please report how it goes.")
+        : tr("Use the cable that came with the oximeter. Close O2 Insight Pro first."));
+    m_bluetoothOption->setVisible(viatom || hasContecBluetooth(type));
     m_csvBox->setVisible(type == OXI_CSV);
     if (type == OXI_CSV && m_csvName->text().isEmpty() && p_profile->contains(PREF_CsvDeviceName)) {
         m_csvName->setText((*p_profile)[PREF_CsvDeviceName].toString());
@@ -697,7 +762,8 @@ void OximeterImport::refreshMethods()
     m_serialSyncClock->setVisible(type == OXI_CMS50F37 && method() == SerialMethod);
     m_serialDetail->setText(type == OXI_CMS50F37
         ? tr("Download straight from the oximeter over the USB cable that came with it, for models "
-             "that support it. Close Contec's software first.")
+             "whose cable is a USB-to-serial cable. Close Contec's software first. Version 2 models: "
+             "use \"Through the USB cable\" instead.")
         : tr("Plug in the oximeter's USB cable, then choose upload in the oximeter's menu when OSCAR asks."));
 
     const QString good = QString("color: %1; font-weight: bold;").arg(goodColor(this));
@@ -705,7 +771,14 @@ void OximeterImport::refreshMethods()
 
     // USB cable
     bool usbOk = viatomUsbBuilt();
-    const QList<ViatomBle::Usb::Port> ports = usbOk ? ViatomBle::Usb::findPorts() : QList<ViatomBle::Usb::Port>();
+    QList<ViatomBle::Usb::Port> ports;
+    if (usbOk) {
+        for (const ViatomBle::Usb::Port &port : ViatomBle::Usb::findPorts()) {
+            if (ViatomBle::Usb::isViatom(port.cable) == viatom) {   // this card's cables only
+                ports.append(port);
+            }
+        }
+    }
     const bool cable = !ports.isEmpty();
     const bool blocked = cable && std::none_of(ports.begin(), ports.end(),
                                                [](const ViatomBle::Usb::Port &p) { return p.accessible; });
@@ -738,8 +811,9 @@ void OximeterImport::refreshMethods()
         m_bluetoothDetail->setText(tr("Switch the oximeter on and close EMAY's app on your phone."));
         m_filesDetail->setText(tr("Recordings OSCAR downloaded earlier (.spo2), in your profile's Oximetry_Data folder."));
         m_deviceHelp->setText(tr("OSCAR can set the oximeter's clock when it connects, and never deletes "
-                                 "recordings from it. EMAY support was written from EMAY's app and hasn't been "
-                                 "tried on a device yet: please report how it goes."));
+                                 "recordings from it. EMAY support was written from EMAY's and Contec's apps "
+                                 "and hasn't been tried on a device yet: please report how it goes, with "
+                                 "OSCAR's debug log if it fails."));
         break;
     case OXI_CSV:
         m_filesDetail->setText(tr("A CSV file with the date and time, SpO2 and pulse on each row (format below)."));
@@ -751,8 +825,13 @@ void OximeterImport::refreshMethods()
         m_deviceHelp->setText(tr("If you want to match the recording to CPAP data, import your CPAP data first."));
         break;
     default:
+        m_bluetoothDetail->setText(tr("For models with Bluetooth LE. Switch the oximeter on, turn on its wireless "
+                                      "setting if it has one, and close Contec's app on your phone. This is new and "
+                                      "hasn't been tried on a device yet: please report how it goes."));
         m_filesDetail->setText(tr("Files saved by SpO2Review or a similar program (.spo, .spor, .spo2)."));
-        m_deviceHelp->setText(tr("Contec CMS50D+ devices do not have an internal clock, and do not record a starting time. If you do not have a CPAP session to link a recording to, you will have to enter the start time manually after the import process is completed."));
+        m_deviceHelp->setText(tr("Contec CMS50D+ devices do not have an internal clock, and do not record a starting time. If you do not have a CPAP session to link a recording to, you will have to enter the start time manually after the import process is completed.")
+                              + QStringLiteral("<br><br>")
+                              + tr("Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter."));
         break;
     }
 
@@ -768,6 +847,7 @@ void OximeterImport::refreshMethods()
     QAbstractButton *checked = m_methods->checkedButton();
     if (!checked || checked->isHidden() || !checked->isEnabled()) {
         QPushButton *pick = emay ? (bleOk ? m_bluetoothOption : m_filesOption)
+                          : contecCableCard ? (cable && usbOk ? m_usbOption : m_filesOption)
                           : !viatom ? m_filesOption
                           : cable ? m_usbOption
                           : bleOk ? m_bluetoothOption
@@ -783,12 +863,33 @@ void OximeterImport::refreshMethods()
 void OximeterImport::goNext()
 {
     QWidget *page = ui->stackedWidget->currentWidget();
-    if (page == m_devicePage) {
+    if (page == m_devicePage && oximeterType() == OXI_RS01) {
+        // One way in: its recordings are files, on its own disk or in a copy.
+        p_profile->oxi->setOximeterType(OXI_RS01);
+        qDebug() << "oximod - starting import: Contec RS01";
+        showPage(m_rs01Page, ImportStep);
+        m_rs01Panel->start();
+    } else if (page == m_devicePage) {
         p_profile->oxi->setOximeterType(oximeterType());
         refreshMethods();
         showPage(m_methodPage, MethodStep);
     } else if (page == m_methodPage) {
         startImport();
+    } else if (page == m_rs01Page) {
+        if (m_rs01Panel->canImport()) {
+            m_rs01Panel->importChosen();
+            if (m_rs01Panel->failedCount() > 0 || m_rs01Panel->canImport()) {
+                return;   // the list says what failed; Next goes on from there
+            }
+        }
+        const int n = m_rs01Panel->importedCount();
+        if (n > 0) {
+            showSummary(tr("%n recording(s) imported into OSCAR.", "", n));
+        } else {
+            showSummary(tr("No recordings were imported. Go back to import them, or check the list's "
+                           "messages for what went wrong."),
+                        tr("Nothing was imported"));
+        }
     } else if (page == m_viatomPage) {
         // Next is the step's own action (Connect, Download) until a download has ended.
         if (m_viatomPanel->primaryAction()) {
@@ -829,7 +930,7 @@ void OximeterImport::goNext()
 void OximeterImport::goBack()
 {
     QWidget *page = ui->stackedWidget->currentWidget();
-    if (page == m_methodPage) {
+    if (page == m_methodPage || page == m_rs01Page) {
         showPage(m_devicePage, DeviceStep);
     } else if (page == m_viatomPage) {
         if (!m_viatomPanel->stopForClose()) {
@@ -867,6 +968,9 @@ void OximeterImport::reject()
         serialStatus(tr("Please wait until the oximeter has finished uploading. Do not unplug it."));
         return;
     }
+    if (m_rs01Busy) {
+        return;
+    }
     stopSerial();
     qDebug() << "oximod - Cancel button clicked";
     QDialog::reject();
@@ -878,6 +982,9 @@ void OximeterImport::reject()
 void OximeterImport::startImport()
 {
     const int type = oximeterType();
+    static const char *const methodNames[] = { "none", "USB cable", "Bluetooth", "data files", "serial cable" };
+    qDebug().noquote() << "oximod - starting import:" << deviceName(type) << "(type" << type << ") by"
+                       << methodNames[qBound(0, int(method()), 4)];
     if (method() == SerialMethod) {
         startSerialImport();
         return;
@@ -886,7 +993,8 @@ void OximeterImport::startImport()
         importCsvFiles();
         return;
     }
-    if (!downloadsInPanel(type) || (type == OXI_EMAY && method() == FilesMethod)) {
+    if (type != OXI_VIATOM && !(hasContecBluetooth(type) && method() == BluetoothMethod)
+            && !(type == OXI_CMS50F37 && method() == UsbMethod)) {
         importOximeterFile();
         return;
     }
@@ -916,10 +1024,15 @@ void OximeterImport::startImport()
         ui->stackedWidget->addWidget(m_viatomPage);
     }
     if (type == OXI_EMAY) {
-        m_viatomPanel->setPreferredFamilies({ ViatomBle::DeviceFamily::Emay });
+        m_viatomPanel->setPreferredFamilies({ ViatomBle::DeviceFamily::Emay, ViatomBle::DeviceFamily::Contec });
+    } else if (hasContecBluetooth(type)) {
+        m_viatomPanel->setPreferredFamilies({ ViatomBle::DeviceFamily::Contec });
     } else {
         m_viatomPanel->setPreferredFamilies({ ViatomBle::DeviceFamily::Classic, ViatomBle::DeviceFamily::O2RingS });
     }
+    m_viatomPanel->setUsbCables(type == OXI_VIATOM ? ViatomImportPanel::Cables::Viatom
+                                : type == OXI_CMS50F37 ? ViatomImportPanel::Cables::Contec
+                                                       : ViatomImportPanel::Cables::None);
     showPage(m_viatomPage, ImportStep);
     if (method() == UsbMethod) {
         m_viatomPanel->startWithUsb();
@@ -960,6 +1073,7 @@ void OximeterImport::importOximeterFile()
         }
     }
     if (!oximodule) {
+        qWarning().noquote() << "oximod - no loader could read" << filename << "size" << QFileInfo(filename).size();
         QMessageBox::warning(this, STR_MessageBox_Warning, tr("No Oximetry module could parse the given file:")+QString("\n\n%1").arg(filename), QMessageBox::Ok);
         return;
     }
@@ -1331,6 +1445,37 @@ void OximeterImport::chooseSession()
 }
 
 // ----------------------------------------------------------------------------------------
+// Step 3 for the Contec RS01: its recordings, from its disk or a copy
+
+QWidget *OximeterImport::buildRs01Page()
+{
+    auto *page = new QWidget(this);
+    auto *layout = new QVBoxLayout(page);
+    layout->setContentsMargins(32, 24, 32, 16);
+    layout->setSpacing(12);
+    auto *heading = new QLabel(tr("Contec RS01 recordings"), page);
+    QFont hf = heading->font();
+    hf.setPointSizeF(hf.pointSizeF() * 1.6);
+    hf.setBold(true);
+    heading->setFont(hf);
+    layout->addWidget(heading);
+    m_rs01Panel = new RS01Page(page);
+    layout->addWidget(m_rs01Panel, 1);
+    auto *help = new QLabel(tr("OSCAR copies each recording into your profile before reading it, and never writes to the "
+                               "RS01. Each recording carries its own start time. SpO2, pulse, the pleth wave and the "
+                               "nasal airflow are shown as the RS01 recorded them."), page);
+    help->setWordWrap(true);
+    help->setForegroundRole(QPalette::PlaceholderText);
+    layout->addWidget(help);
+    connect(m_rs01Panel, &RS01Page::selectionChanged, this, &OximeterImport::updateFooter);
+    connect(m_rs01Panel, &RS01Page::busyChanged, this, [this](bool busy) {
+        m_rs01Busy = busy;
+        updateFooter();
+    });
+    return page;
+}
+
+// ----------------------------------------------------------------------------------------
 // Step 4: match to CPAP, or a summary
 
 QWidget *OximeterImport::buildSummaryPage()
@@ -1356,6 +1501,7 @@ void OximeterImport::showSummary(const QString &text, const QString &heading)
 {
     m_summaryHeading->setText(heading.isEmpty() ? tr("Import finished") : heading);
     m_summaryText->setText(text);
+    qDebug().noquote() << "oximod - summary:" << m_summaryHeading->text() << "|" << text;
     showPage(m_summaryPage, FinishStep);
 }
 
@@ -1637,17 +1783,24 @@ void OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxire
     for (int i=0; i < size; ++i) {
         OxiRecord * rec = &(*oxirec)[i];
 
-        if (rec->pulse > 0) {
+        // A reading outside the valid range is no reading, the same as 0, so it ends the
+        // section and leaves a gap. Some drivers pass invalid codes through unchanged:
+        // CMS50 recordings mark no reading as SpO2 127 and pulse 255, and MD300W1 files
+        // are not checked at all.
+        const quint8 pulse = ((rec->pulse >= 25) && (rec->pulse <= 250)) ? rec->pulse : 0;
+        const quint8 spo2 = ((rec->spo2 >= 1) && (rec->spo2 <= 100)) ? rec->spo2 : 0;
+
+        if (pulse > 0) {
             if (lastpulse == 0) {
                 ELpulse = session->AddEventList(OXI_Pulse, EVL_Event);
             }
-            if (lastpulse != rec->pulse) {
+            if (lastpulse != pulse) {
                 if (lastpulse > 0) {
                     ELpulse->AddEvent(ti, lastpulse);
                 }
-                ELpulse->AddEvent(ti, rec->pulse);
+                ELpulse->AddEvent(ti, pulse);
             }
-            lastgoodpulse = rec->pulse;
+            lastgoodpulse = pulse;
         } else {
             // end section properly
             if (lastgoodpulse > 0) {
@@ -1657,19 +1810,19 @@ void OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxire
             }
         }
 
-        lastpulse = rec->pulse;
+        lastpulse = pulse;
 
-        if (rec->spo2 > 0) {
+        if (spo2 > 0) {
             if (lastspo2 == 0) {
                 ELspo2 = session->AddEventList(OXI_SPO2, EVL_Event);
             }
-            if (lastspo2 != rec->spo2) {
+            if (lastspo2 != spo2) {
                 if (lastspo2 > 0) {
                     ELspo2->AddEvent(ti, lastspo2);
                 }
-                ELspo2->AddEvent(ti, rec->spo2);
+                ELspo2->AddEvent(ti, spo2);
             }
-            lastgoodspo2 = rec->spo2;
+            lastgoodspo2 = spo2;
         } else {
             // end section properly
             if (lastgoodspo2 > 0) {
@@ -1678,7 +1831,7 @@ void OximeterImport::storeSession(SerialOximeter *mod, QVector<OxiRecord> *oxire
                 lastgoodspo2 = 0;
             }
         }
-        lastspo2 = rec->spo2;
+        lastspo2 = spo2;
 
         if (haveperf) {
             // Perfusion Index

@@ -43,12 +43,14 @@
 
 #include "mainwindow.h"
 #include "Graphs/glcommon.h"
+#include "Graphs/tallcapture.h"
 #include "Graphs/gLineChart.h"
 #ifndef REMOVE_FITNESS
 #include "Graphs/gOverviewGraph.h"
 #endif
 #include "Graphs/gSummaryChart.h"
 #include "Graphs/gSessionTimesChart.h"
+#include "Graphs/gSettingsChangeLines.h"
 #include "Graphs/gYAxis.h"
 #include "Graphs/gFlagsLine.h"
 #include "SleepLib/profiles.h"
@@ -69,18 +71,10 @@ extern bool openOk;
     #define wheelEventPos( id )   id ->position()
     #define wheelEventX( id )     id ->position().x()
     #define wheelEventY( id )     id ->position().y()
-    #define wheelEventDelta( id ) id ->angleDelta().y()
-
-    #define isWheelEventVertical( id )  id ->angleDelta().x()==0
-    #define isWheelEventHorizontal( id )  id ->angleDelta().y()==0
 #else
     #define wheelEventPos( id )   id ->pos()
     #define wheelEventX( id )     id ->x()
     #define wheelEventY( id )     id ->y()
-    #define wheelEventDelta( id ) id ->delta()
-
-    #define isWheelEventVertical( id )  id ->orientation() == Qt::Vertical
-    #define isWheelEventHorizontal( id )  id ->orientation() == Qt::Horizontal
 #endif
 
 extern MainWindow *mainwin;
@@ -103,6 +97,11 @@ void MyLabel::setFont(QFont & font)
 {
     m_font=font;
 }
+void MyLabel::setTextColor(const QColor &color)
+{
+    m_textColor = color;
+    update();
+}
 void MyLabel::doRedraw()
 {
     update();
@@ -118,6 +117,7 @@ void MyLabel::paintEvent(QPaintEvent * /*event*/)
 {
     QPainter painter(this);
     painter.setFont(m_font);
+    if (m_textColor.isValid()) painter.setPen(m_textColor);
     painter.drawText(rect(), m_alignment, m_text);
 }
 
@@ -367,6 +367,39 @@ void gGraphView::trashGraphs(bool destroy)
     m_graphsbyname.clear();
 }
 
+namespace {
+
+/*! \brief The Classic graph menu's style sheet for light mode: a fixed light grey background
+    (macOS keeps its native menu) and a pale blue selection. It names no text colour, so it
+    only suits a light palette. */
+QString classicLightMenuSheet()
+{
+#if !defined(Q_OS_MAC)
+    return QStringLiteral("QMenu { background-color: #f0f0f0; border: 1px solid black; }"
+                          "QMenu::item { background-color: #f0f0f0; }"
+                          "QMenu::item:selected { background-color: #ABCDEF; }");
+#else
+    return QStringLiteral("QMenu::item:selected { background-color: #ABCDEF; }");
+#endif
+}
+
+//! \brief The graph menu's style sheet in theme colours, so it reads in light and dark mode
+QString themedMenuSheet()
+{
+    const auto hex = [](Theme::Role role) { return Theme::color(role).name(); };
+    return QString(
+        "QMenu { background-color: %1; color: %2; border: 1px solid %3; }"
+        "QMenu::item { background-color: %1; color: %2; }"
+        "QMenu::item:selected { background-color: %4; color: %2; }"
+        "QMenu::item:disabled { color: %5; }"
+        "QMenu QLabel, QMenu QCheckBox { color: %2; background: transparent; }"
+        "QMenu QLabel:disabled { color: %5; }")
+        .arg(hex(Theme::Role::Surface), hex(Theme::Role::Ink), hex(Theme::Role::Line),
+             hex(Theme::Role::AccentSoft), hex(Theme::Role::Ink3));
+}
+
+} // namespace
+
 gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 #ifdef BROKEN_OPENGL_BUILD
     : QWidget(parent),
@@ -400,6 +433,7 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
     this->setMouseTracking(true);
     m_emptytext = STR_Empty_NoData;
     m_emptyimage = QPixmap(":/icons/logo-md.png");
+    m_defaultGraphHeight = DefaultGraphHeight;
     InitGraphGlobals(); // FIXME: sstangl: handle error return.
     m_tooltip = new gToolTip(this);
     m_parent_tooltip = new gParentToolTip(this);
@@ -419,6 +453,7 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
     m_limbo = false;
     m_fadedir = false;
     m_blockUpdates = false;
+    m_currenttime = 0;      // no line cursor until the mouse has been over a graph
     use_pixmap_cache = AppSetting->usePixmapCaching();
 
     pin_graph = nullptr;
@@ -453,6 +488,19 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
     reset_action = context_menu->addAction(tr("Reset Graph Heights"), this, SLOT(resetLayout()));
     reset_action->setToolTip(tr("Resets all graphs to a uniform height."));
 
+    m_settingsChangesAction = context_menu->addAction(tr("Show Settings Changes"));
+    m_settingsChangesAction->setCheckable(true);
+    m_settingsChangesAction->setToolTip(tr("Marks each change of device settings with a dashed line in the Overview graphs."));
+    connect(m_settingsChangesAction, &QAction::triggered, this, [](bool on) {
+        AppSetting->setShowSettingsChanges(on);
+        // One setting for every Overview graph, so each view of them is redrawn: the page and
+        // any pop-out, whichever of them the menu was opened in
+        const QWidgetList widgets = QApplication::allWidgets();
+        for (QWidget *widget : widgets) {
+            if (auto *view = qobject_cast<gGraphView *>(widget)) view->timedRedraw(0);
+        }
+    });
+
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
     plots_menu = context_menu->addMenu(tr("Plots"));
@@ -468,25 +516,7 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
     lines_menu = context_menu->addMenu(tr("Dotted Lines"));
     connect(lines_menu, SIGNAL(triggered(QAction*)), this, SLOT(onLinesClicked(QAction*)));
 
-#if !defined(Q_OS_MAC)
-    context_menu->setStyleSheet("QMenu {\
-                              background-color: #f0f0f0; /* sets background of the menu */\
-                              border: 1px solid black;\
-                          }\
-                          QMenu::item {\
-                              /* sets background of menu item. set this to something non-transparent\
-                                  if you want menu color and menu item color to be different */\
-                              background-color: #f0f0f0;\
-                          }\
-                          QMenu::item:selected { /* when user selects item using mouse or keyboard */\
-                              background-color: #ABCDEF;\
-                          }");
-
-#else
-    context_menu->setStyleSheet("QMenu::item:selected { /* when user selects item using mouse or keyboard */\
-                                    background-color: #ABCDEF;\
-                                }");
-#endif
+    // The menu's colours are set each time it is shown (showGraphMenu), to follow light and dark
 }
 
 void MyDockWindow::closeEvent(QCloseEvent *event)
@@ -539,6 +569,7 @@ void gGraphView::popoutGraph()
 
         gGraphView * gv = new gGraphView(newDockWidget, this);
         gv->setLook(m_look);    // a popped-out graph keeps the look of the page it came from
+        gv->setDefaultGraphHeight(m_defaultGraphHeight);    // ...and its graph height
         newDockWidget->setWidget(gv);
         gv->setMouseTracking(true);
         gv->setDay(this->day());
@@ -703,6 +734,7 @@ void gGraphView::arrangeCardMenu()
 
     context_menu->addAction(m_headDisplay = menuHeading(tr("Display")));
     context_menu->addAction(reset_action);
+    context_menu->addAction(m_settingsChangesAction);
     context_menu->addAction(pin_action);
     context_menu->addAction(popout_action);
     m_closeAction = context_menu->addAction(tr("Close"), this, SLOT(closePopout()));
@@ -730,6 +762,9 @@ void gGraphView::arrangeCardMenu()
         }
     });
     limits_menu->setTitle(tr("Override scale..."));
+    // Ticked while the graph is on Override (see updateScaleTicks()). A click on an item that
+    // opens a sub-menu does not toggle it.
+    limits_menu->menuAction()->setCheckable(true);
     context_menu->addMenu(limits_menu);
 
     context_menu->addAction(m_headOverlays = menuHeading(tr("Overlays")));
@@ -737,6 +772,19 @@ void gGraphView::arrangeCardMenu()
     context_menu->addMenu(cpap_menu);
     context_menu->addMenu(oximeter_menu);
     context_menu->addMenu(lines_menu);
+}
+
+void gGraphView::updateScaleTicks(gGraph *g)
+{
+    if (!g || !m_autoScale) return;
+    // Dynamic is a switch on top of the scaling mode, not a mode itself. While it is in
+    // effect only Dynamic is ticked, so the menu shows what the axis is doing; the mode's
+    // tick returns when Dynamic is switched off. Picking a mode also switches Dynamic off.
+    const bool dynamic = g->dynamicScalingOn && g->isDynamicScalingEnabled();
+    m_autoScale->setChecked(!dynamic && g->zoomY() == ZS_AUTO_FIT);
+    m_defaultScale->setChecked(!dynamic && g->zoomY() == ZS_DEFAULT);
+    m_dynamicScale->setChecked(dynamic);
+    limits_menu->menuAction()->setChecked(!dynamic && g->zoomY() == ZS_OVERRIDE);
 }
 
 void gGraphView::showGraphMenu(gGraph *g, const QPoint &globalPos)
@@ -748,19 +796,20 @@ void gGraphView::showGraphMenu(gGraph *g, const QPoint &globalPos)
     m_menuGraph = g;
     populateMenu(g);
 
+    // Show Settings Changes: only for a graph that can draw those lines, which is every graph
+    // of the Overview page and their clones and pop-outs, and none of the Daily page
+    bool hasChangeLines = false;
+    for (Layer *layer : g->m_layers) {
+        if (dynamic_cast<gSettingsChangeLines *>(layer)) { hasChangeLines = true; break; }
+    }
+    m_settingsChangesAction->setVisible(hasChangeLines);
+    m_settingsChangesAction->setChecked(AppSetting->showSettingsChanges());
+
     if (cardLook()) {
         arrangeCardMenu();
+        m_settingsChangesAction->setText(tr("Show settings changes"));
         // Colours from the theme, so the menu reads in light and dark mode
-        const auto hex = [](Theme::Role role) { return Theme::color(role).name(); };
-        context_menu->setStyleSheet(QString(
-            "QMenu { background-color: %1; color: %2; border: 1px solid %3; }"
-            "QMenu::item { background-color: %1; color: %2; }"
-            "QMenu::item:selected { background-color: %4; color: %2; }"
-            "QMenu::item:disabled { color: %5; }"
-            "QMenu QLabel, QMenu QCheckBox { color: %2; background: transparent; }"
-            "QMenu QLabel:disabled { color: %5; }")
-            .arg(hex(Theme::Role::Surface), hex(Theme::Role::Ink), hex(Theme::Role::Line),
-                 hex(Theme::Role::AccentSoft), hex(Theme::Role::Ink3)));
+        context_menu->setStyleSheet(themedMenuSheet());
         const bool popout = isPopout();
         reset_action->setText(tr("Reset graph heights"));
         reset_action->setVisible(!popout);
@@ -777,14 +826,16 @@ void gGraphView::showGraphMenu(gGraph *g, const QPoint &globalPos)
         m_headYAxis->setVisible(scalable);
         m_autoScale->setVisible(scalable);
         m_defaultScale->setVisible(scalable);
-        m_autoScale->setChecked(g->zoomY() == ZS_AUTO_FIT);
-        m_defaultScale->setChecked(g->zoomY() == ZS_DEFAULT);
         m_dynamicScale->setVisible(scalable && g->isDynamicScalingEnabled());
-        m_dynamicScale->setChecked(g->dynamicScalingOn);
+        updateScaleTicks(g);
 
         m_headOverlays->setVisible(plots_menu->menuAction()->isVisible() || cpap_menu->menuAction()->isVisible()
                                    || oximeter_menu->menuAction()->isVisible() || lines_menu->menuAction()->isVisible());
     } else {
+        // Classic keeps its light grey menu in light mode. In dark mode that grey sat under the
+        // palette's white text (and the sub-menus' check boxes and labels), so the menu takes
+        // the theme's colours instead.
+        context_menu->setStyleSheet(GraphTheme::dark() ? themedMenuSheet() : classicLightMenuSheet());
         pin_action->setText(g->isPinned() ? QObject::tr("Unpin %1 Graph").arg(g->title())
                                           : QObject::tr("Pin %1 Graph").arg(g->title()));
         popout_action->setText(QObject::tr("Popout %1 Graph").arg(g->title()));
@@ -1243,6 +1294,12 @@ float gGraphView::scaleHeight()
 
 void gGraphView::updateScale()
 {
+    // A full-height screenshot draws at the scale shown on screen; the view is hidden
+    // meanwhile, which would otherwise zero the scale here.
+    if (m_tallCapture) {
+        return;
+    }
+
     if (!isVisible()) {
         m_scaleY = 0.0;
         return;
@@ -1419,7 +1476,7 @@ bool gGraphView::renderGraphs(QPainter &painter)
     float h, w;
     //ax=px;//-m_offsetX;
 
-    if (height() < 40) return false;
+    if (viewHeight() < 40) return false;
 
     if (m_scaleY < 0.0000001) {
         updateScale();
@@ -1450,7 +1507,7 @@ bool gGraphView::renderGraphs(QPainter &painter)
 
         if (!g->isPinned()) { continue; }
 
-        h = g->height() * m_scaleY;
+        h = drawnHeight(g);
         pinned_height += h + graphGap();
     }
 
@@ -1465,19 +1522,19 @@ bool gGraphView::renderGraphs(QPainter &painter)
         if (g->isPinned()) { continue; }
 
         numgraphs++;
-        h = g->height() * m_scaleY;
+        h = drawnHeight(g);
 
         // set clipping?
 
-        if (py > height()) {
+        if (py > viewHeight()) {
             break;    // we are done.. can't draw anymore
         }
 
         if ((py + h + graphGap()) >= 0) {
-            w = width();
+            w = viewWidth();
             int tw = 0; // (g->showTitle() ? titleWidth : 0);
 
-            queGraph(g, px + tw, py, width() - tw, h);
+            queGraph(g, px + tw, py, viewWidth() - tw, h);
 
             if ((m_graphs.size() > 1) && m_showsplitter && !cardLook()) {
                 // draw the splitter handle
@@ -1507,14 +1564,14 @@ bool gGraphView::renderGraphs(QPainter &painter)
 
         if (cardLook()) {
             // Cards carry their own background; hide what scrolled under the pinned ones
-            painter.fillRect(0, 0, width(), pinned_height, QBrush(viewBackground()));
+            painter.fillRect(0, 0, viewWidth(), pinned_height, QBrush(viewBackground()));
         } else {
             // Draw a gradient behind pinned graphs
-            QLinearGradient linearGrad(QPointF(100, 100), QPointF(width() / 2, 100));
+            QLinearGradient linearGrad(QPointF(100, 100), QPointF(viewWidth() / 2, 100));
             linearGrad.setColorAt(0, GraphTheme::fill(QColor(216, 216, 255)));
             linearGrad.setColorAt(1, GraphTheme::background());
 
-            painter.fillRect(0, 0, width(), pinned_height, QBrush(linearGrad));
+            painter.fillRect(0, 0, viewWidth(), pinned_height, QBrush(linearGrad));
         }
     }
 
@@ -1528,18 +1585,18 @@ bool gGraphView::renderGraphs(QPainter &painter)
 
         if (!g->isPinned()) { continue; }
 
-        h = g->height() * m_scaleY;
+        h = drawnHeight(g);
         numgraphs++;
 
-        if (py > height()) {
+        if (py > viewHeight()) {
             break;    // we are done.. can't draw anymore
         }
 
         if ((py + h + graphGap()) >= 0) {
-            w = width();
+            w = viewWidth();
             int tw = 0; //(g->showTitle() ? titleWidth : 0);
 
-            queGraph(g, px + tw, py, width() - tw, h);
+            queGraph(g, px + tw, py, viewWidth() - tw, h);
 
             if ((m_graphs.size() > 1) && m_showsplitter && !cardLook()) {
                 // draw the splitter handle
@@ -1628,6 +1685,70 @@ QPixmap gGraphView::renderToRasterPixmap()
     return pixmap;
 }
 
+float gGraphView::drawnHeight(gGraph *g) const
+{
+    float h = g->height() * m_scaleY;
+    if (m_tallOwnAxes) {
+        // As for a popped-out graph: the time scale is added below, the plot keeps its height
+        for (Layer *layer : g->m_layers) {
+            if (layer->visible() && g->leavesAxisToPage(layer)) h += layer->minimumHeight();
+        }
+    }
+    return h;
+}
+
+void gGraphView::beginTallCapture()
+{
+    if (m_tallCapture) return;
+    m_tallCapture = true;
+    m_tallOwnAxes = m_sharedXAxis;
+    m_sharedXAxis = false;
+    m_tallSavedOffsetY = m_offsetY;
+    m_offsetY = 0;
+}
+
+int gGraphView::tallCaptureHeight(int needed) const
+{
+    // Drawing order, as in renderGraphs(): the pinned graphs, then the others
+    QVector<float> heights;
+    for (const bool pinned : { true, false }) {
+        for (gGraph *g : m_graphs) {
+            if (g->isEmpty() || !g->visible() || g->isPinned() != pinned) continue;
+            heights.append(drawnHeight(g));
+        }
+    }
+    return TallCapture::graphAreaHeight(heights, graphGap(), needed);
+}
+
+QPixmap gGraphView::renderTallRasterPixmap(const QSize &size)
+{
+    // See renderToRasterPixmap(). m_canvas makes the paint path lay the graphs out in a
+    // rectangle of the given size instead of the widget's own.
+    const qreal dpr = devicePixelRatioF();
+    QPixmap pixmap((QSizeF(size) * dpr).toSize());
+    pixmap.setDevicePixelRatio(dpr);
+    pixmap.fill(viewBackground());
+
+    m_canvas = size;
+    QPainter painter(&pixmap);
+    paintView(painter);
+    painter.end();
+    m_canvas = QSize();
+    return pixmap;
+}
+
+void gGraphView::endTallCapture()
+{
+    if (!m_tallCapture) return;
+    m_sharedXAxis = m_tallOwnAxes;
+    m_offsetY = m_tallSavedOffsetY;
+    m_tallOwnAxes = false;
+    m_tallCapture = false;
+    // The capture left the graphs' rectangles as drawn in the screenshot; the next paint puts
+    // back the ones mouse handling and the page's time scale go by.
+    redraw();
+}
+
 bool gGraphView::paintView(QPainter &painter)
 {
 #ifdef DEBUG_EFFICIENCY
@@ -1643,7 +1764,7 @@ bool gGraphView::paintView(QPainter &painter)
     #endif
 
 
-    QRect bgrect(0, 0, width(), height());
+    QRect bgrect(0, 0, viewWidth(), viewHeight());
     painter.fillRect(bgrect, QBrush(viewBackground()));
 
     bool graphs_drawn = true;
@@ -1675,8 +1796,8 @@ bool gGraphView::paintView(QPainter &painter)
 
 /*** This doesn't seem to do anything?
         if (! this->m_emptyimage.isNull()) {
-            int x = width()/2 - this->m_emptyimage.width()/2;
-            int y = height()/2 - this->m_emptyimage.height()/2;
+            int x = viewWidth()/2 - this->m_emptyimage.width()/2;
+            int y = viewHeight()/2 - this->m_emptyimage.height()/2;
 
             QRectF target(QRect(x, y, this->m_emptyimage.width(), this->m_emptyimage.height()));
             QRectF source(QRect(0, 0, this->m_emptyimage.width(), this->m_emptyimage.height()));
@@ -1686,17 +1807,19 @@ bool gGraphView::paintView(QPainter &painter)
         QColor col = GraphTheme::ink(Qt::black);
         painter.setPen(col);
 
-        QRectF rec(0,0,width(),0);
+        QRectF rec(0,0,viewWidth(),0);
         // To put text in center of screen:
 
         painter.setFont(*mediumfont);
         rec = painter.boundingRect(rec, Qt::AlignHCenter | Qt::AlignBottom, txt);
-        rec.moveBottom(height()-15);
+        rec.moveBottom(viewHeight()-15);
 
         painter.drawText(rec, Qt::AlignCenter, txt);
     }
 
-    if (AppSetting->lineCursorMode()) {
+    // The page's status text: the line cursor's time, or the range shown while there is no line
+    // cursor (it is switched off, or the mouse is not over the graphs)
+    if (AppSetting->lineCursorMode() && hasCurrentTime()) {
        emit updateCurrentTime(graphs_drawn ? m_currenttime : 0.0F);
     } else {
        emit updateRange(graphs_drawn ? m_minx : 0.0F, m_maxx);
@@ -1704,7 +1827,7 @@ bool gGraphView::paintView(QPainter &painter)
     AppSetting->usePixmapCaching() ? DrawTextQueCached(painter) :DrawTextQue(painter);
 
     m_tooltip->paint(painter);
-    m_parent_tooltip->paint(painter,width(), height() );
+    m_parent_tooltip->paint(painter,viewWidth(), viewHeight() );
     emit painted();
 
 #ifdef DEBUG_EFFICIENCY
@@ -1858,6 +1981,14 @@ void gGraphView::leaveEvent(QEvent * event)
     // shown by whatever widget the mouse moves to next.
     if (m_tooltip->visible()) {
         m_tooltip->cancel();
+        timedRedraw(0);
+    }
+
+    // The line cursor goes with the mouse, whichever side it leaves by. Before, it went only at
+    // the left and right, where the time held for a position outside the plot is not drawn, and
+    // stayed when the mouse left at the top or bottom (GitLab #476).
+    if (hasCurrentTime()) {
+        clearCurrentTime();
         timedRedraw(0);
     }
 
@@ -2216,25 +2347,80 @@ protected:
 };
 
 
-MinMaxWidget::MinMaxWidget(gGraph * graph, QWidget *parent)
-:QWidget(parent), graph(graph)
+MinMaxWidget::MinMaxWidget(gGraph * graph, QWidget *parent, bool overrideOnly)
+:QWidget(parent), m_overrideOnly(overrideOnly), graph(graph)
 {
     step = 1;
     createLayout();
 }
 
+void MinMaxWidget::selectOverride()
+{
+    graph->rec_miny = minbox->value();
+    graph->rec_maxy = maxbox->value();
+    if (graph->zoomY() != ZS_OVERRIDE || graph->dynamicScalingOn) {
+        graph->setZoomY(ZS_OVERRIDE);
+        emit overrideSelected();
+    }
+    graph->timedRedraw(0);
+}
+
+bool MinMaxWidget::eventFilter(QObject * watched, QEvent * event)
+{
+    // A click in Min or Max is enough to choose Override: the values shown are then in use,
+    // changed or not (a range set earlier, or the Auto-Fit range offered for a first use)
+    if (m_overrideOnly && event->type() == QEvent::MouseButtonPress) {
+        selectOverride();
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
+void MinMaxWidget::setStepFor(double min, double max)
+{
+    const double r = max - min;
+    if (r > 400) {
+        step = 50;
+    } else if (r > 100) {
+        step = 10;
+    } else if (r > 50) {
+        step = 5;
+    } else {
+        step = 1;
+    }
+    minbox->setSingleStep(step);
+    maxbox->setSingleStep(step);
+}
+
 void MinMaxWidget::onMinChanged(double d)
 {
+    if (m_overrideOnly) {
+        selectOverride();
+        return;
+    }
     graph->rec_miny = d;
     graph->timedRedraw(0);
 }
 void MinMaxWidget::onMaxChanged(double d)
 {
+    if (m_overrideOnly) {
+        selectOverride();
+        return;
+    }
     graph->rec_maxy = d;
     graph->timedRedraw(0);
 }
 void MinMaxWidget::onResetClicked()
 {
+    if (m_overrideOnly) {
+        EventDataType miny, maxy;
+        graph->autoFitRange(miny, maxy);
+        setStepFor(miny, maxy);
+        setMin(miny);
+        setMax(maxy);
+        selectOverride();
+        return;
+    }
+
     ZoomyScaling tmp = graph->zoomY();
     graph->setZoomY(ZS_AUTO_FIT);
     EventDataType miny = graph->MinY(),
@@ -2295,9 +2481,12 @@ void MinMaxWidget::createLayout()
 
     int idx = graph->zoomY();
     combobox->setCurrentIndex(idx);
+    // Card look: no mode list, and Min and Max are always ready for use
+    const bool editable = m_overrideOnly || idx == ZS_OVERRIDE;
+    if (m_overrideOnly) combobox->hide();
 
-    minbox->setEnabled(idx == 2);
-    maxbox->setEnabled(idx == 2);
+    minbox->setEnabled(editable);
+    maxbox->setEnabled(editable);
 
     minbox->setAlignment(Qt::AlignRight);
     maxbox->setAlignment(Qt::AlignRight);
@@ -2306,52 +2495,63 @@ void MinMaxWidget::createLayout()
     maxbox->setMinimum(-9999.0);
     minbox->setMaximum(9999.99);
     maxbox->setMaximum(9999.99);
-    setMin(graph->rec_miny);
-    setMax(graph->rec_maxy);
-
-    float r = graph->rec_maxy - graph->rec_miny;
-    if (r > 400) {
-        step = 50;
-    } else if (r > 100) {
-        step = 10;
-    } else if (r > 50) {
-        step = 5;
-    } else {
-        step = 1;
+    double shownMin = graph->rec_miny;
+    double shownMax = graph->rec_maxy;
+    if (m_overrideOnly && qAbs(shownMax - shownMin) < 0.0001) {
+        // No Override range has been set for this graph: offer the Auto-Fit range to start
+        // from. It is only shown here; selectOverride() makes it the graph's range.
+        EventDataType miny, maxy;
+        graph->autoFitRange(miny, maxy);
+        shownMin = miny;
+        shownMax = maxy;
     }
-
-    minbox->setSingleStep(step);
-    maxbox->setSingleStep(step);
+    setMin(shownMin);
+    setMax(shownMax);
+    setStepFor(shownMin, shownMax);
 
     connect(minbox, SIGNAL(valueChanged(double)), this, SLOT(onMinChanged(double)));
     connect(maxbox, SIGNAL(valueChanged(double)), this, SLOT(onMaxChanged(double)));
 
-    QLabel * label = new QLabel(tr("Scaling Mode"));
+    if (m_overrideOnly) {
+        // A press on the text of a spin box goes to its line edit, one on its arrows to the box
+        for (QDoubleSpinBox * box : {minbox, maxbox}) {
+            box->installEventFilter(this);
+            if (QLineEdit * edit = box->findChild<QLineEdit *>()) edit->installEventFilter(this);
+        }
+    }
+
+    QLabel * label = new QLabel(tr("Scaling Mode"), this);
     QFont font = label->font();
     font.setBold(true);
     label->setFont(font);
     label->setAlignment(Qt::AlignCenter);
-    layout->addWidget(label,0,0);
-    layout->addWidget(combobox,1,0);
+    // The mode list takes the first column in the Classic menu only
+    const int col = m_overrideOnly ? 0 : 1;
+    if (m_overrideOnly) {
+        label->hide();
+    } else {
+        layout->addWidget(label,0,0);
+        layout->addWidget(combobox,1,0);
+    }
 
     label = new QLabel(STR_TR_Min);
     label->setFont(font);
     label->setAlignment(Qt::AlignCenter);
-    layout->addWidget(label,0,1);
-    layout->addWidget(minbox,1,1);
+    layout->addWidget(label,0,col);
+    layout->addWidget(minbox,1,col);
 
     label = new QLabel(STR_TR_Max);
     label->setFont(font);
     label->setAlignment(Qt::AlignCenter);
-    layout->addWidget(label,0,2);
-    layout->addWidget(maxbox,1,2);
+    layout->addWidget(label,0,col+1);
+    layout->addWidget(maxbox,1,col+1);
 
     reset = new QToolButton(this);
     reset->setIcon(QIcon(":/icons/refresh.png"));
     reset->setToolTip(tr("This button resets the Min and Max to match the Auto-Fit"));
-    reset->setEnabled(idx == 2);
+    reset->setEnabled(editable);
 
-    layout->addWidget(reset,1,3);
+    layout->addWidget(reset,1,col+2);
     connect(reset, SIGNAL(clicked()), this, SLOT(onResetClicked()));
     this->setLayout(layout);
 }
@@ -2389,7 +2589,11 @@ void gGraphView::populateMenu(gGraph * graph)
     #endif
     {
         QWidgetAction * widget = new QWidgetAction(this);
-        MinMaxWidget * minmax = new MinMaxWidget(graph, this);
+        // Card look: Min, Max and reset only; using them selects Override (see MinMaxWidget)
+        MinMaxWidget * minmax = new MinMaxWidget(graph, this, cardLook());
+        if (cardLook()) {
+            connect(minmax, &MinMaxWidget::overrideSelected, this, [this] { updateScaleTicks(m_menuGraph); });
+        }
 
         widget->setDefaultWidget(minmax);
 
@@ -3285,10 +3489,17 @@ void gGraphView::wheelEvent(QWheelEvent *event)
     if (m_button_down)
         return;
 
+    // A wheel event carries movement on both axes. Windows reports a touchpad swipe as
+    // separate vertical and horizontal events, each with the other axis at zero; macOS
+    // reports both axes in one event. The larger axis decides what the event means, and
+    // the pan distance must come from that same axis (GitLab #413).
+    const QPoint angle = event->angleDelta();
+    const bool horizontal = qAbs(angle.x()) > qAbs(angle.y());
+
     if (event->modifiers() == Qt::NoModifier) {
         int scrollDampening = AppSetting->scrollDampening();
 
-        if (isWheelEventVertical(event)) { // Vertical Scrolling
+        if (!horizontal) { // Vertical Scrolling
             if (horizScrollTime.elapsed() < scrollDampening) {
                 return;
             }
@@ -3394,7 +3605,9 @@ void gGraphView::wheelEvent(QWheelEvent *event)
         double xx = (graph->max_x - graph->min_x);
         double zoom = 240.0;
 
-        int delta = wheelEventDelta(event);
+        // Only horizontal events reach here. Positive x means "scroll left" in Qt, which
+        // moves the view to earlier times, the same as a horizontal scroll bar would.
+        int delta = angle.x();
 
         if (delta > 0) {
             graph->min_x -= (xx / zoom) * (float)abs(delta);
@@ -3493,7 +3706,7 @@ void gGraphView::keyPressEvent(QKeyEvent *event)
 
     if (event->key() == Qt::Key_PageUp) {
         if (m_scrollbar) {
-            m_offsetY -= AppSetting->graphHeight() * 3 * m_scaleY;
+            m_offsetY -= m_defaultGraphHeight * 3 * m_scaleY;
             m_scrollbar->setValue(m_offsetY);
             m_offsetY = m_scrollbar->value();
             redraw();
@@ -3501,7 +3714,7 @@ void gGraphView::keyPressEvent(QKeyEvent *event)
         return;
     } else if (event->key() == Qt::Key_PageDown) {
         if (m_scrollbar) {
-            m_offsetY += AppSetting->graphHeight() * 3 * m_scaleY;
+            m_offsetY += m_defaultGraphHeight * 3 * m_scaleY;
 
             if (m_offsetY < 0) { m_offsetY = 0; }
 
@@ -3646,7 +3859,7 @@ void gGraphView::deselect()
 
 void gGraphView::resetLayout()
 {
-    int default_height = AppSetting->graphHeight();
+    int default_height = m_defaultGraphHeight;
 
     for (auto & graph : m_graphs) {
         if (graph) graph->setHeight(default_height);
@@ -3707,7 +3920,8 @@ void gGraphView::SaveDefaultSettings() {
 
 const quint32 gVmagic = 0x41756728;   //'Aug('
 // extern needed: const at file scope defaults to internal linkage; version 5 has same format as 4 (used to override settings in shg files on upgrade)
-extern const quint16 gVversion = 5;
+// version 6 adds, after the graph records, the names of the graphs that have Dynamic scale on (#202)
+extern const quint16 gVversion = 6;
 
 QString gGraphView::settingsFilename (QString title,QString folderName, QString ext) {
     if (folderName.size()==0) {
@@ -3724,9 +3938,11 @@ QString gGraphView::settingsFilename (QString title,QString folderName, QString 
 * the SHG file will then be
 *   SHG FILE HEADER - Must never change
 *   SHG VERSION 4(5) changes - for all graphs
-*   SHG VERSION 6 changes - for all graphs
+*   SHG VERSION 6 changes - a QStringList: the names of the graphs with Dynamic scale on
 *   SHG VERSION 7 changes - for all graphs
 *   ...
+* A build older than a block's version reads the graph records and ignores what follows them,
+* so the graph count in the header must be the number of records actually written.
 */
 
 QByteArray gGraphView::serializeSettings()
@@ -3738,11 +3954,18 @@ QByteArray gGraphView::serializeSettings()
 
     out << (quint32)gVmagic;
     out << (quint16)gVversion;
-    out << (qint16)size();
 
+    // Clones (snapshots) are not saved. Count only the graphs that are written: the reader
+    // takes this count of records, and the version 6 block follows the last of them.
+    QList<gGraph*> saved;
     for (auto& graph : m_graphs) {
-        if (!graph) continue;
-        if (graph->isSnapshot()) continue;
+        if (graph && !graph->isSnapshot()) saved.append(graph);
+    }
+    out << (qint16)saved.size();
+
+    QStringList dynamicGraphs;
+    for (auto& graph : saved) {
+        if (graph->dynamicScalingOn) dynamicGraphs << graph->name();
         out << graph->name();
         out << graph->height();
         out << graph->visible();
@@ -3761,7 +3984,16 @@ QByteArray gGraphView::serializeSettings()
             out << (quint32)LT_Other;
         }
     }
+
+    // Version 6: the graphs with Dynamic scale on
+    out << dynamicGraphs;
     return buffer;
+}
+
+// Profile preference recording the Graph Height preference a view's saved layout was made under.
+static QString layoutHeightKey(const QString & title)
+{
+    return QStringLiteral("LayoutGraphHeight_") + title.toLower();
 }
 
 void gGraphView::SaveSettings(QString title, QString folderName)
@@ -3777,6 +4009,8 @@ void gGraphView::SaveSettings(QString title, QString folderName)
             openOk = repo.saveCurrentLayout(pd.id, title.toLower(), gVversion, data);
             if (!openOk)
                 qWarning() << "gGraphView::SaveSettings: failed to save layout to DB for" << title;
+            else
+                p_profile->Set(layoutHeightKey(title), m_defaultGraphHeight);
             return;
         }
     }
@@ -3884,6 +4118,22 @@ bool gGraphView::deserializeSettings(const QByteArray& buffer)
         }
     }
 
+    // Version 6: the graphs with Dynamic scale on. setZoomY() above switched Dynamic off in
+    // every graph of the layout, so an older layout leaves it off. Only a graph with a line
+    // chart can be Dynamic (see gGraph::isDynamicScalingEnabled()).
+    if (version >= 6) {
+        QStringList dynamicGraphs;
+        in >> dynamicGraphs;
+        if (in.status() == QDataStream::Ok) {
+            for (const QString & graphName : dynamicGraphs) {
+                gi = m_graphsbyname.find(graphName);
+                if (gi != m_graphsbyname.end() && gi.value()->m_lineChart_layer) {
+                    gi.value()->dynamicScalingOn = true;
+                }
+            }
+        }
+    }
+
     if (!skippedGraphs.isEmpty())
         qDebug() << "deserializeSettings: skipping" << skippedGraphs.size() << "graphs not present in this view:" << skippedGraphs.join(", ");
 
@@ -3903,7 +4153,22 @@ bool gGraphView::LoadSettings(QString title, QString folderName)
             GraphLayoutData layoutData;
             if (repo.loadCurrentLayout(pd.id, title.toLower(), layoutData)) {
                 bool ok = deserializeSettings(layoutData.data);
-                if (ok) updateScale();
+                if (ok) {
+                    // Preferences > Appearance > Daily/Overview Graph Height resets only the open
+                    // profile's graphs. A layout saved under another height predates the change,
+                    // so take the preferred height now (order, visibility and pins stay).
+                    const QString key = layoutHeightKey(title);
+                    const int height = m_defaultGraphHeight;
+                    if (p_profile->contains(key) && (*p_profile)[key].toInt() != height) {
+                        qDebug() << "gGraphView::LoadSettings:" << title << "layout saved at graph height"
+                                 << (*p_profile)[key].toInt() << "- applying" << height;
+                        for (auto & graph : m_graphs) {
+                            if (graph) graph->setHeight(height);
+                        }
+                    }
+                    p_profile->Set(key, height);
+                    updateScale();
+                }
                 openOk = ok;
                 return ok;
             }

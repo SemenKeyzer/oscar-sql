@@ -198,6 +198,16 @@
               </widget>
              </item>
              <item>
+              <widget class="QRadioButton" name="reportMode90Day">
+               <property name="toolTip">
+                <string>Show 30, 60 and 90 Day Report</string>
+               </property>
+               <property name="text">
+                <string>90 Days</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <widget class="QRadioButton" name="reportModeRange">
                <property name="toolTip">
                 <string>Show Range Report</string>
@@ -518,6 +528,7 @@
     <addaction name="actionView_Daily"/>
     <addaction name="actionView_Overview"/>
     <addaction name="actionView_Statistics"/>
+    <addaction name="actionView_Insights"/>
     <addaction name="separator"/>
     <addaction name="action_Fullscreen"/>
     <addaction name="action_Screenshot"/>
@@ -557,6 +568,7 @@
     <addaction name="action_Check_for_Updates"/>
     <addaction name="separator"/>
     <addaction name="actionOnline_Users_Guide"/>
+    <addaction name="actionOSCAR2_Reference_Manual"/>
     <addaction name="action_Frequently_Asked_Questions"/>
     <addaction name="actionSleep_Disorder_Terms_Glossary"/>
     <addaction name="separator"/>
@@ -637,7 +649,7 @@
     <string>Time Corrections...</string>
    </property>
    <property name="toolTip">
-    <string>Adjust device clock errors (timezone, travel, DST, reset)</string>
+    <string>Correct device clock errors (timezone, travel, DST, reset)</string>
    </property>
   </action>
   <action name="actionDrift_Analysis">
@@ -797,7 +809,12 @@
   </action>
   <action name="actionOnline_Users_Guide">
    <property name="text">
-    <string>Online Users Guide</string>
+    <string>Online How-To Guide</string>
+   </property>
+  </action>
+  <action name="actionOSCAR2_Reference_Manual">
+   <property name="text">
+    <string>OSCAR 2 Reference Guide</string>
    </property>
   </action>
   <action name="action_Frequently_Asked_Questions">
@@ -844,6 +861,14 @@
    </property>
    <property name="shortcut">
     <string notr="true">F4</string>
+   </property>
+  </action>
+  <action name="actionView_Insights">
+   <property name="text">
+    <string>View Insights</string>
+   </property>
+   <property name="toolTip">
+    <string>Show Insights view</string>
    </property>
   </action>
   <action name="actionImport_ZEO_Data">
@@ -1204,54 +1229,6 @@
     <hint type="destinationlabel">
      <x>399</x>
      <y>299</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionView_Daily</sender>
-   <signal>triggered()</signal>
-   <receiver>dailyButton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>850</x>
-     <y>219</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionView_Overview</sender>
-   <signal>triggered()</signal>
-   <receiver>overviewButton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>850</x>
-     <y>301</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>actionView_Statistics</sender>
-   <signal>triggered()</signal>
-   <receiver>statisticsButton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>-1</x>
-     <y>-1</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>772</x>
-     <y>101</y>
     </hint>
    </hints>
   </connection>

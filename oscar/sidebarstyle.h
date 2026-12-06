@@ -3,7 +3,7 @@
  * Colours and style sheets for the right sidebar (the Bookmarks and Records panels, on
  * tabs). All colours come from the theme, so the sidebar follows the light or dark palette.
  * The panels are flat boxes with the Classic pages and rounded cards with the Modern pages;
- * the tabs are the platform's own, like the tabs of the main window.
+ * the tabs are styled separately (UiKit::setButtonTabs), like the main tabs.
  *
  * Copyright (c) 2026 The OSCAR Team
  *

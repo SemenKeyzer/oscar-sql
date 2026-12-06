@@ -19,7 +19,19 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_AS_CalendarVisible, false);
     m_scrollDampening = initPref(STR_US_ScrollDampening, (int)50).toInt();
     m_tooltipTimeout = initPref(STR_US_TooltipTimeout, (int)2500).toInt();
-    m_graphHeight=initPref(STR_AS_GraphHeight, 180).toInt();
+    // The single Graph Height setting became one for Daily and one for Overview. Whenever the
+    // old key is present (an existing install, or settings just imported from OSCAR 1.x) both
+    // pages take its value; it is then removed so it is not applied again.
+    if (m_pref->contains(STR_AS_GraphHeight)) {
+        const int legacyHeight = getPref(STR_AS_GraphHeight).toInt();
+        if (legacyHeight > 0) {
+            setPref(STR_AS_DailyGraphHeight, legacyHeight);
+            setPref(STR_AS_OverviewGraphHeight, legacyHeight);
+        }
+        m_pref->Erase(STR_AS_GraphHeight);
+    }
+    m_dailyGraphHeight = initPref(STR_AS_DailyGraphHeight, DefaultGraphHeight).toInt();
+    m_overviewGraphHeight = initPref(STR_AS_OverviewGraphHeight, DefaultGraphHeight).toInt();
     initPref(STR_AS_DailyPanelWidth, 250.0);
     initPref(STR_AS_RightPanelWidth, 230.0);
     m_antiAliasing=initPref(STR_AS_AntiAliasing, true).toBool();
@@ -35,6 +47,7 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     m_useFusionTheme = initPref(STR_AS_UseFusionTheme, false).toBool();
     initPref(STR_AS_UseNewWelcome, true);
     initPref(STR_AS_WelcomeCardColour, int(WCC_Plain));
+    initPref(STR_AS_ShowInsights, true);
     initPref(STR_AS_ColorScheme, int(CSC_System));
     m_useSystemTooltipColors = initPref(STR_AS_UseSystemTooltipColors, false).toBool();
     m_usePixmapCaching = initPref(STR_AS_UsePixmapCaching, false).toBool();
@@ -47,6 +60,7 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     m_lineThickness=initPref(STR_AS_LineThickness, 1.0).toFloat();
     m_gridLineOpacity=initPref(STR_AS_GridLineOpacity, 64).toInt();
     m_lineCursorMode = initPref(STR_AS_LineCursorMode, true).toBool();
+    m_showSettingsChanges = initPref(STR_AS_ShowSettingsChanges, true).toBool();
     initPref(STR_AS_RightSidebarVisible, false);
     initPref(STR_AS_RightSidebarPanel, 2);   // default to Records panel
     initPref(STR_AS_LeftSideBarEnable, -1);  // -1 = all bits set = all sections enabled
@@ -61,7 +75,14 @@ AppWideSetting::AppWideSetting(Preferences *pref) : PrefSettings(pref)
     initPref(STR_US_RemoveCardReminder, true);
     initPref(STR_US_HasSDCardImport, false);
     initPref(STR_US_NotifyMessagBoxOption, false);
-    initPref(STR_US_DontAskWhenSavingScreenshots, false);
+    // The screenshot location used to be an on/off setting (OSCAR Data folder, or ask).
+    // The first run with the newer setting takes its value from the old one.
+    const bool screenshotsInDataFolder = initPref(STR_US_DontAskWhenSavingScreenshots, false).toBool();
+    if (initPref(STR_US_ScreenshotSaveMode, -1).toInt() < 0) {
+        setPref(STR_US_ScreenshotSaveMode, int(screenshotsInDataFolder ? SSM_DataFolder : SSM_Ask));
+    }
+    initPref(STR_US_ScreenshotFolder, QString());
+    initPref(STR_US_ScreenshotToClipboard, false);
     // ShowDatabaseMenu is stored in QSettings (not the DB) so it persists across database switches.
     m_profileName = initPref(STR_GEN_Profile, "").toString();
     initPref(STR_GEN_AutoOpenLastUsed, true);

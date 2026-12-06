@@ -518,6 +518,9 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
     ////////////////////////////////////////////////////////////////////////
     // Display Line Cursor
     ////////////////////////////////////////////////////////////////////////
+    // No values while the line cursor has no time (the mouse is not over the graphs): they would
+    // be those of time 0, which is "0.00" for every channel
+    const bool cursorValues = linecursormode && w.graphView()->hasCurrentTime();
     if (linecursormode) {
         double time = w.currentTime();
 
@@ -531,7 +534,7 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
             getMetaString(time);
         }
 
-        if (m_codes[0] != CPAP_FlowRate) {
+        if (m_codes[0] != CPAP_FlowRate && cursorValues) {
             QString text = lasttext;
 
             if (cardHeader) {
@@ -1181,7 +1184,7 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
         QString txt = QObject::tr("Duration %1:%2:%3").arg(h,2,10,QChar('0')).arg(m,2,10,QChar('0')).arg(s,2,10,QChar('0')) + " "+
         QObject::tr("AHI %1").arg(f,0,'f',2);// +" "
 
-        if (linecursormode) txt+=lasttext;
+        if (cursorValues) txt+=lasttext;
 
         if (cardHeader) {
             headerText = txt;
@@ -1197,8 +1200,17 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
 
 
     if (actual_max_y>0) {
+        const bool changed = (m_actual_min_y != actual_min_y) || (m_actual_max_y != actual_max_y);
         m_actual_min_y=actual_min_y;
         m_actual_max_y=actual_max_y;
+        // Dynamic scale takes its range from the previous paint (gGraph::dynamicScaling()), so
+        // this paint used the old range. Paint once more when the range moved, or the graph
+        // would keep the old scale until something else repaints it: the first paint after
+        // start-up, a new day, or a zoom without mouse movement. The next paint finds the same
+        // range and asks for nothing.
+        if (changed && w.dynamicScalingOn && w.isDynamicScalingEnabled() && !w.printing()) {
+            w.timedRedraw(0);
+        }
     }
 
 }

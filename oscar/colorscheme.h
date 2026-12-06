@@ -32,6 +32,30 @@ bool canSwitchLive();
  */
 void apply();
 
+/*! \brief True when dialogs drawn by the operating system appear in the scheme OSCAR is showing
+ *
+ *  Windows draws its own file dialog in the system's light or dark mode whatever scheme Qt has
+ *  been given, so this is false there while OSCAR's choice differs from the system's; callers
+ *  then use Qt's own dialog (see nativeDialogOption()). The system's mode is read at startup
+ *  and whenever the choice is "System", so a change made in Windows while OSCAR runs with a
+ *  forced choice is not seen until then. Always true on macOS, where Qt passes the choice on
+ *  to the system, and on Linux, where the native dialogs have not been checked.
+ */
+bool nativeDialogsMatch();
+
+/*! \brief Applies the choice again; call once the main window is on screen
+ *
+ *  For macOS (GitLab #397). When OSCAR's choice differs from macOS's own scheme, the scheme
+ *  apply() sets at startup, before any window is shown, reaches Qt's palette but not the parts
+ *  the macOS style draws with native controls (tab bars, frames): those are drawn in macOS's
+ *  scheme. A change made while the window is on screen reaches both. So this goes back to
+ *  macOS's scheme and straight on to the chosen one, as the user would with the moon/sun
+ *  button. Both steps happen before anything is drawn.
+ *
+ *  Does nothing elsewhere, or when the choice doesn't differ from macOS's scheme.
+ */
+void reapplyAfterShow();
+
 } // namespace ColorScheme
 
 #endif // COLORSCHEME_H

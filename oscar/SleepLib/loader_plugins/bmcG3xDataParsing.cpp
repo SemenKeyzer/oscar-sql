@@ -5,25 +5,27 @@
 ///   - `.idx`  — index; one 0x800-byte record per day, carrying byte offsets into
 ///               the waveform and event streams plus daily summary statistics.
 ///   - `.evt`  — event stream; fixed-size 0x20-byte records containing respiratory
-///               events (apneas, hypopneas) and therapy pressure snapshots.
+///               events (apneas, hypopneas, snores) and therapy pressure snapshots.
 ///   - `.000`–`.062` — waveform stream; a circular series of 64 MiB files, each a
 ///               stream of 0x800-byte packets at one-second cadence.  Absent on some
 ///               firmware (G3 A20, SC.76), which is then imported from `.evt` alone.
 ///
 /// All multi-byte integers are little-endian unless otherwise stated.
 ///
-/// See Notes/G3X/BMC_G3X_EVT_FORMAT.md and BMC_G3X_00X_FORMAT.md for detailed
+/// See Notes/Formats/BMC/G3X/BMC_G3X_EVT_FORMAT.md and BMC_G3X_00X_FORMAT.md for detailed
 /// offset maps and confidence levels for each field.
 ///
 /// Copyright (c) 2026 The OSCAR Team
 
 #include "SleepLib/loader_plugins/bmcG3xDataParsing.h"
 
+#include <QBuffer>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QFileInfoList>
 #include <QIODevice>
+#include <QMutexLocker>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTextStream>
@@ -71,7 +73,7 @@ constexpr int kLegacyWaveformPacketSize = 0x100;
 // Waveform packet — high-resolution sample region layout
 // ------------------------------------------------------------
 // Flow region: 100 int16 LE samples (200 bytes) at 0x56E.
-// Pressure wave region: 50 uint16 LE samples (100 bytes) at 0x380.
+// Pressure wave region: 50 int16 LE samples (100 bytes) at 0x380.
 //   0x24A (100 samples) was tried but values were large/noisy; 0x380 confirmed as mask pressure source.
 // Output is resampled to kBmcExtendedWaveformSamples (50) per packet.
 
@@ -81,7 +83,8 @@ constexpr int    kG3xFlowRegionOffset      = 0x56E;
 constexpr int    kG3xFlowRegionSampleCount = 100;
 constexpr qint16 kG3xFlowRawClamp          = 2000;
 
-/// Pressure wave / mask pressure region: 50 × uint16 LE at 0x380.
+/// Pressure wave / mask pressure region: 50 × int16 LE at 0x380 (signed: it reads slightly
+/// below zero with the mask off — see BmcG3xPressureWaveToHundredths()).
 /// Confirmed as the G3X mask pressure source — output looks correct in OSCAR.
 /// 0x24A (100 samples) was tried but produced large/noisy values and is not used.
 constexpr int    kG3xPressureWaveRegionOffset      = 0x380;
@@ -112,19 +115,16 @@ constexpr int kG3xOffsetPressureSeed = 0x00A;
 constexpr int kG3xOffsetInspirationTime = 0x074;
 constexpr int kG3xOffsetExpirationTime  = 0x07E;
 
-/// Leak rate (offset 0x52A). Scale: raw × G3xLeakScaleTenthsPerRawUnit() → tenths of L/min.
-/// Confirmed for firmware G3-2.11.x (Luna G3X; internal build G3-2.SC.72.01).  The scale
-/// is platform-dependent — see G3xLeakScaleTenthsPerRawUnit(), which returns a smaller
-/// factor for E5 firmware.  Reports unintentional (mask-fit) leak; ~0 for intentional vent.
+/// Leak rate (offset 0x52A), uint16.  Scale: raw × G3xLeakScaleTenthsPerRawUnit() → tenths
+/// of L/min.  Reports unintentional (mask-fit) leak; ~0 for intentional vent.  This is the
+/// leak field on every firmware examined: G3-2.11.x, G3-2.12.x, E5 and P5.
+///
+/// Offset 0x568 was once read as an "alternate leak" for G3-2.12.x firmware.  It is not a
+/// field at all: a uint16 there joins the last byte of one 5-byte array (0x564..0x568) to
+/// the first byte of the next (0x569..0x56D, a counter that runs during an event).  That
+/// gave a flat baseline near 15.7 L/min and spikes in steps of 40.96 L/min at every event,
+/// and with them some 180 false large-leak flags a night (GitLab #403).
 constexpr int kG3xOffsetLeak = 0x52A;
-
-/// Alternate leak rate (offset 0x568). Present in all known firmware versions.
-/// In firmware G3-2.11.x (JCCPAP) this field exists but differs from 0x52A (r≈0.05);
-/// its baseline (~16 L/min) appears to reflect intentional vent flow.
-/// In firmware G3-2.12.x+ (e.g. Kavolodin G3 A20), 0x52A is always zero and 0x568 is
-/// the only available continuous leak signal (~15–17 L/min baseline at 0.16 scale).
-/// Selected automatically at runtime when 0x52A is found to be essentially unpopulated.
-constexpr int kG3xOffsetAlternateLeak = 0x568;
 
 /// Tidal volume (offset 0x52C). Scale factor not yet determined; stored raw.
 constexpr int kG3xOffsetTidalVolume = 0x52C;
@@ -179,6 +179,12 @@ constexpr int kG3xEvtTypePBMarker = 0x09; ///< Periodic breathing episode marker
                                            ///< Duration is uint32 at offset 0x1C (low 16 | high 16 at 0x1E),
                                            ///< in milliseconds (confirmed 2026-03-30 via Lijunjun data).
 
+/// Snore — at most one record per snoring breath (GitLab #398).  The IDX day record
+/// carries the matching per-hour index at IT 0x4E (count / hours x 10).  The timestamp
+/// is the start of the snore and value2 its duration in milliseconds (20 ms steps), as
+/// the vendor software draws it; the duration is not imported.
+constexpr int kG3xEvtTypeSnore = 0x0B;
+
 /// Session boundary markers — timestamp only, value fields unused.
 constexpr int kG3xEvtTypeSessionStart = 0x40; ///< Session start (machine begins therapy recording).
 constexpr int kG3xEvtTypeSessionEnd   = 0x41; ///< Session end   (machine stops therapy recording).
@@ -209,18 +215,15 @@ constexpr int kG3xEvtTypeBreathExpiration  = 0x0D;
 // durations, rather than inferring timing from 0x0C breath gaps.
 
 /// Minimum device-reported apnea duration to qualify for PB scoring (seconds).
-/// 3 s matches the AASM PB definition; in practice the G3X firmware never classifies
-/// an event as an apnea unless it is ≥10 s, so this threshold has no practical effect.
+/// 3 s matches the AASM PB definition.  The G3X firmware rarely records an apnea shorter
+/// than 10 s (about 1 event in 300 on the sample cards, GitLab #469), so this threshold
+/// seldom has an effect.
 constexpr int kG3xPbMinApneaDurationSec = 3;
 /// Maximum normal-breathing interval between consecutive apneas for them to belong to
 /// the same PB cluster (AASM: ≤20 s of normal breathing between apneas).
 constexpr int kG3xPbMaxInterApneaNormalBreathSec = 20;
 /// Minimum number of qualifying apneas in a cluster to score as a PB episode (AASM: ≥3).
 constexpr int kG3xPbMinApneasPerEpisode = 3;
-
-/// Clamping limits for respiratory event duration.
-constexpr int kG3xRespEventMinDurationSec = 10;
-constexpr int kG3xRespEventMaxDurationSec = 180;
 
 /// @brief True if a waveform packet stamped @p ts can belong to the IDX record dated @p d.
 ///
@@ -280,7 +283,7 @@ struct G3xDiagRow
     int RawPressureSeed       = 0; ///< 0x00A — instantaneous pressure, hundredths cmH2O
     int RawUnknown074         = 0; ///< 0x074 — unknown; not confirmed Ti
     int RawUnknown07E         = 0; ///< 0x07E — unknown; not confirmed Te
-    int RawLeak               = 0; ///< 0x52A (fw SC.72) or 0x568 (fw SC.74+); selected by Phase 3.5 probe
+    int RawLeak               = 0; ///< 0x52A
     int RawTidalVolume        = 0; ///< 0x52C (scale TBD)
     int RawMinuteVentilation  = 0; ///< 0x52E (scale TBD)
     int RawRespiratoryRate    = 0; ///< 0x530 — breaths/min
@@ -334,17 +337,21 @@ bool IsReasonablePressureHundredths(int pressureHundredths)
     return pressureHundredths >= 400 && pressureHundredths <= 3500;
 }
 
-/// @brief Default leak scale, in tenths of L/min per raw unit (raw × 0.16 = L/min).
+/// @brief Leak scale, in tenths of L/min per raw unit (raw × 0.10 = L/min), for every
+///        platform this parser reads: G3, E5 and P5.
 ///
-/// Calibrated against PAP-Link on a Luna G3X (config `110A40113`, firmware G3-2.SC.72.01)
-/// and applied to the whole G3 platform.  OSCAR's CPAP_Leak EventList stores tenths of
-/// L/min and applies a display gain of 0.1, hence 1.6 rather than 0.16.
-constexpr double kG3xLeakScaleDefaultTenths = 1.6;
-
-/// @brief Leak scale for the E5 and P5 platforms, in tenths of L/min per raw unit
-///        (raw × 0.10 = L/min).
+/// OSCAR's CPAP_Leak EventList stores tenths of L/min and applies a display gain of 0.1,
+/// hence 1.0 rather than 0.10.
 ///
-/// The G3-derived 0.16 overstates leak on the E5 by roughly 60%.  Derived from a PAP-Link
+/// **G3 (GitLab #403).**  The G3 used 0.16 until 2026-11, from a PAP-Link comparison on one
+/// G3-2.SC.72 card.  The device's own nightly leak statistics in the IDX (IT block +0x92
+/// mean, +0x94 95th percentile, +0x96 median) say 0.10: on a G3 B20A (G3-2.12.55.05) seven
+/// nights give 0.082–0.098 from the mean, and the night with the most leak (mean 47 L/min,
+/// so the least rounding) gives 0.098 / 0.100 / 0.097 for mean / median / 95th percentile.
+/// A G3 A20 (G3-2.11.03.12) card gives 0.091–0.096, and on the original calibration card
+/// 0.10 reproduces the IDX figures that PAP-Link displays.  At 0.16 leak read 60% high.
+///
+/// **E5.**  Derived from a PAP-Link
 /// readout of an E5 B25A Plus reference card for one night, using the two measures that do
 /// not depend on how the two programs define percentiles or handle mask-off periods:
 ///
@@ -363,31 +370,23 @@ constexpr double kG3xLeakScaleDefaultTenths = 1.6;
 /// **Confidence: medium** — one card, one night, one PAP-Link readout.  A second E5 sample
 /// would settle whether 0.10 is exact or merely close.
 ///
-/// The P5 platform uses the same factor, and there it is **confirmed**: a P5 B20A Plus card
-/// stores the device's own nightly leak statistics in the IDX (IT block +0x92 mean, +0x94
-/// 95th percentile, +0x96 median, in tenths of L/min).  Over the 38 nights with a mean of at
-/// least 1 L/min, those imply median scales of 0.0998, 0.0988 and 0.1011.
-constexpr double kG3xLeakScaleE5Tenths = 1.0;
+/// **P5.**  Confirmed from the IDX statistics of a P5 B20A Plus card: over the 38 nights
+/// with a mean of at least 1 L/min, they imply median scales of 0.0998, 0.0988 and 0.1011.
+constexpr double kG3xLeakScaleTenths = 1.0;
 
-/// @brief Returns the leak scale factor for @p firmwareVersion: raw → tenths of L/min.
+/// @brief Returns the leak scale factor: raw → tenths of L/min.
 ///
-/// Applies to both leak field offsets (0x52A and 0x568).  Override for any device via the
-/// OSCAR_BMC_G3X_LEAK_SCALE environment variable (env value is in L/min per raw unit; the
-/// code multiplies by 10 internally).
-double G3xLeakScaleTenthsPerRawUnit(const QString& firmwareVersion)
+/// Override via the OSCAR_BMC_G3X_LEAK_SCALE environment variable (the value is in L/min
+/// per raw unit; the code multiplies by 10).  The variable is read once: this is called
+/// for every packet.
+double G3xLeakScaleTenthsPerRawUnit()
 {
-    bool ok = false;
-    const QByteArray envValue = qgetenv("OSCAR_BMC_G3X_LEAK_SCALE");
-    const double envScale = envValue.toDouble(&ok);
-    if (ok && envScale > 0.0 && envScale < 10.0) {
-        return envScale * 10.0;
-    }
-    // Platform is the token before the first '-' in the version string ("E5-1.02.05.02").
-    if (firmwareVersion.startsWith(QLatin1String("E5"), Qt::CaseInsensitive) ||
-        firmwareVersion.startsWith(QLatin1String("P5"), Qt::CaseInsensitive)) {
-        return kG3xLeakScaleE5Tenths;
-    }
-    return kG3xLeakScaleDefaultTenths;
+    static const double scale = []() {
+        bool ok = false;
+        const double envScale = qgetenv("OSCAR_BMC_G3X_LEAK_SCALE").toDouble(&ok);
+        return (ok && envScale > 0.0 && envScale < 10.0) ? envScale * 10.0 : kG3xLeakScaleTenths;
+    }();
+    return scale;
 }
 
 /// @brief Converts a raw leak field value to tenths of L/min using @p scaleTenthsPerRaw.
@@ -718,11 +717,11 @@ void ApplyFlowWaveformFromG3xPacket(const QByteArray& waveformPacket,
         legacyPacket->Flow[i]     = rawFlow / 10.0f;
 
         // --- Pressure wave (0x380) ---
-        // Decoded as unsigned 16-bit; values in the 400–1600 range (pressure-like, slowly varying).
+        // Signed 16-bit, hundredths of cmH2O; values in the 400–1600 range during therapy
+        // (pressure-like, slowly varying), limited to 0..40.00 cmH2O.
         const int srcPressure = (i * (kG3xPressureWaveRegionSampleCount - 1)) / (kG3xWaveformOutputSampleCount - 1);
-        const qint16 rawPressureWave = static_cast<qint16>(qMin(
-            static_cast<int>(kG3xPressureWaveRawClamp),
-            ReadUInt16LEPtr(packetData, kG3xPressureWaveRegionOffset + (srcPressure * 2))));
+        const qint16 rawPressureWave = BmcG3xPressureWaveToHundredths(
+            ReadInt16LEPtr(packetData, kG3xPressureWaveRegionOffset + (srcPressure * 2)));
         legacyPacket->Raw.PressureWave[i] = rawPressureWave;
         legacyPacket->PressureWave[i]     = rawPressureWave;
 
@@ -744,12 +743,150 @@ void ApplyFlowWaveformFromG3xPacket(const QByteArray& waveformPacket,
 /// Either the first waveform file (`.000`) or the event stream (`.evt`) qualifies.  Some
 /// firmware (G3 A20, internal build SC.76) writes no waveform files at all: every IDX record
 /// has a zero waveform length and the nights are imported from the EVT stream alone.
+///
+/// OSCAR's own backup of a card qualifies too: there the waveform is held as a night
+/// archive (CardArchive, GitLab #380) in place of the .00x files.
 bool HasG3xDataFiles(const QString& basePath)
 {
-    return QFile::exists(basePath + ".000") || QFile::exists(basePath + ".evt");
+    const QString folder = QFileInfo(basePath).absolutePath();
+    // An archive written by a later version of OSCAR is not something this build can read.
+    if (CardArchive::isArchive(folder) && CardArchive::isNewerFormat(folder)) {
+        return false;
+    }
+    return QFile::exists(basePath + ".000") || QFile::exists(basePath + ".evt")
+           || CardArchive::isArchive(folder);
 }
 
 } // end anonymous namespace
+
+/*
+  The samples are signed. While the machine starts, or with the mask off, the sensor reads
+  slightly below zero (-0.01 to -1.25 cmH2O on a G3 B20A). Read as unsigned, those were
+  65535 downwards and were limited to 40.00 cmH2O, which set the Mask Pressure maximum and
+  flattened the graph (GitLab #419). Below zero is stored as zero, like the 0x24A region.
+*/
+qint16 BmcG3xPressureWaveToHundredths(qint16 raw)
+{
+    return qBound<qint16>(qint16(0), raw, kG3xPressureWaveRawClamp);
+}
+
+BmcG3xPacketPressure BmcG3xPacketPressureHundredths(int trendEpap, int trendIpap,
+                                                    int knownEpap, int knownIpap)
+{
+    BmcG3xPacketPressure pressure;
+    if (trendEpap > 0) {
+        pressure.epapHundredths = trendEpap;
+        pressure.ipapHundredths = trendIpap;
+    } else {
+        // The packet built by BuildLegacyCompatiblePacket() holds these in the legacy
+        // half-cmH2O unit.  Left as they were, a known 4.00 cmH2O was stored as 8 and
+        // shown as 0.08 cmH2O, which became the session's minimum pressure (GitLab #419).
+        // Seen on the first packet of a session, whose trend fields are still zero.
+        pressure.epapHundredths = knownEpap;
+        pressure.ipapHundredths = knownIpap;
+    }
+    return pressure;
+}
+
+int BmcG3xPacketLeakTenths(const QByteArray& packet)
+{
+    if (packet.size() < kG3xOffsetLeak + 2) {
+        return 0;
+    }
+    return ConvertG3xLeakRawToTenths(ReadUInt16LEPtr(packet.constData(), kG3xOffsetLeak),
+                                     G3xLeakScaleTenthsPerRawUnit());
+}
+
+void BmcG3xHoldLastPressureToEnd(QList<BmcPressureSnapshot>& snapshots, const QDateTime& sessionEnd)
+{
+    // Same closing time as the no-marker session built in ReadDateSession(), and as the
+    // session's own last moment (BmcLoaderTask sets it to EndTimestamp - 1 s).
+    const QDateTime closing = sessionEnd.addSecs(-1);
+    if (snapshots.isEmpty() || snapshots.last().Timestamp >= closing) {
+        return;
+    }
+    BmcPressureSnapshot held = snapshots.last();
+    held.Timestamp = closing;
+    snapshots.append(held);
+}
+
+QList<BmcG3xEvtSessionWindow> BmcG3xPairEvtSessionMarkers(QVector<QDateTime> starts,
+                                                          QVector<QDateTime> ends,
+                                                          const QVector<QDateTime>& recordTimes)
+{
+    std::sort(starts.begin(), starts.end());
+    std::sort(ends.begin(), ends.end());
+
+    QList<BmcG3xEvtSessionWindow> sessions;
+    auto unusedEnds = ends.cbegin();   // a stop pairs with one start at most
+    for (int i = 0; i < starts.size(); ++i) {
+        const QDateTime& start = starts.at(i);
+        const QDateTime nextStart = (i + 1 < starts.size()) ? starts.at(i + 1) : QDateTime();
+
+        // The first stop at or after this start, unless it belongs after the next start.
+        // Pairing by time rather than by index keeps one lost stop from shifting the rest.
+        QDateTime end;
+        const auto it = std::lower_bound(unusedEnds, ends.cend(), start);
+        if (it != ends.cend() && (!nextStart.isValid() || *it <= nextStart)) {
+            end = *it;
+            unusedEnds = it + 1;
+        } else {
+            // No stop: the session lasts as long as the card has records for it.
+            for (const QDateTime& t : recordTimes) {
+                if (t > start && (!nextStart.isValid() || t < nextStart) &&
+                    (!end.isValid() || t > end)) {
+                    end = t;
+                }
+            }
+            if (!end.isValid()) {
+                qDebug() << "BmcG3xData EVT: session starting" << start
+                         << "has no stop marker and no later record - not imported";
+                continue;
+            }
+            qDebug() << "BmcG3xData EVT: session starting" << start
+                     << "has no stop marker - ending it at its last record" << end;
+        }
+        sessions.append(BmcG3xEvtSessionWindow{start, end});
+    }
+    return sessions;
+}
+
+int BmcG3xRespEventDurationSeconds(int durationMs)
+{
+    return durationMs <= 0 ? 0 : (durationMs + 500) / 1000;
+}
+
+QList<BmcG3xEvtSessionWindow> BmcG3xUncoveredStretches(const QList<BmcG3xEvtSessionWindow>& evtSessions,
+                                                      QList<BmcG3xEvtSessionWindow> covered,
+                                                      int minSeconds)
+{
+    std::sort(covered.begin(), covered.end(),
+              [](const BmcG3xEvtSessionWindow& a, const BmcG3xEvtSessionWindow& b) { return a.Start < b.Start; });
+
+    QList<BmcG3xEvtSessionWindow> stretches;
+    const auto add = [&stretches, minSeconds](const QDateTime& from, const QDateTime& to) {
+        if (from.msecsTo(to) >= minSeconds * 1000LL) {
+            stretches.append(BmcG3xEvtSessionWindow{from, to});
+        }
+    };
+
+    for (const BmcG3xEvtSessionWindow& session : evtSessions) {
+        QDateTime uncoveredFrom = session.Start;
+        for (const BmcG3xEvtSessionWindow& wave : covered) {
+            if (wave.End <= uncoveredFrom || wave.Start >= session.End) {
+                continue;       // this run of waveform lies outside what is left of the session
+            }
+            if (wave.Start > uncoveredFrom) {
+                add(uncoveredFrom, wave.Start);
+            }
+            uncoveredFrom = qMax(uncoveredFrom, wave.End);
+        }
+        if (session.End > uncoveredFrom) {
+            add(uncoveredFrom, session.End);
+        }
+    }
+    return stretches;
+}
 
 // ============================================================
 // BmcG3xData — public interface
@@ -843,7 +980,7 @@ BmcMachineInfo BmcG3xData::ReadMachineInfo()
 ///
 /// Processing order:
 ///   1. Parse the EVT stream for the day window:
-///      - Respiratory events (0x02–0x09) → dateSession.RespiratoryEvents.
+///      - Respiratory events (0x01–0x0A) and snores (0x0B) → dateSession.RespiratoryEvents.
 ///      - Therapy pressure snapshots (0x42) → timedSampleUpdates (pressure only).
 ///   2. Seed the initial pressure state from the IDX daily summary if EVT
 ///      provides no pressure records.
@@ -877,6 +1014,26 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
         throw std::invalid_argument("No G3X session with that date could be found");
     }
 
+    // Archive mode: fetch the night's segment now.  If it cannot be read, carry on exactly
+    // as for a night whose waveform the ring had overwritten: events only, timed from noon
+    // of its date as ParseIdxRecords() does for a record without waveform.
+    std::vector<WaveSpan> waveSpans;
+    G3xDayEntry eventsOnlyEntry;
+    if (archive != nullptr && dayEntry->HasSegment) {
+        waveSpans = OpenWaveSpans(*dayEntry);
+        if (waveSpans.empty()) {
+            eventsOnlyEntry = *dayEntry;
+            eventsOnlyEntry.HasSegment      = false;
+            eventsOnlyEntry.WaveStartOffset = 0;
+            eventsOnlyEntry.WaveEndOffset   = 0;
+            eventsOnlyEntry.WaveLength      = 0;
+            eventsOnlyEntry.StartTimestamp  = QDateTime(dayEntry->Date, QTime(12, 0, 0));
+            eventsOnlyEntry.EndTimestamp    = eventsOnlyEntry.StartTimestamp.addSecs(
+                dayEntry->ItDurationSeconds > 0 ? dayEntry->ItDurationSeconds : 3600);
+            dayEntry = &eventsOnlyEntry;
+        }
+    }
+
     // ---- Populate session metadata ----
     BmcDateSession dateSession;
     dateSession.StartTime        = dayEntry->StartTimestamp;
@@ -905,10 +1062,12 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
     int rawRespType09Count = 0;  // counts 0x09 PB marker records (for BMCDEBUG)
     int rawRespType0ACount = 0;
     QVector<BmcRespiratoryEvent> rawPbEvents;  // PB episodes from 0x09 records
+    QVector<BmcRespiratoryEvent> rawSnoreEvents;  // Snores from 0x0B records
 
     // Collected for EVT-only session boundary detection (waveLen == 0).
     QVector<QDateTime> evtSessionStarts;
     QVector<QDateTime> evtSessionEnds;
+    QVector<QDateTime> evtRecordTimes;   // every record, to end a session whose stop is missing
 
     const QString evtFilePath = fileBasePath + ".evt";
     QFile evtFile(evtFilePath);
@@ -939,6 +1098,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                 if (!DecodeG3xEvtTimestamp(rec, &evtTime)) {
                     continue;
                 }
+                evtRecordTimes.append(evtTime);
 
                 const int messageType = static_cast<unsigned char>(rec[0x10]);
                 const int value2      = ReadUInt16LEPtr(rec, 0x1C);
@@ -1003,6 +1163,20 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                     pbEvt.DurationSeconds = static_cast<int>(durationMs / 1000.0 + 0.5);
                     pbEvt.EndTime         = pbEvt.StartTime.addSecs(pbEvt.DurationSeconds);
                     rawPbEvents.append(pbEvt);
+                    break;
+                }
+
+                case kG3xEvtTypeSnore:
+                {
+                    // Snore: a point event at the record timestamp.  value2 (sub-second
+                    // to a few seconds) is not carried, so the duration stays zero and
+                    // the respiratory-event 10-180 s clamp does not apply.
+                    BmcRespiratoryEvent snoreEvt;
+                    snoreEvt.EventType       = BmcRespiratoryEventType::Snore;
+                    snoreEvt.StartTime       = evtTime;
+                    snoreEvt.EndTime         = evtTime;
+                    snoreEvt.DurationSeconds = 0;
+                    rawSnoreEvents.append(snoreEvt);
                     break;
                 }
 
@@ -1146,6 +1320,10 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
               [](const BmcFlowLimitEvent& a, const BmcFlowLimitEvent& b) {
                   return a.Timestamp < b.Timestamp;
               });
+    std::sort(rawSnoreEvents.begin(), rawSnoreEvents.end(),
+              [](const BmcRespiratoryEvent& a, const BmcRespiratoryEvent& b) {
+                  return a.StartTime < b.StartTime;
+              });
 
     // ---- Phase 2: Map EVT respiratory events to OSCAR types ----
 
@@ -1184,10 +1362,9 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             BmcRespiratoryEvent evt;
             evt.EventType = mappedType;
             evt.StartTime = rawEvt.Timestamp;
-            // value2 encodes duration in milliseconds (confirmed 2026-03-25).
-            // Clamp to [10, 180] seconds to guard against corrupt records.
-            const int durationSec = static_cast<int>(rawEvt.Value2Millis / 1000.0 + 0.5);
-            evt.DurationSeconds = qBound(kG3xRespEventMinDurationSec, durationSec, kG3xRespEventMaxDurationSec);
+            // value2 encodes duration in milliseconds (confirmed 2026-03-25).  It is taken
+            // as recorded, however short: see BmcG3xRespEventDurationSeconds() (#469).
+            evt.DurationSeconds = BmcG3xRespEventDurationSeconds(rawEvt.Value2Millis);
             evt.EndTime = evt.StartTime.addSecs(evt.DurationSeconds);
             dateSession.RespiratoryEvents.append(evt);
 
@@ -1240,6 +1417,16 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
              << "episodes" << rawPbEvents.size();
 #endif // BMCDEBUG
 
+    // ---- Phase 2b': Collect snores from EVT 0x0B records ----
+
+    for (const BmcRespiratoryEvent& snoreEvt : rawSnoreEvents) {
+        dateSession.RespiratoryEvents.append(snoreEvt);
+    }
+#ifdef BMCDEBUG
+    qDebug() << "BmcG3xData snore day" << aDate.toString(Qt::ISODate)
+             << "events" << rawSnoreEvents.size();
+#endif // BMCDEBUG
+
     // ---- Phase 2c: Collect flow limitation events ----
 
     if (!rawFlEvents.isEmpty()) {
@@ -1252,48 +1439,64 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
 #endif // BMCDEBUG
     }
 
-    // ---- EVT-only path (no waveform data on card) ----
-    if (dayEntry->WaveLength == 0) {
-        // Build BmcPressureSnapshot list from the 0x42 updates already collected in Phase 1.
-        // timedSampleUpdates is sorted chronologically (sorted after Phase 1).
-        QVector<BmcPressureSnapshot> evtPressureSnapshots;
-        for (const G3xTimedSampleUpdate& u : timedSampleUpdates) {
-            const int epap = u.Values.hasEPAP ? u.Values.epapHundredths
-                                              : (u.Values.hasIPAP ? u.Values.ipapHundredths : 0);
-            const int ipap = u.Values.hasIPAP ? u.Values.ipapHundredths : epap;
-            if (epap > 0 || ipap > 0) {
-                BmcPressureSnapshot snap;
-                snap.Timestamp       = QDateTime::fromSecsSinceEpoch(u.TimestampSec);
-                snap.EpapHundredths  = epap;
-                snap.IpapHundredths  = ipap;
-                evtPressureSnapshots.append(snap);
+    // The pressure records of the event stream, for sessions without waveform: every
+    // session of a night that has none, and the part of a session that the waveform does
+    // not cover (Phase 7).  Built from the 0x42 updates collected in Phase 1, which are
+    // sorted chronologically.
+    QVector<BmcPressureSnapshot> evtPressureSnapshots;
+    for (const G3xTimedSampleUpdate& u : timedSampleUpdates) {
+        const int epap = u.Values.hasEPAP ? u.Values.epapHundredths
+                                          : (u.Values.hasIPAP ? u.Values.ipapHundredths : 0);
+        const int ipap = u.Values.hasIPAP ? u.Values.ipapHundredths : epap;
+        if (epap > 0 || ipap > 0) {
+            BmcPressureSnapshot snap;
+            snap.Timestamp       = QDateTime::fromSecsSinceEpoch(u.TimestampSec);
+            snap.EpapHundredths  = epap;
+            snap.IpapHundredths  = ipap;
+            evtPressureSnapshots.append(snap);
+        }
+    }
+
+    // Gives a session without waveform the pressure records inside its time window.
+    const auto attachEvtPressure = [&evtPressureSnapshots](BmcSession* s) {
+        // Snapshots carry whole seconds (G3xTimedSampleUpdate::TimestampSec) while the
+        // 0x40 marker keeps its milliseconds, so the window opens at the start of the
+        // marker's second.  The firmware writes the first pressure in the same
+        // millisecond as the marker; compared exactly it fell before the session, which
+        // lost every session's opening pressure and left short sessions with none at
+        // all, so they were not imported.
+        const QDateTime windowStart = s->StartTimestamp.addMSecs(-s->StartTimestamp.time().msec());
+        for (const BmcPressureSnapshot& snap : evtPressureSnapshots) {
+            if (snap.Timestamp >= windowStart &&
+                snap.Timestamp <= s->EndTimestamp) {
+                s->PressureSnapshots.append(snap);
             }
         }
+        BmcG3xHoldLastPressureToEnd(s->PressureSnapshots, s->EndTimestamp);
+    };
+
+    // ---- EVT-only path (no waveform data on card) ----
+    if (dayEntry->WaveLength == 0) {
 
         if (!evtSessionStarts.isEmpty()) {
-            // Build one BmcSession per 0x40 marker.  Pair by index: the i-th start
-            // pairs with the i-th end (BMC firmware emits them in matched pairs).
-            // Fall back to dayEntry->EndTimestamp if the corresponding end is absent.
-            for (int i = 0; i < evtSessionStarts.size(); ++i) {
+            // Build one BmcSession per 0x40 marker, ended by its 0x41 marker.  A start
+            // without a stop ends at its last record (#459).  It used to end at
+            // dayEntry->EndTimestamp, which for a night without waveform is noon of the
+            // IDX date + usage, hours before the start: the session got no pressure
+            // records and the night was not imported.
+            // A respiratory event is flagged at its end (start + duration), so its end
+            // counts as a record too; otherwise the last event could be flagged after the
+            // session it belongs to.
+            for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+                evtRecordTimes.append(evt.EndTime);
+            }
+            const QList<BmcG3xEvtSessionWindow> windows =
+                BmcG3xPairEvtSessionMarkers(evtSessionStarts, evtSessionEnds, evtRecordTimes);
+            for (const BmcG3xEvtSessionWindow& window : windows) {
                 BmcSession* s      = new BmcSession();
-                s->StartTimestamp  = evtSessionStarts.at(i);
-                s->EndTimestamp    = (i < evtSessionEnds.size())
-                                         ? evtSessionEnds.at(i)
-                                         : dayEntry->EndTimestamp;
-
-                // Snapshots carry whole seconds (G3xTimedSampleUpdate::TimestampSec) while the
-                // 0x40 marker keeps its milliseconds, so the window opens at the start of the
-                // marker's second.  The firmware writes the first pressure in the same
-                // millisecond as the marker; compared exactly it fell before the session, which
-                // lost every session's opening pressure and left short sessions with none at
-                // all, so they were not imported.
-                const QDateTime windowStart = s->StartTimestamp.addMSecs(-s->StartTimestamp.time().msec());
-                for (const BmcPressureSnapshot& snap : evtPressureSnapshots) {
-                    if (snap.Timestamp >= windowStart &&
-                        snap.Timestamp <= s->EndTimestamp) {
-                        s->PressureSnapshots.append(snap);
-                    }
-                }
+                s->StartTimestamp  = window.Start;
+                s->EndTimestamp    = window.End;
+                attachEvtPressure(s);
                 dateSession.Sessions.append(s);
             }
         } else {
@@ -1434,16 +1637,6 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
         currentValues.epapHundredths  = 400;
     }
 
-    // ---- Phase 3.5: Select which leak offset to use ----
-    //
-    // Resolved once per device (see ResolveLeakFieldOffset) rather than per day: which
-    // field the firmware populates cannot change from one night to the next.
-    const int leakFieldOffset = ResolveLeakFieldOffset();
-    // The raw→L/min scale is platform-dependent: the G3-calibrated 0.16 overstates leak
-    // on the E5 by roughly 60%.  See G3xLeakScaleTenthsPerRawUnit().
-    const double leakScaleTenthsPerRaw =
-        G3xLeakScaleTenthsPerRawUnit(dateSession.MachineInfo.FirmwareVersion);
-
     // ---- Phase 4: Iterate waveform packets ----
 
 #ifdef BMCDEBUG
@@ -1460,41 +1653,22 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
     qint16 waveformRawIpapMax   = std::numeric_limits<qint16>::min();
     int    outOfOrderPacketCount = 0;
     qint64 lastTimestampKey      = std::numeric_limits<qint64>::min();
+    QByteArray lastPacket;               // the previous packet kept, to spot an exact copy
     int    timedUpdateIndex      = 0;
     int    staleWindowPacketCount = 0;
 
-    // fileIndex counts 64 MiB segments of the unwrapped virtual range, so a night that
-    // crosses the ring's wrap point runs from the last file on into .000;
-    // WaveformFileFor() maps each segment to its physical file.
-    const quint64 waveStart      = dayEntry->WaveStartOffset;
-    const quint64 waveEnd        = dayEntry->WaveEndOffset;
-    const int     startFileIndex = static_cast<int>(waveStart / kG3xWaveformFileSpan);
-    const int     endFileIndex   = (waveEnd > waveStart)
-                                       ? static_cast<int>((waveEnd - 1) / kG3xWaveformFileSpan)
-                                       : startFileIndex - 1;
+    // The night's packets come as one or more spans: stretches of the card's ring files
+    // (a night that crosses the ring's wrap point runs from the last file on into .000),
+    // or in archive mode the night's archive segment.  See OpenWaveSpans().
+    if (archive == nullptr) {
+        waveSpans = OpenWaveSpans(*dayEntry);
+    }
 
-    for (int fileIndex = startFileIndex; fileIndex <= endFileIndex; ++fileIndex) {
-        const quint64 segmentBase = static_cast<quint64>(fileIndex) * kG3xWaveformFileSpan;
-        const QString filepath    = WaveformFileFor(segmentBase, nullptr);
+    for (WaveSpan& waveSpan : waveSpans) {
+        QIODevice& waveformFile = *waveSpan.device;
+        const qint64 localEnd   = waveSpan.end;
 
-        QFile waveformFile(filepath);
-        if (!waveformFile.open(QIODevice::ReadOnly)) {
-            continue;
-        }
-
-        qint64 localStart = (fileIndex == startFileIndex)
-                                ? static_cast<qint64>(waveStart - segmentBase) : 0;
-        qint64 localEnd   = static_cast<qint64>(std::min<quint64>(waveEnd - segmentBase,
-                                                                  kG3xWaveformFileSpan));
-
-        localStart = std::max<qint64>(0, std::min(localStart, waveformFile.size()));
-        localEnd   = std::max<qint64>(0, std::min(localEnd,   waveformFile.size()));
-        if (localEnd <= localStart) {
-            waveformFile.close();
-            continue;
-        }
-
-        qint64 cursor = (localStart / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+        qint64 cursor = waveSpan.start;
         while (cursor + kG3xWaveformPacketSize <= localEnd) {
             waveformFile.seek(cursor);
             const QByteArray waveformPacket = waveformFile.read(kG3xWaveformPacketSize);
@@ -1524,15 +1698,23 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                 continue;
             }
 
-            // Timestamp validation: skip exact duplicates and stale ring-buffer packets.
+            // Skip exact copies and stale ring-buffer packets.
+            //
+            // A packet stamped with the same second as the one before is NOT a copy (#460).
+            // The device writes one packet a second but now and then stamps one a second
+            // late, so two packets share a second next to a two-second step; flow runs on
+            // smoothly across both.  Dropping the second packet lost its samples and, as
+            // OSCAR stores the waveform as contiguous samples, drew everything after it a
+            // second early (33 s by the end of one night).  Only a byte-for-byte copy of
+            // the previous packet is dropped; none has been seen on any sample card.
+            //
             // Allow backward jumps up to kMaxAllowedBackwardSecs to handle DST "fall back"
             // (clocks go back 1 hour). Larger backward jumps indicate stale ring-buffer
             // data from a previous recording cycle and are discarded.
             // Matches the tolerance used by the legacy BMC loader.
             constexpr qint64 kMaxAllowedBackwardSecs = 7200LL;
             const qint64 timestampKey = packetTimestamp.toSecsSinceEpoch();
-            if (timestampKey == lastTimestampKey) {
-                // Exact duplicate: skip silently.
+            if (timestampKey == lastTimestampKey && waveformPacket == lastPacket) {
                 cursor += kG3xWaveformPacketSize;
                 continue;
             }
@@ -1554,9 +1736,8 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             // ---- Read vitals directly from this waveform packet ----
             const char* packetData = waveformPacket.constData();
 
-            // Leak: offset selected in Phase 3.5 (0x52A for fw SC.72, 0x568 for fw SC.74+).
-            const int rawLeak     = ReadUInt16LEPtr(packetData, leakFieldOffset);
-            const int leakTenths  = ConvertG3xLeakRawToTenths(rawLeak, leakScaleTenthsPerRaw);
+            // Leak (0x52A), the same field and scale on every firmware (GitLab #403).
+            const int leakTenths  = BmcG3xPacketLeakTenths(waveformPacket);
 
             // Tidal volume (0x52C): raw stored directly; scale factor TBD.
             const int rawTidalVolume = ReadUInt16LEPtr(packetData, kG3xOffsetTidalVolume);
@@ -1636,13 +1817,17 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
 
             // Override Pressure / IPAP / EPAP with waveform pressure trend values.
             // 0x76C → EPAP, 0x76E → IPAP (identical in CPAP mode).
-            if (kG3xUsePressureTrendForPressureChannel && rawPressureTrend > 0) {
+            if (kG3xUsePressureTrendForPressureChannel) {
                 // Store hundredths of cmH2O directly; PressureChannelGain() returns 0.01
                 // in the G3X loader so the displayed value is raw / 100 = cmH2O.
-                legacyPacket.Raw.EPAP = static_cast<qint16>(rawPressureTrend);
-                legacyPacket.Raw.IPAP = static_cast<qint16>(rawPressureTrendIPAP);
-                legacyPacket.EPAP     = rawPressureTrend     / 100.0f;
-                legacyPacket.IPAP     = rawPressureTrendIPAP / 100.0f;
+                const BmcG3xPacketPressure pressure = BmcG3xPacketPressureHundredths(
+                    rawPressureTrend, rawPressureTrendIPAP,
+                    currentValues.hasEPAP ? currentValues.epapHundredths : 0,
+                    currentValues.hasIPAP ? currentValues.ipapHundredths : 0);
+                legacyPacket.Raw.EPAP = static_cast<qint16>(pressure.epapHundredths);
+                legacyPacket.Raw.IPAP = static_cast<qint16>(pressure.ipapHundredths);
+                legacyPacket.EPAP     = pressure.epapHundredths / 100.0f;
+                legacyPacket.IPAP     = pressure.ipapHundredths / 100.0f;
             }
 
             // Copy flow and pressure-wave waveform regions into the output packet.
@@ -1657,13 +1842,12 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             if (diagnosticsEnabled) {
                 G3xDiagRow row;
                 row.TimestampSec  = timestampKey;
-                row.VirtualOffset = (static_cast<quint64>(fileIndex) * static_cast<quint64>(kG3xWaveformFileSpan)) +
-                                    static_cast<quint64>(cursor);
+                row.VirtualOffset = waveSpan.virtualBase + static_cast<quint64>(cursor);
 
                 row.RawPressureSeed            = packetPressureSeedHundredths > 0 ? packetPressureSeedHundredths : 0;
                 row.RawUnknown074              = ReadUInt16LEPtr(packetData, kG3xOffsetInspirationTime);
                 row.RawUnknown07E              = ReadUInt16LEPtr(packetData, kG3xOffsetExpirationTime);
-                row.RawLeak                    = rawLeak;
+                row.RawLeak                    = ReadUInt16LEPtr(packetData, kG3xOffsetLeak);
                 row.RawTidalVolume             = rawTidalVolume;
                 row.RawMinuteVentilation       = rawMinuteVentilation;
                 row.RawRespiratoryRate         = rawRespiratoryRate;
@@ -1687,11 +1871,11 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
 #endif // BMCDEBUG
 
             lastTimestampKey = timestampKey;
+            lastPacket       = waveformPacket;   // implicitly shared, no copy made
             cursor += kG3xWaveformPacketSize;
         }
-
-        waveformFile.close();
     }
+    waveSpans.clear();      // closes the ring files, or frees the decompressed segment
 
     if (staleWindowPacketCount > 0) {
         qDebug() << "BmcG3xData:" << aDate.toString(Qt::ISODate) << "skipped"
@@ -1792,7 +1976,7 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
                  << "out_of_order_packets" << outOfOrderPacketCount
                  << "stale_window_packets" << staleWindowPacketCount
                  << "evt42_updates"        << evtPressureUpdateCount
-                 << "leak_scale"           << leakScaleTenthsPerRaw
+                 << "leak_scale"           << G3xLeakScaleTenthsPerRawUnit()
                  << "raw_ipap_min_halfcm"  << waveformRawIpapMin
                  << "raw_ipap_max_halfcm"  << waveformRawIpapMax
                  << "mode"                 << static_cast<int>(dateSession.MacineSettings.Mode)
@@ -1844,6 +2028,69 @@ BmcDateSession BmcG3xData::ReadDateSession(QDate aDate)
             if (evt.Timestamp >= s->StartTimestamp && evt.Timestamp <= windowEnd) {
                 s->FlowLimitEvents.append(evt);
             }
+        }
+    }
+
+    // ---- Phase 7: session time the event stream has but the waveform does not (#467) ----
+    // The sessions above come from waveform packets.  When the ring has wrapped, an old
+    // night keeps only the tail of its waveform, while the event stream still holds the
+    // whole session.  Each stretch of a minute or more that the waveform does not cover
+    // becomes a session without waveform, with the stretch's events and pressure, as on a
+    // night that has no waveform at all.
+    if (!evtSessionStarts.isEmpty()) {
+        QList<BmcG3xEvtSessionWindow> covered;
+        for (const BmcSession* s : dateSession.Sessions) {
+            covered.append(BmcG3xEvtSessionWindow{s->StartTimestamp, s->EndTimestamp});
+        }
+        // As in the EVT-only path: an event's end counts as a record, for a session whose
+        // stop marker is missing.
+        for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+            evtRecordTimes.append(evt.EndTime);
+        }
+        const QList<BmcG3xEvtSessionWindow> stretches = BmcG3xUncoveredStretches(
+            BmcG3xPairEvtSessionMarkers(evtSessionStarts, evtSessionEnds, evtRecordTimes),
+            covered, kBmcG3xMinEventsOnlyStretchSeconds);
+
+        // An event that a waveform session has taken (its window runs to the end of its
+        // closing second) is not given to a stretch that borders on that session as well.
+        const auto takenByWaveform = [&covered](const QDateTime& when) {
+            for (const BmcG3xEvtSessionWindow& wave : covered) {
+                if (when >= wave.Start && when <= wave.End.addMSecs(999)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        for (const BmcG3xEvtSessionWindow& stretch : stretches) {
+            BmcSession* s     = new BmcSession();
+            s->StartTimestamp = stretch.Start;
+            s->EndTimestamp   = stretch.End;
+            attachEvtPressure(s);
+
+            const QDateTime windowEnd = s->EndTimestamp.addMSecs(999);
+            for (const BmcRespiratoryEvent& evt : dateSession.RespiratoryEvents) {
+                if (evt.StartTime >= s->StartTimestamp && evt.StartTime <= windowEnd &&
+                    !takenByWaveform(evt.StartTime)) {
+                    s->RespiratoryEvents.append(evt);
+                }
+            }
+            for (const BmcFlowLimitEvent& evt : dateSession.FlowLimitEvents) {
+                if (evt.Timestamp >= s->StartTimestamp && evt.Timestamp <= windowEnd &&
+                    !takenByWaveform(evt.Timestamp)) {
+                    s->FlowLimitEvents.append(evt);
+                }
+            }
+            qDebug().noquote() << "BmcG3xData:" << aDate.toString(Qt::ISODate)
+                               << "no waveform from" << s->StartTimestamp.toString(Qt::ISODate)
+                               << "to" << s->EndTimestamp.toString(Qt::ISODate)
+                               << "- imported as a session without waveform,"
+                               << s->RespiratoryEvents.size() << "events";
+            dateSession.Sessions.append(s);
+        }
+        if (!stretches.isEmpty()) {
+            std::sort(dateSession.Sessions.begin(), dateSession.Sessions.end(),
+                      [](const BmcSession* a, const BmcSession* b) { return a->StartTimestamp < b->StartTimestamp; });
         }
     }
 
@@ -2059,18 +2306,54 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
         dayEntry.LogLength        = logLen;
 
         bool hasWaveform = (waveLen > 0 && waveEndV > waveStartV);
-        if (hasWaveform) {
+        if (archive != nullptr) {
+            // Archive mode: the IDX offsets point into ring files that are not here.  The
+            // night's waveform, if the archive holds it, is a segment filed under the
+            // record's date; the range becomes [0, bytes) within that segment.
+            CardArchiveRecord key;
+            key.date = dayEntry.Date;
+            const CardArchiveEntry* segment = archive->find(key);
+            if (segment != nullptr) {
+                dayEntry.HasSegment      = true;
+                dayEntry.Segment         = *segment;
+                dayEntry.WaveStartOffset = 0;
+                dayEntry.WaveEndOffset   = static_cast<quint64>(segment->bytes);
+                dayEntry.WaveLength      = static_cast<quint32>(segment->bytes);
+                dayEntry.WaveTailOnly    = !segment->complete;
+                hasWaveform = true;
+            } else {
+                dayEntry.WaveStartOffset = dayEntry.WaveEndOffset;
+                dayEntry.WaveLength      = 0;   // selects the EVT-only path in ReadDateSession
+                hasWaveform = false;
+            }
+        }
+        if (hasWaveform && archive == nullptr) {
             const QDateTime startTs = ReadWaveformPacketTimestamp(waveStartV);
 
             // Once the ring has wrapped, the oldest records point at space that a later
             // night has since overwritten.  Overwriting runs forward from the record's
             // start, so the surviving part (if any) is a tail: find where it begins.
-            if (startTs.isValid() && !IsInG3xDayWindow(startTs, dayEntry.Date)) {
+            //
+            // A start that cannot be read at all (its ring file is missing or damaged, as
+            // in an incomplete copy of the card) is treated the same way: keep what can be
+            // read further on, or else import the night from its events alone.  Such a
+            // night used to be left out entirely (GitLab #473).
+            if (!IsInG3xDayWindow(startTs, dayEntry.Date)) {
                 const quint64 survivingStart = FindFirstPacketInDayWindow(waveStartV, waveEndV, dayEntry.Date);
-                qDebug() << "BmcG3xData IDX:" << dayEntry.Date.toString(Qt::ISODate)
-                         << "waveform overwritten by a later night -"
-                         << (survivingStart < waveEndV ? "keeping the surviving tail"
-                                                       : "none survives, using event data only");
+                const char* const outcome = (survivingStart < waveEndV) ? "keeping the part that can be read"
+                                                                        : "using event data only";
+                if (startTs.isValid()) {
+                    qDebug() << "BmcG3xData IDX:" << dayEntry.Date.toString(Qt::ISODate)
+                             << "waveform overwritten by a later night -" << outcome;
+                } else {
+                    // Logged in every build: a damaged or missing waveform file (.000,
+                    // .001, ...) is the usual cause, and the user should be able to find out.
+                    ++idxBadTs;
+                    qWarning().noquote() << "BmcG3xData IDX: the waveform of" << dayEntry.Date.toString(Qt::ISODate)
+                                         << "cannot be read at its start (damaged or missing waveform file?), offset"
+                                         << QString::number(waveStartV, 16) << "-" << outcome;
+                }
+                dayEntry.WaveTailOnly = true;
                 if (survivingStart < waveEndV) {
                     dayEntry.WaveStartOffset = survivingStart;
                     dayEntry.WaveLength      = static_cast<quint32>(waveEndV - survivingStart);
@@ -2081,7 +2364,11 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
                 }
             }
         }
-        if (hasWaveform) {
+        if (hasWaveform && archive != nullptr) {
+            // The segment was stored with the span this code computed from the card.
+            dayEntry.StartTimestamp = dayEntry.Segment.first;
+            dayEntry.EndTimestamp   = dayEntry.Segment.last.addSecs(1);
+        } else if (hasWaveform) {
             // Normal path: derive session timestamps from waveform packets.
             const QDateTime startTs = ReadWaveformPacketTimestamp(dayEntry.WaveStartOffset);
             const quint64 endPacketOffset = (waveEndV - dayEntry.WaveStartOffset >= kG3xWaveformPacketSize)
@@ -2090,11 +2377,11 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
             QDateTime endTs = ReadWaveformPacketTimestamp(endPacketOffset);
 
             if (!startTs.isValid()) {
-                ++idxBadTs;
-#ifdef BMCDEBUG
-                qDebug() << "BmcG3xData IDX: skipping" << QDate(year, month, day).toString(Qt::ISODate)
-                         << "invalid waveform timestamp at waveStart" << Qt::hex << dayEntry.WaveStartOffset;
-#endif // BMCDEBUG
+                // A guard only: the check above has already moved the start to a packet
+                // that could be read, or dropped the waveform.
+                qWarning().noquote() << "BmcG3xData IDX: the night of" << QDate(year, month, day).toString(Qt::ISODate)
+                                     << "is not imported: its waveform data has no valid timestamp at offset"
+                                     << QString::number(dayEntry.WaveStartOffset, 16);
                 continue;
             }
             if (!endTs.isValid() || endTs < startTs || !IsInG3xDayWindow(endTs, dayEntry.Date)) {
@@ -2220,26 +2507,28 @@ void BmcG3xData::ParseIdxRecords(const QByteArray& idxBytes)
 /// only today's values, so relying on it relabels every historical night with them.  One
 /// reference card has Min EPAP at 8.5 on its early nights and 7.5 now.
 ///
-/// Field map (see Notes/loaders/G3X/BMC_G3X_SET_FORMAT.md).  Contributed by an external
+/// Field map (see Notes/Formats/BMC/G3X/BMC_G3X_SET_FORMAT.md).  Contributed by an external
 /// reverse engineer and validated 15/15 against a PAP-Link readout, then re-checked here
 /// against a second card in a different mode.  Pressures are u16 LE, hundredths of cmH2O.
 ///
 ///   0x08 mode (0 CPAP, 1 AutoCPAP, 2 S, 6 AutoS)
-///   0x0A Treat P / EPAP        0x0E Min APAP / Min EPAP    0x10 Max APAP
-///   0x12 IPAP                  0x16 Max IPAP               0x18 Initial P / Initial EPAP
+///   0x0A Treat P / EPAP        0x0C Manual P (CPAP)        0x0E Min APAP / Min EPAP
+///   0x10 Max APAP
+///   0x12 IPAP                  0x14 Min IPAP (G3 B20A)     0x16 Max IPAP
+///   0x18 Initial P / Initial EPAP
 ///   0x1A rise time (ms)        0x1E Ti Min (x0.1s)         0x20 Ti Max (x0.1s)
-///   0x2A pressure support      0x30 I Sens                 0x31 E Sens
+///   0x2A pressure support (E5) 0x30 I Sens                 0x31 E Sens
 ///   0x32 pressure response     0x34 backup RR              0x36 Smart C/A/B
 ///   0x82 ramp minutes          0x86 Reslex                 0x87 humidifier
-///   0x8A auto flags            0x8C auto on                0x8D auto off
-///   0x8E mask type             0xB3 leak alert
+///   0x88 heated tube level     0x8A auto flags             0x8C auto on
+///   0x8D auto off              0x8E mask type              0x8F air tube type
+///   0xB3 leak alert
 ///
 /// The 0x8A flags byte carries the "Auto" states that have no numeric encoding:
-/// bit0 ramp, bit2 humidifier, bit5 I Sens, bit6 E Sens.
+/// bit0 ramp, bit2 humidifier, bit3 heated tube, bit5 I Sens, bit6 E Sens.
 ///
-/// Air tube type is deliberately **not** set: no offset for it is known in this layout, and
-/// BmcMachineSettings::AirTubeType defaults to a value that is itself a real option
-/// ("Normal 19mm"), so publishing it would present a guess as though it were a reading.
+/// Air tube type (0x8F) and heated tube level (0x88) were found later than the rest of
+/// the map; each is described where it is read, at the end of the function.
 ///
 /// @param ts       The 256-byte block; must start with the ASCII tag "TS".
 /// @param settings Populated in place; untouched if the block is rejected.
@@ -2278,7 +2567,12 @@ bool BmcG3xData::DecodeTsBlock(const QByteArray& ts, BmcMachineSettings& setting
         if (!pressureOk(u16(0x0A))) return false;
         settings.Mode         = BmcMode::CPAP;
         settings.CPAP_TreatP  = u16(0x0A) / 100.0f;
-        settings.CPAP_ManualP = u16(0x0A) / 100.0f;
+        // Manual P has its own field (0x0C).  It used to be given the Treat P value, so
+        // the two always agreed; PAP-Link shows them apart (Treat P 11.0, Manual P 0.0).
+        // The offset was found by changing it on a card: with 9.00 stored here PAP-Link
+        // shows Manual P 9.0 and Treat P unchanged (GitLab #421).  Zero is what every
+        // card seen so far holds.  Above 35 cmH2O is not a reading.
+        settings.CPAP_ManualP = (u16(0x0C) <= 3500) ? u16(0x0C) / 100.0f : 0.0f;
         if (pressureOk(u16(0x18))) settings.CPAP_InitialP = u16(0x18) / 100.0f;
         settings.CPAP_SmartC  = u8(0x36) != 0;
         break;
@@ -2313,10 +2607,22 @@ bool BmcG3xData::DecodeTsBlock(const QByteArray& ts, BmcMachineSettings& setting
         settings.AutoS_MinEPAP     = u16(0x0E) / 100.0f;
         settings.AutoS_MaxIPAP     = u16(0x16) / 100.0f;
         if (pressureOk(u16(0x18))) settings.AutoS_InitialEPAP = u16(0x18) / 100.0f;
-        settings.AutoS_PS          = u16(0x2A) / 100.0f;
         // AutoS holds PS fixed while EPAP floats, so minimum IPAP is exactly
-        // min EPAP + PS.  Derived: no confirmed field carries it.
-        settings.AutoS_MinIPAP     = settings.AutoS_MinEPAP + settings.AutoS_PS;
+        // min EPAP + PS.  Firmware stores one of the pair and leaves the other field
+        // zero, matching what its own settings screen offers: the E5 B25A Plus stores
+        // PS (0x2A), the G3 B20A stores Min IPAP (0x14).  Both checked against PAP-Link;
+        // see GitLab #419 for the G3 B20A.  A Min IPAP outside Min EPAP..Max IPAP is
+        // not a reading, and leaves PS at zero ("not known") as before.
+        if (u16(0x2A) > 0) {
+            settings.AutoS_PS      = u16(0x2A) / 100.0f;
+            settings.AutoS_MinIPAP = settings.AutoS_MinEPAP + settings.AutoS_PS;
+        } else if (u16(0x14) >= u16(0x0E) && u16(0x14) <= u16(0x16)) {
+            settings.AutoS_MinIPAP = u16(0x14) / 100.0f;
+            settings.AutoS_PS      = (u16(0x14) - u16(0x0E)) / 100.0f;
+        } else {
+            settings.AutoS_PS      = 0.0f;
+            settings.AutoS_MinIPAP = settings.AutoS_MinEPAP;
+        }
         settings.AutoS_RiseTime    = riseSecs();
         settings.AutoS_ISENS       = sens(u8(0x30), (flags & 0x20) != 0);
         settings.AutoS_ESENS       = sens(u8(0x31), (flags & 0x40) != 0);
@@ -2363,6 +2669,24 @@ bool BmcG3xData::DecodeTsBlock(const QByteArray& ts, BmcMachineSettings& setting
     if (rawTube >= 0 && rawTube <= 3) {
         settings.AirTubeType      = static_cast<BmcAirTubeType>(rawTube);
         settings.AirTubeTypeKnown = true;
+    }
+
+    // Heated tube level (0x88), the byte after the humidifier level: 0–5, the options
+    // registered on BMC_HEATEDTUBE_LEVEL.  Levels 3 and 4 were checked against PAP-Link
+    // on a G3 B20A (GitLab #419); before that the field was not read and every
+    // heated-tube night was reported as "Off".  Cards with an unheated tube carry a
+    // value here too (5 on those seen), so bmc_loader.cpp publishes it only for a
+    // heated tube.
+    //
+    // Bit 3 of the 0x8A flags means "Auto", as bit 2 does for the humidifier, and takes
+    // the place of the stored level: on a G3 A20 with flags 0x0C, PAP-Link shows "Auto"
+    // on a night that stores 3 and on one that stores 5.  Option 6 is registered as
+    // "Auto" on BMC_HEATEDTUBE_LEVEL.
+    const int rawTubeLevel = u8(0x88);
+    if (flags & 0x08) {
+        settings.HeatedTubeLevel = 6;
+    } else if (rawTubeLevel <= 5) {
+        settings.HeatedTubeLevel = rawTubeLevel;
     }
 
     return true;
@@ -2434,99 +2758,6 @@ bool BmcG3xData::ApplySetFileSettings(BmcMachineSettings& settings) const
     return decoded;
 }
 
-/// @brief Decides which waveform offset the leak channel is read from, once per device.
-///
-/// Firmware SC.72 (user version G3-2.11.x) populates 0x52A with unintentional leak.
-/// Firmware SC.74+ (user version G3-2.12.x+) leaves 0x52A at zero and uses 0x568.
-/// Selection is by firmware version string where recognised, otherwise by sampling
-/// packets: if fewer than 10% carry a non-zero 0x52A the field is treated as dead and
-/// 0x568 is used instead.
-///
-/// The sampling is deliberately spread over up to @c kProbeDays days and takes far more
-/// packets than the previous implementation, which probed only the first 200 packets of
-/// the day currently being read.  That was both too small a sample and the wrong scope:
-/// on the E5 B25A Plus reference card the non-zero fraction hovers near the 10% threshold
-/// (11.5%–25% on most nights, but 3%–5% on four of nineteen), so the per-day probe
-/// selected a *different* field on those four nights.  Because 0x568 carries a ~15.7 L/min
-/// pressure-independent baseline while 0x52A sits near zero, the leak graph jumped between
-/// two unrelated signals from one night to the next on the same device and mask.
-///
-/// @return kG3xOffsetLeak (0x52A) or kG3xOffsetAlternateLeak (0x568).
-int BmcG3xData::ResolveLeakFieldOffset()
-{
-    if (leakFieldOffsetCache >= 0) {
-        return leakFieldOffsetCache;
-    }
-
-    const QString fwVer = ReadMachineInfo().FirmwareVersion;
-    if (fwVer.contains(QLatin1String("G3-2.11.")) || fwVer.contains(QLatin1String(".SC.72"))) {
-        leakFieldOffsetCache = kG3xOffsetLeak;          // SC.72 / G3-2.11.x
-        qDebug() << "BmcG3xData: leak field 0x52A selected by firmware version" << fwVer;
-        return leakFieldOffsetCache;
-    }
-    if (fwVer.startsWith(QLatin1String("G3-2."))) {
-        leakFieldOffsetCache = kG3xOffsetAlternateLeak; // G3-2.12.x+ / SC.74+
-        qDebug() << "BmcG3xData: leak field 0x568 selected by firmware version" << fwVer;
-        return leakFieldOffsetCache;
-    }
-
-    // Firmware not recognised (e.g. the E5 platform) — sample the data itself.
-    constexpr int kProbeDays            = 5;
-    constexpr int kProbePacketsPerDay   = 2000;
-    int probeTotal      = 0;
-    int probeNonZero52A = 0;
-    int daysProbed      = 0;
-
-    for (const G3xDayEntry& entry : dayEntries) {
-        if (daysProbed >= kProbeDays) {
-            break;
-        }
-        if (entry.WaveLength == 0) {
-            continue;
-        }
-        qint64 startRaw = 0;
-        QFile probeFile(WaveformFileFor(entry.WaveStartOffset, &startRaw));
-        if (!probeFile.open(QIODevice::ReadOnly)) {
-            continue;
-        }
-        const qint64 startLocal = (startRaw / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
-        probeFile.seek(std::max<qint64>(0, startLocal));
-
-        int packetsThisDay = 0;
-        while (packetsThisDay < kProbePacketsPerDay) {
-            const QByteArray probePkt = probeFile.read(kG3xWaveformPacketSize);
-            if (probePkt.size() < static_cast<int>(kG3xWaveformPacketSize)) {
-                break;
-            }
-            if (static_cast<unsigned char>(probePkt[0]) != 0xAD ||
-                static_cast<unsigned char>(probePkt[1]) != 0xAA) {
-                continue;
-            }
-            if (ReadUInt16LEPtr(probePkt.constData(), kG3xOffsetLeak) > 0) {
-                ++probeNonZero52A;
-            }
-            ++packetsThisDay;
-            ++probeTotal;
-        }
-        probeFile.close();
-        if (packetsThisDay > 0) {
-            ++daysProbed;
-        }
-    }
-
-    leakFieldOffsetCache = (probeTotal > 0 && probeNonZero52A < probeTotal / 10)
-                               ? kG3xOffsetAlternateLeak
-                               : kG3xOffsetLeak;
-
-    qDebug() << "BmcG3xData: leak field"
-             << (leakFieldOffsetCache == kG3xOffsetLeak ? "0x52A" : "0x568")
-             << "selected by probe (firmware" << fwVer << "not recognised) -"
-             << probeNonZero52A << "of" << probeTotal << "packets non-zero at 0x52A across"
-             << daysProbed << "day(s)";
-
-    return leakFieldOffsetCache;
-}
-
 /// @brief Reads the waveform ring geometry (file size × file count) from the IDX header.
 ///
 /// Only the file count is taken from the header: every reader in this file assumes the
@@ -2556,6 +2787,8 @@ void BmcG3xData::ParseWaveformRingGeometry(const QByteArray& idxBytes)
 /// @return Path of the .00x file holding that byte.
 QString BmcG3xData::WaveformFileFor(quint64 virtualByteOffset, qint64* localOffset) const
 {
+    // Ring offsets mean nothing in archive mode; every read there goes through OpenWaveSpans().
+    Q_ASSERT(archive == nullptr);
     const quint64 fileIndex = (virtualByteOffset / kG3xWaveformFileSpan) %
                               static_cast<quint64>(std::max(1, waveFileCount));
     if (localOffset) {
@@ -2677,6 +2910,11 @@ QList<QDateTime> BmcG3xData::ReadWaveformPacketTimestamps(quint32 startOffset, q
 QByteArray BmcG3xData::ReadVirtualWaveformBytes(quint64 virtualByteOffset, int byteCount) const
 {
     QByteArray output;
+    // Ring offsets mean nothing in archive mode; every read there goes through OpenWaveSpans().
+    Q_ASSERT(archive == nullptr);
+    if (archive != nullptr) {
+        return output;
+    }
     output.reserve(byteCount);
 
     quint64 currentOffset = virtualByteOffset;
@@ -2761,4 +2999,365 @@ quint32 BmcG3xData::ReadUInt32LE(const QByteArray& bytes, int offset)
            (static_cast<quint32>(p[1]) << 8)  |
            (static_cast<quint32>(p[2]) << 16) |
            (static_cast<quint32>(p[3]) << 24);
+}
+
+// ============================================================
+// Night archive support (CardArchive, GitLab #380)
+// ============================================================
+
+void BmcG3xData::SetArchive(CardArchive* newArchive)
+{
+    archive = newArchive;
+}
+
+/// @brief Where on the card a night's waveform lies: one range per ring file it touches.
+///
+/// The record's range is in the unwrapped virtual address space, so a night that crosses
+/// the ring's wrap point simply runs on into the next 64 MiB stretch; WaveformFileFor()
+/// maps each stretch to its physical file.  Each range starts on a packet boundary within
+/// its file and is clipped to the file's actual size.  A change to this logic must raise
+/// kBmcG3xCaptureRule.
+///
+/// @param indexedBytes If non-null, receives the whole-packet bytes the index says the
+///        night holds, before clipping to what the files actually contain.  Less in the
+///        returned ranges means the ring files are short of the index (a truncated copy).
+std::vector<BmcG3xData::WaveRange> BmcG3xData::CardWaveRanges(const G3xDayEntry& entry, qint64* indexedBytes) const
+{
+    std::vector<WaveRange> ranges;
+    if (indexedBytes != nullptr) {
+        *indexedBytes = 0;
+    }
+    const quint64 waveStart = entry.WaveStartOffset;
+    const quint64 waveEnd   = entry.WaveEndOffset;
+    if (waveEnd <= waveStart) {
+        return ranges;
+    }
+
+    const int startFileIndex = static_cast<int>(waveStart / kG3xWaveformFileSpan);
+    const int endFileIndex   = static_cast<int>((waveEnd - 1) / kG3xWaveformFileSpan);
+
+    for (int fileIndex = startFileIndex; fileIndex <= endFileIndex; ++fileIndex) {
+        const quint64 segmentBase = static_cast<quint64>(fileIndex) * kG3xWaveformFileSpan;
+
+        WaveRange range;
+        range.path        = WaveformFileFor(segmentBase, nullptr);
+        range.virtualBase = segmentBase;
+        const qint64 fileSize = QFileInfo(range.path).size();    // 0 if the file is missing
+
+        qint64 localStart = (fileIndex == startFileIndex)
+                                ? static_cast<qint64>(waveStart - segmentBase) : 0;
+        qint64 localEnd   = static_cast<qint64>(std::min<quint64>(waveEnd - segmentBase,
+                                                                  kG3xWaveformFileSpan));
+        if (indexedBytes != nullptr && localEnd > localStart) {
+            const qint64 alignedStart = (localStart / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+            *indexedBytes += ((localEnd - alignedStart) / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+        }
+        localStart = std::max<qint64>(0, std::min(localStart, fileSize));
+        localEnd   = std::max<qint64>(0, std::min(localEnd,   fileSize));
+        if (localEnd <= localStart) {
+            continue;
+        }
+
+        range.start = (localStart / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+        range.end   = localEnd;
+        ranges.push_back(range);
+    }
+    return ranges;
+}
+
+/// @brief Opens the devices holding a night's waveform packets, in recording order.
+///
+/// This is the one way waveform packets are reached, for import, for the leak-field probe
+/// and for the night archive, so all three see the same bytes.
+///   - Reading the card: one span per ring file the night touches (see CardWaveRanges()).
+///   - Archive mode: a single span over the night's decompressed archive segment.  A
+///     segment that cannot be read is recorded for UnreadableNights() and no span is
+///     returned, which the caller treats as a night without waveform.
+///
+/// @param readFailed If non-null: set true when a ring file that holds part of the night
+///        could not be opened.  The spans returned are then not the whole night.
+std::vector<BmcG3xData::WaveSpan> BmcG3xData::OpenWaveSpans(const G3xDayEntry& entry, bool* readFailed) const
+{
+    std::vector<WaveSpan> spans;
+
+    if (archive != nullptr) {
+        if (!entry.HasSegment) {
+            return spans;
+        }
+        bool ok = false;
+        const QByteArray data = archive->read(entry.Segment, &ok);
+        if (!ok) {
+            qWarning() << "BmcG3xData: the backup's waveform for" << entry.Date.toString(Qt::ISODate)
+                       << "could not be read; importing that night without it";
+            QMutexLocker locker(&unreadableMutex);
+            if (!unreadableNights.contains(entry.Date)) {
+                unreadableNights.append(entry.Date);
+            }
+            return spans;
+        }
+        auto buffer = std::make_unique<QBuffer>();
+        buffer->setData(data);
+        if (!buffer->open(QIODevice::ReadOnly)) {
+            return spans;
+        }
+        WaveSpan span;
+        span.end    = data.size();
+        span.device = std::move(buffer);
+        spans.push_back(std::move(span));
+        return spans;
+    }
+
+    for (const WaveRange& range : CardWaveRanges(entry)) {
+        std::unique_ptr<QIODevice> file = OpenRingFile(range.path);
+        if (!file) {
+            // The file has these bytes (its size said so) but cannot be read.
+            if (readFailed != nullptr) {
+                *readFailed = true;
+            }
+            continue;
+        }
+        WaveSpan span;
+        span.start       = range.start;
+        span.end         = range.end;
+        span.virtualBase = range.virtualBase;
+        span.device      = std::move(file);
+        spans.push_back(std::move(span));
+    }
+    return spans;
+}
+
+std::unique_ptr<QIODevice> BmcG3xData::OpenRingFile(const QString& path) const
+{
+    auto file = std::make_unique<QFile>(path);
+    if (!file->open(QIODevice::ReadOnly)) {
+        return nullptr;
+    }
+    return file;
+}
+
+const BmcG3xData::G3xDayEntry* BmcG3xData::EntryForHandle(int handle) const
+{
+    if (handle < 0 || handle >= dayEntries.size()) {
+        return nullptr;
+    }
+    return &dayEntries.at(handle);
+}
+
+/// @brief One record per IDX day that has waveform data.
+///
+/// A G3X index gives each night's extent, so its size and span are known without reading
+/// the waveform: the archive can decide what to skip from the index alone.
+QList<BmcArchiveRecord> BmcG3xData::ArchiveRecords()
+{
+    // The newest night can still grow, so it is not final.  A record dated in the future
+    // (a device clock fault) must not take that place from the real one.
+    const QDate latestPlausible = QDate::currentDate().addDays(1);
+    QDate newest;
+    for (const G3xDayEntry& entry : dayEntries) {
+        if (entry.Date <= latestPlausible && (!newest.isValid() || entry.Date > newest)) {
+            newest = entry.Date;
+        }
+    }
+
+    QList<BmcArchiveRecord> records;
+    for (int i = 0; i < dayEntries.size(); ++i) {
+        const G3xDayEntry& entry = dayEntries.at(i);
+        if (entry.WaveLength == 0) {
+            continue;
+        }
+
+        BmcArchiveRecord record;
+        record.handle     = i;
+        record.info.date  = entry.Date;
+        record.info.first = entry.StartTimestamp;
+        record.info.last  = entry.EndTimestamp.addSecs(-1);
+
+        if (archive != nullptr) {
+            record.info.bytes    = entry.Segment.bytes;
+            record.info.final    = entry.Segment.final;
+            record.info.complete = entry.Segment.complete;
+            record.info.rule     = entry.Segment.rule;
+        } else {
+            qint64 bytes = 0;
+            qint64 indexedBytes = 0;
+            for (const WaveRange& range : CardWaveRanges(entry, &indexedBytes)) {
+                bytes += ((range.end - range.start) / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+            }
+            if (bytes == 0) {
+                continue;       // indexed, but the ring files do not hold it
+            }
+            record.info.bytes    = bytes;
+            record.info.final    = entry.Date < newest;
+            // Complete only if nothing was lost to the ring and the files hold everything
+            // the index lists: a cut-short copy of the card must not pass for the whole night.
+            record.info.complete = !entry.WaveTailOnly && bytes == indexedBytes;
+            record.info.rule     = kBmcG3xCaptureRule;
+        }
+        records.append(record);
+    }
+    return records;
+}
+
+QByteArray BmcG3xData::ReadArchiveRecordBytes(BmcArchiveRecord& rec, const std::function<bool()>& aborted)
+{
+    const G3xDayEntry* entry = EntryForHandle(rec.handle);
+    if (entry == nullptr || (aborted && aborted())) {
+        return QByteArray();
+    }
+
+    // Read in pieces of 4 MiB (a whole number of packets) so a cancel is seen promptly.
+    constexpr qint64 kChunk = 4 * 1024 * 1024;
+
+    QByteArray packets;
+    bool failed = false;
+    std::vector<WaveSpan> spans = OpenWaveSpans(*entry, &failed);
+    for (WaveSpan& span : spans) {
+        qint64 remaining = ((span.end - span.start) / kG3xWaveformPacketSize) * kG3xWaveformPacketSize;
+        if (remaining <= 0 || !span.device->seek(span.start)) {
+            continue;
+        }
+        while (remaining > 0) {
+            const qint64 want = std::min(remaining, kChunk);
+            const QByteArray part = span.device->read(want);
+            if (part.size() < want) {
+                // The file's size said these bytes are there and they did not come: an
+                // error.  A short night must not be stored as if it were what the card holds.
+                failed = true;
+                break;
+            }
+            packets.append(part);
+            remaining -= want;
+            if (aborted && aborted()) {
+                return QByteArray();
+            }
+        }
+    }
+    if (failed) {
+        rec.readFailed = true;      // an error, not a night without waveform
+        return QByteArray();
+    }
+    if (packets.isEmpty()) {
+        return QByteArray();
+    }
+
+    // first, last and complete were set by ArchiveRecords() from the index and the file
+    // sizes; what was read confirms the size.
+    rec.info.first = entry->StartTimestamp;
+    rec.info.last  = entry->EndTimestamp.addSecs(-1);
+    rec.info.bytes = packets.size();
+    return packets;
+}
+
+int BmcG3xData::PacketSize() const
+{
+    return static_cast<int>(kG3xWaveformPacketSize);
+}
+
+/// @brief The times of the first and last valid packets in a buffer of G3X waveform packets.
+bool BmcG3xData::DescribePackets(const QByteArray& packets, QDateTime& first, QDateTime& last) const
+{
+    const int packetSize = static_cast<int>(kG3xWaveformPacketSize);
+    if (packets.isEmpty() || (packets.size() % packetSize) != 0) {
+        return false;
+    }
+    const int count = static_cast<int>(packets.size() / packetSize);
+
+    const auto timeOf = [&packets, packetSize](int index, QDateTime* out) {
+        const char* p = packets.constData() + static_cast<qsizetype>(index) * packetSize;
+        return static_cast<unsigned char>(p[0]) == 0xAD && static_cast<unsigned char>(p[1]) == 0xAA
+               && DecodeG3xTimestamp(p, 0x04, out);
+    };
+
+    QDateTime firstTime, lastTime;
+    int i = 0;
+    while (i < count && !timeOf(i, &firstTime)) {
+        ++i;
+    }
+    if (i == count) {
+        return false;
+    }
+    int j = count - 1;
+    while (j > i && !timeOf(j, &lastTime)) {
+        --j;
+    }
+    if (j == i) {
+        lastTime = firstTime;
+    }
+
+    first = firstTime;
+    last  = lastTime;
+    return true;
+}
+
+QString BmcG3xData::BaseName() const
+{
+    return QFileInfo(idxFilePath).completeBaseName();
+}
+
+/// @brief The card's index-class files: the .idx and the .evt, .log and .set it refers to.
+QStringList BmcG3xData::IndexFileNames() const
+{
+    static const QStringList kIndexSuffixes { "idx", "evt", "log", "set" };
+
+    const QString base = BaseName();
+    QStringList names;
+    const QFileInfoList files = QDir(dirPath).entryInfoList(QDir::Files, QDir::Name);
+    for (const QFileInfo& file : files) {
+        if (file.completeBaseName().compare(base, Qt::CaseInsensitive) == 0
+            && kIndexSuffixes.contains(file.suffix().toLower())) {
+            names.append(file.fileName());
+        }
+    }
+    return names;
+}
+
+bool BmcG3xData::IndexDateRange(QDate* first, QDate* last) const
+{
+    QDate earliest, latest;
+    for (const G3xDayEntry& entry : dayEntries) {
+        if (!entry.Date.isValid()) {
+            continue;
+        }
+        if (!earliest.isValid() || entry.Date < earliest) {
+            earliest = entry.Date;
+        }
+        if (!latest.isValid() || entry.Date > latest) {
+            latest = entry.Date;
+        }
+    }
+    if (!earliest.isValid()) {
+        return false;
+    }
+    if (first != nullptr) {
+        *first = earliest;
+    }
+    if (last != nullptr) {
+        *last = latest;
+    }
+    return true;
+}
+
+/// @brief True for the card's .00x waveform files: the base name and a three-digit extension.
+bool BmcG3xData::IsRingFileName(const QString& fileName) const
+{
+    const QFileInfo file(fileName);
+    if (file.completeBaseName().compare(BaseName(), Qt::CaseInsensitive) != 0) {
+        return false;
+    }
+    const QString suffix = file.suffix();
+    if (suffix.size() != 3) {
+        return false;
+    }
+    for (const QChar c : suffix) {
+        if (!c.isDigit()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+QList<QDate> BmcG3xData::UnreadableNights() const
+{
+    QMutexLocker locker(&unreadableMutex);
+    return unreadableNights;
 }

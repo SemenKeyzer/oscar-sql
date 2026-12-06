@@ -235,6 +235,10 @@ void init()
     schema::channel.add(GRP_OXI, new Channel(OXI_Plethy          = 0x1802, WAVEFORM,    MT_OXIMETER, SESSION, STR_GRAPH_Oxi_Plethy,
             QObject::tr("Plethysmogram"), QObject::tr("An optical Photo-plethysmogram showing heart rhythm"), QObject::tr("Plethy"),     STR_UNIT_Hz,           DEFAULT,    QColor(64, 64, 64)));
 
+    schema::channel.add(GRP_OXI, new Channel(OXI_NasalFlow = 0x1806, WAVEFORM, MT_OXIMETER, SESSION, "NasalFlow",
+            QObject::tr("Nasal Flow"), QObject::tr("Nasal airflow from a sleep screener's cannula, as the pressure it recorded"), QObject::tr("Nasal Flow"),
+            QObject::tr("Pa"), DEFAULT, QColor(0x20, 0x60, 0xa0)));
+
     schema::channel.add(GRP_OXI, new Channel(OXI_Perf             = 0x1805, WAVEFORM,   MT_OXIMETER, SESSION, STR_GRAPH_Oxi_Perf,
             QObject::tr("Perfusion Index"), QObject::tr("A relative assessment of the pulse strength at the monitoring site"), QObject::tr("Perf. Index %"), STR_UNIT_Percentage,     DEFAULT,   QColor("magenta")));
 
@@ -507,6 +511,58 @@ void resetChannels()
         loader->initChannels();
     }
     setOrders();
+    snapshotDefaults();
+}
+
+void snapshotDefaults()
+{
+    for (Channel *c : schema::channel.channels) {
+        c->snapshotDefaults();
+    }
+}
+
+void resetChannelsToDefaults()
+{
+    for (Channel *c : schema::channel.channels) {
+        c->resetToDefaults();
+    }
+}
+
+void Channel::snapshotDefaults()
+{
+    if (m_hasDefaults) {
+        return;
+    }
+    m_defaults.enabled = m_enabled;
+    m_defaults.color = m_defaultcolor;
+    m_defaults.fullname = m_fullname;
+    m_defaults.label = m_label;
+    m_defaults.description = m_description;
+    m_defaults.lowerThreshold = m_lowerThreshold;
+    m_defaults.upperThreshold = m_upperThreshold;
+    m_defaults.lowerThresholdColor = m_lowerThresholdColor;
+    m_defaults.upperThresholdColor = m_upperThresholdColor;
+    m_defaults.showInOverview = m_showInOverview;
+    m_defaults.type = m_type;
+    m_hasDefaults = true;
+}
+
+void Channel::resetToDefaults()
+{
+    if (!m_hasDefaults) {
+        return;
+    }
+    m_enabled = m_defaults.enabled;
+    m_defaultcolor = m_defaults.color;
+    m_fullname = m_defaults.fullname;
+    m_label = m_defaults.label;
+    m_description = m_defaults.description;
+    m_lowerThreshold = m_defaults.lowerThreshold;
+    m_upperThreshold = m_defaults.upperThreshold;
+    m_lowerThresholdColor = m_defaults.lowerThresholdColor;
+    m_upperThresholdColor = m_defaults.upperThresholdColor;
+    m_showInOverview = m_defaults.showInOverview;
+    m_type = m_defaults.type;
 }
 
 Channel::Channel(ChannelID id, ChanType type, MachineType machtype, ScopeType scope, QString code, QString fullname,

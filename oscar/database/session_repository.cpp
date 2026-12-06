@@ -64,8 +64,10 @@ qint64 SessionRepository::create(const SessionData& data)
         }
         return -1;
     }
+#ifdef DBDEBUG
     if (data.summaryOnly && data.machineId != 0)
         qDebug() << "SessionRepository::create() summary only session" << data.sessionId;
+#endif
 
     return query.lastInsertId().toLongLong();
 }

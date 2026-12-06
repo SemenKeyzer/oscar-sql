@@ -28,6 +28,9 @@ private slots:
     // Building the session
     void testArchiveSessionContents();
     void testArchiveSessionStoppedMinutes();
+
+    // Events from the card's log
+    void testLogEventsFlaggedAtTheirEnd();
 };
 DECLARE_TEST(SefamTests)
 

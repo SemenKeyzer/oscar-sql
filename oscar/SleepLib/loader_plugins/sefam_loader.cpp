@@ -1,8 +1,8 @@
 /* SEFAM Loader Implementation
  *
  * Detects and imports SEFAM CPAP SD cards. See sefam_loader.h for the class
- * interface, Notes/loaders/SEFAM_LOADER_DESIGN.md for the design rationale and
- * Notes/loaders/SEFAM_REVE_CARD_ANALYSIS.md for the card format.
+ * interface, Notes/Formats/Sefam/SEFAM_LOADER_DESIGN.md for the design rationale and
+ * Notes/Formats/Sefam/SEFAM_REVE_CARD_ANALYSIS.md for the card format.
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -30,27 +30,6 @@
 #include <QSettings>
 
 using SefamParsing::ChannelSpec;
-
-/*! \name Hypopnea flag placement
-    The card records no duration for hypopneas — the log argument is zero in
-    about 97% of code 5 and 6 records — so their flags cannot be placed at the
-    event start the way apneas can. Left at the log timestamp they render at the
-    event end, roughly 15 seconds later than the manufacturer's own report shows
-    them, on this patient's most frequent event type.
-
-    These constants shift the flag back by the manufacturer's published mean
-    durations for the validated card so most hypopneas land near their true
-    start. This is a **display-placement heuristic, not measured data**: real
-    durations vary, so individual events are approximate in either direction.
-    The stored event duration remains zero, which is why no duration appears in
-    the tooltip.
-
-    Remove these once the per-event extent is recovered — Y17 is the suspected
-    source. See Notes/loaders/SEFAM_REVE_CARD_ANALYSIS.md, open problem 1.
-    @{ */
-constexpr qint64 kObstructiveHypopneaPlacementMs = 16000;   //!< Vendor mean, 16 s
-constexpr qint64 kCentralHypopneaPlacementMs     = 15000;   //!< Vendor mean, 15 s
-/*! @} */
 
 /*! \brief Width of the therapy-pressure smoothing window, in seconds.
 
@@ -770,6 +749,54 @@ static void applyArchiveSettings(Session *session,
     }
 }
 
+void SefamLoader::addLogEvents(Session *session, const QVector<SefamParsing::LogRecord> &log,
+                               qint64 utcEpoch, qint64 startMs, qint64 endMs)
+{
+    EventList *oa    = session->AddEventList(CPAP_Obstructive, EVL_Event);
+    EventList *ca    = session->AddEventList(CPAP_ClearAirway, EVL_Event);
+    // OH/CH lists are created on the first event: an empty list would record
+    // the device as able to score them (GitLab #261).
+    EventList *oh    = nullptr;
+    EventList *ch    = nullptr;
+    EventList *snore = session->AddEventList(CPAP_VSnore,      EVL_Event);
+    EventList *fl    = session->AddEventList(CPAP_FlowLimit,   EVL_Event);
+
+    for (const SefamParsing::LogRecord &rec : log) {
+        const qint64 offsetMs = (rec.utcSeconds - utcEpoch) * 1000LL;
+        if (offsetMs < 0 || offsetMs > (endMs - startMs)) { continue; }
+
+        // The log timestamp is the event END: reading it as a start produces
+        // impossible overlaps between consecutive events.  OSCAR flags an event at
+        // its end, with the duration as the flag's value, so the timestamp is used
+        // as it is (GitLab #462).  This loader used to move apnea flags back by the
+        // duration, and hypopnea flags back by a fixed 15 or 16 s, in the belief
+        // that ResMed flags at the start; measured against flow, ResMed flags at
+        // the end (Notes/Investigations/EVENT_FLAG_TIME_SURVEY_2026-11-30.md).
+        const qint64 when = startMs + offsetMs;
+
+        switch (rec.code) {
+        case SefamParsing::kLogObstructiveApnea:
+            oa->AddEvent(when, rec.arg / 10.0f); break;      // arg is 0.1 s
+        case SefamParsing::kLogCentralApnea:
+            ca->AddEvent(when, rec.arg / 10.0f); break;
+        // The card distinguishes the two mechanisms, so each goes to its own
+        // channel. The stored duration is zero because the card does not report one.
+        case SefamParsing::kLogObstructiveHypop:
+            if (!oh) oh = session->AddEventList(CPAP_ObstructiveHypopnea, EVL_Event);
+            oh->AddEvent(when, 0); break;
+        case SefamParsing::kLogCentralHypopnea:
+            if (!ch) ch = session->AddEventList(CPAP_CentralHypopnea, EVL_Event);
+            ch->AddEvent(when, 0); break;
+        case SefamParsing::kLogSnore:
+            snore->AddEvent(when, 0); break;
+        case SefamParsing::kLogFlowLimitation:
+            fl->AddEvent(when, 0); break;
+        default:
+            break;      // administrative codes are parsed but not imported
+        }
+    }
+}
+
 /*! \brief Add a session's events from its archive block, for cards with no log.
     \param session  Session to add to.
     \param summary  The session's archive block.
@@ -1210,55 +1237,7 @@ int SefamLoader::Open(const QString &path)
         // arithmetic is needed. This requires the UTC epoch, which the short
         // header variant does not carry.
         if (!data.log.isEmpty() && data.header.utcEpoch != 0) {
-            EventList *oa    = session->AddEventList(CPAP_Obstructive, EVL_Event);
-            EventList *ca    = session->AddEventList(CPAP_ClearAirway, EVL_Event);
-            // OH/CH lists are created on the first event: an empty list would record
-            // the device as able to score them (GitLab #261).
-            EventList *oh    = nullptr;
-            EventList *ch    = nullptr;
-            EventList *snore = session->AddEventList(CPAP_VSnore,      EVL_Event);
-            EventList *fl    = session->AddEventList(CPAP_FlowLimit,   EVL_Event);
-
-            for (const SefamParsing::LogRecord &rec : data.log) {
-                const qint64 offsetMs = (rec.utcSeconds - data.header.utcEpoch) * 1000LL;
-                if (offsetMs < 0 || offsetMs > (endMs - startMs)) { continue; }
-                const qint64 when = startMs + offsetMs;
-
-                // The log timestamp is the event END: reading it as a start
-                // produces impossible overlaps between consecutive events, and
-                // apnea flags placed there render visibly late against the
-                // manufacturer's own waveform report.
-                //
-                // OSCAR flags are drawn as a bare vertical line at the event
-                // timestamp — gFlagsLine's FLAG branch ignores the duration
-                // entirely (it surfaces only in the tooltip). ResMed, the
-                // reference loader, passes the EDF+ annotation *onset*, so the
-                // convention is flag-at-start. Subtract the duration to match.
-                const qint64 durMs = static_cast<qint64>(rec.arg) * 100;   // arg is 0.1 s
-
-                switch (rec.code) {
-                case SefamParsing::kLogObstructiveApnea:
-                    oa->AddEvent(when - durMs, rec.arg / 10.0f); break;
-                case SefamParsing::kLogCentralApnea:
-                    ca->AddEvent(when - durMs, rec.arg / 10.0f); break;
-                // The card distinguishes the two mechanisms, so each goes to its own
-                // channel. The stored duration stays zero because the card does not
-                // report one; only the flag placement is corrected, using the vendor's
-                // published mean durations (see the constants above).
-                case SefamParsing::kLogObstructiveHypop:
-                    if (!oh) oh = session->AddEventList(CPAP_ObstructiveHypopnea, EVL_Event);
-                    oh->AddEvent(when - kObstructiveHypopneaPlacementMs, 0); break;
-                case SefamParsing::kLogCentralHypopnea:
-                    if (!ch) ch = session->AddEventList(CPAP_CentralHypopnea, EVL_Event);
-                    ch->AddEvent(when - kCentralHypopneaPlacementMs, 0); break;
-                case SefamParsing::kLogSnore:
-                    snore->AddEvent(when, 0); break;
-                case SefamParsing::kLogFlowLimitation:
-                    fl->AddEvent(when, 0); break;
-                default:
-                    break;      // administrative codes are parsed but not imported
-                }
-            }
+            addLogEvents(session, data.log, data.header.utcEpoch, startMs, endMs);
         } else if (!data.log.isEmpty()) {
             qWarning() << "Sefam:" << d
                        << "has no UTC epoch in its header — events skipped";

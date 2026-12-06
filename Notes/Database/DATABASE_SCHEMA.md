@@ -283,7 +283,11 @@ CREATE TABLE respiratory_events (
 )
 ```
 
-**Event Types:** 0=Obstructive, 1=Unclassified, 2=Hypopnea, 3=RERA, 4=Clear Airway, 5=User-flagged
+**Event Types:** 1 = the channel counts toward AHI (obstructive, clear airway, unclassified apnea, hypopnea of any kind), 0 = any other flag or span channel, RERA included. The list is OSCAR's own `ahiChannels`. Until #464 RERA rows had a 1. `channel_id` says which event it is.
+
+**Times:** OSCAR flags an event at its end. `end_time` is that flag time (the time the Daily page shows), `duration` is the flag's value in seconds, and `start_time` is `end_time` minus the duration. Until #461 `start_time` held the flag time and `end_time` was one duration later; rows written before are rebuilt when the profile is next opened. A few flags carry a value that is not a duration (a count or a status byte); their `end_time` is still right, their `start_time` and `duration` mean nothing.
+
+**Desaturation:** filled only for calculated SpO2 drops (channel SpO2 Drop): the depth of the drop in SpO2 points, from the baseline to the lowest reading. Empty for every other channel, and for drops flagged before OSCAR recorded the depth (2026-10-21) until the oximetry is recalculated. Since #470.
 
 **Note:** `profile_id` and `channel_id` added in v12. `channel_id` references the OSCAR channel ID constant (not a FK to the channels table).
 
@@ -346,6 +350,12 @@ CREATE TABLE session_slices (
 
 ### 14. channels
 Per-profile channel customizations.
+
+**Note (2026-11-25, schema v20):** this section describes v19 and earlier. From v20 `channels` is a
+read-only view, and its indexes `idx_channels_profile`, `idx_channels_code` and
+`idx_channels_lookup` are gone. The channel data is in three tables: `channel_defaults` (global code
+defaults), `profile_channel_overrides` (only what a profile changed) and `channels_legacy` (the old
+rows, until converted at startup). See `DATABASE_SCHEMA_REFERENCE.md`, section 13.
 
 ```sql
 CREATE TABLE channels (

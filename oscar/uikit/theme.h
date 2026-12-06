@@ -36,8 +36,10 @@ enum class Role {
     Ink2,            //!< Secondary text
     Ink3,            //!< Muted text, captions, reference lines (palette PlaceholderText)
     Line,            //!< Borders and dividers (palette Mid)
-    Accent,          //!< Primary actions (palette Highlight)
-    AccentInk,       //!< Accent-coloured text on a surface
+    Accent,          //!< Primary action fills (palette Highlight); not for thin lines or icons,
+                     //!< which use AccentInk, since Highlight can be pale (macOS)
+    AccentInk,       //!< Accent-coloured text, icons and outlines on a surface; at least 4.5:1
+                     //!< against it (macOS's pale Highlight is moved to a legible shade)
     AccentSoft,      //!< Pale accent fills (icon boxes, tags, pressed buttons)
     OnAccent,        //!< Text on an Accent background (palette HighlightedText)
     Good,            //!< Better than the averages
@@ -50,7 +52,9 @@ enum class Role {
     BadLine,         //!< Card border when the night is worse
     Neutral,         //!< Changes that are neither better nor worse
     NeutralSoft,
-    Warn,            //!< Warning text
+    NeutralMark,     //!< Neutral for non-text marks (trend arrows, legend swatches); lighter than
+                     //!< Neutral in light mode, where Neutral has nearly the same brightness as Good
+    Warn,           //!< Warning text
     WarnSoft,        //!< Warning background
     WarnLine,        //!< Warning border
     GroupBreath,     //!< "By group" tint: breathing metrics
@@ -59,6 +63,7 @@ enum class Role {
     GroupMaskLine,
     GroupUsage,      //!< "By group" tint: usage metrics
     GroupUsageLine,
+    RowTint,         //!< Tinted alternate rows (Statistics report, Daily's Events and Bookmarks lists)
     Shadow,          //!< Card drop shadow
     Count
 };
@@ -66,6 +71,10 @@ enum class Role {
 //! \brief Returns true when \a palette is dark (its Base colour has lightness below 128),
 //!        the same test the Oximetry Wizard uses
 bool isDark(const QPalette &palette);
+
+//! \brief Returns the WCAG contrast ratio between \a a and \a b, from 1 (same brightness) to 21
+//!        (black on white). The usual minimums are 4.5 for text and 3 for icons and outlines.
+double contrast(const QColor &a, const QColor &b);
 
 //! \brief Returns the colour for \a role derived from \a palette
 QColor color(Role role, const QPalette &palette);

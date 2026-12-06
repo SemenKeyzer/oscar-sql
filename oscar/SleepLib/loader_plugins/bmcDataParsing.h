@@ -4,9 +4,47 @@
 #include <QDate>
 #include <QDataStream>
 #include <QList>
+#include <QMutex>
+#include <QString>
+#include <QStringList>
+
+#include <functional>
+#include <memory>
+
+#include "SleepLib/card_archive.h"
 
 constexpr int kBmcLegacyWaveformSamples = 25;
 constexpr int kBmcExtendedWaveformSamples = 50;
+
+/// @name G2S pressure wave
+/// The legacy waveform packet's PressureWave[25] (offset 0x08) is tenths of cmH2O on the
+/// G3 and E5, but on the G2S it is a raw sensor reading that fits
+/// `raw = 22.84 × cmH2O + 111.5`.  Imported at the G3 scale it read about 20 cmH2O high
+/// (GitLab #393).  The fit is empirical: packet-mean samples against the set pressure in
+/// the same packet, on two G2S A20 machines.  It has not been checked against a measured
+/// reference, so the intercept may be out by about ±0.5 cmH2O.
+/// See Notes/Formats/BMC/Luna/BMC_Legacy_File_Formats.md, section 3.2.1.
+/// @{
+
+/// Gain of the samples returned by BmcG2sPressureWaveToHundredths(): hundredths of cmH2O.
+constexpr double kBmcG2sPressureWaveGain = 0.01;
+
+/// @brief Whether a legacy BMC model stores its pressure wave in G2S raw sensor units
+/// @param model Model name as read from the .USR file, e.g. "G2S A20"
+/// @return true for the G2S platform, whatever the therapy variant after the name
+///
+/// Only the G2S A20 has been seen.  Other G2S variants are assumed to share its sensor
+/// scale, as the G3 A20, G3 B20A and G3 B25A share theirs.
+bool BmcModelUsesG2sPressureWave(const QString& model);
+
+/// @brief Convert one G2S pressure-wave sample to hundredths of cmH2O
+/// @param raw Sample as stored in the waveform packet
+/// @return Pressure in hundredths of cmH2O, held to the range 0 to the largest qint16.
+///         A reading below the sensor's zero (including a zero-filled sample) is
+///         returned as 0 rather than as a negative pressure.
+qint16 BmcG2sPressureWaveToHundredths(qint16 raw);
+
+/// @}
 
 //The raw I:E Ratio value recorded by BMC is transformed using a function that maps the raw
 //value to a percentage: `InspirationPercentage = (100 * rawValue) / (rawValue + 10)`
@@ -72,6 +110,7 @@ enum class BmcRespiratoryEventType
     RERA,       ///< Respiratory Effort Related Arousal
     OH,         ///< Obstructive hypopnea (G3X only; legacy cards never report one)
     CH,         ///< Central hypopnea (G3X only)
+    Snore,      ///< Snore, one per snoring breath (G3X only; EVT type 0x0B)
     Unknown
 };
 
@@ -95,14 +134,30 @@ public:
     int DurationMs = 0; ///< Device-reported breath duration in milliseconds (EVT value2)
 };
 
-/// @brief A pressure snapshot from an EVT 0x42 record.
-/// Used for EVT-only sessions where no waveform packets are present.
+/// @brief A pressure reading for a session that has no waveform packets.
+/// G3X: from an EVT 0x42 record.  Legacy BMC: one per minute of the USR pressure trend
+/// (GitLab #445).
 class BmcPressureSnapshot
 {
 public:
     QDateTime Timestamp;
     int EpapHundredths = 0; ///< EPAP in hundredths of cmH2O
     int IpapHundredths = 0; ///< IPAP in hundredths of cmH2O
+};
+
+/// Gain of BmcPressureSnapshot values: hundredths of cmH2O.
+constexpr double kBmcSnapshotPressureGain = 0.01;
+
+/// @brief One run of a legacy BMC USR trend array (GitLab #445)
+///
+/// A value held for a number of minutes.  Times count from noon of the USR session date.
+/// See Notes/Formats/BMC/Luna/BMC_Legacy_File_Formats.md, section 1.4.
+struct BmcTrendRun
+{
+    int StartMinute = 0;    ///< Minutes after noon of the session date
+    int Minutes = 0;        ///< Length of the run
+    /// 0x81 pressure trend: half cmH2O, 0 = not in use.  0x86 leak trend: about L/min.
+    int Value = 0;
 };
 
 /// @brief The longest plausible single BMC recording session, in minutes (48 hours).
@@ -127,6 +182,12 @@ public:
     /// than holding indeterminate stack data.
     int DurationMinutes = 0;
     QList<BmcRespiratoryEvent> RespiratoryEvents;
+    /// Historic records only: the 0x81 pressure trend, every run in order (including the
+    /// value-0 runs before mask-on and between uses).  Empty for the in-progress session.
+    QList<BmcTrendRun> PressureTrend;
+    /// Historic records only: the 0x86 leak trend, in order.  Not imported: it reads about
+    /// 15-25% above the waveform leak on every model checked, cause unknown (GitLab #445).
+    QList<BmcTrendRun> LeakTrend;
 
     BmcUsrSession();
     BmcUsrSession(QDataStream*, bool inProgressSession);
@@ -437,8 +498,28 @@ public:
     QList<BmcWaveformPacket> Waveforms;
     QList<BmcRespiratoryEvent> RespiratoryEvents;
     QList<BmcFlowLimitEvent> FlowLimitEvents;
-    QList<BmcPressureSnapshot> PressureSnapshots; ///< From EVT 0x42; populated for EVT-only sessions (waveLen==0).
+    QList<BmcPressureSnapshot> PressureSnapshots; ///< Only for sessions without waveform: G3X EVT 0x42, legacy USR trend.
 };
+
+/**
+ * @brief Build the sessions of a legacy BMC night that has no waveform from its USR trends
+ *
+ * Each stretch of non-zero 0x81 pressure runs becomes one session, from its first minute
+ * to the end of its last, so the night sits at the device's mask-on times rather than at
+ * its first event.  Each session gets one pressure reading per minute, plus one at its
+ * last second.  The 0x86 leak trend is left out (see BmcUsrSession::LeakTrend).
+ *
+ * Respiratory events are given to the session that contains their start.  An event
+ * outside every session (seen just after the last minute) goes to the nearest one, which
+ * is widened to hold it.
+ *
+ * @param usr              The night's USR record
+ * @param singleLevel      True for CPAP and APAP, where the trend is the one pressure and is
+ *                         stored as both IPAP and EPAP, as the waveform path does.  False
+ *                         for bilevel modes: the trend is the EPAP, and no IPAP is stored.
+ * @return New sessions, owned by the caller; empty when the trend shows no use
+ */
+QList<BmcSession*> BmcBuildTrendSessions(const BmcUsrSession& usr, bool singleLevel);
 
 class BmcDateSession
 {
@@ -456,6 +537,32 @@ public:
     ~BmcDateSession();
 };
 
+/// @brief One record (night) of a BMC card as offered to a CardArchive.
+struct BmcArchiveRecord
+{
+    CardArchiveRecord info;   ///< what the archive needs to know about the record
+    int handle = -1;          ///< the parser's own reference to the record; -1 = none
+    /// Set by ReadArchiveRecordBytes() when the record's data is there but could not be
+    /// read (a ring file would not open, or a read came up short).  That is an error, not
+    /// a night without waveform: nothing may be concluded from the empty result.
+    bool readFailed = false;
+};
+
+/// @brief Capture-rule version of the legacy BMC parser, stored with every archived night.
+///
+/// Raise it when the logic that decides which waveform packets belong to a night changes
+/// (the crumb search, the session window, the wrap handling in ReadWaveformBytes()).
+/// Nights archived under a lower number are then captured again from any card that still
+/// holds them.  This is not the loader's data version and forces no rebuild.
+constexpr int kBmcLegacyCaptureRule = 1;
+
+/// @brief Common interface of the legacy and G3X BMC card parsers.
+///
+/// Besides importing, a parser serves the night archive (CardArchive, GitLab #380): it
+/// lists the card's records, hands over a record's raw waveform packets for storing, and
+/// in archive mode reads those packets back from an archive in place of the card's ring
+/// files.  The same code path defines a night's packets for import and for the archive,
+/// so the two cannot disagree.
 class BmcDataParser
 {
 public:
@@ -464,6 +571,49 @@ public:
     virtual BmcMachineInfo ReadMachineInfo() = 0;
     virtual BmcDateSession ReadDateSession(QDate aDate) = 0;
     virtual const QList<BmcDataLink>& GetSessionLinks() const = 0;
+
+    /// @brief Read waveforms from @p archive in place of the card's ring files.
+    /// Call before ReadData().  Null (the default) reads the card.  The parser only ever
+    /// reads the archive; it never changes it.
+    virtual void SetArchive(CardArchive* archive) = 0;
+
+    /// @brief The records (nights) the parsed index describes.  Call after ReadData().
+    virtual QList<BmcArchiveRecord> ArchiveRecords() = 0;
+
+    /// @brief A record's waveform packets, in recording order, with the ring's wrap removed.
+    /// @param rec     A record from ArchiveRecords(); its first, last, bytes and complete
+    ///                fields are filled in from what was read.
+    /// @param aborted Polled while reading; may be empty.  A true result abandons the read.
+    /// @return The packets, or an empty array if the record has none, the read was abandoned,
+    ///         or it failed (then @p rec.readFailed is set).
+    virtual QByteArray ReadArchiveRecordBytes(BmcArchiveRecord& rec,
+                                              const std::function<bool()>& aborted) = 0;
+
+    /// @brief Size of one waveform packet in bytes.
+    virtual int PacketSize() const = 0;
+
+    /// @brief First and last packet times of a buffer of this parser's waveform packets.
+    /// @return false if @p packets is empty, not whole packets, or carries no valid times.
+    virtual bool DescribePackets(const QByteArray& packets, QDateTime& first, QDateTime& last) const = 0;
+
+    /// @brief The card's file base name (the part its data files share).
+    virtual QString BaseName() const = 0;
+
+    /// @brief Names of the index-class files present: the small files that describe every
+    ///        night and only grow, which the archive keeps verbatim.
+    virtual QStringList IndexFileNames() const = 0;
+
+    /// @brief Earliest and latest date the parsed index describes.
+    /// @return false if it describes none.
+    virtual bool IndexDateRange(QDate* first, QDate* last) const = 0;
+
+    /// @brief True if @p fileName is one of the card's ring-buffer waveform files, which
+    ///        the archive never copies as files.
+    virtual bool IsRingFileName(const QString& fileName) const = 0;
+
+    /// @brief Archive mode: dates whose segment is listed in the archive but could not be
+    ///        read during this import.  Safe to call while import tasks are running.
+    virtual QList<QDate> UnreadableNights() const = 0;
 };
 
 class BmcData
@@ -493,9 +643,45 @@ public:
     BmcDateSession ReadDateSession(QDate aDate) override;
     const QList<BmcDataLink>& GetSessionLinks() const override;
 
+    void SetArchive(CardArchive* archive) override;
+    QList<BmcArchiveRecord> ArchiveRecords() override;
+    QByteArray ReadArchiveRecordBytes(BmcArchiveRecord& rec,
+                                      const std::function<bool()>& aborted) override;
+    int PacketSize() const override;
+    bool DescribePackets(const QByteArray& packets, QDateTime& first, QDateTime& last) const override;
+    QString BaseName() const override;
+    QStringList IndexFileNames() const override;
+    bool IndexDateRange(QDate* first, QDate* last) const override;
+    bool IsRingFileName(const QString& fileName) const override;
+    QList<QDate> UnreadableNights() const override;
+
 protected:
+#ifdef UNITTEST_MODE
+    friend class BmcArchiveTests;
+#endif
+
     QString dirPath;
     QString usrFilePath;
+
+    /// Archive to read waveforms from in place of the .nnn ring files; null reads the card.
+    CardArchive* archive = nullptr;
+    /// Nights whose archive segment failed to read; see UnreadableNights().
+    QList<QDate> unreadableNights;
+    mutable QMutex unreadableMutex;
+
+    /// Timestamp of the 256-byte waveform packet at @p packet (offsets 0xF8-0xFE).
+    static QDateTime PacketTimestamp(const char* packet);
+    /// The archive entry holding @p session's waveform, or null if there is none.
+    const CardArchiveEntry* ArchiveEntryFor(const BmcUsrSession& session) const;
+    // The raw 256-byte packets ReadWaveforms() decodes for a session: read from the card's
+    // ring files, or in archive mode from the session's archive segment.
+    QByteArray ReadWaveformBytes(BmcDataLink& link, const std::function<bool()>& aborted,
+                                 bool* complete = nullptr, bool* readFailed = nullptr);
+    /// Opens one .nnn ring file for reading; null if it cannot be opened.  Virtual so that
+    /// tests can stand in a file that fails.
+    virtual std::unique_ptr<QIODevice> OpenRingFile(const QString& path) const;
+    /// Decode a buffer of 256-byte waveform packets.
+    static QList<BmcWaveformPacket> DecodeWaveformBytes(const QByteArray& packets);
 
     static QString ChangeFileExtension(const QString& path, QString newExtensionWithDot);
     static QString GetUsrFilePath(const QString& path);

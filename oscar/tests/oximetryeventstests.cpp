@@ -17,6 +17,9 @@
 #include "SleepLib/profiles.h"
 #include "SleepLib/schema.h"
 #include "SleepLib/session.h"
+#include "SleepLib/loader_plugins/bmc_loader.h"
+#include "SleepLib/loader_plugins/prismavent_loader.h"
+#include "SleepLib/loader_plugins/csvoximetry.h"
 
 #define TESTDATA_PATH "./testdata/"
 
@@ -40,6 +43,31 @@ void addReadings(Session &sess, ChannelID code, const QVector<EventDataType> &va
 QVector<EventDataType> run(EventDataType value, int count)
 {
     return QVector<EventDataType>(count, value);
+}
+
+constexpr qint64 kViatomStepMs = 4000LL;
+constexpr qint64 kGapMs = 10 * 60 * kSecondMs;
+
+// A waveform list of 4-second readings starting at start, as the Viatom loader makes them
+void addWaveform(Session &sess, ChannelID code, qint64 start, const QVector<EventDataType> &values)
+{
+    EventList *el = sess.AddEventList(code, EVL_Waveform, 1.0, 0.0, 0.0, 0.0, kViatomStepMs);
+    for (int i = 0; i < values.size(); ++i) {
+        el->AddEvent(start + i * kViatomStepMs, values[i]);
+    }
+}
+
+// Two stretches of readings with a 10 minute dropout between them, the readings on either
+// side of the dropout being 'edge' and the far ends 'other'
+void addReadingsAroundGap(Session &sess, EventDataType edge, EventDataType other)
+{
+    const QVector<EventDataType> before = run(other, 5) + run(edge, 10);
+    const QVector<EventDataType> after = run(edge, 10) + run(other, 5);
+    const qint64 secondStart = kStart + before.size() * kViatomStepMs + kGapMs;
+    addWaveform(sess, OXI_SPO2, kStart, before);
+    addWaveform(sess, OXI_SPO2, secondStart, after);
+    sess.really_set_first(kStart);
+    sess.really_set_last(secondStart + (after.size() - 1) * kViatomStepMs);
 }
 
 } // namespace
@@ -372,6 +400,157 @@ void OximetryEventsTests::testPulseChangeIgnoresDropouts()
     addReadings(sess, OXI_Pulse, run(60, 30) + run(0, 20) + run(60, 30));
 
     QCOMPARE(calcPulseChange(&sess), 0);
+}
+
+// A dropout ends the event list. Low readings either side of it are counted up to the
+// last reading before it and from the first after it, never through it.
+void OximetryEventsTests::testTimeBelowThresholdStopsAtGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+    addReadingsAroundGap(sess, 85, 96);
+
+    // 36 s from the first low reading to the last one before the gap, and 40 s from the
+    // first reading after it to the first one back above: 76 s, not the 10 minute gap too.
+    QCOMPARE(sess.timeBelowThreshold(OXI_SPO2, 88), EventDataType(76.0 / 60.0));
+}
+
+void OximetryEventsTests::testTimeAboveThresholdStopsAtGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+    addReadingsAroundGap(sess, 96, 85);
+
+    QCOMPARE(sess.timeAboveThreshold(OXI_SPO2, 95), EventDataType(76.0 / 60.0));
+}
+
+// With summaries made, the time comes from the per-value time weights, which cover each
+// waveform reading's full 4 s and leave out the gap.
+void OximetryEventsTests::testTimeAboveThresholdSummaryStopsAtGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+    addReadingsAroundGap(sess, 96, 85);
+    sess.updateCountSummary(OXI_SPO2);
+    sess.first(OXI_SPO2);
+    sess.last(OXI_SPO2);
+
+    // 20 readings of 4 s at 96%
+    QCOMPARE(sess.timeAboveThreshold(OXI_SPO2, 95), EventDataType(80.0 / 60.0));
+}
+
+// BMC CPAP oximeter accessory readings, one per second: 0 (no reading) and invalid codes
+// (0xFF, and 0xFFFF in the 16-bit field) end the list instead of being imported or bridged.
+void OximetryEventsTests::testBmcOximeterDropoutsLeaveGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+    EventList *list = nullptr;
+    EventStoreType last = 0;
+
+    const QVector<int> raw = { 0, 95, 94, 0xFF, 0xFFFF, 0, 96, 97 };
+    for (int i = 0; i < raw.size(); ++i) {
+        AddOximeterReading(&sess, list, last, OXI_SPO2, kStart + i * kSecondMs, raw[i], 1, 100);
+    }
+
+    QCOMPARE(sess.eventlist[OXI_SPO2].size(), 2);
+    EventList *before = sess.eventlist[OXI_SPO2].at(0);
+    EventList *after = sess.eventlist[OXI_SPO2].at(1);
+
+    // 95, 94, then 94 held until the dropout starts at 3 s
+    QCOMPARE(before->count(), quint32(3));
+    QCOMPARE(before->first(), kStart + 1 * kSecondMs);
+    QCOMPARE(before->last(), kStart + 3 * kSecondMs);
+    QCOMPARE(before->data(2), EventDataType(94));
+
+    QCOMPARE(after->count(), quint32(2));
+    QCOMPARE(after->first(), kStart + 6 * kSecondMs);
+    QCOMPARE(after->data(0), EventDataType(96));
+    QCOMPARE(sess.Max(OXI_SPO2), EventDataType(97));
+}
+
+// Prisma VENT oximetry, a 1 Hz signal: zeros (sensor off) partway through are gaps, not
+// readings of 0%, and the readings after a gap keep their place in time.
+void OximetryEventsTests::testPrismaVentOximetryDropoutsLeaveGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+
+    qint16 samples[] = { 0, 0, 95, 94, 93, 0, 0, 0, 96, 97 };
+    const long count = sizeof(samples) / sizeof(samples[0]);
+    QCOMPARE(PrismaVentAddValidRuns(&sess, OXI_SPO2, kStart, samples, count, 1000.0, 1.0, 0.0,
+                                    1, 100, QStringLiteral("%")), 2);
+
+    EventList *before = sess.eventlist[OXI_SPO2].at(0);
+    EventList *after = sess.eventlist[OXI_SPO2].at(1);
+    QCOMPARE(before->count(), quint32(3));
+    QCOMPARE(before->time(0), kStart + 2 * kSecondMs);
+    QCOMPARE(before->data(2), EventDataType(93));
+    QCOMPARE(after->count(), quint32(2));
+    QCOMPARE(after->time(0), kStart + 8 * kSecondMs);
+    QCOMPARE(after->data(1), EventDataType(97));
+    QCOMPARE(sess.Min(OXI_SPO2), EventDataType(93));
+
+    // All zeros (no sensor connected): no lists at all
+    Session empty(&mach, 2);
+    qint16 zeros[5] = { 0, 0, 0, 0, 0 };
+    QCOMPARE(PrismaVentAddValidRuns(&empty, OXI_SPO2, kStart, zeros, 5, 1000.0, 1.0, 0.0,
+                                    1, 100, QStringLiteral("%")), 0);
+    QVERIFY(!empty.eventlist.contains(OXI_SPO2));
+}
+
+// CSV oximetry: a dropout (sensor off: 0, or an out of range code) ends the list, so the
+// reading before it is not carried through it.
+void OximetryEventsTests::testCsvOximetryDropoutsLeaveGaps()
+{
+    const CsvOximetry::Result r = CsvOximetry::parse(QStringLiteral(
+        "2026-11-02 02:00:00,96,60\n"
+        "2026-11-02 02:00:01,95,61\n"
+        "2026-11-02 02:00:02,0,0\n"
+        "2026-11-02 02:00:03,127,255\n"
+        "2026-11-02 02:00:04,0,0\n"
+        "2026-11-02 02:00:05,97,62\n"
+        "2026-11-02 02:00:06,97,62\n"));
+    QVERIFY(r.ok());
+    QCOMPARE(r.recordings.size(), 1);
+
+    Machine mach(nullptr, 3);
+    Session *sess = CsvOximetry::buildSession(&mach, r.recordings.first());
+    QVERIFY(sess != nullptr);
+
+    QCOMPARE(sess->eventlist[OXI_SPO2].size(), 2);
+    QCOMPARE(sess->eventlist[OXI_Pulse].size(), 2);
+    const qint64 start = r.recordings.first().start().toMSecsSinceEpoch();
+    QCOMPARE(sess->eventlist[OXI_SPO2].at(0)->last(), start + 2 * kSecondMs);
+    QCOMPARE(sess->eventlist[OXI_SPO2].at(1)->first(), start + 5 * kSecondMs);
+
+    // 95% from 1 s until the dropout at 2 s; bridged, it ran on to 5 s.
+    QCOMPARE(sess->timeBelowThreshold(OXI_SPO2, 95), EventDataType(1.0 / 60.0));
+    delete sess;
+}
+
+// Yuwell logs one reading a minute; 0, pulse 249+ and SpO2 over 100 are no reading.
+void OximetryEventsTests::testYuwellStyleReadingsLeaveGaps()
+{
+    Machine mach(nullptr, 3);
+    Session sess(&mach, 1);
+    EventList *P = nullptr;
+    EventList *O = nullptr;
+    EventStoreType lastPulse = 0, lastSpO2 = 0;
+
+    const int pulses[] = { 62, 61, 255, 249, 0, 64 };
+    const int spo2s[] = { 95, 94, 255, 0, 127, 96 };
+    for (int i = 0; i < 6; ++i) {
+        const qint64 t = kStart + i * 60000LL;
+        AddOximeterReading(&sess, P, lastPulse, OXI_Pulse, t, pulses[i], 25, 248);
+        AddOximeterReading(&sess, O, lastSpO2, OXI_SPO2, t, spo2s[i], 1, 100);
+    }
+
+    QCOMPARE(sess.eventlist[OXI_Pulse].size(), 2);
+    QCOMPARE(sess.eventlist[OXI_SPO2].size(), 2);
+    QCOMPARE(sess.Max(OXI_SPO2), EventDataType(96));
+    QCOMPARE(sess.Max(OXI_Pulse), EventDataType(64));
+    QCOMPARE(sess.eventlist[OXI_SPO2].at(1)->first(), kStart + 5 * 60000LL);
 }
 
 void OximetryEventsTests::cleanupTestCase()

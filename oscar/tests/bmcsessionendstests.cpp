@@ -1,7 +1,8 @@
 /* BMC Session End Repair Unit Tests
  *
  * Tests the one-time repair of BMC legacy sessions that the loader stretched past their
- * waveforms on multi-session nights (#342).
+ * waveforms on multi-session nights (#342).  Also tests that a session imported again keeps
+ * the disabled flag of the stored session it replaces (#466); it shares the fixture.
  *
  * Copyright (c) 2026 The OSCAR Team
  *
@@ -171,6 +172,39 @@ void BmcSessionEndsTests::testRepairTrimsStretchedSessions()
     QCOMPARE(repo.findSessionsEndingAfterWaveform(profileId, bmc_class_name, kMinuteMs).size(), 2);
     QVERIFY(p_profile->repairBmcSessionEnds(profileId, nullptr));
     QCOMPARE(storedEnd(n3b), n3bEnd);
+}
+
+void BmcSessionEndsTests::testReplacementKeepsDisabledFlag()
+{
+    // The loader imports the newest stored night again on every import: for each session
+    // it builds a new one and removes the stored one with the same ID. A new session starts
+    // out enabled, so a session the user had disabled came back enabled.
+    Session *stored = addSession(at(20, 23, 0), 60, at(21, 0, 0));
+    QVERIFY(stored != nullptr);
+
+    p_profile->cpap->setClinicalMode(false);    // Permissive Mode: sessions can be disabled
+    stored->setEnabled(false);
+
+    Session replacement(m_machine, stored->session());
+    QVERIFY(replacement.enabled(true));
+    BmcKeepUserChoices(stored, &replacement);
+    QVERIFY(!replacement.enabled(true));
+
+    // Clinical Mode shows every session as enabled, but the stored flag is what is kept.
+    p_profile->cpap->setClinicalMode(true);
+    Session inClinicalMode(m_machine, stored->session());
+    BmcKeepUserChoices(stored, &inClinicalMode);
+    QVERIFY(!inClinicalMode.enabled(true));
+    p_profile->cpap->setClinicalMode(false);
+
+    // An enabled session stays enabled, and a session with nothing stored is left alone.
+    stored->setEnabled(true);
+    Session ofEnabled(m_machine, stored->session());
+    BmcKeepUserChoices(stored, &ofEnabled);
+    QVERIFY(ofEnabled.enabled(true));
+    Session fresh(m_machine, stored->session() + 1);
+    BmcKeepUserChoices(nullptr, &fresh);
+    QVERIFY(fresh.enabled(true));
 }
 
 void BmcSessionEndsTests::cleanupTestCase()

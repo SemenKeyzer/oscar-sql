@@ -32,6 +32,7 @@
 #include <QListWidget>
 #include <QListWidgetItem>
 #include <QPointer>
+#include <QSharedPointer>
 #include <QButtonGroup>
 class SaveGraphLayoutSettings;
 
@@ -160,6 +161,8 @@ class Overview : public QWidget
     void changeEvent(QEvent *event) override;
     //! \brief Leaving the Overview tab closes the details popups
     void hideEvent(QHideEvent *event) override;
+    //! \brief Coming to the Overview tab works out the settings-change dates if they are out of date
+    void showEvent(QShowEvent *event) override;
     //! \brief Switches the selection bar between full and short range names as its width changes
     bool eventFilter(QObject *watched, QEvent *event) override;
 
@@ -187,6 +190,19 @@ class Overview : public QWidget
     void loadDottedLines();
     //! \brief Saves each graph's choice of dotted lines in the profile preferences
     void saveDottedLines();
+
+    /*! \brief Gives every graph the layer that draws a dashed line where the device settings
+        changed (GitLab #117). Added after the chart layers, so the lines are over the bars. */
+    void addSettingsChangeLines();
+    /*! \brief Works out the dates on which the device settings changed: the start of every row
+        of the Statistics page's "Changes to Device Settings" table but the earliest. That walks
+        every day of the profile, so it is only done while the page is on screen (see
+        m_settingsChangesStale). */
+    void refreshSettingsChanges();
+    //! \brief The change dates, shared with the graphs' layers and with those of clones and pop-outs
+    QSharedPointer<QVector<QDate>> m_settingsChanges = QSharedPointer<QVector<QDate>>::create();
+    //! \brief The data or a preference may have changed since the dates were worked out
+    bool m_settingsChangesStale = true;
 
     //! \brief Connects \a chart's Details button, and remembers \a graph as the graph it is on
     void watchDetails(gSummaryChart *chart, gGraph *graph);

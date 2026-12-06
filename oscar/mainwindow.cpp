@@ -91,6 +91,7 @@
 
 #include "mainwindow.h"
 #include "welcomepage.h"
+#include "insightspage.h"
 #include "statisticsstyle.h"
 #include "sidebarstyle.h"
 #include "importhandover.h"
@@ -137,8 +138,10 @@
 #include "speedcheck.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "uikit/buttontabs.h"
 #include "uikit/iconbutton.h"
 #include "uikit/theme.h"
+#include "Graphs/tallcapture.h"
 
 #if QT_VERSION >= QT_VERSION_CHECK(5,4,0)
 #include <QOpenGLFunctions>
@@ -345,8 +348,18 @@ void MainWindow::SetupGUI(bool batchMode)
 
     // Start with the new Profile Tab
     ui->tabWidget->setCurrentWidget(profileSelector);   // setting this to daily shows the cube during loading..
-    ui->tabWidget->setTabEnabled(1, false);             // this should be the Statistics tab
-    setupColorSchemeButton();
+    // Statistics is the one page built into the form, so its tab exists before any profile
+    // is open. It has nothing to show until then: keep it disabled and out of the tab bar.
+    const int statisticsIndex = ui->tabWidget->indexOf(ui->statisticsTab);
+    ui->tabWidget->setTabEnabled(statisticsIndex, false);
+    ui->tabWidget->setTabVisible(statisticsIndex, false);
+    // Insights follows Statistics: one page for every profile, shown once one is open.
+    // The tab is always created, so tab numbers don't depend on the Show Insights preference.
+    insights = new InsightsPage(ui->tabWidget);
+    ui->tabWidget->insertTab(statisticsIndex + 1, insights, tr("Insights"));
+    updateInsightsAccess();
+    setupColorSchemeButton();   // sizes its buttons from the platform's tab bar, so before
+    applyTabBarTheme();         // the tabs are turned into buttons
 
     applySidebarTheme();
     // sidebarTabs is the right sidebar that holds the Bookmarks and Records panels. The saved
@@ -395,7 +408,12 @@ void MainWindow::SetupGUI(bool batchMode)
     ui->mainsplitter->setStretchFactor(1,0);
 
     if (!m_batchMode) {
-        QTimer::singleShot(50, this, SLOT(Startup()));
+        // On macOS the colour scheme is applied again first, now that the window is on screen,
+        // and before a profile's pages are built (GitLab #397)
+        QTimer::singleShot(50, this, [this] {
+            ColorScheme::reapplyAfterShow();
+            Startup();
+        });
     }
 
     ui->action_Frequently_Asked_Questions->setVisible(false);
@@ -485,6 +503,7 @@ void MainWindow::changeEvent(QEvent *event)
         || event->type() == QEvent::PaletteChange) {
         applyStatisticsTheme();
         applySidebarTheme();
+        applyTabBarTheme();
         updateColorSchemeButton();
     }
     QMainWindow::changeEvent(event);
@@ -557,6 +576,24 @@ void MainWindow::EnableTabs(bool b)
     ui->tabWidget->setTabEnabled(2, b);
     ui->tabWidget->setTabEnabled(3, b);
     ui->tabWidget->setTabEnabled(4, b);
+    updateInsightsAccess();
+}
+
+void MainWindow::updateInsightsAccess()
+{
+    const bool show = AppSetting->showInsights();
+    ui->actionView_Insights->setVisible(show);
+
+    const int index = ui->tabWidget->indexOf(insights);
+    if (index < 0) return;
+    // Hidden from under the user (Preferences opened from the Insights page): go to Welcome
+    if (!show && welcome && ui->tabWidget->currentWidget() == insights) {
+        ui->tabWidget->setCurrentWidget(welcome);
+    }
+    // A hidden tab is also disabled, which is what JumpInsights() checks
+    const int statisticsIndex = ui->tabWidget->indexOf(ui->statisticsTab);
+    ui->tabWidget->setTabEnabled(index, show && ui->tabWidget->isTabEnabled(statisticsIndex));
+    ui->tabWidget->setTabVisible(index, show && ui->tabWidget->isTabVisible(statisticsIndex));
 }
 
 void MainWindow::Notify(QString s, QString title, int ms)
@@ -714,6 +751,7 @@ bool MainWindow::OpenProfile(QString profileName)
             if (m_batchMode) {
                 qCritical().noquote() << QString("OpenProfile: Lockfile already present for profile '%1', claimed on host '%2'. Aborting batch operation.")
                     .arg(prof->user->userName(), lockhost);
+                profileSelector->updateProfileHighlight(QString());  // SelectProfile() marked it open
                 return false;
             }
             if (staticQMessageBox::warning(this, STR_MessageBox_Warning,
@@ -723,6 +761,7 @@ bool MainWindow::OpenProfile(QString profileName)
                     QMessageBox::Cancel |QMessageBox::Ok, QMessageBox::Cancel) == QMessageBox::Cancel) {
                 qDebug() << "OpenProfile:" << profileName
                          << "cancelled by user at the lockfile prompt; lock held by" << lockhost;
+                profileSelector->updateProfileHighlight(QString());  // SelectProfile() marked it open
                 return false;
             }
         } // not worried about localhost locks anymore, just silently drop it.
@@ -763,6 +802,7 @@ bool MainWindow::OpenProfile(QString profileName)
             p_profile->removeLock();
             p_profile = nullptr;
         }
+        resetNoProfileUi();     // SelectProfile() marked the profile open in the list
 
         ensureCleanDatabaseState();
         return false;
@@ -903,6 +943,8 @@ bool MainWindow::OpenProfile(QString profileName)
     ui->tabWidget->setTabEnabled(2, !noMachines);       // daily, STR_TR_Daily);
     ui->tabWidget->setTabEnabled(3, !noMachines);       // overview, STR_TR_Overview);
     ui->tabWidget->setTabEnabled(4, !noMachines);       // statistics, STR_TR_Statistics);
+    ui->tabWidget->setTabVisible(4, true);              // hidden while no profile is open
+    updateInsightsAccess();
 
     progress->close();
     delete progress;
@@ -955,12 +997,32 @@ void MainWindow::CloseProfile()
     // Reset the title bar to its no-profile state. OpenProfile() overwrites this
     // immediately when switching to another profile.
     setWindowTitle(getMainWindowTitle() + dbFolderSuffix());
+    resetNoProfileUi();
 
     // Ensure any pending database transaction is committed before profile close
     // This prevents data loss when switching between profiles
     ensureCleanDatabaseState();
     PERF_TIMER_REPORT();
     PERF_TIMER_RESET();
+}
+
+void MainWindow::resetNoProfileUi()
+{
+    // The device menus' handlers look each device up in the open profile
+    ui->menu_Rebuild_CPAP_Data->clear();
+    ui->menuPurge_CPAP_Data->clear();
+
+    // Statistics, Records and Bookmarks link into the Daily and Overview pages, which are gone
+    setStatsHTML(QString());
+    m_bookmarksBody.clear();
+    setRecBoxHTML(QString());
+    const int statisticsIndex = ui->tabWidget->indexOf(ui->statisticsTab);
+    ui->tabWidget->setTabEnabled(statisticsIndex, false);
+    ui->tabWidget->setTabVisible(statisticsIndex, false);
+    updateInsightsAccess();
+    if (insights) insights->invalidate();   // drop the closed profile's content
+
+    if (profileSelector) profileSelector->updateProfileHighlight(QString());
 }
 
 
@@ -1094,6 +1156,38 @@ class ImportRunning
   private:
     int &m_counter;
 };
+
+// How many new sessions each of the profile's devices had accepted before an import.
+QHash<Machine*, int> sessionsAddedBefore(Profile* profile)
+{
+    QHash<Machine*, int> counts;
+    for (Machine* m : profile->GetMachines()) {
+        counts.insert(m, m->sessionsAddedCount());
+    }
+    return counts;
+}
+
+// Stamp last_imported on the devices that accepted sessions since  before was taken,
+// and only those. Stamping every device the loader handles gave two devices of the same
+// brand the same time, so the Profiles screen showed whichever model sorted first
+// (GitLab #344). A device created by the import is missing from  before and counts
+// from 0. Runs inside the import transaction so the stamp commits with the sessions.
+void stampImportedMachines(Profile* profile, const QHash<Machine*, int>& before)
+{
+    const QDateTime now = QDateTime::currentDateTime();
+    MachineRepository repo;
+    for (Machine* m : profile->GetMachines()) {
+        if (m->sessionsAddedCount() <= before.value(m, 0) || m->getDatabaseId() <= 0) {
+            continue;
+        }
+        m->info.lastimported = now;
+        MachineData data = repo.findById(m->getDatabaseId());
+        if (data.id > 0) {
+            data.lastImported = now.toString(Qt::ISODate);
+            repo.update(data);
+        }
+    }
+}
 }
 
 int MainWindow::importCPAP(ImportPath import, const QString &message, bool silent)
@@ -1160,6 +1254,7 @@ int MainWindow::importCPAP(ImportPath import, const QString &message, bool silen
     }
 
     import.loader->resetDailySummariesCalculated();
+    const QHash<Machine*, int> addedBefore = sessionsAddedBefore(p_profile);
     int c = import.loader->Open(import.path);
 
     if (progdlg) {
@@ -1186,23 +1281,11 @@ int MainWindow::importCPAP(ImportPath import, const QString &message, bool silen
         p_profile->calculateDailySummaries();
     }
 
-    // Update lastImported timestamp for the machine(s) just imported.
-    // This must happen inside the transaction so the update commits atomically with the sessions.
-    // (Some loaders call mach->AddSession() directly, bypassing finishAddingSessions/ImportContext,
-    //  so this is the only reliable place to stamp the import time for all loaders.)
+    // Update lastImported for the device(s) that received sessions. Some loaders call
+    // mach->AddSession() directly, bypassing ImportContext, so this is the one place
+    // that covers every loader.
     if (c > 0) {
-        QDateTime now = QDateTime::currentDateTime();
-        MachineRepository repo;
-        for (Machine* m : p_profile->GetMachines()) {
-            if (m->loaderName() == import.loader->loaderName() && m->getDatabaseId() > 0) {
-                m->info.lastimported = now;
-                MachineData data = repo.findById(m->getDatabaseId());
-                if (data.id > 0) {
-                    data.lastImported = now.toString(Qt::ISODate);
-                    repo.update(data);
-                }
-            }
-        }
+        stampImportedMachines(p_profile, addedBefore);
     }
 
     // Commit the transaction after all import operations are complete
@@ -1359,7 +1442,6 @@ QStringList getDriveList()
             }
 #endif
             if (storage.fileSystemType() == VFAT) {
-                qDebug() << "Adding" << storage.name() << "on" << storage.rootPath() << "to drivelist";
                 drivelist.append(storage.rootPath());
             } else if (storage.fileSystemType() == "9p") {
                 qDebug() << "Crostini filesystem 9p found";
@@ -1464,8 +1546,6 @@ QList<ImportPath> MainWindow::detectCPAPCards()
                 break;                                    // break out of the 20 second wait loop
             }
         }
-
-        qDebug() << "Drive list size:" << AutoScannerPaths.size();
 
         if ( (lastpath.size()>0) && ( ! AutoScannerPaths.contains(lastpath))) {
             if (QFile(lastpath).exists())
@@ -1803,7 +1883,8 @@ void MainWindow::importCPAPDataCards(const QList<ImportPath> & datacards)
 
         if (!dir.isEmpty()) {
             c = importCPAP(datacards[i], tr("Importing Data"));
-            qDebug() << "MainWindow::importCPAPDataCards: Finished importing data for machine" << i << "with" << c << "sessions";
+            qDebug().nospace() << "MainWindow::importCPAPDataCards: " << loader->loaderName()
+                               << " import from " << dir << " finished: " << c << " sessions";
 
             if (c >= 0) {
                 QDir d(dir.section("/",0,-1));
@@ -1891,6 +1972,7 @@ void MainWindow::applySidebarTheme()
     m_sidebarThemeKey = key;
 
     ui->sidebarTabs->setStyleSheet(SidebarStyle::styleSheet(QGuiApplication::palette(), modern));
+    UiKit::setButtonTabs(ui->sidebarTabs, modern);  // buttons for tabs, like the main tabs
     // The Modern cards stand clear of the sidebar's edge; the Classic boxes fill it
     const int margin = SidebarStyle::panelMargin(modern);
     for (QWidget *page : { ui->bookmarksPage, ui->recordsPage }) {
@@ -1898,6 +1980,16 @@ void MainWindow::applySidebarTheme()
         page->layout()->setSpacing(margin);
     }
     showSidebarHtml();      // the text and link colours are written into the HTML
+}
+
+void MainWindow::applyTabBarTheme()
+{
+    if (!AppSetting) return;    // as applySidebarTheme()
+    const bool modern = AppSetting->useNewPages();
+    const QString key = paletteKey() + (modern ? "modern" : "classic");
+    if (key == m_tabBarThemeKey) return;
+    m_tabBarThemeKey = key;
+    UiKit::setButtonTabs(ui->tabWidget, modern);
 }
 
 void MainWindow::setStatsHTML(QString html)
@@ -1922,6 +2014,7 @@ void MainWindow::applyPageThemes()
     if (dynamic_cast<WelcomePage *>(welcome)) {
         rebuildWelcomePage();
     }
+    if (insights) insights->invalidate();
     if (daily) {
         daily->applyTheme();    // calendar and date button
         // Daily's left panel is HTML with the text colour written in when the day is loaded
@@ -1984,6 +2077,7 @@ void MainWindow::togglePageLook()
     rebuildDailyPage();
     updatePageLookButton();
     applySidebarTheme();
+    applyTabBarTheme();
 }
 
 void MainWindow::updateColorSchemeButton()
@@ -2190,6 +2284,10 @@ void MainWindow::rebuildDailyPage()
     const bool dailyEnabled = ui->tabWidget->isTabEnabled(dailyIndex);
     const bool overviewEnabled = ui->tabWidget->isTabEnabled(overviewIndex);
     const QDate date = daily->getDate();
+    // The dates Overview shows, which the user may have zoomed or dragged away from the chosen
+    // range; the new page would otherwise start again from the range button
+    qint64 overviewMinX = 0, overviewMaxX = 0;
+    overview->graphView()->GetXBounds(overviewMinX, overviewMaxX);
 
     // Save the day's journal notes before the page goes
     daily->Unload();
@@ -2215,6 +2313,9 @@ void MainWindow::rebuildDailyPage()
     overview = new Overview(ui->tabWidget, daily->graphView());
     ui->tabWidget->insertTab(overviewIndex, overview, STR_TR_Overview);
     overview->ReloadGraphs();
+    if (overviewMinX > 0 && overviewMaxX > overviewMinX) {
+        overview->graphView()->SetXBounds(overviewMinX, overviewMaxX);
+    }
 
     ui->tabWidget->setTabEnabled(dailyIndex, dailyEnabled);
     ui->tabWidget->setTabEnabled(overviewIndex, overviewEnabled);
@@ -2240,6 +2341,7 @@ void MainWindow::on_action_Preferences_triggered()
 
     const bool oldNewPages = AppSetting->useNewPages();
     const WelcomeCardColour oldCardColour = AppSetting->welcomeCardColour();
+    const bool oldShowInsights = AppSetting->showInsights();
 
     if (pd.exec() == PreferencesDialog::Accepted) {
         // Apply any updates from preference changes (notably fonts)
@@ -2247,12 +2349,20 @@ void MainWindow::on_action_Preferences_triggered()
         setApplicationFont();
 
         const bool pagesChanged = (oldNewPages != AppSetting->useNewPages());
-        if (welcome && (pagesChanged || oldCardColour != AppSetting->welcomeCardColour())) {
+        const bool insightsChanged = (oldShowInsights != AppSetting->showInsights());
+        // The Welcome page's tiles include Insights only while it is shown
+        if (welcome && (pagesChanged || insightsChanged
+                        || oldCardColour != AppSetting->welcomeCardColour())) {
             rebuildWelcomePage();
+        }
+        if (insightsChanged) {
+            updateInsightsAccess();
         }
         if (pagesChanged) {
             rebuildDailyPage();
             updatePageLookButton();
+            applySidebarTheme();
+            applyTabBarTheme();
         }
 
 
@@ -2303,8 +2413,14 @@ void MainWindow::on_actionTime_Corrections_triggered()
         connect(m_correctionDialog, &QObject::destroyed, this, [this]() {
             m_correctionDialog = nullptr;
         });
-        connect(m_correctionDialog, &DeviceTimeCorrectionDialog::correctionsChanged,
-                daily, &Daily::redrawWithZoom);
+        // Both go through the current Daily page: it is replaced when the pages are rebuilt
+        // (a theme change, for one), and a connection to the old page would be lost.
+        connect(m_correctionDialog, &DeviceTimeCorrectionDialog::correctionsChanged, this, [this]() {
+            if (daily) daily->redrawWithZoom();
+        });
+        connect(m_correctionDialog, &DeviceTimeCorrectionDialog::dateRequested, this, [this](const QDate& date) {
+            if (daily) daily->LoadDate(date);
+        });
     }
     m_correctionDialog->setDate(daily->getDate());
     m_correctionDialog->show();
@@ -2368,7 +2484,7 @@ void MainWindow::runOximetryWizard(bool viatom)
         // data files go through the usual import, with its own messages.
         oxiimp.setViatomFileImporter([this](const QString &path) {
             ViatomLoader viatom;
-            return importNonCPAPFiles(viatom, QStringList(path), true, false);
+            return importNonCPAPFiles(viatom, QStringList(path), true);
         });
         oxiimp.setViatomFilesImporter([this]() {
             ViatomLoader viatom;
@@ -2610,16 +2726,191 @@ static QImage quantizeToIndexed8(const QImage &source)
 bool toolbox_visible = false;
 void MainWindow::on_action_Screenshot_triggered()
 {
-    setUpdatesEnabled(false);
-    if (daily)
-        daily->hideSpaceHogs();
-    toolbox_visible = ui->sidebarTabs->isVisible();
-    ui->sidebarTabs->hide();
-    setUpdatesEnabled(true);
+    // The Daily page with its Details tab in front is captured at full height. That capture
+    // changes and restores the page itself, in one pass, so nothing is hidden here for it.
+    m_tallScreenshot = daily && ui->tabWidget->currentWidget() == daily && daily->tallCaptureAvailable();
+    if (!m_tallScreenshot) {
+        setUpdatesEnabled(false);
+        if (daily)
+            daily->hideSpaceHogs();
+        toolbox_visible = ui->sidebarTabs->isVisible();
+        ui->sidebarTabs->hide();
+        setUpdatesEnabled(true);
+    }
+    // The delay gives the menu time to close
     QTimer::singleShot(250, this, SLOT(DelayedScreenshot()));
 }
 
+QPixmap MainWindow::grabClientAreaTall()
+{
+    const auto deliverLayouts = [] {
+        QApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+        QApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+    };
+
+    // Updates are left enabled: Qt does not draw the children of a widget whose updates are
+    // disabled, so the grabs would come out empty. Nothing is painted on screen anyway,
+    // because control does not return to the event loop until everything is back in place.
+    const bool sidebarShown = !ui->sidebarTabs->isHidden();
+    ui->sidebarTabs->hide();
+    deliverLayouts();
+
+    const QRect pageRect(daily->mapTo(this, QPoint(0, 0)), daily->size());
+    const QPixmap page = daily->grabTall();
+    const QPixmap client = grabClientArea();
+
+    ui->sidebarTabs->setVisible(sidebarShown);
+    deliverLayouts();
+
+    // Lengthen the window grab at the page's bottom edge by what the page gained, then paint
+    // the tall page over its place. insertRows() works in device pixels.
+    const qreal dpr = client.devicePixelRatio();
+    const int extra = qMax(0, qRound(page.deviceIndependentSize().height()) - pageRect.height());
+    QImage image = TallCapture::insertRows(client.toImage(),
+                                           qRound((pageRect.y() + pageRect.height()) * dpr),
+                                           qRound(extra * dpr));
+    QPainter painter(&image);
+    painter.drawPixmap(pageRect.topLeft(), page);
+    painter.end();
+
+    QPixmap result = QPixmap::fromImage(image);
+    result.setDevicePixelRatio(dpr);
+    return result;
+}
+
 void MainWindow::DelayedScreenshot()
+{
+    // The full-height capture was chosen when the command was given. Should the page have
+    // changed since (another tab in front), the window is captured as displayed instead.
+    const bool tall = m_tallScreenshot && daily && ui->tabWidget->currentWidget() == daily
+                      && daily->tallCaptureAvailable();
+    QPixmap clientPixmap = tall ? grabClientAreaTall() : grabClientArea();
+
+    // grab() returns a pixmap whose raw size is the widget size multiplied by the
+    // display's device pixel ratio, and it tags the pixmap with that ratio (1.0 at
+    // 100% display scaling, above that on high-DPI screens). The composed pixmap
+    // has to carry the same ratio: QPainter draws a pixmap at its device-independent
+    // size, so compositing onto a ratio-1.0 canvas of the same raw dimensions
+    // shrinks the grab into the top-left corner by 1/ratio and leaves the rest of
+    // the never-initialised canvas showing as black.
+    const qreal dpr = clientPixmap.devicePixelRatio();
+    const QSizeF clientSize = clientPixmap.deviceIndependentSize();
+    qDebug() << "Screenshot: device pixel ratio" << dpr
+             << "grabbed size" << clientPixmap.size();
+
+    // Prepend a plain version header to replace the title bar information.
+    // Sizes here are device-independent pixels, matching fontMetrics().
+    // The header takes the theme's page and text colours, so it matches the window under it
+    // in light and in dark mode.
+    const int headerHeight = fontMetrics().height() + 8;
+    const QSizeF composedSize(clientSize.width(), clientSize.height() + headerHeight);
+    const QColor headerBackground = Theme::color(Theme::Role::Page);
+
+    QPixmap pixmap((composedSize * dpr).toSize());
+    pixmap.setDevicePixelRatio(dpr);
+    pixmap.fill(headerBackground);
+
+    QPainter painter(&pixmap);
+    painter.fillRect(QRectF(0, 0, composedSize.width(), headerHeight), headerBackground);
+    painter.setPen(Theme::color(Theme::Role::Ink));
+    painter.drawText(QRectF(8, 0, composedSize.width() - 8, headerHeight),
+                     Qt::AlignLeft | Qt::AlignVCenter, getMainWindowTitle());
+    painter.drawPixmap(QPointF(0, headerHeight), clientPixmap);
+    painter.end();
+
+    QString default_filename = "/screenshot-" + QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss") + ".png";
+
+    // Where the screenshot goes is set in Preferences > General: the clipboard alone, a file
+    // the user names each time, or a file in the OSCAR Data folder or in a folder of the
+    // user's choice. A saved screenshot can be copied to the clipboard as well.
+    const ScreenshotSaveMode mode = AppSetting->screenshotSaveMode();
+    bool toClipboard = (mode == SSM_ClipboardOnly) || AppSetting->screenshotToClipboard();
+    bool askForFile = (mode == SSM_Ask);
+
+    QString png_filepath;
+    if (mode == SSM_DataFolder) {
+        png_filepath = p_pref->Get("{home}/Screenshots");
+        QDir dir(png_filepath);
+        if (!dir.exists()) {
+            dir.mkdir(png_filepath);
+        }
+        png_filepath += default_filename;
+    } else if (mode == SSM_CustomFolder) {
+        // The folder may be missing (a removable drive, say) or read-only, or none was ever
+        // picked. The user is then asked where to save, so the screenshot is not lost.
+        const QString folder = AppSetting->screenshotFolder();
+        if (!folder.isEmpty() && QDir().mkpath(folder) && QFileInfo(folder).isWritable()) {
+            png_filepath = QDir(folder).absolutePath() + default_filename;
+        } else {
+            if (!folder.isEmpty()) {
+                Notify(tr("The screenshot folder \"%1\" cannot be used. Choose where to save this screenshot.").arg(QDir::toNativeSeparators(folder)));
+            }
+            askForFile = true;
+        }
+    }
+    if (askForFile) {
+        QString folder = profilePath(STR_PREF_LastScreenShotPath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
+        if (folder.isEmpty() == true) {
+            folder = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+        }
+        folder += default_filename;
+        png_filepath = QFileDialog::getSaveFileName(this, tr("Choose where to save screenshot"), folder, tr("Image files (*.png)"), nullptr, nativeDialogOption());
+        if (png_filepath.isEmpty() == false && png_filepath.toLower().endsWith(".png") == false) {
+            png_filepath += ".png";
+        }
+        // Canceling the dialog cancels the screenshot, the copy to the clipboard included.
+        if (png_filepath.isEmpty()) {
+            toClipboard = false;
+        }
+    }
+
+    if (toClipboard || png_filepath.isEmpty() == false) {
+        // Saved as an 8-bit indexed PNG (PNG/8) with a palette picked for this image, which
+        // is much smaller than a full-colour PNG - screenshots are mostly posted to forums.
+        // OSCAR's screens are flat colours, lines and text, so 256 colours are enough (#390).
+        const QImage indexed = quantizeToIndexed8(pixmap.toImage());
+
+        if (toClipboard) {
+            // The clipboard gets the same picture as the file, in a format every program
+            // takes (not all of them accept a palette image).
+            QApplication::clipboard()->setImage(indexed.convertToFormat(QImage::Format_RGB32));
+            qDebug() << "Screenshot copied to the clipboard";
+        }
+
+        // png_filepath is empty when the screenshot goes to the clipboard only.
+        if (png_filepath.isEmpty()) {
+            Notify(tr("Screenshot copied to the clipboard"));
+        } else {
+            qDebug() << "Saving screenshot to" << png_filepath
+                     << "with" << indexed.colorCount() << "palette entries";
+            if (!indexed.save(png_filepath, "PNG")) {
+                Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+            } else {
+                if (toClipboard) {
+                    Notify(tr("Screenshot saved to file \"%1\" and copied to the clipboard").arg(QDir::toNativeSeparators(png_filepath)));
+                } else {
+                    Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+                }
+                if (askForFile) {
+                    QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
+                    saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
+                }
+            }
+        }
+    }
+
+    // Only the ordinary capture hid anything in on_action_Screenshot_triggered(). The
+    // full-height capture put everything back itself, before the save dialog opened.
+    if (!m_tallScreenshot) {
+        setUpdatesEnabled(false);
+        if (daily)
+            daily->showSpaceHogs();
+        ui->sidebarTabs->setVisible(toolbox_visible);
+        setUpdatesEnabled(true);
+    }
+}
+
+QPixmap MainWindow::grabClientArea()
 {
     // Grab the window client area only, excluding the OS title bar.
     // This avoids exposing the profile name (which appears in the title bar) when
@@ -2678,79 +2969,7 @@ void MainWindow::DelayedScreenshot()
         }
     }
 
-    // grab() returns a pixmap whose raw size is the widget size multiplied by the
-    // display's device pixel ratio, and it tags the pixmap with that ratio (1.0 at
-    // 100% display scaling, above that on high-DPI screens). The composed pixmap
-    // has to carry the same ratio: QPainter draws a pixmap at its device-independent
-    // size, so compositing onto a ratio-1.0 canvas of the same raw dimensions
-    // shrinks the grab into the top-left corner by 1/ratio and leaves the rest of
-    // the never-initialised canvas showing as black.
-    const qreal dpr = clientPixmap.devicePixelRatio();
-    const QSizeF clientSize = clientPixmap.deviceIndependentSize();
-    qDebug() << "Screenshot: device pixel ratio" << dpr
-             << "grabbed size" << clientPixmap.size();
-
-    // Prepend a plain version header to replace the title bar information.
-    // Sizes here are device-independent pixels, matching fontMetrics().
-    const int headerHeight = fontMetrics().height() + 8;
-    const QSizeF composedSize(clientSize.width(), clientSize.height() + headerHeight);
-
-    QPixmap pixmap((composedSize * dpr).toSize());
-    pixmap.setDevicePixelRatio(dpr);
-    pixmap.fill(Qt::white);
-
-    QPainter painter(&pixmap);
-    painter.fillRect(QRectF(0, 0, composedSize.width(), headerHeight), Qt::white);
-    painter.setPen(Qt::black);
-    painter.drawText(QRectF(8, 0, composedSize.width() - 8, headerHeight),
-                     Qt::AlignLeft | Qt::AlignVCenter, getMainWindowTitle());
-    painter.drawPixmap(QPointF(0, headerHeight), clientPixmap);
-    painter.end();
-
-    QString default_filename = "/screenshot-" + QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss") + ".png";
-
-    QString png_filepath;
-    if (AppSetting->dontAskWhenSavingScreenshots()) {
-        png_filepath = p_pref->Get("{home}/Screenshots");
-        QDir dir(png_filepath);
-        if (!dir.exists()) {
-            dir.mkdir(png_filepath);
-        }
-        png_filepath += default_filename;
-    } else {
-        QString folder = profilePath(STR_PREF_LastScreenShotPath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
-        if (folder.isEmpty() == true) {
-            folder = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
-        }
-        folder += default_filename;
-        png_filepath = QFileDialog::getSaveFileName(this, tr("Choose where to save screenshot"), folder, tr("Image files (*.png)"), nullptr, nativeDialogOption());
-        if (png_filepath.isEmpty() == false && png_filepath.toLower().endsWith(".png") == false) {
-            png_filepath += ".png";
-        }
-    }
-
-    // png_filepath will be empty if the user canceled the file selection above.
-    if (png_filepath.isEmpty() == false) {
-        // Saved as an 8-bit indexed PNG (PNG/8) with a palette picked for this image, which
-        // is much smaller than a full-colour PNG - screenshots are mostly posted to forums.
-        // OSCAR's screens are flat colours, lines and text, so 256 colours are enough (#390).
-        const QImage indexed = quantizeToIndexed8(pixmap.toImage());
-        qDebug() << "Saving screenshot to" << png_filepath
-                 << "with" << indexed.colorCount() << "palette entries";
-        if (!indexed.save(png_filepath, "PNG")) {
-            Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
-        } else {
-            Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
-            QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
-            saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
-        }
-    }
-
-    setUpdatesEnabled(false);
-    if (daily)
-        daily->showSpaceHogs();
-    ui->sidebarTabs->setVisible(toolbox_visible);
-    setUpdatesEnabled(true);
+    return clientPixmap;
 }
 
 void MainWindow::on_actionView_Oximetry_triggered()
@@ -2777,25 +2996,30 @@ void MainWindow::on_actionPrint_Report_triggered()
 
 void MainWindow::on_action_Edit_Profile_triggered()
 {
-    QString name = p_profile ? AppSetting->profileName() : selectedProfileName();
+    QString name = p_profile ? p_profile->user->userName() : selectedProfileName();
     if (name.isEmpty()) return;
+    qDebug() << "Profile: user requested edit of" << name;
     NewProfile *newprof = new NewProfile(this);
     newprof->edit(name);
     newprof->setWindowModality(Qt::ApplicationModal);
     newprof->setModal(true);
-    newprof->exec();
-    qDebug()  << newprof;
+    const bool saved = (newprof->exec() != NewProfile::Rejected);
+    qDebug() << "Profile: edit of" << name << (saved ? "saved" : "cancelled");
     delete newprof;
 }
 
 void MainWindow::on_action_CycleTabs_triggered()
 {
-    int i;
     qDebug() << "Switching Tabs";
-    i = ui->tabWidget->currentIndex() + 1;
+    const int count = ui->tabWidget->count();
+    if (count == 0) return;
 
-    if (i >= ui->tabWidget->count()) {
-        i = 0;
+    // Next tab the user could click: skip disabled ones, and Statistics while it is hidden.
+    // With no other such tab the search comes back round to the current one.
+    int i = ui->tabWidget->currentIndex();
+    for (int step = 0; step < count; ++step) {
+        i = (i + 1) % count;
+        if (ui->tabWidget->isTabEnabled(i) && ui->tabWidget->isTabVisible(i)) break;
     }
 
     ui->tabWidget->setCurrentIndex(i);
@@ -2803,9 +3027,16 @@ void MainWindow::on_action_CycleTabs_triggered()
 
 void MainWindow::on_actionOnline_Users_Guide_triggered()
 {
-    if (staticQMessageBox::question(this, STR_MessageBox_Question, tr("The User's Guide will open in your default browser"),
+    if (staticQMessageBox::question(this, STR_MessageBox_Question, tr("The How-To Guide will open in your default browser"),
             QMessageBox::Ok|QMessageBox::Cancel, QMessageBox::Ok) == QMessageBox::Ok )
-        QDesktopServices::openUrl(QUrl("https://www.apneaboard.com/wiki/index.php?title=OSCAR_Help"));
+        QDesktopServices::openUrl(QUrl("https://www.apneaboard.com/wiki/index.php?title=OSCAR_How-To_Guide"));
+}
+
+void MainWindow::on_actionOSCAR2_Reference_Manual_triggered()
+{
+    if (staticQMessageBox::question(this, STR_MessageBox_Question, tr("The OSCAR 2 Reference Guide will open in your default browser"),
+            QMessageBox::Ok|QMessageBox::Cancel, QMessageBox::Ok) == QMessageBox::Ok )
+        QDesktopServices::openUrl(QUrl("https://www.sleepfiles.com/OSCAR/ReferenceGuide/"));
 }
 
 void MainWindow::on_action_Frequently_Asked_Questions_triggered()
@@ -2815,6 +3046,8 @@ void MainWindow::on_action_Frequently_Asked_Questions_triggered()
 
 void MainWindow::on_action_Rebuild_Oximetry_Index_triggered()
 {
+    if (!p_profile || !daily || !overview) return;  // no profile is open
+
     QVector<ChannelID> invalid;
 
     QList<Machine *> machines = p_profile->GetMachines(MT_OXIMETER);
@@ -3278,6 +3511,7 @@ void MainWindow::on_actionPurgeRangeOfDays_triggered()
 
 void MainWindow::on_actionRebuildCPAP(QAction *action)
 {
+    if (!p_profile) return;
     QString data = action->data().toString();
     QString cls = data.section(":",0,0);
     QString serial = data.section(":", 1);
@@ -3333,11 +3567,18 @@ bool MainWindow::rebuildCPAPMachine(Machine *mach)
             return false;
         }
     } else if (backups) {
+        // Some loaders can tell which nights their backup cannot restore in full; say so
+        // now, before the purge. Empty for every loader that has nothing to add.
+        const QString lossWarning = loader ? loader->rebuildLossWarning(mach) : QString();
+        // In the log too: after a rebuild it is the only record of what was known beforehand.
+        qDebug() << "rebuildCPAPMachine:" << mach->loaderName() << "backup loss warning:"
+                 << (lossWarning.isEmpty() ? QStringLiteral("none") : lossWarning);
         if (staticQMessageBox::question(this, STR_MessageBox_Question,
                 tr("Are you sure you want to rebuild all CPAP data for the following device:\n\n") +
                 mach->brand() + " " + mach->model() + " " +
                 mach->modelnumber() + " (" + mach->serial() + ")\n\n" +
-                tr("Please note, that this could result in loss of data if OSCAR's backups have been disabled."),
+                tr("Please note, that this could result in loss of data if OSCAR's backups have been disabled.") +
+                (lossWarning.isEmpty() ? QString() : QString("\n\n") + lossWarning),
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No) {
             return false;
         }
@@ -3446,6 +3687,7 @@ void MainWindow::checkResMedOximetryRebuild()
 
 void MainWindow::on_actionPurgeMachine(QAction *action)
 {
+    if (!p_profile) return;
     QString data = action->data().toString();
     QString cls = data.section(":",0,0);
     QString serial = data.section(":", 1);
@@ -3605,9 +3847,32 @@ void MainWindow::on_sidebarTabs_currentChanged(int index)
     AppSetting->setRightSidebarPanel(index + kSidebarPanelOffset);
 }
 
+// The View menu's page actions are connected by name. They used to click the Navigation
+// panel's buttons; that panel is gone, so each action selects its page itself (#394).
+void MainWindow::on_actionView_Daily_triggered()
+{
+    // No page until a profile is open; its tab is disabled while the profile has no devices
+    if (!daily || !ui->tabWidget->isTabEnabled(ui->tabWidget->indexOf(daily))) return;
+    ui->tabWidget->setCurrentWidget(daily);
+    daily->RedrawGraphs();
+}
+
+void MainWindow::on_actionView_Overview_triggered()
+{
+    if (!overview || !ui->tabWidget->isTabEnabled(ui->tabWidget->indexOf(overview))) return;
+    ui->tabWidget->setCurrentWidget(overview);
+}
+
 void MainWindow::on_actionView_Statistics_triggered()
 {
+    // As Daily and Overview: the tab is disabled until a profile with devices is open
+    if (!ui->tabWidget->isTabEnabled(ui->tabWidget->indexOf(ui->statisticsTab))) return;
     ui->tabWidget->setCurrentWidget(ui->statisticsTab);
+}
+
+void MainWindow::on_actionView_Insights_triggered()
+{
+    JumpInsights();     // does nothing while its tab is disabled, as for Statistics
 }
 
 void MainWindow::on_tabWidget_currentChanged(int index)
@@ -3635,9 +3900,11 @@ void MainWindow::recompressEvents()
 {
     QTimer::singleShot(0, this, SLOT(doRecompressEvents()));
 }
-void MainWindow::reprocessEvents(bool restart)
+void MainWindow::reprocessEvents(bool restart, bool events, bool oximetry)
 {
     m_restartRequired = restart;
+    m_reprocessEvents = events;
+    m_reprocessOximetry = oximetry;
     QTimer::singleShot(0, this, SLOT(doReprocessEvents()));
 }
 
@@ -3724,7 +3991,9 @@ void MainWindow::doReprocessEvents()
     }
 
     int idx = 0;
-    for (Day * day : p_profile->daylist) {
+    // An oximetry-only change leaves everything but the oximetry flags as it is
+    const QList<Day *> reindexDays = m_reprocessEvents ? p_profile->daylist.values() : QList<Day *>();
+    for (Day * day : reindexDays) {
         for (Session * sess : day->sessions) {
             bool isopen = sess->eventsLoaded();
 
@@ -3760,9 +4029,21 @@ void MainWindow::doReprocessEvents()
         QApplication::processEvents();
     }
 
+    // Machines only ever add to their channel lists, so channels the reprocess removed
+    // (user flags when Custom User Flagging is turned off) would still show as empty
+    // rows in the Event Flags graph until a restart. Rebuild them from the sessions.
+    if (m_reprocessEvents) {
+        for (Machine * mach : p_profile->GetMachines(MT_CPAP)) {
+            mach->rebuildChannels();
+        }
+    }
+
     // Oximetry flags, so they pick up the current drop/change preferences. Done separately
-    // so a recording cut at the day split time is recalculated whole.
-    p_profile->recalculateOximetryEvents(&progress);
+    // so a recording cut at the day split time is recalculated whole. Skipped when the user
+    // chose to keep the flags of existing data (Preferences applies the change to new data only).
+    if (m_reprocessOximetry) {
+        p_profile->recalculateOximetryEvents(&progress);
+    }
     progress.close();
 
     welcome = createWelcomePage();
@@ -4062,7 +4343,7 @@ void MainWindow::on_actionDatabaseOpen_triggered()
     QString path = QFileDialog::getExistingDirectory(this,
         tr("Select OSCAR Database Folder"),
         QFileInfo(GetAppData()).absolutePath(),
-        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
+        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks | nativeDialogOption());
     if (path.isEmpty())
         return;
 
@@ -4150,6 +4431,18 @@ void MainWindow::refreshProfileSelector()
     }
 }
 
+void MainWindow::profileRenamed(Profile *profile)
+{
+    // The title bar and the profile list are the only places that show the profile name
+    if (profile && profile == p_profile) {
+        setWindowTitle(tr("%1 (Profile: %2)%3").arg(getMainWindowTitle(), p_profile->user->userName(), dbFolderSuffix()));
+    }
+    if (profileSelector) {
+        profileSelector->updateProfileList();
+        profileSelector->selectRow(profile ? profile->user->userName() : QString());
+    }
+}
+
 bool MainWindow::importNonCPAP(MachineLoader &loader, const QString &folderPrefKey)
 {
     if (p_profile == nullptr) {
@@ -4175,12 +4468,12 @@ bool MainWindow::importNonCPAP(MachineLoader &loader, const QString &folderPrefK
     if (w.exec() == QFileDialog::Accepted) {
         saveProfilePath(folderPrefKey, w.directory().absolutePath());
         QStringList files = w.selectedFiles();
-        return importNonCPAPFiles(loader, files, false, false);
+        return importNonCPAPFiles(loader, files, false);
     }
     return false;
 }
 
-bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &files, bool silent, bool requireComplete)
+bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &files, bool silent)
 {
     ImportRunning importRunning(m_importsRunning);
     if (p_profile == nullptr) {
@@ -4245,6 +4538,7 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
         return false;
     }
 
+    const QHash<Machine*, int> addedBefore = sessionsAddedBefore(p_profile);
     int res = loader.Open(files);
 
     if (progress) {
@@ -4254,18 +4548,7 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
     ctx->Commit();
 
     if (res > 0) {
-        QDateTime now = QDateTime::currentDateTime();
-        MachineRepository repo;
-        for (Machine* m : p_profile->GetMachines()) {
-            if (m->loaderName() == loader.loaderName() && m->getDatabaseId() > 0) {
-                m->info.lastimported = now;
-                MachineData data = repo.findById(m->getDatabaseId());
-                if (data.id > 0) {
-                    data.lastImported = now.toString(Qt::ISODate);
-                    repo.update(data);
-                }
-            }
-        }
+        stampImportedMachines(p_profile, addedBefore);
     }
 
     QString commitError;
@@ -4300,6 +4583,14 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
     }
 
     const bool aborted = loader.isAborted();
+    // The loader carries on past a file it cannot open, so name the ones that failed rather
+    // than assuming the import stopped at file number res.
+    const QStringList failedFiles = loader.failedFiles();
+    QStringList failedNames;
+    for (const QString &f : failedFiles) {
+        failedNames << QFileInfo(f).fileName();
+    }
+    const QString firstProblem = failedFiles.isEmpty() ? files.value(0) : failedFiles.first();
     if (!silent) {
         if (aborted) {
             if (res > 0) {
@@ -4309,13 +4600,13 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
         } else if (res < 0) {
             // Negative res means a bad file format or a missing file.
             QString msg = QString(tr("There was a problem parsing %1 \nData File: %2")
-                .arg(name, QFileInfo(files[0]).fileName()));
+                .arg(name, QFileInfo(firstProblem).fileName()));
             Notify(msg,"",20*1000 /* convert sec to ms */);
         } else if (res == 0) {
-            Notify(tr("There was a problem opening %1 Data File: %2").arg(name, files[0]));
+            Notify(tr("There was a problem opening %1 Data File: %2").arg(name, firstProblem));
         } else if (res < size){
             Notify(tr("%1 Data Import of %2 file(s) complete").arg(name).arg(res) + "\n\n" +
-                   tr("There was a problem opening %1 Data File: %2").arg(name, files[res]),
+                   tr("There was a problem opening %1 Data File: %2").arg(name, failedNames.join(", ")),
                    tr("%1 Import Partial Success").arg(name));
         } else {
             Notify(tr("%1 Data Import complete").arg(name));
@@ -4324,10 +4615,10 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
         if (aborted) {
             qWarning().noquote() << QString("%1 import aborted: %2 file(s) processed").arg(name).arg(res);
         } else if (res < 0 || res == 0) {
-            qWarning().noquote() << QString("Failed to import %1 data from: %2").arg(name, files[0]);
+            qWarning().noquote() << QString("Failed to import %1 data from: %2").arg(name, firstProblem);
         } else if (res < size) {
             qWarning().noquote() << QString("%1 import partial: %2 of %3 files imported. Failed on: %4")
-                .arg(name).arg(res).arg(size).arg(files[res]);
+                .arg(name).arg(res).arg(size).arg(failedFiles.join(", "));
         } else {
             qInfo().noquote() << QString("%1 import of %2 file(s) complete").arg(name).arg(res);
         }
@@ -4349,10 +4640,9 @@ bool MainWindow::importNonCPAPFiles(MachineLoader &loader, const QStringList &fi
         GenerateStatistics();
         daily->LoadDate(daily->getDate());
     }
-    if (requireComplete) {
-        return (!aborted && res == size);
-    }
-    // Partial or aborted imports that kept at least one file still count as success.
+    // Partial or aborted imports that kept at least one file still count as success; the
+    // files that failed are logged above. (Batch imports used to demand every file, so one
+    // damaged night failed a whole folder even though the rest had been imported.)
     return !failed && (!aborted || res > 0);
 }
 
@@ -4490,7 +4780,7 @@ bool MainWindow::importFromPath(const QString &loaderName, const QString &path, 
         }
     }
 
-    return importNonCPAPFiles(*loader, files, silent, true);
+    return importNonCPAPFiles(*loader, files, silent);
 }
 
 namespace {
@@ -4658,6 +4948,8 @@ void MainWindow::GenerateStatistics()
 
     setStatsHTML(htmlStats);
     setRecBoxHTML(htmlRecords);
+    // After an import, purge or preference change. Cheap unless Insights is on screen.
+    if (insights) insights->refreshIfShown();
 
 }
 
@@ -4674,6 +4966,11 @@ void MainWindow::JumpOverview()
 void MainWindow::JumpStatistics()
 {
     ui->tabWidget->setCurrentWidget(ui->statisticsTab);
+}
+void MainWindow::JumpInsights()
+{
+    if (!ui->tabWidget->isTabEnabled(ui->tabWidget->indexOf(insights))) return;
+    ui->tabWidget->setCurrentWidget(insights);
 }
 void MainWindow::JumpImport()
 {
@@ -4743,6 +5040,16 @@ void MainWindow::reset_reportModeUi()
                 ui->statEndDate->setDate(p_profile->general->statReportDate());
             }
             break;
+        case STAT_MODE_90DAY:
+            ui->statStartDate->setVisible(false);
+            ui->statEndDate->setVisible(true);
+            ui->reportMode90Day->setChecked(true);
+
+            ui->statEnableEndDisplay->setVisible(true);
+            if (p_profile) {
+                ui->statEndDate->setDate(p_profile->general->statReportDate());
+            }
+            break;
         case STAT_MODE_RANGE:
             ui->reportModeRange->setChecked(true);
             ui->statStartDate->setVisible(true);
@@ -4761,6 +5068,7 @@ void MainWindow::reset_reportModeUi()
 
 void MainWindow::on_reportModeMonthly_clicked()
 {
+    if (!p_profile) return;
     if (p_profile->general->statReportMode() != STAT_MODE_MONTHLY) {
         p_profile->general->setStatReportMode(STAT_MODE_MONTHLY);
         GenerateStatistics();
@@ -4769,15 +5077,25 @@ void MainWindow::on_reportModeMonthly_clicked()
 
 void MainWindow::on_reportModeStandard_clicked()
 {
+    if (!p_profile) return;
     if (p_profile->general->statReportMode() != STAT_MODE_STANDARD) {
         p_profile->general->setStatReportMode(STAT_MODE_STANDARD);
         GenerateStatistics();
     }
 }
 
+void MainWindow::on_reportMode90Day_clicked()
+{
+    if (!p_profile) return;
+    if (p_profile->general->statReportMode() != STAT_MODE_90DAY) {
+        p_profile->general->setStatReportMode(STAT_MODE_90DAY);
+        GenerateStatistics();
+    }
+}
 
 void MainWindow::on_reportModeRange_clicked()
 {
+    if (!p_profile) return;
     if (p_profile->general->statReportMode() != STAT_MODE_RANGE) {
         p_profile->general->setStatReportMode(STAT_MODE_RANGE);
         GenerateStatistics();
@@ -4786,6 +5104,7 @@ void MainWindow::on_reportModeRange_clicked()
 
 void MainWindow::on_statEndDate_dateChanged(const QDate &date)
 {
+    if (!p_profile) return;
     if (p_profile->general->statReportMode() == STAT_MODE_RANGE ) {
         p_profile->general->setStatReportRangeEnd(date);
     } else {
@@ -4796,6 +5115,7 @@ void MainWindow::on_statEndDate_dateChanged(const QDate &date)
 
 void MainWindow::on_statStartDate_dateChanged(const QDate &date)
 {
+    if (!p_profile) return;
     p_profile->general->setStatReportRangeStart(date);
     GenerateStatistics();
 }
@@ -4807,16 +5127,10 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
     QDate date = daily->getDate();
     Day * day = p_profile->GetDay(date, MT_OXIMETER);
     if (day) {
-        QLocale locale;
+        // Name the day that is deleted (the one Daily shows), not today.
         if (staticQMessageBox::question(this, STR_MessageBox_Warning,
             tr("Are you sure you want to delete oximetry data for %1").
-                arg(
-                    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        daily->getDate().toString(Qt::DefaultLocaleLongDate)
-                    #else
-                        locale.toString(QDate::currentDate(), QLocale::LongFormat)
-                    #endif
-                    ) +"<br/><br/>"
+                arg(QLocale().toString(date, QLocale::LongFormat)) +"<br/><br/>"
                 +
             tr("<b>Please be aware you can not undo this operation!</b>"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No) {
@@ -5565,6 +5879,9 @@ void MainWindow::on_recordsBox_anchorClicked(const QUrl &linkurl)
     QString link = linkurl.toString().section("=", 0, 0).toLower();
     QString data = linkurl.toString().section("=", 1).toLower();
     qDebug() << linkurl.toString() << link << data;
+
+    // Links to the Daily and Overview pages need a profile to be open
+    if ((link == "daily" && !daily) || (link == "overview" && !overview)) return;
 
     if (link == "daily") {
         QDate date = QDate::fromString(data, Qt::ISODate);

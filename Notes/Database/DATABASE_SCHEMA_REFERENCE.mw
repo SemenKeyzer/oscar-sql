@@ -321,7 +321,11 @@ Individual respiratory events (apneas, hypopneas, RERAs).
     FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE CASCADE,
     FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE
 )</syntaxhighlight>
-'''Event Types:''' 0=Obstructive, 1=Unclassified, 2=Hypopnea, 3=RERA, 4=Clear Airway, 5=User-flagged
+'''Event Types:''' 1 = the channel counts toward AHI (obstructive, clear airway, unclassified apnea, hypopnea of any kind), 0 = any other flag or span channel, RERA included. The list is OSCAR's own ahiChannels. Until #464 RERA rows had a 1. channel_id says which event it is.
+
+'''Times:''' OSCAR flags an event at its end. end_time is that flag time (the time the Daily page shows), duration is the flag's value in seconds, and start_time is end_time minus the duration. Until #461 start_time held the flag time and end_time was one duration later; rows written before are rebuilt when the profile is next opened. A few flags carry a value that is not a duration (a count or a status byte); their end_time is still right, their start_time and duration mean nothing.
+
+'''Desaturation:''' filled only for calculated SpO2 drops (channel SpO2 Drop): the depth of the drop in SpO2 points, from the baseline to the lowest reading. Empty for every other channel, and for drops flagged before OSCAR recorded the depth (2026-10-21) until the oximetry is recalculated. Since #470.
 
 '''Note:''' <code>profile_id</code> and <code>channel_id</code> added in v12. <code>channel_id</code> references the OSCAR channel ID constant (not a FK to the channels table).
 
@@ -1572,19 +1576,19 @@ CREATE UNIQUE INDEX idx_graph_layouts_current
 | REAL
 |
 | YES
-| Average leak (L/min)
+| Average unintentional leak (L/min); see the #212 note under session_summaries
 |-
 | leak_total_95th
 | REAL
 |
 | YES
-| 95th percentile leak
+| 95th percentile unintentional leak
 |-
 | leak_total_max
 | REAL
 |
 | YES
-| Max leak
+| Max unintentional leak
 |-
 | spo2_avg
 | REAL
@@ -1628,6 +1632,8 @@ CREATE UNIQUE INDEX idx_graph_layouts_current
 | NO
 | Update timestamp
 |}
+
+'''Leak and percentile columns (#212).''' In both <code>session_summaries</code> and <code>daily_summaries</code> the <code>leak_total_*</code> columns hold the ''unintentional'' leak (channel <code>Leak</code>, 0x1108), whether the device reports it or OSCAR derives it from total leak; they are NULL when a session has neither. The names are historical and will be corrected at the next schema change. Total leak, where a device reports it, is in <code>session_channels</code> (channel <code>LeakTotal</code>, 0x1117). <code>pressure_95th</code> and <code>leak_total_95th</code> are always the 95th percentile, whatever percentile is chosen in Preferences; <code>session_channels</code> has <code>median</code>, <code>p90</code> and <code>p95</code> for every channel. <code>daily_summaries.leak_unintentional_avg</code> is unused.
 
 '''Note:''' The old <code>central_count</code> column is retained in the database for backward compatibility but new code uses <code>unclassified_count</code>.
 
@@ -1976,31 +1982,31 @@ CREATE UNIQUE INDEX idx_graph_layouts_current
 | REAL
 |
 | YES
-| 90th percentile pressure
+| 95th percentile pressure
 |-
 | leak_total_avg
 | REAL
 |
 | YES
-| Average leak (L/min)
+| Average unintentional leak (L/min); see the #212 note under session_summaries
 |-
 | leak_total_95th
 | REAL
 |
 | YES
-| 90th percentile leak
+| 95th percentile unintentional leak
 |-
 | leak_total_max
 | REAL
 |
 | YES
-| Max leak
+| Max unintentional leak
 |-
 | leak_unintentional_avg
 | REAL
 |
 | YES
-| Average unintentional leak
+| Unused, always NULL (leak_total_avg is the unintentional leak)
 |-
 | spo2_avg
 | REAL
