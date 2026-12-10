@@ -1,0 +1,34 @@
+# Getting started
+index.md
+installing.md
+profiles.md
+importing-cpap.md
+
+# Supported devices
+supported-cpap.md
+oximetry.md
+other-devices.md
+
+# Looking at your data
+appearance.md
+daily.md
+overview.md
+statistics.md
+insights.md
+graphs.md
+
+# Settings and tools
+preferences.md +
+data-tools.md
+export-backup-share.md
+database.md
+
+# Advanced use
+command-line.md +
+
+# Menus and keyboard
+menus.md +
+
+# Reference
+troubleshooting.md
+glossary.md
