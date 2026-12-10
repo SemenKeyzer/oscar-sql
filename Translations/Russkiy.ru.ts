@@ -8039,11 +8039,6 @@ Older/Obsolete Models</source>
         <translation type="unfinished">Сводный отчёт PDF</translation>
     </message>
     <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="72"/>
-        <source>Period</source>
-        <translation type="unfinished">Период</translation>
-    </message>
-    <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
         <source>Last 7 days</source>
         <translation type="unfinished">Последние 7 дней</translation>
@@ -8059,79 +8054,14 @@ Older/Obsolete Models</source>
         <translation type="unfinished">Последние 90 дней</translation>
     </message>
     <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
-        <source>From</source>
-        <translation type="unfinished">С</translation>
-    </message>
-    <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="78"/>
         <source>Counted back from the last night with CPAP data</source>
         <translation type="unfinished">Отсчитывается назад от последней ночи с данными CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="90"/>
-        <source>to</source>
-        <translation type="unfinished">по</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="95"/>
-        <source>Include</source>
-        <translation type="unfinished">Включить</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="98"/>
-        <source>Statistics of the period</source>
-        <translation type="unfinished">Статистика за период</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="101"/>
-        <source>Changes to device settings</source>
-        <translation type="unfinished">Изменения настроек аппарата</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="102"/>
-        <source>Oximetry (if there is data)</source>
-        <translation type="unfinished">Оксиметрия (при наличии данных)</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="103"/>
-        <source>Device information</source>
-        <translation type="unfinished">Сведения об аппарате</translation>
-    </message>
-    <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="109"/>
         <source>Overview: the graphs now shown on the Overview tab, over the period</source>
         <translation type="unfinished">Обзор: графики, отображаемые сейчас на вкладке «Обзор», за выбранный период</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="112"/>
-        <source>Daily: each night as the Daily tab prints it</source>
-        <translation type="unfinished">Ежедневно: каждая ночь в том виде, в каком её печатает вкладка «Ежедневно»</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
-        <source>Last night</source>
-        <translation type="unfinished">Последняя ночь</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
-        <source>Last 3</source>
-        <translation type="unfinished">Последние 3</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
-        <source>Last 7</source>
-        <translation type="unfinished">Последние 7</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
-        <source>All nights of the period</source>
-        <translation type="unfinished">Все ночи за период</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="127"/>
-        <source>Personal data</source>
-        <translation type="unfinished">Личные данные</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="129"/>
@@ -8147,21 +8077,6 @@ Older/Obsolete Models</source>
         <location filename="../oscar/pdfreportdialog.cpp" line="134"/>
         <source>Your name and contact details are left out, because View &gt; Show Personal Data is off.</source>
         <translation type="unfinished">Ваше имя и контактные данные не будут включены, так как выключен параметр Вид &gt; Показать личные данные.</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="143"/>
-        <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="144"/>
-        <source>Create Report...</source>
-        <translation type="unfinished">Создать отчёт...</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="225"/>
-        <source>All nights of the period (%1)</source>
-        <translation type="unfinished">Все ночи за период (%1)</translation>
     </message>
     <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="231"/>
@@ -8189,34 +8104,9 @@ Older/Obsolete Models</source>
         <translation type="unfinished">Отчёт OSCAR %1 %2</translation>
     </message>
     <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="261"/>
-        <source>Save PDF Report</source>
-        <translation type="unfinished">Сохранить отчёт PDF</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="262"/>
-        <source>PDF files (*.pdf)</source>
-        <translation type="unfinished">Файлы PDF (*.pdf)</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="267"/>
-        <source>Creating the report...</source>
-        <translation type="unfinished">Создание отчёта...</translation>
-    </message>
-    <message>
         <location filename="../oscar/pdfreportdialog.cpp" line="271"/>
         <source>Cancelling...</source>
         <translation type="unfinished">Отмена...</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
-        <source>The report is saved.</source>
-        <translation type="unfinished">Отчёт сохранён.</translation>
-    </message>
-    <message>
-        <location filename="../oscar/pdfreportdialog.cpp" line="295"/>
-        <source>Open</source>
-        <translation type="unfinished">Открыть</translation>
     </message>
 </context>
 <context>
