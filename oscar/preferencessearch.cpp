@@ -168,7 +168,8 @@ const char *const kUnderlay = "prefSearchUnderlay";   // on a highlighted settin
 class Underlay : public QWidget
 {
   public:
-    explicit Underlay(QWidget *target) : QWidget(target->parentWidget()), m_target(target)
+    explicit Underlay(QWidget *target)
+        : QWidget(qobject_cast<QGroupBox *>(target) ? target : target->parentWidget()), m_target(target)
     {
         setAttribute(Qt::WA_TransparentForMouseEvents);
         setFocusPolicy(Qt::NoFocus);
@@ -176,8 +177,9 @@ class Underlay : public QWidget
         connect(&m_timer, &QTimer::timeout, this, &QObject::deleteLater);
         target->setProperty(kUnderlay, QVariant::fromValue<QObject *>(this));
         target->installEventFilter(this);
-        setGeometry(target->geometry());
-        stackUnder(target);
+        updateGeometryForTarget();
+        if (parentWidget() == target) lower();
+        else stackUnder(target);
         show();
     }
     ~Underlay() override
@@ -192,7 +194,7 @@ class Underlay : public QWidget
     bool eventFilter(QObject *watched, QEvent *event) override
     {
         if (watched == m_target && (event->type() == QEvent::Move || event->type() == QEvent::Resize)) {
-            setGeometry(m_target->geometry());
+            updateGeometryForTarget();
         }
         return false;
     }
@@ -206,6 +208,13 @@ class Underlay : public QWidget
     }
 
   private:
+    void updateGeometryForTarget()
+    {
+        // Native group boxes paint their own background. Inside the frame, a child
+        // below the input controls stays visible without covering the title or controls.
+        setGeometry(parentWidget() == m_target ? m_target->contentsRect() : m_target->geometry());
+    }
+
     QPointer<QWidget> m_target;
     QTimer m_timer;
 };

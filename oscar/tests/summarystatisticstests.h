@@ -30,6 +30,9 @@ class SummaryStatisticsTests : public QObject
     Q_OBJECT
 
 private slots:
+    void testPdfPageSizeFollowsPreference();
+    void testCancelledPdfLeavesNoFile();
+
     void initTestCase();
     void testOverviewChartHasDataOnlyInsideItsNights();
     void testOverviewChartWithoutItsChannelHasNoData();
@@ -49,10 +52,6 @@ private slots:
     void testRefillLeavesUncomputedPercentileEmpty();
     void testReportUsesRequestedSectionsAndPrivacy();
     void testStatisticsPdf();
-    void testOverviewChartHasDataOnlyInsideItsNights();
-    void testOverviewChartWithoutItsChannelHasNoData();
-    void testSessionTimesChartHasDataOnNights();
-    void testJournalGraphDaysInsidePeriod();
 
     void testManualScoringInClinicianReport();
     void testWelcomeAnalysisCardsUseSavedRows();

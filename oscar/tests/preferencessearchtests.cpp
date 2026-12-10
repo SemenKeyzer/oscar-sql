@@ -455,6 +455,8 @@ void PreferencesSearchTests::testEnterOnLabelOrGroupGoesToItsField()
 void PreferencesSearchTests::testResultsTakeOnlyTheirRows()
 {
     SearchDialog d;
+    // The macOS style chooses spacing per pair of controls (layout spacing is -1).
+    d.dialog.layout()->setSpacing(8);
     d.dialog.resize(500, 800);
     QVERIFY(d.show());
     const int fieldTop = d.box->field()->mapTo(&d.dialog, QPoint(0, 0)).y();
