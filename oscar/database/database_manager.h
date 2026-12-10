@@ -250,6 +250,14 @@ private:
      */
     bool finishInitialization();
 
+    /*!
+     * \brief The work of close(), for callers that already hold m_mutex
+     *
+     * m_mutex is not recursive: initialize() must call this, not close(), on its
+     * failure paths, or the calling thread deadlocks on itself.
+     */
+    void closeLocked();
+
     QSqlDatabase m_database;
     QString m_connectionName;
     QString m_databasePath;

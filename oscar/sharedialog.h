@@ -6,8 +6,9 @@
  * optimized for sharing with another user.  The user selects a destination
  * (File, Dropbox, Google Drive, OneDrive) in the dialog itself; cloud
  * destinations upload automatically and display a share link, while the
- * File destination saves to disk.  Privacy mode and simplified filenames
- * are always enabled.
+ * File destination saves to disk.  Privacy mode, a neutral profile name and
+ * simplified filenames are always enabled; the user chooses whether device
+ * serial numbers are replaced and whether the journal is left out.
  *
  * This file is subject to the terms and conditions of the GNU General Public
  * License. See the file COPYING in the main directory of the source code
@@ -50,7 +51,11 @@ enum class ShareDestination {
  * resulting share URL is displayed inline.  For the File destination a
  * permanent file is written to the selected directory.
  *
- * Privacy mode (personal info blanked) and simplified filenames are always on.
+ * Privacy mode (personal info blanked, folder paths left out), the profile name
+ * "p<id>" and simplified filenames are always on.  Two tick boxes are the user's
+ * choice: "Replace device serial numbers" (on by default) and "Exclude the
+ * journal" (off by default).  The sharing warning says what the package will
+ * hold, and is asked again when a choice changes what it says.
  *
  * Typical usage:
  * \code
@@ -66,6 +71,16 @@ class ShareDialog : public QDialog
 public:
     explicit ShareDialog(QWidget* parent = nullptr);
     ~ShareDialog() override;
+
+    /*!
+     * \brief The text of the sharing warning for a package made with these choices.
+     * \param journalIncluded  The journal goes into the package ("Exclude the journal" unticked).
+     * \param serialsReplaced  Device serial numbers are replaced with stand-ins.
+     *
+     * The journal is named only while it is included: its notes are free text, which
+     * cannot be searched for personal information.
+     */
+    static QString sharingWarningText(bool journalIncluded, bool serialsReplaced);
 
 private slots:
     /*! \brief Re-anchor the date range to the new profile's data. */
@@ -166,7 +181,7 @@ private:
     QDate getLastDataDate() const;
 
     /*!
-     * \brief Show the sharing-warning dialog.
+     * \brief Show the sharing-warning dialog, unless this same warning was already accepted.
      * \return true if the user acknowledged and clicked Continue.
      */
     bool showSharingWarning();
@@ -192,7 +207,7 @@ private:
     QString               m_tempFilePath;                  ///< Temp .oscar file for cloud uploads.
     std::unique_ptr<QTemporaryDir> m_uploadDir;             ///< Private folder holding m_tempFilePath.
     QString               m_lastFilePath;                  ///< Path of last file created (for open folder).
-    bool                  m_warningAcknowledged = false;   ///< True once the sharing warning is accepted.
+    QString               m_acknowledgedWarning;           ///< Text of the sharing warning the user accepted.
     bool                  m_uploadInProgress    = false;
     bool                  m_operationActive     = false;   ///< True while file creation or upload is running.
     bool                  m_cancelRequested     = false;   ///< True after user clicks Cancel.

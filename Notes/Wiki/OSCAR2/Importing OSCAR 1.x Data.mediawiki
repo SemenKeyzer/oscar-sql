@@ -6,7 +6,7 @@ If you did not migrate your OSCAR 1.x data during installation, you can import a
 
 == Importing an OSCAR 1.x profile ==
 
-From the OSCAR main menu, select ''File | Profiles | Import from OSCAR...''
+From the OSCAR main menu, select ''File | Profiles | Import from OSCAR 1.x...''
 <br /><br />
 [[File:OSCAR_2.0_Import.png]]
 <br /><br />

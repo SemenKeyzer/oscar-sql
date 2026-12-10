@@ -400,6 +400,7 @@ void ProfileSelector::updateProfileList()
     ui->profileInfoLabel->setText(row == 0 ? tr("You must create a profile")
                                             : tr("Please select or create a profile..."));
     ui->profileInfoGroupBox->setTitle(tr("Profile: None"));
+    m_panelProfile.clear();
     ui->diskSpaceInfo->setVisible(false);
     ui->buttonOpenProfile->setEnabled(false);
     ui->buttonEditProfile->setEnabled(false);
@@ -511,19 +512,19 @@ void ProfileSelector::on_profileView_customContextMenuRequested(const QPoint &po
     const QModelIndex index = ui->profileView->indexAt(pos);
     if (index.isValid()) ui->profileView->setCurrentIndex(index);
 
-    // As on_selectionChanged(): a listed profile that Profiles::Scan() did not load can be
-    // neither opened nor edited. Below the last row only New applies.
+    // As on_selectionChanged(): Open and Edit apply to every listed profile, including one
+    // that is not loaded because its folder is missing (they ask about the folder first).
+    // Below the last row only New applies.
     const QString name = index.isValid() ? selectedProfileName() : QString();
-    const bool loaded = index.isValid() && Profiles::profiles.contains(name);
-    const bool isOpen = loaded && p_profile && (Profiles::profiles.value(name) == p_profile);
+    const bool isOpen = index.isValid() && p_profile && (Profiles::profiles.value(name) == p_profile);
 
     QMenu menu(this);
     QAction *newAction = menu.addAction(tr("New Profile"));
     QAction *openAction = menu.addAction(tr("Open Profile"));
     QAction *editAction = menu.addAction(tr("Edit Profile"));
     QAction *closeAction = menu.addAction(tr("Close Profile"));
-    openAction->setEnabled(loaded && !isOpen);
-    editAction->setEnabled(loaded);
+    openAction->setEnabled(index.isValid() && !isOpen);
+    editAction->setEnabled(index.isValid());
     closeAction->setEnabled(isOpen);
 
     const QAction *chosen = menu.exec(ui->profileView->viewport()->mapToGlobal(pos));
@@ -579,7 +580,11 @@ void ProfileSelector::on_buttonEditProfile_clicked()
         QString name = proxy->data(proxy->index(ui->profileView->currentIndex().row(), 0, QModelIndex()), Qt::UserRole+2).toString();
         qDebug() << "Profile: user requested edit of" << name;
 
-        Profile * prof = Profiles::profiles[name];
+        // Editing needs the profile loaded; one whose folder is missing asks first
+        if (!ensureProfileLoaded(name)) {
+            return;
+        }
+        Profile * prof = Profiles::Get(name);
         //SelectProfile(name); // may not be necessary...
 
         NewProfile *newprof = new NewProfile(this,&name);
@@ -813,6 +818,10 @@ QString ProfileSelector::formatSize(qint64 size)
         if (outputSize < 1024) break;
         outputSize = outputSize/1024;
     }
+    if (i == 0) {
+        // Whole bytes: no decimals
+        return QString("%0 %1").arg(size).arg(units[0]);
+    }
     return QString("%0 %1").arg(outputSize, 0, 'f', 2).arg(units[i]);
 }
 
@@ -840,82 +849,163 @@ qint64 getDatabaseTotalSize() {
 
     return totalSize;
 }
-QString ProfileSelector::getProfileDiskInfo(Profile *profile)
+QString ProfileSelector::getProfileDiskInfo(const QString &name)
 {
-    QString html;
-    if (profile) {
-//        qint64 sizeSummaries = profile->diskSpaceSummaries(); // Remove for OSCAR 2.0
-        qint64 sizeDatabase = getDatabaseTotalSize();
-        qint64 sizeBackups = profile->diskSpaceBackups();
-
-        html += "<table>"
-//                "<tr><td align=right>"+tr("Summaries:")+"</td><td>"+formatSize(sizeSummaries)+"</td></tr>"
-//                "<tr><td align=right>"+tr("Events:")+"</td><td>"+formatSize(sizeEvents)+"</td></tr>"
-                "<tr><td align=right>"+tr("Backups:")+"</td><td>"+formatSize(sizeBackups)+"</td></tr>"
-                "<tr><td align=right>"+tr("Database (all profiles):")+"</td><td>"+formatSize(sizeDatabase)+"</td></tr>"
-                "</table>";
+    // Backups live in the profile's folder. A profile whose folder is gone has none to
+    // measure: say so in place of a size. The row is left out only for a profile that is not
+    // loaded although its folder exists (copied in while OSCAR runs, not opened yet).
+    QString backups;
+    if (Profile *profile = Profiles::Get(name)) {
+        backups = formatSize(profile->diskSpaceBackups());
+    } else {
+        const QString folder = Profiles::folderOf(name);
+        if (!folder.isEmpty() && !QDir(folder).exists()) {
+            backups = tr("missing");
+        }
     }
-    return html;
 
+    // One line per figure. The panel is only as wide as the buttons above it: a table with
+    // the colons lined up was cut off on the right ("missi", "G."), so the lines are plain
+    // text that may wrap, and a size is kept together with its unit.
+    static const QString nbsp = QStringLiteral("&nbsp;");
+    QString html;
+    if (!backups.isEmpty()) {
+        html += tr("Backups:") + " " + backups.replace(' ', nbsp) + "<br/>";
+    }
+    // The database holds every profile's data, so its size is always available
+    html += tr("Database (all profiles):") + " " + formatSize(getDatabaseTotalSize()).replace(' ', nbsp);
+    return html;
 }
 
-void ProfileSelector::on_diskSpaceInfo_linkActivated(const QString &link)
+void ProfileSelector::updateDiskSpaceInfo(const QString &name)
 {
     QString html;
-
-    if (link == "show") {
-        QString name = selectedProfileName();
-        auto it = Profiles::profiles.find(name);
-        Profile *selected = (it != Profiles::profiles.end()) ? it.value() : nullptr;
-        html += "<a href='hide'>"+tr("Hide disk usage information")+"</a>"+getProfileDiskInfo(selected);
-        showDiskUsage = true;
+    if (showDiskUsage) {
+        html = "<a href='hide'>"+tr("Hide disk usage information")+"</a><br/>"+getProfileDiskInfo(name);
     } else {
-        html += "<a href='show'>"+tr("Show disk usage information")+"</a>";
-        showDiskUsage = false;
+        html = "<a href='show'>"+tr("Show disk usage information")+"</a>";
     }
     ui->diskSpaceInfo->setText(html);
 }
 
+void ProfileSelector::on_diskSpaceInfo_linkActivated(const QString &link)
+{
+    showDiskUsage = (link == "show");
+    // The profile the panel shows, which is not always the current row: after the list is
+    // rebuilt the panel shows the open profile although no row is current.
+    updateDiskSpaceInfo(m_panelProfile);
+}
+
 void ProfileSelector::on_selectionChanged(const QModelIndex &index, const QModelIndex &)
 {
-    bool enabled = false;
+    // Every listed profile gets the same panel, whether or not it is loaded: a profile
+    // whose folder is missing is in the database like any other (GitLab #495).
     if (index.isValid()) {
         QString name = proxy->data(proxy->index(index.row(), 0, QModelIndex()), Qt::UserRole+2).toString();
-        auto prof = Profiles::profiles.find(name);
-        if (prof != Profiles::profiles.end()) {
-            enabled = true;
-            QString html = QString();
-            Profile * profile = prof.value();
 
-            if (!profile->user->lastName().isEmpty() && !profile->user->firstName().isEmpty()) {
-                html += tr("Name: ") + formattedName(profile->user->lastName(), profile->user->firstName()) + "<br/>";
-            }
-            if (!profile->user->phone().isEmpty()) {
-                html += tr("Phone: %1").arg(profile->user->phone())+"<br/>";
-            }
-            if (!profile->user->email().isEmpty()) {
-                html += tr("Email: <a href='mailto:%1'>%1</a>").arg(profile->user->email())+"<br/>";
-            }
-            if (!profile->user->address().isEmpty()) {
-                html += "<br/>"+tr("Address:")+"<br/>"+profile->user->address().trimmed().replace("\n","<br/>")+"<br/>";
-            }
-            if (html.isEmpty()) {
-                html += tr("No profile information given")+"<br/>";
-            }
-            ui->diskSpaceInfo->setVisible(true);
-            ui->profileInfoGroupBox->setTitle(tr("Profile: %1").arg(name));
-            ui->profileInfoLabel->setText(html);
-
-            if (showDiskUsage) { // ugly, but uh....
-                ui->diskSpaceInfo->setText("<a href='hide'>"+tr("Hide disk usage information")+"</a>"+getProfileDiskInfo(prof.value()));
-            }
+        // A loaded profile's own values are the current ones; otherwise read the database
+        QString lastName, firstName, phone, email, address;
+        if (Profile *profile = Profiles::Get(name)) {
+            lastName = profile->user->lastName();
+            firstName = profile->user->firstName();
+            phone = profile->user->phone();
+            email = profile->user->email();
+            address = profile->user->address();
         } else {
-           ui->diskSpaceInfo->setText(tr("Something went wrong"));
+            ProfileRepository profileRepo;
+            const ProfileData row = profileRepo.findByUsername(name);
+            if (row.id > 0) {
+                UserInfoRepository userRepo;
+                const UserInfoData info = userRepo.findByProfile(row.id);
+                lastName = info.lastName;
+                firstName = info.firstName;
+                phone = info.phone;
+                email = info.email;
+                address = info.address;
+            }
+        }
+
+        QString html;
+        if (!lastName.isEmpty() && !firstName.isEmpty()) {
+            html += tr("Name: ") + formattedName(lastName, firstName) + "<br/>";
+        }
+        if (!phone.isEmpty()) {
+            html += tr("Phone: %1").arg(phone)+"<br/>";
+        }
+        if (!email.isEmpty()) {
+            html += tr("Email: <a href='mailto:%1'>%1</a>").arg(email)+"<br/>";
+        }
+        if (!address.isEmpty()) {
+            html += "<br/>"+tr("Address:")+"<br/>"+address.trimmed().replace("\n","<br/>")+"<br/>";
+        }
+        if (html.isEmpty()) {
+            html += tr("No profile information given")+"<br/>";
+        }
+        ui->profileInfoGroupBox->setTitle(tr("Profile: %1").arg(name));
+        ui->profileInfoLabel->setText(html);
+        m_panelProfile = name;
+
+        // Always rewrite the link label: it is shared by every row
+        ui->diskSpaceInfo->setVisible(true);
+        updateDiskSpaceInfo(name);
+    }
+
+    // Open and Edit ask about a missing folder themselves (ensureProfileLoaded()), and
+    // Destroy removes the database entry, so all three only need a selected row.
+    ui->buttonOpenProfile->setEnabled(index.isValid());
+    ui->buttonEditProfile->setEnabled(index.isValid());
+    ui->buttonDestroyProfile->setEnabled(index.isValid());
+}
+
+bool ProfileSelector::ensureProfileLoaded(const QString &name)
+{
+    if (Profiles::profiles.contains(name)) {
+        return true;
+    }
+
+    // Looks again first: the folder may have been copied into place since OSCAR started
+    Profiles::LoadResult result = Profiles::Load(name);
+
+    if (result == Profiles::LoadFolderMissing) {
+        const QString folder = QDir::toNativeSeparators(Profiles::folderOf(name));
+
+        QMessageBox box(QMessageBox::Question, tr("Profile folder not found"),
+                        tr("The folder for profile \"%1\" is missing:").arg(name) + "\n" + folder,
+                        QMessageBox::NoButton, this);
+        box.setInformativeText(
+            tr("Your sleep data is stored in the database and is not affected. The folder only holds the backup copies of SD cards made during import.") + "\n\n" +
+            tr("If you still have this folder (for example on another computer or drive), click Cancel, copy it to the location above, then open the profile again.") + "\n\n" +
+            tr("Otherwise OSCAR can create a new empty folder. Backups of previously imported data will not be available."));
+        QPushButton *createButton = box.addButton(tr("Create Empty Folder"), QMessageBox::AcceptRole);
+        QPushButton *cancelButton = box.addButton(QMessageBox::Cancel);
+        box.setDefaultButton(cancelButton);
+        box.setEscapeButton(cancelButton);
+        box.exec();
+
+        if (box.clickedButton() != createButton) {
+            qDebug() << "Profile:" << name << "has no folder; user chose not to create one";
+            return false;
+        }
+        qDebug() << "Profile:" << name << "has no folder; user asked for an empty one";
+
+        result = Profiles::Load(name, true);
+        if (result == Profiles::LoadCreateFailed) {
+            QMessageBox::warning(this, STR_MessageBox_Error,
+                                 tr("OSCAR could not create the folder:") + "\n\n" + folder, QMessageBox::Ok);
+            return false;
         }
     }
-    ui->buttonOpenProfile->setEnabled(enabled);
-    ui->buttonEditProfile->setEnabled(enabled);
-    // Destroy also works for a row whose profile folder is missing (it removes the
-    // database entry), so it only needs a selected row.
-    ui->buttonDestroyProfile->setEnabled(index.isValid());
+
+    if (result != Profiles::LoadOk) {
+        QMessageBox::warning(this, STR_MessageBox_Error,
+                             tr("This profile has no name or no entry in the database and cannot be opened."),
+                             QMessageBox::Ok);
+        return false;
+    }
+
+    // The panel was filled from the database; show the loaded profile's values and backups
+    if (selectedProfileName() == name) {
+        on_selectionChanged(ui->profileView->currentIndex(), QModelIndex());
+    }
+    return true;
 }

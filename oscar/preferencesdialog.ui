@@ -2464,11 +2464,104 @@ Mainly affects the importer.</string>
                     </widget>
                    </item>
                    <item row="4" column="1">
-                    <widget class="QCheckBox" name="dontAskWhenSavingScreenshotsCheckbox">
-                     <property name="text">
-                      <string>Always save screenshots in the OSCAR Data folder</string>
-                     </property>
-                    </widget>
+                    <layout class="QVBoxLayout" name="screenshotLayout">
+                     <item>
+                      <layout class="QHBoxLayout" name="screenshotModeLayout">
+                       <item>
+                        <widget class="QLabel" name="screenshotSaveModeLabel">
+                         <property name="text">
+                          <string>Save screenshots to:</string>
+                         </property>
+                         <property name="buddy">
+                          <cstring>screenshotSaveMode</cstring>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QComboBox" name="screenshotSaveMode">
+                         <property name="toolTip">
+                          <string>Where a screenshot (F12) goes.
+Clipboard only: nothing is saved, paste the picture where you need it.
+Ask each time: choose the file name and folder for every screenshot.
+OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
+A folder I choose: saved in the folder named below.</string>
+                         </property>
+                         <item>
+                          <property name="text">
+                           <string>Clipboard only</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>Ask each time</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>OSCAR Data folder</string>
+                          </property>
+                         </item>
+                         <item>
+                          <property name="text">
+                           <string>A folder I choose</string>
+                          </property>
+                         </item>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="screenshotModeSpacer">
+                         <property name="orientation">
+                          <enum>Qt::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>20</width>
+                           <height>10</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="screenshotFolderLayout">
+                       <item>
+                        <widget class="QLabel" name="screenshotFolderLabel">
+                         <property name="text">
+                          <string>Folder:</string>
+                         </property>
+                         <property name="buddy">
+                          <cstring>screenshotFolder</cstring>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLineEdit" name="screenshotFolder">
+                         <property name="toolTip">
+                          <string>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="screenshotFolderBrowse">
+                         <property name="text">
+                          <string>Browse...</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QCheckBox" name="screenshotToClipboard">
+                       <property name="toolTip">
+                        <string>Copies each saved screenshot to the clipboard as well, ready to paste.</string>
+                       </property>
+                       <property name="text">
+                        <string>Also copy the screenshot to the clipboard</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
                    </item>
                    <item row="5" column="1">
                     <widget class="QCheckBox" name="showDatabaseMenuCheckbox">
@@ -3338,6 +3431,50 @@ Try it and see if you like it.</string>
                       <string>Print reports in black and white (monochrome)</string>
                      </property>
                     </widget>
+                   </item>
+                   <item>
+                    <layout class="QHBoxLayout" name="pdfPageSizeLayout">
+                     <item>
+                      <widget class="QLabel" name="pdfPageSizeLabel">
+                       <property name="text">
+                        <string>PDF page size</string>
+                       </property>
+                       <property name="buddy">
+                        <cstring>pdfPageSize</cstring>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QComboBox" name="pdfPageSize">
+                       <property name="toolTip">
+                        <string>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer's own paper.</string>
+                       </property>
+                       <item>
+                        <property name="text">
+                         <string>A4</string>
+                        </property>
+                       </item>
+                       <item>
+                        <property name="text">
+                         <string>US Letter</string>
+                        </property>
+                       </item>
+                      </widget>
+                     </item>
+                     <item>
+                      <spacer name="pdfPageSizeSpacer">
+                       <property name="orientation">
+                        <enum>Qt::Horizontal</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>40</width>
+                         <height>20</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
                    </item>
                    <item>
                     <widget class="QCheckBox" name="eventFlagSessionBar">

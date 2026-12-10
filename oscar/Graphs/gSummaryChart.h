@@ -166,6 +166,17 @@ public:
     //! \brief Returns true if no data was found for this day during SetDay
     virtual bool isEmpty() { return m_empty; }
 
+    /*! \brief Whether any day from \a start to \a end (ms since the epoch, read as local
+        dates like the chart's own range) has something to draw. isEmpty() cannot answer
+        this: it stays false until a paint has found nothing. Works out the days that have
+        not been drawn yet, as a paint would. */
+    bool hasDataBetween(qint64 start, qint64 end) override;
+
+    /*! \brief Whether \a day (index \a idx in the chart's day list) has something to draw;
+        hasDataBetween() asks this for each day. Here: whether populate() gives the day any
+        part. A chart that makes its parts another way answers for itself. */
+    virtual bool dayHasData(Day *day, int idx);
+
     //! \brief Allows chart to recalculate empty flag.
     void reCalculate() {m_empty=false;};
 
@@ -285,7 +296,8 @@ protected:
     void clearHover(gGraph &graph);
     /*! \brief The line cursor in a graph the mouse is not pointing at a day of: a green line
         through the day of the view's cursor time (gGraphView::currentTime()), so that one day
-        lines up down all the graphs. As on the Daily page it stays where the mouse last put it.
+        lines up down all the graphs. As on the Daily page it stays where the mouse last put it
+        until the mouse leaves the view.
         Drawn only when the line cursor is on and that day is in \a plot; never on paper. */
     void paintDayCursor(QPainter &painter, gGraph &graph, const QRectF &plot, int days);
     //! \brief No day of this graph is under the mouse: paintDayCursor(), then clearHover()

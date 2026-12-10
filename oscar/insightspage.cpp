@@ -14,9 +14,13 @@
 #include <QFrame>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QHelpEvent>
 #include <QLabel>
 #include <QLocale>
+#include <QMouseEvent>
 #include <QPainter>
+#include <QTimer>
+#include <QToolTip>
 #include <QVBoxLayout>
 
 #include "SleepLib/day.h"
@@ -44,6 +48,9 @@ const int kRangeDays = 90;
 // Events by pressure: a bar that stands for fewer events than this is drawn muted.
 // shortcut: a fixed count, not an interval per bar; replace if the bars get error ranges.
 const int kFewEvents = 10;
+
+// Nights to read with care: dates listed per reason before "Show all".
+const int kDatesShown = 6;
 
 QLabel *body(const QString &text, QWidget *parent, Role role = Role::Ink, bool wrap = true)
 {
@@ -179,29 +186,85 @@ public:
     int tickLines = 1;                      //!< lines of text in a tick
     int marker = -1;                        //!< a dashed line before this bar
     bool showValues = false;                //!< print each bar's value above it
+    int scaleDecimals = 1;                  //!< decimals of the scale's highest value
+    QVector<QDate> dates;                   //!< each bar's night: hover shows it, a click opens it in Daily
+    QString valueName;                      //!< the values' name in the hover text, e.g. "AHI"
 
     explicit BarChart(QWidget *parent) : QWidget(parent)
     {
         setMinimumHeight(170);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        setMouseTracking(true);
     }
 
 protected:
+    double scaleTop() const
+    {
+        double top = 0;
+        for (const Bar &b : bars) top = qMax(top, b.value);
+        for (const Level &l : levels) top = qMax(top, l.value);
+        return top <= 0 ? 1 : top;
+    }
+
+    //! \brief The bars' area; the scale's text and the ticks are outside it
+    QRectF plotRect(const QFontMetricsF &fm) const
+    {
+        const double left = fm.horizontalAdvance(num(scaleTop(), scaleDecimals)) + 8;
+        return QRectF(left, fm.height() + 4, width() - left - 2,
+                      height() - fm.height() * (tickLines + 1) - 10);
+    }
+
+    //! \brief The bar whose slot is under pos, or -1 when there is none or the bars have no dates
+    int barAt(const QPointF &pos) const
+    {
+        if (dates.size() != bars.size() || bars.isEmpty()) return -1;
+        const QRectF plot = plotRect(QFontMetricsF(Theme::font(0.9)));
+        if (!plot.contains(pos)) return -1;
+        return qMin(int((pos.x() - plot.left()) / (plot.width() / bars.size())), int(bars.size()) - 1);
+    }
+
+    bool event(QEvent *e) override
+    {
+        if (e->type() == QEvent::ToolTip) {
+            auto *help = static_cast<QHelpEvent *>(e);
+            const int i = barAt(help->pos());
+            if (i < 0) {
+                QToolTip::hideText();
+                e->ignore();
+            } else {
+                //: Hover text of a night's bar: its date, the value's name (AHI or RDI) and the value
+                QToolTip::showText(help->globalPos(), InsightsPage::tr("%1: %2 %3")
+                                   .arg(date(dates[i]), valueName, num(bars[i].value, 2)), this);
+            }
+            return true;
+        }
+        return QWidget::event(e);
+    }
+
+    void mouseMoveEvent(QMouseEvent *e) override
+    {
+        if (barAt(e->position()) >= 0) setCursor(Qt::PointingHandCursor);
+        else unsetCursor();
+    }
+
+    void mouseReleaseEvent(QMouseEvent *e) override
+    {
+        const int i = e->button() == Qt::LeftButton ? barAt(e->position()) : -1;
+        if (i < 0) return;
+        const QString link = "daily=" + dates[i].toString(Qt::ISODate);
+        QTimer::singleShot(0, mainwin, [link] { mainwin->sendStatsUrl(link); });
+    }
+
     void paintEvent(QPaintEvent *) override
     {
         if (bars.isEmpty()) return;
         QPainter p(this);
         p.setFont(Theme::font(0.9));
         const QFontMetricsF fm(p.font());
-        double top = 0;
-        for (const Bar &b : bars) top = qMax(top, b.value);
-        for (const Level &l : levels) top = qMax(top, l.value);
-        if (top <= 0) top = 1;
-
-        const QString topText = num(top);
-        const double left = fm.horizontalAdvance(topText) + 8;
-        const QRectF plot(left, fm.height() + 4, width() - left - 2,
-                          height() - fm.height() * (tickLines + 1) - 10);
+        const double top = scaleTop();
+        const QString topText = num(top, scaleDecimals);
+        const QRectF plot = plotRect(fm);
+        const double left = plot.left();
         const double slot = plot.width() / bars.size();
         const double barWidth = qBound(1.0, slot * 0.7, 30.0);
         auto y = [&](double v) { return plot.bottom() - v / top * plot.height(); };
@@ -262,10 +325,15 @@ protected:
     }
 };
 
-//! \brief A swatch and its meaning, for a chart's legend
-void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *parent)
+//! \brief A swatch and its meaning, for a chart's legend; line draws it as a level line
+void addLegend(QHBoxLayout *row, Role colour, const QString &text, QWidget *parent, bool line = false)
 {
-    row->addWidget(makeSwatch(colour, parent));
+    QLabel *swatch = makeSwatch(colour, parent);
+    if (line) {
+        swatch->setFixedSize(14, 2);
+        swatch->setStyleSheet(QString("QLabel { background: %1; }").arg(Theme::css(colour)));
+    }
+    row->addWidget(swatch, 0, Qt::AlignVCenter);
     row->addWidget(makeLabel(text, Theme::font(0.95), Role::Ink2, parent));
     row->addSpacing(10);
 }
@@ -317,6 +385,10 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     for (const Insights::NightCount &n : before) chart->bars.append({n.events / n.hours, Role::Ink3});
     for (const Insights::NightCount &n : after) chart->bars.append({n.events / n.hours, Role::AccentInk});
     chart->marker = before.size();
+    for (const Insights::SettingsNight &n : lc.before) chart->dates.append(n.date);
+    for (const Insights::SettingsNight &n : lc.after) chart->dates.append(n.date);
+    chart->valueName = ahiText;
+    chart->scaleDecimals = 2;               // as Daily shows AHI
     chart->ticks = { { before.size(), date(lc.after.first().date) },
                      { 0, date(lc.before.first().date) },
                      { before.size() + after.size() - 1, date(lc.after.last().date) } };
@@ -331,7 +403,8 @@ QWidget *lastChangeCard(const QVector<Insights::SettingsNight> &all,
     addLegend(legend, Role::Ink3, InsightsPage::tr("%1 of a night before the change").arg(ahiText), c);
     addLegend(legend, Role::AccentInk, InsightsPage::tr("after it"), c);
     if (cmp.valid) {
-        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c);
+        addLegend(legend, Role::Ink, InsightsPage::tr("%1 of all the nights on that side").arg(ahiText), c,
+                  true);
     }
     legend->addStretch(1);
     col->addLayout(legend);
@@ -490,38 +563,72 @@ QWidget *pressureCards(const QList<Day *> &days)
 
 QWidget *qualityCard(const QList<Day *> &days, const QString &ahiText)
 {
-    int leak = 0, shortNights = 0, fragmented = 0, summary = 0, any = 0;
-    for (Day *day : days) {
-        const Insights::QualityFlags f = Insights::qualityFlags(day);
-        leak += f.largeLeak;
-        shortNights += f.shortNight;
-        fragmented += f.fragmented;
-        summary += f.summaryOnly;
+    QList<QDate> leak, shortNights, fragmented, summary;
+    int any = 0;
+    for (auto it = days.crbegin(); it != days.crend(); ++it) {
+        const Insights::QualityFlags f = Insights::qualityFlags(*it);
+        const QDate d = (*it)->date();
+        if (f.largeLeak) leak << d;
+        if (f.shortNight) shortNights << d;
+        if (f.fragmented) fragmented << d;
+        if (f.summaryOnly) summary << d;
         any += f.any();
     }
 
     QVBoxLayout *col;
     Panel *c = card(InsightsPage::tr("Nights to read with care"), &col);
-    col->addWidget(body(InsightsPage::tr("%1 of %2 nights have a reason their %3 may be less reliable "
-                                         "than it looks.").arg(any).arg(days.size()).arg(ahiText),
-                        c, Role::Ink2));
+    QString intro = InsightsPage::tr("%1 of %2 nights have a reason their %3 may be less reliable "
+                                     "than it looks.").arg(any).arg(days.size()).arg(ahiText);
+    if (any > 0) intro += " " + InsightsPage::tr("Click a date to open that night in Daily.");
+    col->addWidget(body(intro, c, Role::Ink2));
     auto *t = new QWidget(c);
     auto *g = new QGridLayout(t);
     g->setContentsMargins(0, 2, 0, 0);
     g->setVerticalSpacing(3);
-    const QList<QPair<QString, int>> rows = {
+    const QList<QPair<QString, QList<QDate>>> rows = {
         { InsightsPage::tr("Large leak over %1% of the night").arg(num(Insights::kLargeLeakPct, 0)), leak },
         { InsightsPage::tr("Used less than %1 hours").arg(num(p_profile->cpap->complianceHours())),
           shortNights },
         { InsightsPage::tr("More than %1 sessions").arg(Insights::kMaxSessions), fragmented },
         { InsightsPage::tr("Summary data only"), summary },
     };
-    for (int r = 0; r < rows.size(); ++r) {
-        g->addWidget(body(rows[r].first, t, Role::Ink, false), r, 0);
-        QLabel *n = bold(nights(rows[r].second), t,
-                         rows[r].second ? Role::Ink : Role::Ink3);
+    int r = 0;
+    for (const auto &row : rows) {
+        const QList<QDate> &dates = row.second;
+        g->addWidget(body(row.first, t, Role::Ink, false), r, 0);
+        QLabel *n = bold(nights(dates.size()), t, dates.isEmpty() ? Role::Ink3 : Role::Ink);
         n->setAlignment(Qt::AlignRight);
-        g->addWidget(n, r, 1);
+        g->addWidget(n, r++, 1);
+        if (dates.isEmpty()) continue;
+
+        auto text = [dates](bool all) {
+            // Lines wrap only between links, never inside a date
+            auto unbroken = [](const QString &s) { return s.toHtmlEscaped().replace(' ', "&nbsp;"); };
+            QStringList links;
+            for (int i = 0; i < dates.size() && (all || i < kDatesShown); ++i) {
+                links << QString("<a href='daily=%1'>%2</a>").arg(dates[i].toString(Qt::ISODate),
+                                                                  unbroken(date(dates[i])));
+            }
+            QString s = links.join(", ");
+            if (dates.size() > kDatesShown) {
+                s += " " + (all ? "<a href='less'>" + unbroken(InsightsPage::tr("Show fewer")) + "</a>"
+                                : "<a href='more'>" + unbroken(InsightsPage::tr("Show all %1")
+                                                               .arg(dates.size())) + "</a>");
+            }
+            return s;
+        };
+        QLabel *list = makeLabel(text(false), Theme::font(0.95), Role::Ink3, t, true);
+        list->setTextFormat(Qt::RichText);
+        list->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+        list->setContentsMargins(0, 0, 0, 5);
+        QObject::connect(list, &QLabel::linkActivated, list, [list, text](const QString &link) {
+            if (link == "more" || link == "less") {
+                list->setText(text(link == "more"));
+            } else {
+                QTimer::singleShot(0, mainwin, [link] { mainwin->sendStatsUrl(link); });
+            }
+        });
+        g->addWidget(list, r++, 0, 1, 2);
     }
     g->setColumnStretch(0, 1);
     col->addWidget(t);

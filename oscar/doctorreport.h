@@ -9,6 +9,9 @@
 #ifndef DOCTORREPORT_H
 #define DOCTORREPORT_H
 
+#include <QFont>
+#include <QHash>
+
 #include <QColor>
 
 class QPainter;
@@ -121,6 +124,14 @@ QImage chart(const DoctorReport &report, const QSize &size);
 QString html(const DoctorReport &report, const QString &chartUrl, const QSizeF &chartSize);
 //! Writes the page as an A4 PDF at \a path; false, with \a error set, when that failed.
 bool writePdf(const DoctorReport &report, const QString &path, QString *error = nullptr);
+struct Layout {
+    QString content;
+    QFont font;
+    QHash<QString, QImage> images;
+    int pages = 0;
+};
+
+Layout layout(QPrinter &printer, const DoctorReport &report, bool footer);
 //! Draws the page on \a printer with \a painter (already begun), from its current page or from
 //! a new one; returns the number of pages drawn.
 int paintPage(QPainter &painter, QPrinter &printer, const DoctorReport &report, bool startOnNewPage);

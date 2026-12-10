@@ -161,17 +161,26 @@ void RS01ReaderTests::testCopiesAnyNameAnyCase()
     QCOMPARE(rs01FindRecordings(dir), QStringList({ dir }));           // the recording itself
 }
 
-// The zero is the recording's own median (≈2008, not 2048); inspiration (lower values) is positive.
-void RS01ReaderTests::testFlowZeroAndSign()
+// The flow is given as a CPAP gives its flow: from the recording's resting level (its median
+// count) and with breathing in, which lowers the cannula's pressure, upwards. The header's step
+// (0 to 4095 is -511 to 511 Pa) is kept and nothing is smoothed.
+void RS01ReaderTests::testFlowFromRestInhaleUp()
 {
     QTemporaryDir root;
-    const QByteArray seg = segment(1, 9, [](int i) { return record(i, i == 5 ? 1908 : 2008, 60, 96); });
+    const QByteArray seg = segment(1, 9, [](int i) { return record(i, i == 5 ? 1908 : i == 6 ? 0 : i == 7 ? 4095 : 2008, 60, 96); });
     const RS01Recording r = rs01ReadRecording(recording(root.path(), QStringLiteral("10170150"), header(), { { 1, seg } }));
     const QVector<float> flow = r.runs.value(QStringLiteral("Flow")).first().samples;
-    QCOMPARE(flow.first(), 0.0f);
-    const float inspiration = flow[4 * 50];
-    QVERIFY2(inspiration > 0, qPrintable(QString::number(inspiration)));
-    QVERIFY(qAbs(inspiration - 100.0f * 1022.0f / 4095.0f) < 0.01f);   // 100 counts at 1022 Pa / 4095 counts
+    const double step = 1022.0 / 4095.0;
+    QVERIFY2(qAbs(r.flowRest - (-511.0 + 2008 * step)) < 0.001, qPrintable(QString::number(r.flowRest)));   // -9.86 Pa as recorded
+    QCOMPARE(flow.first(), 0.0f);                                          // the resting level is 0
+    QVERIFY(qAbs(flow[4 * 50] - float(100 * step)) < 0.001f);              // a lower count (breathing in) is up: 24.96 Pa
+    QVERIFY(qAbs(flow[5 * 50] - float(2008 * step)) < 0.001f);             // the lowest count
+    QVERIFY(qAbs(flow[6 * 50] - float((2008 - 4095) * step)) < 0.001f);    // the highest count
+    // the recorded value is flowRest - value, to the last digit of a float
+    QVERIFY(qAbs((r.flowRest - flow[4 * 50]) - (-511.0 + 1908 * step)) < 0.001);
+    // nothing smoothed: the one-second step is there from its first sample to its last
+    QCOMPARE(flow[4 * 50 - 1], 0.0f);
+    QCOMPARE(flow[5 * 50 - 1], flow[4 * 50]);
 }
 
 // SpO2 or pulse 0: the finger is out, no sample (a gap), not a reading of 0.
@@ -228,8 +237,8 @@ double meanBetween(const RS01Recording &r, const QString &label, const QTime &fr
 
 } // namespace
 
-// The owner's own recordings, only where RS01_ROOT names their folder: never in the repository.
-// The night, the polarity test and the device's FAT-damaged recordings of 2024.
+// Real recordings, only where RS01_ROOT names their folder: never in the repository. The night
+// (10170150), and where they are there too the polarity test and the FAT-damaged recordings of 2024.
 void RS01ReaderTests::testRealRecordingsIfGiven()
 {
     const QString root = qEnvironmentVariable("RS01_ROOT");
@@ -254,16 +263,27 @@ void RS01ReaderTests::testRealRecordingsIfGiven()
     QCOMPARE(nadir, 73.0f);
     QVERIFY(qAbs(pr - 65) < 2);
 
-    // inhales are up in OSCAR: the long exhales of 21:27 negative, the long inhales of 21:28:22 positive
-    const RS01Recording polarity = rs01ReadRecording(QDir(root).filePath(QStringLiteral("10172127")));
-    QVERIFY2(polarity.valid, qPrintable(polarity.error));
-    const double exhales = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 27, 15), QTime(21, 27, 52));
-    const double rest = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 2), QTime(21, 28, 18));
-    const double inhales = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 22), QTime(21, 28, 45));
-    qInfo() << "polarity: exhales" << exhales << "rest" << rest << "inhales" << inhales << "Pa";
-    QVERIFY(exhales < -5);
-    QVERIFY(inhales > 5);
-    QVERIFY(qAbs(rest) < 3);
+    // the flow from its resting level: the sensor read about 10 Pa below 0 at rest all night, and
+    // that level is now 0
+    const double flowMean = meanBetween(night, QStringLiteral("Flow"), QTime(1, 50), QTime(9, 37));
+    qInfo() << "night: flow mean" << flowMean << "Pa, resting level as recorded" << night.flowRest << "Pa";
+    QVERIFY2(qAbs(flowMean) < 3, qPrintable(QString::number(flowMean)));
+    QVERIFY2(night.flowRest < -5 && night.flowRest > -20, qPrintable(QString::number(night.flowRest)));
+
+    // breathing in upwards, as on a CPAP's flow: the sensor's own sign is the reverse (breathing out
+    // raises the cannula pressure: the long exhales of 21:27, the long inhales of 21:28:22), if
+    // that recording is there too
+    const QString polarityDir = QDir(root).filePath(QStringLiteral("10172127"));
+    if (QDir(polarityDir).exists()) {
+        const RS01Recording polarity = rs01ReadRecording(polarityDir);
+        QVERIFY2(polarity.valid, qPrintable(polarity.error));
+        const double exhales = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 27, 15), QTime(21, 27, 52));
+        const double rest = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 2), QTime(21, 28, 18));
+        const double inhales = meanBetween(polarity, QStringLiteral("Flow"), QTime(21, 28, 22), QTime(21, 28, 45));
+        qInfo() << "polarity: exhales" << exhales << "rest" << rest << "inhales" << inhales << "Pa";
+        QVERIFY(rest - exhales > 5);
+        QVERIFY(inhales - rest > 5);
+    }
 
     // the damaged ones: no crash, the readable parts kept
     for (const QString &dir : rs01FindRecordings(QDir(root).filePath(QStringLiteral("_damaged_2024")))) {
@@ -271,7 +291,10 @@ void RS01ReaderTests::testRealRecordingsIfGiven()
         qInfo() << "damaged" << QFileInfo(dir).fileName() << "valid" << d.valid << d.error << "start" << d.header.start
                 << "seconds" << d.seconds << "missing" << d.missingSeconds << "SpO2 runs" << d.runs.value(QStringLiteral("SpO2")).size();
     }
-    const RS01Recording cut = rs01ReadRecording(QDir(root).filePath(QStringLiteral("_damaged_2024/11140200")));
-    QVERIFY2(cut.valid, qPrintable(cut.error));
-    QVERIFY(cut.seconds > 9 * 600);   // segment 9 is whole: the reading went past the missing 5 and empty 7, 8
+    const QString cutDir = QDir(root).filePath(QStringLiteral("_damaged_2024/11140200"));
+    if (QDir(cutDir).exists()) {
+        const RS01Recording cut = rs01ReadRecording(cutDir);
+        QVERIFY2(cut.valid, qPrintable(cut.error));
+        QVERIFY(cut.seconds > 9 * 600);   // segment 9 is whole: the reading went past the missing 5 and empty 7, 8
+    }
 }

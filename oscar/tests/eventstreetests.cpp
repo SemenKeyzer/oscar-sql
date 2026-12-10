@@ -350,3 +350,71 @@ void EventsTreeTests::testDisabledSessionEventsLeftOut()
     QVERIFY(node);
     QCOMPARE(childTexts(node), QStringList({ "#1: 22:30:00 (12)" }));
 }
+
+// A span event's row, in its own node and in the list of all events, carries the span, so
+// that a click can show it whole. A flag's row carries none.
+void EventsTreeTests::testSpanRowsCarryTheSpan()
+{
+    Night night;
+    night.scoped.profile().cpap->setConsolidateEvents(true);
+    night.addSession(clockMs(22, 0, 0), clockMs(6, 0, 0, 1), {
+        { CPAP_LargeLeak, clockMs(1, 0, 0, 1), 1500 },
+        { CPAP_Obstructive, clockMs(2, 0, 0, 1), 12 } });
+    QTreeWidget tree;
+
+    Daily::UpdateEventsTree(&tree, &night.day);
+
+    const QTreeWidgetItem *leak = nodeFor(tree, typeText(CPAP_LargeLeak, 1));
+    QVERIFY(leak);
+    QCOMPARE(leak->child(0)->data(0, Daily::spanStartRole).toLongLong(), clockMs(0, 35, 0, 1));
+    QCOMPARE(leak->child(0)->data(0, Daily::spanEndRole).toLongLong(), clockMs(1, 0, 0, 1));
+
+    const QTreeWidgetItem *oa = nodeFor(tree, typeText(CPAP_Obstructive, 1));
+    QVERIFY(oa);
+    QVERIFY(oa->child(0)->data(0, Daily::spanStartRole).isNull());
+    QVERIFY(oa->child(0)->data(0, Daily::spanEndRole).isNull());
+
+    const QTreeWidgetItem *all = nodeFor(tree, QStringLiteral("All"));
+    QVERIFY(all);
+    QCOMPARE(all->child(0)->data(0, Daily::spanStartRole).toLongLong(), clockMs(0, 35, 0, 1));
+    QCOMPARE(all->child(0)->data(0, Daily::spanEndRole).toLongLong(), clockMs(1, 0, 0, 1));
+    QVERIFY(all->child(1)->data(0, Daily::spanStartRole).isNull());
+}
+
+namespace {
+const qint64 kWindowMs = 180000;    //!< the default event window, 3 minutes
+const qint64 kTenthMs = 18000;      //!< a tenth of it
+}
+
+// An event is shown with the event window before it and a tenth of it after.
+void EventsTreeTests::testJumpRangeAroundEvent()
+{
+    const qint64 t = clockMs(1, 0, 0, 1);
+    QCOMPARE(Daily::eventJumpRange(t, false, 0, 0, kWindowMs),
+             qMakePair(t - kWindowMs, t + kTenthMs));
+}
+
+// A session start is shown with a tenth of the window before it and the window after.
+void EventsTreeTests::testJumpRangeAfterSessionStart()
+{
+    const qint64 t = clockMs(22, 0, 0);
+    QCOMPARE(Daily::eventJumpRange(t, true, 0, 0, kWindowMs),
+             qMakePair(t - kTenthMs, t + kWindowMs));
+}
+
+// A span that fits the window does not change the range.
+void EventsTreeTests::testJumpRangeShortSpanUnchanged()
+{
+    const qint64 t = clockMs(1, 0, 0, 1);
+    QCOMPARE(Daily::eventJumpRange(t, false, t - 60000, t, kWindowMs),
+             qMakePair(t - kWindowMs, t + kTenthMs));
+}
+
+// A span longer than the window is shown whole, with a tenth of the span each side.
+void EventsTreeTests::testJumpRangeLongSpanShownWhole()
+{
+    const qint64 end = clockMs(1, 0, 0, 1);
+    const qint64 start = end - 1200000;     // 20 minutes of steady breathing
+    QCOMPARE(Daily::eventJumpRange(end, false, start, end, kWindowMs),
+             qMakePair(start - 120000, end + 120000));
+}

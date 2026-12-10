@@ -169,7 +169,7 @@ class Machine
         */
     bool AddSession(Session *s, bool allowOldSessions=false);
 
-    /*! rief Number of new sessions this device has accepted since it was loaded.
+    /*! \brief Number of new sessions this device has accepted since it was loaded.
 
         Counts AddSession() calls from imports (allowOldSessions false) that were accepted,
         so the import code can tell which devices received sessions and stamp

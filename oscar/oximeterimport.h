@@ -37,7 +37,7 @@ class OximeterImport;
  *  Viatom/Wellue oximeters are read over their USB cable, over Bluetooth (both in an
  *  embedded ViatomImportPanel) or from data files; the EMAY EMO-80 over Bluetooth; older
  *  Contec CMS50s over their USB-to-serial cable; Contec CMS50 and ChoiceMMed from the data
- *  files their own software saves. The step bar, device, method, serial-download and
+ *  files their own software saves; the Contec RS01 from its own disk or a copy (RS01Page). The step bar, device, method, serial-download and
  *  summary pages and the footer are built in code; the session list and CPAP-sync pages
  *  come from the .ui.
  */
@@ -85,6 +85,7 @@ private:
     QWidget *buildMethodPage();
     QWidget *buildSummaryPage();
     QWidget *buildSerialPage();
+    QWidget *buildRs01Page();
 
     void showPage(QWidget *page, Step step);
     void updateStepBar();
@@ -135,6 +136,10 @@ private:
     QLabel *m_cableBadge = nullptr;
     QLabel *m_usbDetail = nullptr;
     QLabel *m_contecCableBadge = nullptr;   // on the Contec "Current Models" card
+    QLabel *m_rs01Badge = nullptr;          // on the Contec RS01 card, when its disk is mounted
+    QWidget *m_rs01Page = nullptr;
+    class RS01Page *m_rs01Panel = nullptr;  // the RS01's recordings, on m_rs01Page
+    bool m_rs01Busy = false;                //!< recordings are being imported
     class QScrollArea *m_pageScroll = nullptr;
     QWidget *m_devicePage = nullptr;
     QWidget *m_methodPage = nullptr;

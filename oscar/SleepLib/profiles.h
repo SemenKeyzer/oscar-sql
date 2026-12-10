@@ -409,6 +409,38 @@ enum RenameResult {
     Nothing is changed unless RenameOk is returned. The caller refreshes the UI. */
 RenameResult Rename(Profile *profile, const QString &newName);
 
+//! \brief Outcome of Profiles::Load()
+enum LoadResult {
+    LoadOk,             //!< In Profiles::profiles (it was already, or it is now)
+    LoadNotInDatabase,  //!< No row of the profiles table has this name
+    LoadFolderMissing,  //!< The data folder does not exist and createFolder was false
+    LoadBadFolder,      //!< The data folder is missing and the row names no folder of its own
+    LoadCreateFailed    //!< createFolder was true and the folder could not be made
+};
+
+/*! \brief Full path of the data folder of the profile called \p name, as its database row
+           gives it. The folder need not exist.
+    \return The path, or an empty string if no row has that name. */
+QString folderOf(const QString &name);
+
+/*! \brief Loads one profile listed in the database into Profiles::profiles.
+
+    All of a profile's data is in the database; its folder only holds the backup copies of
+    SD cards made during import, a lockfile and a cache. A profile whose folder is gone is
+    still not loaded, because the user may have the folder elsewhere and should be asked
+    before an empty one takes its place (GitLab #495). The row is then marked "missing".
+    With \p createFolder set, which is the user's consent, an empty folder is made and the
+    profile is loaded and marked "active" again.
+
+    A folder that has appeared since the last attempt (copied in while OSCAR runs) is found:
+    the profile is loaded and marked "active". A profile that is already loaded is left
+    alone. Scan() calls this for every row; it never passes \p createFolder.
+
+    \param name          The profile's name (profiles.username).
+    \param createFolder  Make the data folder if it does not exist.
+    \return LoadOk when the profile is in Profiles::profiles on return. */
+LoadResult Load(const QString &name, bool createFolder = false);
+
 }
 
 // DoctorInfo Strings
@@ -1218,16 +1250,9 @@ class UserSettings : public PrefSettings
     QDate customOverviewRangeStart () const { return getPref(STR_US_CustomOverviewRangeStart).toDate(); }
     QDate customOverviewRangeEnd () const { return getPref(STR_US_CustomOverviewRangeEnd).toDate(); }
     bool skipTimeAlignWelcome() const { return getPref(STR_US_SkipTimeAlignWelcome).toBool(); }
-    //! The Overview graph preset last shown, as OverviewPresets::key().
-    QVariantMap pdfReportOptions() const
-    {
-        return QJsonDocument::fromJson(getPref(STR_US_PdfReportOptions).toByteArray()).object().toVariantMap();
-    }
-    void setPdfReportOptions(const QVariantMap &options)
-    {
-        const QJsonDocument document(QJsonObject::fromVariantMap(options));
-        setPref(STR_US_PdfReportOptions, QString::fromUtf8(document.toJson(QJsonDocument::Compact)));
-    }
+    //! The choices last used for the Combined PDF Report (PdfReportOptions::toMap()), kept as one JSON text
+    QVariantMap pdfReportOptions() const;
+    void setPdfReportOptions(const QVariantMap &options);
     QString lastOverviewPreset() const { return getPref(STR_US_LastOverviewPreset).toString(); }
 
     void setUnitSystem(UnitSystem us) { setPref(STR_US_UnitSystem, (int)us); }

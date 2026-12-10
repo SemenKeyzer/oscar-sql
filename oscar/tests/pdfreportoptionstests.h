@@ -18,6 +18,10 @@ class PdfReportOptionsTests : public QObject
 private slots:
     void testPresets();
     void testRange();
+    void testDefaults();
+    void testSuggestedFileName();
+    void testMapWithUnknownValues();
+
     void testNightsToPrint();
     void testEstimatePages();
     void testMapRoundTrip();

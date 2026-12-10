@@ -149,6 +149,8 @@ THERAPY/LOG/<xxxx>/<NNNNNN>         Contains a list of log files.
 #include <QVector>
 #include <QMap>
 #include <QStringList>
+#include <QtEndian>
+#include <algorithm>
 #include <cmath>
 
 #include "SleepLib/session.h"
@@ -198,7 +200,6 @@ constexpr int kMainHeaderSize = 0x24;
 constexpr int kDescriptionHeaderSize = 0x20;
 constexpr int kChunkDurationInSecOffset = 0x10;
 constexpr int kDescriptionCountOffset = 0x12;
-constexpr qint64 kMaxUsageSeconds = 24 * 60 * 60;    // longer usages are damaged records
 constexpr int kDescriptionSamplesByChunk = 0x1e;
 constexpr double kMilliGain = 0.001;
 constexpr double kHundredthGain = 0.01;
@@ -301,7 +302,13 @@ void ResventLoader::readConfigFile(const QString & configFile, QMap<QString,QStr
         while (!f.atEnd()) {
             QString line = f.readLine().trimmed();
             const auto elems = line.split("=");
-            if (elems.size() != 2) continue;    // not a key=value line (damaged or blank)
+            if (elems.size() != 2) {
+                // Not "key=value": skip it rather than read past the list.
+                if (!line.isEmpty()) {
+                    qDebug() << "Resvent: line without a key=value pair skipped in" << QFileInfo(configFile).fileName();
+                }
+                continue;
+            }
             QString key=elems[0].simplified();
             QString value=elems[1].simplified();
             auto it = hash.insert(key,value);
@@ -360,12 +367,13 @@ QVector<QDate> ResventLoader::GetSessionsDate(const QString& dirpath) {
             return;
         }
 
-        // Folder names come from the card: parse without exceptions and skip
-        // anything that is not a number (std::stoi threw and ended the import).
-        bool okYear = false, okMonth = false;
-        const int year = year_month_folder_name.left(4).toInt(&okYear);
-        const int month = year_month_folder_name.right(2).toInt(&okMonth);
-        if (!okYear || !okMonth) {
+        // Folder names are checked: a folder that is not yyyymm/dd is not the device's.
+        bool year_ok = false;
+        bool month_ok = false;
+        const int year = year_month_folder_name.left(4).toInt(&year_ok);
+        const int month = year_month_folder_name.right(2).toInt(&month_ok);
+        if (!year_ok || !month_ok) {
+            qDebug() << "Resvent: folder" << year_month_folder_name << "in RECORD is not a year and month; skipped";
             return;
         }
 
@@ -373,12 +381,15 @@ QVector<QDate> ResventLoader::GetSessionsDate(const QString& dirpath) {
         QDir year_month_folder(year_month_folder_path);
         const auto session_folders = year_month_folder.entryList(QStringList(), QDir::Dirs|QDir::NoDotAndDotDot, QDir::Name);
         std::for_each(session_folders.cbegin(), session_folders.cend(), [&](const QString& day_folder){
-            bool okDay = false;
-            const int day = day_folder.toInt(&okDay);
+            bool day_ok = false;
+            const int day = day_folder.toInt(&day_ok);
             const QDate date(year, month, day);
-            if (okDay && date.isValid()) {
-                sessions_date.push_back(date);
+            if (!day_ok || !date.isValid()) {
+                qDebug() << "Resvent: folder" << year_month_folder_name + "/" + day_folder << "is not a date; skipped";
+                return;
             }
+
+            sessions_date.push_back(date);
         });
     });
     return sessions_date;
@@ -455,16 +466,22 @@ void ResventLoader::LoadEvents(const QString& session_folder_path, Session* sess
         const auto date_time_elems = elems.at(1).split("=");
         const auto duration_elems = elems.at(2).split("=");
 
+        // A damaged line is skipped; the rest of the file is still read.
         if (event_type_elems.size() != 2 || date_time_elems.size() != 2 || duration_elems.size() != 2) {
-            continue;   // damaged line
+            qDebug() << "Resvent: event line without key=value pairs skipped in" << event_file_path;
+            continue;
         }
-        bool okType = false, okDuration = false, okTime = false;
-        auto event_type = static_cast<EventType>(event_type_elems[1].toInt(&okType));
-        auto duration = duration_elems[1].toInt(&okDuration);
-        const qint64 secs = date_time_elems[1].toLongLong(&okTime);
-        if (!okType || !okDuration || !okTime) {
-            continue;   // e.g. "DT=" with nothing after it; std::stoi threw here
+        bool type_ok = false;
+        bool duration_ok = false;
+        bool date_time_ok = false;
+        const int type = event_type_elems[1].toInt(&type_ok);
+        const int duration = duration_elems[1].toInt(&duration_ok);
+        const qint64 secs = date_time_elems[1].toLongLong(&date_time_ok);
+        if (!type_ok || !duration_ok || !date_time_ok) {
+            qDebug() << "Resvent: event with an unreadable value skipped in" << event_file_path;
+            continue;
         }
+        auto event_type = static_cast<EventType>(type);
         auto date_time = QDateTime::fromSecsSinceEpoch(secs);
 
         EventData eventData({event_type, date_time, duration});
@@ -483,13 +500,6 @@ void ResventLoader::LoadEvents(const QString& session_folder_path, Session* sess
     std::for_each(mapping.cbegin(), mapping.cend(), [&](EventType event_type){
         UpdateEvents(event_type, events, session);
     });
-}
-
-template <typename T>
-T read_from_file(QFile& f) {
-    T data{};
-    f.read(reinterpret_cast<char*>(&data), sizeof(T));
-    return data;
 }
 
 struct WaveFileData {
@@ -536,179 +546,153 @@ EventList* ResventLoader::GetEventList(const QString& name, Session* session, fl
         return session->AddEventList(CPAP_FlowRate, EVL_Waveform, kDefaultGain, 0.0, 0.0, 0.0, 1000.0 / sample_rate);
     }
     else {
-        // Not supported
-        Q_ASSERT(false);
+        // Not supported: its samples are read past but not imported.
+        qDebug() << "Resvent: waveform channel" << name << "is not supported; ignored";
         return nullptr;
     }
 }
 
-QString ReadDescriptionName(QFile& f) {
-    constexpr int kNameSize = 9;
-    QVector<char> name(kNameSize);
+namespace {
 
-    const auto readed = f.read(name.data(), kNameSize - 1);
-    Q_ASSERT(readed == kNameSize - 1);
+//! Channel names GetEventList() knows, SpO2 and PR included.
+const QStringList kKnownWaveNames { "Press", "IPAP", "EPAP", "Leak", "Vt", "MV", "RR", "Ti", "I:E",
+                                    "SpO2", "PR", "Pressure", "Flow" };
 
-    return QString(name.data());
+/*! \brief Layout of a W or P waveform file, from its header
+    \details A main header of kMainHeaderSize bytes holds the chunk duration and the channel
+    count; one description of kDescriptionHeaderSize bytes per channel follows, with its name
+    and samples per chunk. The data is then rounds of one chunk per channel in that order. */
+struct WaveLayout {
+    quint16 chunk_seconds = 0;
+    QStringList names;
+    QVector<quint16> samples_by_chunk;
+
+    int headerSize() const { return kMainHeaderSize + names.size() * kDescriptionHeaderSize; }
+    //! Samples read for each channel's chunk: the largest count, as the loader has always read.
+    int chunkSamples() const { return *std::max_element(samples_by_chunk.cbegin(), samples_by_chunk.cend()); }
+    bool operator==(const WaveLayout& other) const {
+        return chunk_seconds == other.chunk_seconds && names == other.names && samples_by_chunk == other.samples_by_chunk;
+    }
+};
+
+/*! \brief Reads the header of waveform file \a f into \a layout
+    \return false if the header does not fit the file, has a zero chunk duration, channel count
+    or sample count, or names no channel the loader knows (an unreadable file reads as random
+    values here). */
+bool ReadWaveLayout(QFile& f, WaveLayout& layout) {
+    const QByteArray main = f.read(kMainHeaderSize);
+    if (main.size() != kMainHeaderSize) {
+        return false;
+    }
+    layout.chunk_seconds = qFromLittleEndian<quint16>(main.constData() + kChunkDurationInSecOffset);
+    const int count = qFromLittleEndian<quint16>(main.constData() + kDescriptionCountOffset);
+    if (layout.chunk_seconds == 0 || count == 0 || kMainHeaderSize + qint64(count) * kDescriptionHeaderSize > f.size()) {
+        return false;
+    }
+
+    bool any_known = false;
+    for (int i = 0; i < count; i++) {
+        const QByteArray description = f.read(kDescriptionHeaderSize);
+        if (description.size() != kDescriptionHeaderSize) {
+            return false;
+        }
+        constexpr int kNameSize = 8;
+        const QString name = QString::fromLatin1(description.left(kNameSize).constData(),
+                                                 qstrnlen(description.constData(), kNameSize));
+        const quint16 samples = qFromLittleEndian<quint16>(description.constData() + kDescriptionSamplesByChunk);
+        if (samples == 0) {
+            return false;
+        }
+        any_known = any_known || kKnownWaveNames.contains(name);
+        layout.names.append(name);
+        layout.samples_by_chunk.append(samples);
+    }
+    return any_known;
 }
 
-void ResventLoader::ReadWaveFormsHeaders(QFile& f, QVector<ChunkData>& wave_forms, Session* session, const ResVentUsageData& usage) {
-    f.seek(kChunkDurationInSecOffset);
-    const auto chunk_duration_in_sec = read_from_file<uint16_t>(f);
-    f.seek(kDescriptionCountOffset);
-    const auto description_count = read_from_file<uint16_t>(f);
-    wave_forms.clear();
-    // An empty or damaged file (e.g. 0 bytes after a power loss) has no usable
-    // header: without a chunk duration there is no sample rate to work with.
-    if (chunk_duration_in_sec == 0 || description_count == 0) {
-        qWarning() << "Resvent: no usable waveform header in" << f.fileName();
+} // namespace
+
+void ResventLoader::LoadWaveFiles(const QString& session_folder_path, const QString& prefix, Session* session,
+                                  const ResVentUsageData& usage, bool as_waveform) {
+    QDir session_folder(session_folder_path);
+
+    // e.g. W01_01, W01_02, ...: one usage's data, split over files in time order.
+    const auto wave_files = session_folder.entryList(QStringList() << prefix + usage.number + "_*", QDir::Files, QDir::Name);
+
+    // Every file's header is read first, so that the layout comes from the first readable one
+    // even when the files before it are unreadable.
+    QVector<WaveLayout> layouts(wave_files.size());
+    QVector<bool> readable(wave_files.size(), false);
+    int reference = -1;
+    for (int i = 0; i < wave_files.size(); i++) {
+        QFile f(session_folder_path + QDir::separator() + wave_files[i]);
+        readable[i] = f.open(QIODevice::ReadOnly) && ReadWaveLayout(f, layouts[i]);
+        if (readable[i] && reference < 0) {
+            reference = i;
+        }
+    }
+    if (reference < 0) {
+        if (!wave_files.isEmpty()) {
+            qDebug() << "Resvent: no" << prefix << "file of usage" << usage.number << "in" << session_folder_path
+                     << "has a readable header; none imported";
+        }
         return;
     }
-    wave_forms.resize(description_count);
+    const WaveLayout& layout = layouts[reference];
 
-    for (unsigned int i = 0; i < description_count; i++) {
-        const auto description_header_offset = kMainHeaderSize + i * kDescriptionHeaderSize;
-        f.seek(description_header_offset);
-        const auto name = ReadDescriptionName(f);
-        f.seek(description_header_offset + kDescriptionSamplesByChunk);
-        const auto samples_by_chunk = read_from_file<uint16_t>(f);
-
-        if (samples_by_chunk == 0) {
-            qWarning() << "Resvent: waveform description without samples in" << f.fileName();
-            wave_forms.clear();
-            return;
-        }
-        wave_forms[i].sample_rate = 1.0 * samples_by_chunk / chunk_duration_in_sec;
-        wave_forms[i].event_list = GetEventList(name, session, wave_forms[i].sample_rate);
-        wave_forms[i].samples_by_chunk = samples_by_chunk;
+    QVector<ChunkData> wave_forms(layout.names.size());
+    for (int i = 0; i < wave_forms.size(); i++) {
+        wave_forms[i].sample_rate = 1.0 * layout.samples_by_chunk[i] / layout.chunk_seconds;
+        wave_forms[i].event_list = GetEventList(layout.names[i], session, wave_forms[i].sample_rate);
+        wave_forms[i].samples_by_chunk = layout.samples_by_chunk[i];
         wave_forms[i].start_time = usage.start_time.toMSecsSinceEpoch();
     }
-}
 
-void ResventLoader::LoadOtherWaveForms(const QString& session_folder_path, Session* session, const ResVentUsageData& usage) {
-    QDir session_folder(session_folder_path);
+    std::vector<qint16> chunk(layout.chunkSamples());
+    const qint64 round_bytes = qint64(wave_forms.size()) * chunk.size() * sizeof(qint16);
 
-    const auto wave_files = session_folder.entryList(QStringList() << "P" + usage.number + "_*", QDir::Files, QDir::Name);
-
-    QVector<ChunkData> wave_forms;
-    bool initialized = false;
-    std::for_each(wave_files.cbegin(), wave_files.cend(), [&](const QString& wave_file){
-        // P01_ file
-        QFile f(session_folder_path + QDir::separator() + wave_file);
-        openOk = f.open(QIODevice::ReadOnly);
-
-        if (!initialized) {
-            ReadWaveFormsHeaders(f, wave_forms, session, usage);
-            initialized = true;
+    for (int file = 0; file < wave_files.size(); file++) {
+        const QString path = session_folder_path + QDir::separator() + wave_files[file];
+        QFile f(path);
+        if (!readable[file] || !(layouts[file] == layout) || !f.open(QIODevice::ReadOnly)) {
+            // Pass the file over in its place, so that the files after it keep their times:
+            // advance by the whole rounds its size holds in this usage's layout.
+            const qint64 rounds = std::max<qint64>(0, QFileInfo(path).size() - layout.headerSize()) / round_bytes;
+            qDebug() << "Resvent:" << path << "has an unreadable or different header; skipped"
+                     << rounds * layout.chunk_seconds << "s";
+            for (auto& wave_form : wave_forms) {
+                wave_form.start_time += rounds * qint64(wave_form.samples_by_chunk * 1000.0 / wave_form.sample_rate);
+            }
+            continue;
         }
-        if (wave_forms.isEmpty()) {
-            return;     // no usable header
-        }
-        f.seek(kMainHeaderSize + wave_forms.size() * kDescriptionHeaderSize);
+        f.seek(layout.headerSize());
 
-        std::vector<qint16> chunk(std::max_element(wave_forms.cbegin(), wave_forms.cend(), [](const ChunkData& lhs, const ChunkData& rhs){
-                                      return lhs.samples_by_chunk < rhs.samples_by_chunk;
-                                  })->samples_by_chunk);
         while (!f.atEnd()) {
-            for (int i = 0; i < wave_forms.size(); i++) {
-                const auto& wave_form = wave_forms[i].event_list;
-                const auto samples_by_chunk_actual = wave_forms[i].samples_by_chunk;
-                auto& start_time_current = wave_forms[i].start_time;
-                auto& total_samples_by_chunk = wave_forms[i].total_samples_by_chunk;
-                const auto sample_rate = wave_forms[i].sample_rate;
-
-                const auto duration = samples_by_chunk_actual * 1000.0 / sample_rate;
-                const auto readed = f.read(reinterpret_cast<char*>(chunk.data()), chunk.size() * sizeof(qint16));
-                if (wave_form) {
-                    const auto readed_elements = readed / sizeof(qint16);
-                    if (readed_elements != samples_by_chunk_actual) {
-                        std::fill(std::begin(chunk) + readed_elements, std::end(chunk), 0);
+            for (auto& wave_form : wave_forms) {
+                const auto duration = wave_form.samples_by_chunk * 1000.0 / wave_form.sample_rate;
+                const qint64 readed = f.read(reinterpret_cast<char*>(chunk.data()), chunk.size() * sizeof(qint16));
+                // Only the samples on the card are added: a chunk cut short by the end of the
+                // file is not filled up with zeros.
+                const int samples = readed > 0 ? int(readed / qint64(sizeof(qint16))) : 0;
+                if (wave_form.event_list && samples > 0) {
+                    if (as_waveform) {
+                        const int count = std::min(samples, int(wave_form.samples_by_chunk));
+                        wave_form.event_list->AddWaveform(wave_form.start_time + kDateTimeOffset - timezoneOffset(),
+                                                          chunk.data(), count, count * 1000.0 / wave_form.sample_rate);
+                    } else {
+                        int offset = 0;
+                        for (int i = 0; i < samples; i++) {
+                            wave_form.event_list->AddEvent(wave_form.start_time + offset + kDateTimeOffset - timezoneOffset(), chunk[i]);
+                            offset += 1000.0 / wave_form.sample_rate;
+                        }
                     }
-
-                    int offset = 0;
-             std::for_each(chunk.cbegin(), chunk.cend(), [&](const qint16& value){
-                        wave_form->AddEvent(start_time_current + offset + kDateTimeOffset - timezoneOffset(), value);
-                        offset += 1000.0 / sample_rate;
-                    });
                 }
-
-                start_time_current += duration;
-                total_samples_by_chunk += samples_by_chunk_actual;
+                wave_form.start_time += duration;
             }
         }
-    });
-
-    // Waveforms that end before the usage does are left short.  They used to be
-    // padded with zero samples up to the end of the usage, which pulled the
-    // pressure, flow and leak statistics down and drew a flat line at zero.
-    for (int i = 0; i < wave_forms.size(); i++) {
-        const auto& wave_form = wave_forms[i];
-        const auto expected_samples = usage.start_time.msecsTo(usage.end_time) / 1000.0 * wave_form.sample_rate;
-        if (wave_form.total_samples_by_chunk < expected_samples) {
-            qDebug() << "Resvent: waveform ends" << (expected_samples - wave_form.total_samples_by_chunk)
-                     << "samples before the end of usage" << usage.number;
-        }
     }
-}
-
-void ResventLoader::LoadWaveForms(const QString& session_folder_path, Session* session, const ResVentUsageData& usage) {
-    QDir session_folder(session_folder_path);
-
-    const auto wave_files = session_folder.entryList(QStringList() << "W" + usage.number + "_*", QDir::Files, QDir::Name);
-
-    QVector<ChunkData> wave_forms;
-    bool initialized = false;
-    std::for_each(wave_files.cbegin(), wave_files.cend(), [&](const QString& wave_file){
-        // W01_ file
-        QFile f(session_folder_path + QDir::separator() + wave_file);
-        openOk = f.open(QIODevice::ReadOnly);
-
-        if (!initialized) {
-            ReadWaveFormsHeaders(f, wave_forms, session, usage);
-            initialized = true;
-        }
-        if (wave_forms.isEmpty()) {
-            return;     // no usable header
-        }
-        f.seek(kMainHeaderSize + wave_forms.size() * kDescriptionHeaderSize);
-
-        QVector<qint16> chunk(std::max_element(wave_forms.cbegin(), wave_forms.cend(), [](const ChunkData& lhs, const ChunkData& rhs){
-                                  return lhs.samples_by_chunk < rhs.samples_by_chunk;
-                              })->samples_by_chunk);
-        while (!f.atEnd()) {
-            for (int i = 0; i < wave_forms.size(); i++) {
-                const auto& wave_form = wave_forms[i].event_list;
-                const auto samples_by_chunk_actual = wave_forms[i].samples_by_chunk;
-                auto& start_time_current = wave_forms[i].start_time;
-                auto& total_samples_by_chunk = wave_forms[i].total_samples_by_chunk;
-                const auto sample_rate = wave_forms[i].sample_rate;
-
-                const auto duration = samples_by_chunk_actual * 1000.0 / sample_rate;
-                const auto readed = f.read(reinterpret_cast<char*>(chunk.data()), chunk.size() * sizeof(qint16));
-                if (wave_form) {
-                    const auto readed_elements = readed / sizeof(qint16);
-                    if (readed_elements != samples_by_chunk_actual) {
-                        std::fill(std::begin(chunk) + readed_elements, std::end(chunk), 0);
-                    }
-                    wave_form->AddWaveform(start_time_current + kDateTimeOffset - timezoneOffset(), chunk.data(), samples_by_chunk_actual, duration);
-                }
-                start_time_current += duration;
-                total_samples_by_chunk += samples_by_chunk_actual;
-            }
-        }
-    });
-
-    // Waveforms that end before the usage does are left short.  They used to be
-    // padded with zero samples up to the end of the usage, which pulled the
-    // pressure, flow and leak statistics down and drew a flat line at zero.
-    for (int i = 0; i < wave_forms.size(); i++) {
-        const auto& wave_form = wave_forms[i];
-        const auto expected_samples = usage.start_time.msecsTo(usage.end_time) / 1000.0 * wave_form.sample_rate;
-        if (wave_form.total_samples_by_chunk < expected_samples) {
-            qDebug() << "Resvent: waveform ends" << (expected_samples - wave_form.total_samples_by_chunk)
-                     << "samples before the end of usage" << usage.number;
-        }
-    }
+    // A waveform that ends before the usage does is left to end there: nothing is added
+    // between its last sample and the usage end.
 }
 // The following modes are specific to the resvent device. there could change based on manufactures differences
 // See resmed loader for more examples.
@@ -770,52 +754,73 @@ ResVentUsageData ResventLoader::ReadUsage(const QString& session_folder_path, co
     QFile f(session_stat_path);
     openOk = f.open(QIODevice::ReadOnly | QIODevice::Text);
     f.seek(4);
+    // A value that is not a number is skipped. Without a readable secStart and secUsed the
+    // usage has no start or end time and LoadSession() skips it.
+    bool start_ok = false;
+    qint64 start = 0;
+    qint64 used = -1;
+    auto readCount = [&](const QString& value, qint32& count) {
+        bool ok = false;
+        const int v = value.toInt(&ok);
+        if (ok) {
+            count = v;
+        } else {
+            qDebug() << "Resvent: unreadable count skipped in" << session_stat_path;
+        }
+    };
     while (!f.atEnd()) {
         QString line = f.readLine().trimmed();
 
         const auto elems = line.split("=");
-        if (elems.size() != 2) continue;        // damaged or blank line
-
-        // Values come from the card: a non-number is skipped, not thrown.
-        bool ok = false;
-        const qint64 value = elems[1].toLongLong(&ok);
-        if (!ok) continue;
+        if (elems.size() != 2) {
+            if (!line.isEmpty()) {
+                qDebug() << "Resvent: line without a key=value pair skipped in" << session_stat_path;
+            }
+            continue;
+        }
 
         if (elems[0] == "secStart") {
-            usage_data.start_time = QDateTime::fromSecsSinceEpoch(value);
+            start = elems[1].toLongLong(&start_ok);
         }
         else if (elems[0] == "secUsed") {
-            // A usage longer than a day is a damaged record; it would also size
-            // the waveform buffers below (billions of samples).
-            if (value < 0 || value > kMaxUsageSeconds) continue;
-            usage_data.end_time = QDateTime::fromSecsSinceEpoch(usage_data.start_time.toSecsSinceEpoch() + value);
+            bool ok = false;
+            used = elems[1].toLongLong(&ok);
+            if (!ok) {
+                used = -1;
+            }
         }
         else if (elems[0] == "cntAHI") {
-            usage_data.countAHI = int(value);
+            readCount(elems[1], usage_data.countAHI);
         }
         else if (elems[0] == "cntOAI") {
-            usage_data.countOAI = int(value);
+            readCount(elems[1], usage_data.countOAI);
         }
         else if (elems[0] == "cntCAI") {
-            usage_data.countCAI = int(value);
+            readCount(elems[1], usage_data.countCAI);
         }
         else if (elems[0] == "cntAI") {
-            usage_data.countAI = int(value);
+            readCount(elems[1], usage_data.countAI);
         }
         else if (elems[0] == "cntHI") {
-            usage_data.countHI = int(value);
+            readCount(elems[1], usage_data.countHI);
         }
         else if (elems[0] == "cntRERA") {
-            usage_data.countRERA = int(value);
+            readCount(elems[1], usage_data.countRERA);
         }
         else if (elems[0] == "cntSNI") {
-            usage_data.countSNI = int(value);
+            readCount(elems[1], usage_data.countSNI);
         }
         else if (elems[0] == "cntBreath") {
-            usage_data.countBreath = int(value);
+            readCount(elems[1], usage_data.countBreath);
         }
     }
 
+    if (start_ok) {
+        usage_data.start_time = QDateTime::fromSecsSinceEpoch(start);
+        if (used >= 0) {
+            usage_data.end_time = QDateTime::fromSecsSinceEpoch(start + used);
+        }
+    }
     return usage_data;
 }
 
@@ -850,19 +855,34 @@ int ResventLoader::LoadSession(const QString& dirpath, const QDate& session_date
     // so sessionID has an implicit limit of a max postive value of of signed int.
     // sessionID  be must a unique positive ingteger ei. <= (2**31 -1)  (2,147,483,647)
     //
-    SessionID sessionId = (baseDate.daysTo(session_date)) * 64; // leave space for N sessions.
-    const qsizetype usageCount = qMin<qsizetype>(64, different_usage.size());
-    for (qsizetype i = 0; i < usageCount; ++i) {
-        const auto &usage = different_usage.at(i);
-        const SessionID id = sessionId + i;
-        if (!usage.start_time.isValid() || !usage.end_time.isValid() || machine->SessionExists(id)) continue;
-        Session *session = new Session(machine, id);
+    // Each usage's id is the day's base plus the position of its STAT file in the day folder,
+    // so a usage keeps its id from one import to the next, and a usage the device adds to the
+    // folder later gets a new one. A first import gives the same ids as before.
+    constexpr int kMaxUsagesPerDay = 64;
+    const SessionID first_id = (baseDate.daysTo(session_date)) * kMaxUsagesPerDay; // leave space for N sessions.
+    for (int i = 0; i < different_usage.size(); i++)
+    {
+        const auto& usage = different_usage[i];
+        if (i >= kMaxUsagesPerDay) {
+            qDebug() << "Resvent: more than" << kMaxUsagesPerDay << "usages in" << session_folder_path << "; the rest skipped";
+            break;
+        }
+        const SessionID sessionId = first_id + i;
+        if (machine->SessionExists(sessionId)) {
+            // session already exists
+            continue;
+        }
+        if (!usage.start_time.isValid() || !usage.end_time.isValid()) {
+            qDebug() << "Resvent: usage" << usage.number << "in" << session_folder_path << "has no readable start or length; skipped";
+            continue;
+        }
+        Session* session = new Session(machine, sessionId);
         session->SetChanged(true);
         session->really_set_first(usage.start_time.toMSecsSinceEpoch() + kDateTimeOffset - timezoneOffset());
         session->really_set_last(usage.end_time.toMSecsSinceEpoch() + kDateTimeOffset - timezoneOffset());
         LoadStats(usage, session);
-        LoadWaveForms(session_folder_path, session, usage);
-        LoadOtherWaveForms(session_folder_path, session, usage);
+        LoadWaveFiles(session_folder_path, "W", session, usage, true);
+        LoadWaveFiles(session_folder_path, "P", session, usage, false);
         LoadEvents(session_folder_path, session, usage);
 
         session->UpdateSummaries();

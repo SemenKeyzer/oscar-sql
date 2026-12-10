@@ -32,6 +32,11 @@ extern QString GFXEngineNames[MaxGFXEngine+1]; // Set by initializeStrings()
 //! \brief Settings key of the graphics crash sentinel. See armGraphicsCrashSentinel().
 const QString GFXCrashSentinelSetting = "OpenGLCompatibilityCheck";
 
+//! \brief Settings key: which run armed the graphics crash sentinel, and at which step,
+//! so the launch that finds the sentinel left over can log it (GitLab #496). Builds that
+//! predate it set the sentinel alone.
+const QString GFXCrashSentinelInfoSetting = "OpenGLCompatibilityCheckRun";
+
 //! \brief Settings key: desktop OpenGL has proved unusable on this computer (driver below
 //! OpenGL 2.0, or a crash straight after a switch to it), so OSCAR must not switch to it
 //! on its own. Cleared as soon as OpenGL draws the window. See GitLab #362.
@@ -69,7 +74,13 @@ float getOpenGLVersion();
 //! main() sees the leftover flag on the next launch and falls back to the software
 //! graphics engine, which is the only way out of an otherwise endless crash loop on a
 //! machine whose OpenGL cannot back a QOpenGLWidget.
-void armGraphicsCrashSentinel();
+//!
+//! \param step       What this run is about to do, e.g. "checking the OpenGL version"
+//! \param dataFolder The data folder in use, or empty if none has been chosen yet
+//!
+//! Alongside the flag it records this run's version, process id, the step and the time
+//! (GFXCrashSentinelInfoSetting), so the next launch can say which run it blames.
+void armGraphicsCrashSentinel(const QString &step, const QString &dataFolder = QString());
 
 //! \brief Clears the graphics crash sentinel once OSCAR has drawn its window,
 //! or on any normal exit from main().

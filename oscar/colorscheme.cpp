@@ -97,6 +97,9 @@ void sendThemeChange()
 }
 #endif
 
+//! \brief Applies the saved choice; apply() without the progress bar palette
+void applyScheme();
+
 } // namespace
 
 bool canSwitchLive()
@@ -111,6 +114,14 @@ bool canSwitchLive()
 }
 
 void apply()
+{
+    applyScheme();
+    applyProgressBarPalette();  // after any change of style or application palette, which drop it
+}
+
+namespace {
+
+void applyScheme()
 {
     if (!AppSetting) return;
     const ColorSchemeChoice choice = AppSetting->colorScheme();
@@ -172,6 +183,30 @@ void apply()
     if (!atStartup) sendThemeChange();
     qDebug() << "Colour scheme: Fusion with a" << (wantDark ? "dark" : "light") << "palette";
 #endif
+}
+
+} // namespace
+
+QPalette progressBarPalette(const QPalette &palette)
+{
+    QPalette result = palette;
+    const QList<QPalette::ColorRole> roles = {
+        QPalette::Highlight, QPalette::HighlightedText,
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+        // Accent is new in Qt 6.6; the windows11 style (Qt 6.7) fills progress bars with it.
+        // Older Qt fills them with Highlight.
+        QPalette::Accent,
+#endif
+    };
+    for (QPalette::ColorRole role : roles) {
+        result.setBrush(QPalette::Inactive, role, palette.brush(QPalette::Active, role));
+    }
+    return result;
+}
+
+void applyProgressBarPalette()
+{
+    QApplication::setPalette(progressBarPalette(QApplication::palette()), "QProgressBar");
 }
 
 bool nativeDialogsMatch()

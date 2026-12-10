@@ -69,6 +69,42 @@ public:
     bool updateDescription(QStandardItem* item, const QString& description);
     QStandardItem* duplicateNode(QStandardItem* sourceItem, QStandardItem* targetParent);
 
+    /*!
+     * \brief The name to show for a node
+     *
+     * OSCAR's own names are stored in English and shown in the user's language (translation
+     * context "SystemReports"): every node of the System branch, and the two root nodes.
+     * The User root is one of them although it belongs to the user branch. Any other node
+     * of the User branch was named by the user and is shown as stored.
+     *
+     * \param node Database node structure
+     * \return Name in the user's language, or the stored name
+     */
+    static QString displayName(const ReportTreeNode& node);
+
+    /*!
+     * \brief The description to show for a node
+     *
+     * Translated for a node of the System branch, as stored otherwise. An empty
+     * description stays empty.
+     */
+    static QString displayDescription(const ReportTreeNode& node);
+
+    /*!
+     * \brief The node to store when a node is copied to another place in the tree
+     *
+     * A node copied out of the System branch gets the name and description the user sees,
+     * in the user's language: the copy is the user's, and user nodes are shown as stored.
+     * Without this the copy of a translated report would read in English.
+     *
+     * \param sourceNode Node being copied
+     * \param newParentId Database ID of the copy's parent
+     * \param newSource Branch of the copy, "system" or "user"
+     * \return Copy without an ID, ready for ReportTreeRepository::create()
+     */
+    static ReportTreeNode nodeForCopy(const ReportTreeNode& sourceNode, qint64 newParentId,
+                                      const QString& newSource);
+
     // Tree navigation helpers
     QStandardItem* findItemById(qint64 nodeId, QStandardItem* parent = nullptr);
     qint64 getNodeId(QStandardItem* item) const;

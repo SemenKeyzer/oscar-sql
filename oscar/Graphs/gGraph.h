@@ -138,6 +138,10 @@ class gGraph : public QObject
     //! \brief Returns true if none of the included layers have data attached
     bool isEmpty();
 
+    //! \brief Returns true if any of the layers has something to show between \a start and
+    //! \a end (ms since the epoch); see Layer::hasDataBetween()
+    bool hasDataBetween(qint64 start, qint64 end);
+
     //! \brief Returns true if the user is currently dragging the mouse to select an area
     bool selectingArea();
 

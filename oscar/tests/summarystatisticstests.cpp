@@ -1,3 +1,8 @@
+#include "pdfpaper.h"
+#include "Graphs/gSummaryChart.h"
+#include "Graphs/gOverviewGraph.h"
+#include "Graphs/gSessionTimesChart.h"
+#include <QRegularExpression>
 /* Summary Statistics Unit Tests
  *
  * Tests that session_summaries and daily_summaries store the same leak channel
@@ -428,6 +433,76 @@ void SummaryStatisticsTests::testReportUsesRequestedSectionsAndPrivacy()
     QVERIFY(stats.periodHtml(date.addDays(1), date, sections).isEmpty());
 }
 
+namespace {
+
+// The number of page objects in a PDF as Qt writes it.
+int pdfPageCount(const QByteArray &pdf)
+{
+    static const QRegularExpression page(QStringLiteral("/Type\\s*/Page[^s]"));
+    return int(QString::fromLatin1(pdf).count(page));
+}
+
+// Whether every page of pdf is width by height points.
+bool pdfPagesAre(const QByteArray &pdf, int width, int height)
+{
+    static const QRegularExpression box(QStringLiteral("/MediaBox\\s*\\[\\s*0\\s+0\\s+([0-9.]+)\\s+([0-9.]+)\\s*\\]"));
+    auto it = box.globalMatch(QString::fromLatin1(pdf));
+    int boxes = 0;
+    while (it.hasNext()) {
+        const auto m = it.next();
+        ++boxes;
+        if (qRound(m.captured(1).toDouble()) != width || qRound(m.captured(2).toDouble()) != height) return false;
+    }
+    return boxes > 0;
+}
+
+} // namespace
+
+// The page size is the "PDF page size" preference, not a property of the report.
+void SummaryStatisticsTests::testPdfPageSizeFollowsPreference()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = options.to = date;
+    const int previous = AppSetting->pdfPageSize();
+
+    auto written = [&](const QString &name) {
+        const QString path = m_tempDir->filePath(name);
+        PdfReportWriter writer(nullptr, nullptr);
+        QString error;
+        if (!writer.write(options, date, path, nullptr, &error)) return QByteArray();
+        QFile file(path);
+        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    };
+    AppSetting->setPdfPageSize(PdfPaper::Letter);
+    const QByteArray letter = written(QStringLiteral("letter.pdf"));
+    AppSetting->setPdfPageSize(PdfPaper::A4);
+    const QByteArray a4 = written(QStringLiteral("a4.pdf"));
+    AppSetting->setPdfPageSize(previous);
+
+    QVERIFY(!letter.isEmpty() && !a4.isEmpty());
+    QVERIFY(pdfPagesAre(letter, 612, 792));
+    QVERIFY(pdfPagesAre(a4, 595, 842));
+}
+
+// A report cancelled before it starts writes nothing and reports no error.
+void SummaryStatisticsTests::testCancelledPdfLeavesNoFile()
+{
+    const QDate date(2026, 10, 1);
+    PdfReportOptions options;
+    options.period = PdfReportOptions::Custom;
+    options.from = options.to = date;
+    const QString path = m_tempDir->filePath(QStringLiteral("cancelled.pdf"));
+    PdfReportWriter writer(nullptr, nullptr);
+    writer.cancel();
+    QString error;
+    QVERIFY(!writer.write(options, date, path, nullptr, &error));
+    QVERIFY(writer.cancelled());
+    QVERIFY(error.isEmpty());
+    QVERIFY(!QFile::exists(path));
+}
+
 void SummaryStatisticsTests::testStatisticsPdf()
 {
     const QDate date(2026, 10, 1);
@@ -451,6 +526,14 @@ void SummaryStatisticsTests::testStatisticsPdf()
     const QByteArray pdf = file.readAll();
     QVERIFY(pdf.startsWith("%PDF-"));
     file.close();
+    // the title page, then the statistics from a new page
+    QVERIFY2(pdfPageCount(pdf) >= 2, qPrintable(QString::number(pdfPageCount(pdf))));
+    // set OSCAR_TEST_KEEP_PDF to a folder to keep the file for a look
+    const QString keep = qEnvironmentVariable("OSCAR_TEST_KEEP_PDF");
+    if (!keep.isEmpty()) {
+        QFile::remove(keep + QStringLiteral("/statistics.pdf"));
+        QVERIFY(QFile::copy(path, keep + QStringLiteral("/statistics.pdf")));
+    }
 
     options.from = date.addYears(1);
     options.to = options.from;
@@ -523,4 +606,78 @@ void SummaryStatisticsTests::testWelcomeAnalysisCardsUseSavedRows()
     QCOMPARE(values.value(MetricId::AnalysisBurden), 30.0);
     p_profile->analysis->setShown(false);
     for (const auto &card : WelcomeMetrics::cards(date)) QVERIFY(card.id != MetricId::AnalysisIndex);
+}
+
+namespace {
+
+// The local-time range of whole days from \a from to \a to, as the Overview sets it
+qint64 dayStartMs(const QDate &date)
+{
+    return QDateTime(date, QTime(0, 0, 0)).toMSecsSinceEpoch();
+}
+
+qint64 dayEndMs(const QDate &date)
+{
+    return QDateTime(date, QTime(23, 59, 59)).toMSecsSinceEpoch();
+}
+
+} // namespace
+
+// A printed report leaves out the Overview graphs with nothing in its period. The fixture has
+// nights on 1 and 3 October 2026, both with pressure, neither with oximetry.
+void SummaryStatisticsTests::testOverviewChartHasDataOnlyInsideItsNights()
+{
+    const QDate first(2026, 10, 1), between(2026, 10, 2), third(2026, 10, 3);
+
+    gSummaryChart pressure(CPAP_Pressure, MT_CPAP);
+    pressure.SetDay(nullptr);
+    // not empty by its own account, whatever the period: nothing has been painted yet
+    QVERIFY(!pressure.isEmpty());
+
+    QVERIFY(pressure.hasDataBetween(dayStartMs(first), dayEndMs(first)));
+    QVERIFY(pressure.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+    QVERIFY(pressure.hasDataBetween(dayStartMs(between), dayEndMs(third)));
+    // a day without a night, and periods before and after the profile's data
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(between), dayEndMs(between)));
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(first.addDays(-30)), dayEndMs(first.addDays(-1))));
+    QVERIFY(!pressure.hasDataBetween(dayStartMs(third.addDays(1)), dayEndMs(third.addDays(30))));
+    // asking must not make the chart call itself empty or filled
+    QVERIFY(!pressure.isEmpty());
+}
+
+void SummaryStatisticsTests::testOverviewChartWithoutItsChannelHasNoData()
+{
+    const QDate first(2026, 10, 1), third(2026, 10, 3);
+
+    gSummaryChart spo2(OXI_SPO2, MT_OXIMETER);
+    spo2.SetDay(nullptr);
+    QVERIFY(!spo2.isEmpty());
+    QVERIFY(!spo2.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+}
+
+// The session times graph makes its bars while drawing, not beforehand like the others; it
+// has data wherever there is a night.
+void SummaryStatisticsTests::testSessionTimesChartHasDataOnNights()
+{
+    const QDate first(2026, 10, 1), between(2026, 10, 2), third(2026, 10, 3);
+
+    gSessionTimesChart times;
+    times.SetDay(nullptr);
+    QVERIFY(times.hasDataBetween(dayStartMs(first), dayEndMs(first)));
+    QVERIFY(times.hasDataBetween(dayStartMs(first), dayEndMs(third)));
+    QVERIFY(!times.hasDataBetween(dayStartMs(between), dayEndMs(between)));
+    QVERIFY(!times.hasDataBetween(dayStartMs(third.addDays(1)), dayEndMs(third.addDays(30))));
+}
+
+// The journal graphs (weight, BMI, feeling) keep their values under day numbers.
+void SummaryStatisticsTests::testJournalGraphDaysInsidePeriod()
+{
+    const QDate epoch(1970, 1, 1), day(2026, 10, 2);
+    const QList<int> days = { int(epoch.daysTo(day)) };
+
+    QVERIFY(gOverviewGraph::anyDayBetween(days, dayStartMs(day), dayEndMs(day)));
+    QVERIFY(gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(-3)), dayEndMs(day.addDays(3))));
+    QVERIFY(!gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(1)), dayEndMs(day.addDays(7))));
+    QVERIFY(!gOverviewGraph::anyDayBetween(days, dayStartMs(day.addDays(-7)), dayEndMs(day.addDays(-1))));
+    QVERIFY(!gOverviewGraph::anyDayBetween({}, dayStartMs(day), dayEndMs(day)));
 }

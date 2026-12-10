@@ -922,9 +922,11 @@ QString ProfileRestore::parseAndRemapSql(const QString& sql)
 /*!
  * \brief Execute all INSERT statements from one SQL export file.
  *
- * For each INSERT:
+ * Every line other than a blank line or a \c -- comment must be an INSERT into the file's own
+ * table; anything else refuses the whole package. For each INSERT:
  *  - Strips the auto-increment \c id column (recording its old value).
- *  - Replaces the \c @PROFILE_ID@ placeholder with the new profile ID.
+ *  - Sets every \c profile_id to the new profile ID (the exporter writes \c @PROFILE_ID@).
+ *  - Sets the profile's \c data_folder to \c %PROFDIR%/<new name>.
  *  - Remaps FK columns (machine_id, session_id, session_channel_id,
  *    eventlist_id) using the incremental mapping tables.
  *  - Substitutes the resolved username when inserting the profiles row.
@@ -943,9 +945,11 @@ bool ProfileRestore::executeSqlFile(const QString& sqlFile)
     // channels_legacy (same columns), and Profiles::Scan() converts them into overrides
     // after the restore.  From here on tableName is the redirected name, so the existence
     // check, the column filter and the INSERT all agree.
-    const QString fileTable = QFileInfo(sqlFile).baseName();
-    const QString tableName = fileTable == QLatin1String("channels")
-        ? QStringLiteral("channels_legacy") : fileTable;
+    QString tableName = QFileInfo(sqlFile).baseName();
+    const bool isOldChannelsFile = (tableName == QLatin1String("channels"));
+    if (isOldChannelsFile) {
+        tableName = QStringLiteral("channels_legacy");
+    }
 
     qDebug() << "ProfileRestore::executeSqlFile()";
 
@@ -1014,6 +1018,9 @@ bool ProfileRestore::executeSqlFile(const QString& sqlFile)
                                  .arg(lineNo).arg(tableName);
             return false;
         }
+        // The table named by the file, before the channels redirect: a v12-v19 channels.sql
+        // holds INSERT INTO channels lines, which go to channels_legacy.
+        const QString fileTable = isOldChannelsFile ? QStringLiteral("channels") : tableName;
         if (stmt.tableName != fileTable) {
             m_errorMessage = QString("Line %1 of %2.sql writes to table \"%3\"; the package is not valid.")
                                  .arg(lineNo).arg(fileTable, stmt.tableName);

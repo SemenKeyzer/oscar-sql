@@ -24,6 +24,8 @@
 #include <QApplication>
 #include <QSettings>
 #include <QRegularExpression>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <algorithm>
 #include <cmath>
 
@@ -1826,15 +1828,101 @@ int CleanupProfile(Profile *prof)
     return cnt;
 }
 
+/*! \brief Resolves the data folder a profiles row names, the same way for every caller. */
+static QString resolveFolder(const ProfileData &data)
+{
+    return ProfileRepository::resolvePath(data.dataFolder, p_pref->Get("{home}/Profiles"));
+}
+
+QString folderOf(const QString &name)
+{
+    ProfileRepository profileRepo;
+    const ProfileData data = profileRepo.findByUsername(name);
+    if (data.id == 0) {
+        return QString();
+    }
+    return resolveFolder(data);
+}
+
+LoadResult Load(const QString &name, bool createFolder)
+{
+    if (profiles.contains(name)) {
+        return LoadOk;
+    }
+
+    ProfileRepository profileRepo;
+    const ProfileData data = profileRepo.findByUsername(name);
+    if (data.id == 0) {
+        qWarning() << "Profiles::Load(): no profile named" << name << "in the database";
+        return LoadNotInDatabase;
+    }
+
+    const QString profilePath = resolveFolder(data);
+    QDir dir(profilePath);
+    bool markedMissing = (data.status == "missing");
+
+    if (!dir.exists()) {
+        // A row without a name (left by a cancelled import) resolves to the Profiles
+        // directory itself. That is not a profile's folder: never report it as one that
+        // could be created.
+        const QString profilesBase = QDir::cleanPath(p_pref->Get("{home}/Profiles"));
+        if (name.isEmpty() || QDir::cleanPath(profilePath) == profilesBase) {
+            qWarning() << "Profiles::Load(): profile row" << data.id << "names no folder of its own:" << profilePath;
+            return LoadBadFolder;
+        }
+
+        // Remember that the folder is gone, whether or not it is about to be made: if
+        // making it fails the row must still say so.
+        if (!markedMissing) {
+            profileRepo.updateStatus(data.id, "missing");
+            markedMissing = true;
+            qWarning() << "Marked profile" << data.username << "as 'missing' in database";
+        }
+
+        if (!createFolder) {
+            qWarning() << "Profile directory does not exist:" << profilePath;
+            qWarning() << "Skipping profile" << data.username << "- directory is missing";
+            return LoadFolderMissing;
+        }
+
+        if (!QDir().mkpath(profilePath)) {
+            qWarning() << "Profiles::Load(): could not create profile directory" << profilePath;
+            return LoadCreateFailed;
+        }
+        qDebug() << "Profiles::Load(): created empty profile directory" << profilePath;
+    }
+
+    // The directory exists: a profile marked missing (now, or by an earlier run) is back
+    if (markedMissing) {
+        profileRepo.updateStatus(data.id, "active");
+        qDebug() << "Profiles::Load():" << data.username << "directory is there - marked as 'active'";
+    }
+
+    Profile *prof = new Profile(profilePath);
+
+    // The constructor takes the name from the folder; the database's is the one that counts
+    const QString profUsername = prof->user->userName();
+    if (data.username != profUsername) {
+        qDebug() << "Profiles::Load(): Updating profile username from" << profUsername << "to" << data.username;
+        prof->user->setUserName(data.username);
+    }
+
+    profiles[data.username] = prof;
+
+    // Migrate any old settings
+    CleanupProfile(prof);
+
+    return LoadOk;
+}
+
 /**
  * @brief Scan Profile directory loading user profiles
  * 
- * Loads the profiles listed in the database. A profile whose folder has gone is marked
- * "missing" and not loaded; a folder without a database row is ignored.
+ * Loads the profiles listed in the database, each through Load(). A profile whose folder has
+ * gone is marked "missing" and not loaded; a folder without a database row is ignored.
  */
 void Scan()
 {
-    QString path = p_pref->Get("{home}/Profiles");
     profiles.clear();
 
     // Keep channel_defaults equal to this build's code defaults before any profile is used,
@@ -1852,50 +1940,12 @@ void Scan()
     
     if (!dbProfiles.isEmpty()) {
         qDebug() << "Profiles::Scan() - Loading" << dbProfiles.size() << "profiles from database";
-        QString profilesBase = path;
-        
+
+        // Load() decides what a missing folder means; it never creates one from here
         for (const ProfileData& data : dbProfiles) {
-            // Resolve portable path to actual path
-            QString profilePath = ProfileRepository::resolvePath(data.dataFolder, profilesBase);
-            
-            // Verify directory exists
-            QDir dir(profilePath);
-            if (!dir.exists()) {
-                qWarning() << "Profile directory does not exist:" << profilePath;
-                qWarning() << "Skipping profile" << data.username << "- directory was deleted";
-                
-                // Mark profile as missing in database
-                if (data.status != "missing") {
-                    profileRepo.updateStatus(data.id, "missing");
-                    qWarning() << "Marked profile" << data.username << "as 'missing' in database";
-                }
-                
-                continue;  // Don't load into memory
-            }
-            
-            // Directory exists - if profile was marked missing, reactivate it
-            if (data.status == "missing") {
-                profileRepo.updateStatus(data.id, "active");
-                qDebug() << "Profiles::scan(): " << data.username << "directory restored - marked as 'active'";
-            }
-            
-            // Create Profile object
-            Profile *prof = new Profile(profilePath);
-            
-            // Validate username matches database
-            QString dbUsername = data.username;
-            QString profUsername = prof->user->userName();
-            if (dbUsername != profUsername) {
-                qDebug() << "Profiles::scan(): Updating profile username from" << profUsername << "to" << dbUsername;
-                prof->user->setUserName(dbUsername);
-            }
-            
-            profiles[data.username] = prof;
-            
-            // Migrate any old settings
-            CleanupProfile(prof);
+            Load(data.username);
         }
-        
+
         qDebug() << "Profiles::Scan() - Loaded" << profiles.size() << "profiles from database";
         return;
     }
@@ -4144,4 +4194,15 @@ QList<double> AnalysisSettings::spo2Thresholds() const
 void AnalysisSettings::setSpo2Thresholds(const QList<double> &thresholds)
 {
     setPref(STR_AN_Spo2Thresholds, thresholdsText(thresholds));
+}
+
+QVariantMap UserSettings::pdfReportOptions() const
+{
+    return QJsonDocument::fromJson(getPref(STR_US_PdfReportOptions).toByteArray()).object().toVariantMap();
+}
+
+void UserSettings::setPdfReportOptions(const QVariantMap &options)
+{
+    const QJsonDocument document(QJsonObject::fromVariantMap(options));
+    setPref(STR_US_PdfReportOptions, QString::fromUtf8(document.toJson(QJsonDocument::Compact)));
 }

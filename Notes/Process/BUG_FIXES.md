@@ -4,6 +4,590 @@ Notable bugs found and fixed during development/investigation.
 
 ---
 
+## 2026-12-08 - Startup hung after a database error; next launch blamed the graphics engine (#496)
+
+**Files:** `oscar/database/database_manager.cpp/.h` (`initialize()`, new `closeLocked()`),
+`oscar/SleepLib/common.cpp/.h` (`armGraphicsCrashSentinel()`), `oscar/main.cpp`.
+
+**Symptom:** 2.1.1 started on a schema-20 database showed "Database Version Too New" and, after
+the box was closed, stayed in the background with no window, the database open and the log cut
+off after the error text. After it was ended, the next launch said "OSCAR crashed due to an
+incompatibility with your graphics hardware" and switched to the Software engine. The log said
+only "Software Engine forced by previous crash".
+
+**Root cause:**
+1. `DatabaseManager::initialize()` holds `m_mutex` and, on three failure paths (connection
+   settings, schema creation, schema newer than the build), called `close()`, which locks the
+   same non-recursive mutex. The main thread deadlocked on itself (seen with gdb on the hung
+   process: main thread in `QBasicMutex::lockInternal()`).
+2. In 2.1.x the graphics crash sentinel stays armed through the database steps, so the hung
+   run, once ended, was taken for a graphics crash. Master arms it only around the OpenGL
+   steps since 1b0d1113, so there the second half no longer happens.
+3. The sentinel was a bare flag, so the log could not say which run left it or at what step.
+
+**Fix:** The failure paths call `closeLocked()`, the body of `close()` without the lock. The
+sentinel now also records, in `OpenGLCompatibilityCheckRun`, the arming run's version, process
+id, step, time and data folder; a launch that finds it logs that as a warning after the build
+info. The flag itself is unchanged, so older builds read it as before.
+
+**Non-obvious:**
+- Release builds keep their settings under `OSCAR_Team\OSCAR 2.0`, dev builds under
+  `OSCAR-<branch> 2.0`, so a dev build never trips a release build's sentinel or the reverse.
+- The message box still says "crashed due to an incompatibility with your graphics hardware";
+  only the log was changed.
+- Checked (MSVC, Qt 6.12): a database with schema 999 and a planted sentinel record. The
+  log names the recorded run, both boxes appear, and after OK the database is closed, "Main:
+  Database initialization failed" is logged and the process exits with code 0. Not checked: the
+  record written by a run that really dies during a graphics step.
+
+---
+
+## 2026-12-08 - Build failed on Qt 6.2.4 (Ubuntu 22.04) in the Combined PDF Report dialog
+
+**Files:** `oscar/pdfreportdialog.cpp` (`PdfReportDialog::create()`).
+
+**Symptom:** `no matching function for call to findChildren<QWidget*>(Qt::FindChildOption)` when
+compiling with Qt 6.2.4. Other Linux builds (newer Qt) were fine.
+
+**Root cause:** `QObject::findChildren<T>(Qt::FindChildOptions)`, the overload without a name,
+was added in Qt 6.3. Qt 6.2 only has the overloads that take a name or a regular expression
+first. The call came in with the Combined PDF Report (17ba4470), not with the commit the build
+was run on.
+
+**Fix:** The name is passed explicitly: `findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly)`.
+Same result on every Qt 6 version; no version guard needed.
+
+**Non-obvious:**
+- The oldest Qt that OSCAR is built with is 6.2.4, not 6.4. Check the "since" version of a Qt
+  API against 6.2.
+- The code added since v2.2.0-beta-1 was searched for a list of known Qt 6.3+ APIs; this call was
+  the only hit. A search by name cannot be complete; only a Qt 6.2 build proves it.
+- Checked: compiles with Qt 6.12 (MSVC). Not checked: a Qt 6.2.4 build (none on the development
+  machine).
+
+---
+
+## 2026-12-08 - A profile without its folder could not be opened; "Something went wrong" stuck on the Profiles page (GitLab #495)
+
+**Files:** `oscar/SleepLib/profiles.cpp` (`Profiles::Load()`, `folderOf()`, `Scan()`), `.h`;
+`oscar/profileselector.cpp` (`ensureProfileLoaded()`, `on_selectionChanged()`,
+`getProfileDiskInfo()`, `updateDiskSpaceInfo()`), `.h`; `oscar/mainwindow.cpp` (`OpenProfile()`);
+`oscar/main.cpp`; `oscar/tests/profileloadtests.*`, `profileselectortests.*`.
+
+**Symptom:** With only `oscar.db` copied to a data folder (or a profile's folder deleted), the
+profile was listed but Open and Edit were disabled and a double-click did nothing. Selecting it
+put "Something went wrong" where the "Show disk usage information" link is, and the text then
+stayed for every profile until OSCAR was restarted.
+
+**Root cause:** `Profiles::Scan()` does not load a profile whose folder is missing, and nothing
+offered a way forward although the folder only holds card backups. The selection handler wrote
+its message into the label that holds the disk usage link and only rewrote that label for a
+loaded profile when disk usage was switched on, so the link never came back. It also left the
+previous profile's name and details in the panel.
+
+**Fix:** Open and Edit work for every listed profile. If the folder is still missing when one is
+clicked, OSCAR explains what the folder is for and offers to create an empty one; Cancel leaves
+everything as it was so the old folder can be copied in. A folder copied in while OSCAR runs is
+found at the next click, with no question and no restart. The panel is filled for every row
+(details from the database when the profile is not loaded); disk usage always gives the database
+size and shows the backups as "missing". The loading rules are in one function,
+`Profiles::Load()`, which `Scan()` calls for every row.
+
+Disk usage is no longer a table. The panel is only as wide as the buttons above it and the
+label did not wrap, so the right-hand column was cut off ("missi", "G." for "GB", "0.00 B" for
+"0.00 Bytes"). It is now one line per figure in a label that wraps, with the size kept together
+with its unit; whole bytes have no decimals ("0 Bytes").
+
+**Non-obvious:**
+- At start-up nothing is asked: a last-used profile without a folder leaves OSCAR on the Profiles
+  page. Batch mode never asks and never creates a folder; it fails with a log line that says the
+  folder is missing, with or without `--profile`.
+- The disk usage link is about the profile the panel shows (`m_panelProfile`), which is the open
+  profile, not the current row, right after the list is rebuilt.
+- A row without a name resolves to the `Profiles` directory itself. When that directory is
+  missing it is refused (`LoadBadFolder`), not offered for creation. When it exists such a row
+  loads as before.
+- The row is marked "missing" before the folder is created, so a failed creation leaves the
+  right status.
+- Design: `Notes/Design/2026-12-08-missing-profile-folder-prompt.md`.
+- Checked by unit tests (the question is answered by the test itself), by batch runs on a
+  database-only copy, and by the developer in the app (Open, Edit, a folder that cannot be
+  created, the look of the disk usage lines).
+
+---
+
+## 2026-12-07 - Build fails on Qt 6.4/6.5: QPalette::Accent (follow-up to GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp` (`progressBarPalette()`), `.h`; `oscar/tests/colorschemetests.cpp`.
+
+**Symptom:** Linux packages built against Qt 6.4.2 failed: `'Accent' is not a member of
+'QPalette'` in `progressBarPalette()`. Only Qt 6.10 builds (Debian 13, Ubuntu 26.04) succeeded.
+
+**Root cause:** `QPalette::Accent` is new in Qt 6.6; the #490 fix used it unconditionally, and the
+minimum supported Qt is 6.4.
+
+**Fix:** Accent is in the role list only under `QT_VERSION >= 6.6`. Older Qt has no windows11
+style (6.7) and fills progress bars with Highlight, which is still copied. The tests use
+Accent or Highlight (`kFillRole`) to match.
+
+**Non-obvious:** Built and tested on Qt 6.12 only; no Qt 6.4 kit on the Windows machine, so the
+pre-6.6 branch is unverified until a Linux build.
+
+---
+
+## 2026-12-07 - Events tree: a click on a long span event shows only its last three minutes (GitLab #491)
+
+**Files:** `oscar/daily.cpp` (`UpdateEventsTree()`, `on_treeWidget_itemClicked()`,
+`eventJumpRange()`), `oscar/daily.h`; `oscar/tests/eventstreetests.cpp`, `.h`.
+
+**Symptom:** Clicking a Steady breathing event in the Daily sidebar zoomed to 180 s before the
+event's end and 18 s after (the "event window size" preference and a tenth of it), whatever its
+length. Steady breathing can last an hour; so can large leak, Cheyne-Stokes and the other spans.
+
+**Fix:** Rows of SPAN channels carry the span (`spanStartRole`, `spanEndRole`, also in the
+consolidated "All" list). `Daily::eventJumpRange()` keeps the old window, widened when needed to
+cover the whole span plus a margin each side of a tenth of the span or of the window, whichever
+is larger. Flags, session start/end rows and spans that already fit are unchanged.
+
+**Non-obvious:**
+- CSR and PB rows jump to the span's middle, so the old window cut off the second half of any
+  span longer than about 36 s; they now show whole too.
+- The graphs' Shift+click zoom (`gGraph.cpp`) uses the same window and is left alone.
+- Checked by unit test and by the developer in the app.
+
+---
+
+## 2026-12-07 - Progress bars nearly vanish when OSCAR loses the focus (GitLab #490)
+
+**Files:** `oscar/colorscheme.cpp`, `.h`; `oscar/mainwindow.cpp` (`changeEvent()`);
+`oscar/tests/colorschemetests.cpp`, `.h`.
+
+**Root cause:** Since Qt 6.7, Windows 11 gets Qt's `windows11` style, which fills a progress bar
+with the palette's Accent colour (Fusion uses Highlight). Qt's Windows palette sets the inactive
+Accent and Highlight to the window colour, which greys out list selections in an inactive window
+but also empties every progress bar while another window is active. 2.1.1 used the native
+`windowsvista` bar (green), which ignores the palette.
+
+**Fix:** `ColorScheme::applyProgressBarPalette()` gives the class `QProgressBar` the application
+palette with the inactive Highlight, HighlightedText and Accent set to the active ones. It runs at
+the end of `ColorScheme::apply()` and after each theme change in `MainWindow::changeEvent()`, since
+Qt drops class palettes when the theme changes or the whole application palette is set.
+
+**Non-obvious:**
+- Windows 10 still defaults to `windowsvista` (native green bar, unaffected). A blue bar there
+  means the Fusion theme preference is on.
+- A widget takes a class palette only when polished; tests must call `ensurePolished()`.
+- Checked by unit test with OSCAR's Windows application style sheet in place. Not checked by eye.
+
+---
+
+## 2026-12-06 - Restore: package contents checked, profile names must be folder names, SD data swapped in only when complete (GitLab #487)
+
+**Files:** `oscar/database/backup/profile_restore.cpp`, `.h`; `oscar/SleepLib/profiles.cpp`, `.h`
+(`Profiles::nameProblem()`); `oscar/restoredialog.cpp`, `.h`; `oscar/newprofile.cpp`;
+`oscar/tests/restoresafetytests.cpp`, `.h`. Based on merge request !144.
+
+**Symptom:** From code reading and unit tests. Restore inserted each line of a package into
+whatever table the line named and kept any literal `profile_id`, so a crafted package (a share
+link from someone else) could add rows to another profile; the tests put a `doctor_info` row on an
+existing profile that way. The package also chose the profile's `data_folder` (`%PROFDIR%/../x`
+was stored as is), and a profile name such as `../evil` was restored as a folder outside
+Profiles. An unreadable line was skipped, losing a row silently. With Replace and SD card data,
+the profile folder was emptied before the copy, so a failed copy lost the card backups; the
+failure was only logged. Extraction used a guessable temp folder name, and a package downloaded
+from a share link stayed in the temp folder.
+
+**Fix:** (from !144) Every line must be an INSERT into the file's own table and parse, or the
+whole restore is refused and rolled back; every `profile_id` is set to the restored profile;
+`data_folder` is always `%PROFDIR%/<name>`. `Profiles::nameProblem()` refuses names that are not
+one portable folder name, on restore and when a profile is created or renamed (an unchanged
+existing name is exempt). SD card data is copied to a hidden staging folder and swapped in only
+when complete; a failure is shown to the user. Extraction uses a private `QTemporaryDir`; the
+downloaded share package is deleted. Replacing the open profile is refused.
+
+**Non-obvious:**
+- !144 as submitted refused every backup made by OSCAR 2.0.x to 2.1.1: those hold
+  `channels.sql` with `INSERT INTO channels` lines, which restore redirects to `channels_legacy`,
+  and the table check compared against the redirected name. The check now compares against the
+  file's own table. Found by a restore of a real v2.1.1 package (`testRestoreReleasedPackage`,
+  run when `OSCAR_RESTORE_PACKAGE` names one) and by `ChannelBackupTests`.
+- Names now refused: ending in `.`, or containing `/ \ : * ? " < > |`, a control character,
+  leading or trailing spaces, or a Windows reserved name (`CON`, `LPT1.txt`, ...). Existing
+  profiles keep working; their backups need a different name in the Restore dialog.
+- Master's privacy-mode writer (`profile_backup.cpp`) does not escape newlines; a privacy
+  package with a newline in a kept value would now be refused. In the local test databases only
+  `Address` and `DoctorAddress` hold newlines, and privacy mode blanks both.
+- `nameProblem()` strings use `QObject::tr` (a namespace function has no class context).
+- Checked: unit tests (`RestoreSafetyTests` 8 + 20 name rows, each failing on master first except
+  the released-package test, which passes on master and caught the regression in !144; full suite
+  905 passed, 0 failed); a v2.1.1 package (5 devices, 13 sessions, 230 event lists) restores with
+  every row. Not tried in the dialogs: the name messages, the open-profile Replace refusal, the
+  SD warning and the downloaded-package removal.
+
+---
+
+## 2026-12-06 - Resvent: later usages of a day imported, waveforms no longer padded with zeros, damaged files skipped (GitLab #486)
+
+**Files:** `oscar/SleepLib/loader_plugins/resvent_loader.cpp`, `.h`; `oscar/tests/resventloadertests.cpp`, `.h`
+
+**Symptom:** From code reading, unit tests and three local cards (two iBreeze 20A, one POINT 3
+AutoCPAP). A usage the device added to a day folder after an earlier import was never imported.
+Every session's waveforms were filled with zeros from the end of the card's data to the end of
+the usage, so 92 of 100 sessions showed a minimum pressure, tidal volume and respiratory rate of
+0. A non-numeric value in a STAT or EV file, or a folder name that is not a date, ended the
+import with an uncaught exception; a line without `=`, an unknown channel name or a waveform file
+with an unreadable header stopped a debug build at a `Q_ASSERT`.
+
+**Root cause:** `LoadSession()` stopped counting session ids at the first usage already stored,
+so every later usage of the folder was taken for that one. `LoadWaveForms()` and
+`LoadOtherWaveForms()` added zero samples up to the usage length and to the end of a partial
+chunk. Values were read with `std::stoi` and header fields without checks.
+
+**Fix:** A usage's session id is the day's base plus the position of its STAT file in the folder,
+the ids a first import already gave. Only the samples on the card are added. Numbers are read
+with checks and a damaged line, value or folder is skipped and logged; a usage without a
+readable start and length is skipped. The W and P files share one reader, which checks every
+file's header and skips an unreadable one in its place.
+
+**Non-obvious:**
+- No data version bump (ruled): sessions imported before keep their padded statistics until
+  they are imported again.
+- A skipped waveform file still advances the time by the whole chunks its size holds in the
+  layout of the usage's first readable file, so the files after it keep their times. Bytes 6-11
+  of a readable header hold the file's start time (year-2000, month, day, hour, minute, second,
+  device clock = `secStart` + 8 h); on the three cards all 1,007 readable files start exactly
+  where the loader places them, including those after skipped files. The loader does not use
+  that field.
+- One card has waveform files whose headers read as random values and 14 day folders without a
+  STAT file (not imported, as before). Master was not run on that card.
+- At most 64 usages per day folder (the id spacing); more are logged and skipped.
+- Checked: unit tests (`ResventLoaderTests`, 8 new, each failing on master first; full suite 877
+  passed, 0 failed) and a before/after import of the two readable cards (100 sessions): same
+  session ids, times, settings and events; only the padded waveform ends (1 to 28 s per session)
+  and the statistics they carried differ. Not seen in OSCAR's Daily page; not checked on
+  Hoffrichter Point/Trend beyond that one card.
+
+---
+
+## 2026-12-06 - Backup and Share: the package is written beside the destination and Cancel works while packaging (GitLab #485)
+
+**Files:** `oscar/database/backup/profile_backup.cpp`; `oscar/tests/backuppackagetests.cpp`, `.h`
+
+**Symptom:** From code reading and unit tests. `ProfileBackup::createPackage()` opened the zip
+directly under the backup's final name and did not remove it when a step failed, so a failed
+backup left a partial file that looked like a backup, and a file of the same name chosen by the
+user was overwritten from the start. Cancel was not checked while packaging: a Cancel click during
+"Packaging..." or "Adding SD card data (may take several minutes)..." was ignored and the backup
+ran to the end.
+
+**Fix:** The package is written to `<name>.part` beside the destination (not in the system temp
+folder) and renamed over the destination only when complete; on failure or Cancel the `.part`
+file is removed and an existing file keeps its contents. Cancel is checked between the parts of
+the package and, through `ZipFile`'s progress reports, after each file and every 4 MB of a large
+one, so it takes effect within seconds even while SD card data is packaged.
+
+**Non-obvious:**
+- `ZipFile` itself is unchanged: `ProfileBackup` connects to its `setProgressValue` signal and
+  calls `abort()`. `AddFiles()` resets the abort flag at its start, but emits a progress report
+  straight after, so a Cancel made between two parts still stops the next one.
+- If the old file is replaced but the rename then fails, the `.part` file is kept: it is the
+  complete backup, and the error names it.
+- The same code writes Share packages.
+- `ZipFile::Close()` does not report a failed finalize (for example a full disk); that is not
+  changed here.
+- Checked by unit tests (`BackupPackageTests`, 3 passed; full suite 867 passed, 0 failed) and a
+  build. Not seen in the Backup dialog itself.
+
+---
+
+## 2026-12-06 - EDF reader: annotations read only inside their field; unreadable sample count rejected (GitLab #484)
+
+**Files:** `oscar/SleepLib/loader_plugins/edfparser.cpp`; `oscar/tests/edfreadertests.cpp`, `.h`
+
+**Symptom:** From code reading and unit tests, none seen on a real card. In the shared EDF reader
+(ResMed, SleepStyle; Prisma uses the header part), `ReadAnnotations()` could read past the end of
+an annotation field: an onset with no separator was scanned until some later byte happened to be a
+separator, and a separator in the field's last byte took the next signal's bytes as annotation
+text. In the last record of a file the scan could run past the file's data. A signal's sample count
+that was blank or not a number was taken as 0, which put every later signal in the wrong place.
+
+**Fix:** Every read in `ReadAnnotations()` checks the field's end first; a record that runs to the
+end without a separator ends there. `EDFInfo::Parse()` rejects a file whose sample count does not
+read as a number.
+
+**Non-obvious:**
+- A well-formed annotation always ends with a separator and a NUL inside its field, so valid
+  annotations read as before.
+- The rejection also applies to Prisma WMEDF headers. Checked: the 1,437 local WMEDF headers and
+  the 35,404 local EDF headers all have numeric sample counts.
+- Checked on the local sample cards: the 9,617 EDF files with annotations (37,506 annotations)
+  read the same before and after the change.
+- From merge request !115 (annotation bounds and the sample-count check). Its rewrite of the
+  file-size check is not taken: master already does the same check in 64-bit arithmetic.
+- The onset and duration over-reads have no visible effect unless they run off the data, so the
+  unit tests cover the visible case (text taken from the next signal) and the rejection.
+- Checked by unit tests (`EdfReaderTests`, 3 passed; full suite 862 passed, 0 failed) and a build.
+
+---
+
+## 2026-12-06 - BMC (legacy): a truncated card file no longer hangs the import (GitLab #483)
+
+**Files:** `oscar/SleepLib/loader_plugins/bmcDataParsing.cpp`, `.h`;
+`oscar/tests/bmclegacyreadtests.cpp`, `.h`
+
+**Symptom:** From code reading, none seen on a real card. A `.USR` file cut off before the
+in-progress session's 0xFF terminator, or a historic record whose message list has no 0xFF, made
+the reader loop for ever: past the end of the file QDataStream returns zeros, never 0xFF (the
+historic case also grew a list without limit). A historic record cut inside an event or trend
+array gained a zero-filled item. A final `.idx` packet shorter than 512 bytes made the settings
+reader throw out of `ReadIdxFile()`, so the whole card was not read. Raw I:E ratio 100 or a
+negative value read outside the 100-entry lookup table. Serial and model were read with
+`QString(char*)` from a 32-byte buffer, past its end when the field has no NUL.
+
+**Fix:** The readers stop at the end of the data and keep only items read completely before it.
+An in-progress event record shorter than three bytes is not an event. `ReadIdxFile()` stops at a
+short packet or one whose settings cannot be read, keeping entries and settings in pairs. Only raw
+I:E values inside the table are looked up; others read as 0. Serial and model are read within the
+field, up to the first NUL, as Latin-1.
+
+**Non-obvious:**
+- Checked on the 14 local legacy cards: session dates, events, trends, index entries, settings,
+  serials and models read the same before and after the change.
+- A night read from a truncated file should not stay in that state: by the loader's comments, a
+  later card holding more of the night replaces it (night replacement). Not traced end to end.
+- From merge request !140 (BMC part only). The G3X mask-type line of that MR is not taken.
+- Checked by unit tests (`BmcLegacyReadTests`, 7 passed; full suite 857 passed, 0 failed) and a
+  build. Not seen in OSCAR on a damaged card.
+
+---
+
+## 2026-12-06 - Import from OSCAR 1.x: the menu item names 1.x, and a wrong folder is explained (GitLab #479)
+
+**Files:** `oscar/profileimporter.cpp`, `.h` (`classifySourceFolder()`); `oscar/importprofile.cpp`,
+`.ui`; `oscar/mainwindow.ui`, `.cpp`; `oscar/tests/profileimporttests.cpp`, `.h`
+
+**Symptom:** File → Profiles → "Import from OSCAR..." did not say it reads OSCAR 1.x profiles only.
+A user who pointed it at OSCAR 2 data was told to "select a folder that contains machines.xml", a
+file OSCAR 2 never writes. The dialog's window title said "OSCAR 1.0", its heading "OSCAR 1.x".
+
+**Fix:** The menu item is "Import from OSCAR 1.x...", and the window title says 1.x. A folder
+without `machines.xml` is classified by `ProfileImporter::classifySourceFolder()` and the message
+says which it is:
+- OSCAR 2 data (`oscar.db` in the folder or up to two levels above it): this import cannot read it;
+  use Backup Profile / Restore Profile.
+- An OSCAR 1.x data folder or its `Profiles` folder: select the folder named after the profile. The
+  next Browse opens in that `Profiles` folder.
+- Anything else: not an OSCAR 1.x profile, and where a profile folder is found.
+
+**Non-obvious:**
+- The folders are looked at nearest first, so OSCAR 1.x data kept inside an OSCAR 2 data folder is
+  still taken for OSCAR 1.x data.
+- A `machines.xml` left in an OSCAR 2 profile folder by an import that did not finish still makes
+  that folder pass as an OSCAR 1.x profile, as before. The `Profiles` folder above it is reported
+  as OSCAR 2 data.
+- New and changed strings need translating; `Translations/*.ts` is not updated here.
+- Checked by unit tests (`ProfileImportTests`, 9 passed) and a build. Not seen in the dialog itself.
+
+---
+
+## 2026-12-06 - CSV Export wizard: the User branch and copies of system reports stayed in English (GitLab #481)
+
+**Files:** `oscar/database/report_tree_model.cpp`, `.h`; `oscar/tests/reporttreenametests.cpp`, `.h`
+
+**Symptom:** In Export Data → CSV Export with OSCAR in French, everything under System was
+translated, but the tree read "User" and, under it, "by Week".
+
+**Causes:** two, both in how `ReportTreeModel` names a node.
+- `createNodeItem()` translated a node only when its `source` was "system". The User root is
+  stored with source "user", so its name was shown as stored, in English, in every language.
+  Its translation was in the catalogues all along (`SystemReports` / "User").
+- "Duplicate to User" copied the database row as it was. Names of system reports are stored in
+  English and translated when shown, and nodes of the User branch are shown as stored, so the copy
+  of "par semaine" read "by Week", with an English description.
+
+**Fix:** `displayName()` also translates the two root nodes. `nodeForCopy()` gives a copy that
+leaves the System branch the name and description the user sees. Both are static and have unit
+tests (`ReportTreeNameTests`).
+
+**Non-obvious:**
+- A copy made before this fix keeps its English name. It can be renamed, or deleted and copied
+  again.
+- A copy keeps the language it was made in if OSCAR's language is changed later. It is the user's
+  report from then on, as a report they typed a name for.
+- Names the user typed, and reports imported from an `.orf` file, are still shown as stored.
+- The `.orf` export still writes "System" / "User" in English; that is file content, not display.
+- Checked by unit tests and a build. Not seen in the wizard itself.
+
+---
+
+## 2026-12-06 - Linux: the Print Report dialog and other text drawn by Qt stayed in English (GitLab #480)
+
+**Files:** `Tools/generate_qt_dialog_translations.py`, `Translations/qt/oscar_qt_*.ts`
+
+**Symptom:** On Linux, File → Print Report opened a print dialog in English with OSCAR set to
+French. The same held for every language.
+
+**Cause:** Text that Qt's own widgets draw comes from Qt's catalogues, which OSCAR does not ship.
+OSCAR's substitute, `oscar_qt_<code>.qm`, held three contexts only: `QDialogButtonBox`,
+`QFileDialog` and `QPlatformTheme`. On Linux Qt draws the print dialog itself (`QPrintDialog`,
+`reports.cpp` and `statistics.cpp`); Windows and macOS show the system's dialog, so only Linux
+showed it. The same gap left other Qt text in English on every system.
+
+**Fix:** The generator copies more contexts from the Qt 6.10.2 sources, and all 31 catalogues were
+written again (65 → 666 strings each):
+- Print dialog (255): `QPrintDialog`, `QPrintWidget`, `QPrintSettingsOutput`,
+  `QPrintPropertiesDialog`, `QPrintPropertiesWidget`, `QPageSetupWidget`, `QCupsJobWidget`,
+  `QCupsPrinterSupport`, `QPageSize`, the two `Print Device` contexts.
+- `QGnomeTheme`: OK, Save, Cancel and Close on GNOME desktops (Ubuntu). There these four do not
+  come from `QPlatformTheme`, so they were in English in every message box.
+- `QFileSystemModel`: the column titles in Qt's own file dialog (Name, Size, Type, Date Modified).
+- Right-click menus: `QLineEdit`, `QWidgetTextControl`, `QUnicodeControlCharacterMenu`,
+  `QAbstractSpinBox`, `QScrollBar`.
+- `QColorDialog`, `QMessageBox` ("Show Details..."), `QProgressDialog` (Cancel), `QTabBar`,
+  `QDockWidget`.
+- `QShortcut`: the key names in the shortcuts that menus show ("Shift+F2" reads "Maj+F2" in
+  French, "Umschalt+F2" in German).
+- macOS: `MAC_APPLICATION_MENU` (Hide, Quit) and `QCocoaTheme` ("Don't Save").
+
+**Non-obvious:**
+- The generator used to write every file from scratch. `oscar_qt_uk.ts` was corrected by its
+  translator (25 strings differ from Qt's), so a plain run would have undone that. A translation
+  already in the file is now kept, and so is the file's indent.
+- For the new contexts only Qt's own translation is used. The older fallbacks (the manual table,
+  then any equal English text in OSCAR's catalogue) match by word alone and gave wrong senses: in
+  the print dialog "in" (inch) became the Norwegian preposition. They still apply to the three
+  older contexts, and to `QGnomeTheme` and `QProgressDialog`, which hold the same button labels.
+- So Afrikaans, Greek, Filipino, Norwegian, Romanian and Thai gain the GNOME buttons and the
+  progress Cancel only: Qt has no catalogue for them. Portuguese gains little (Qt's `pt_PT` is
+  thin: 17 of the 255 print strings, 65 of the 254 key names; `pt_BR` is not used for it).
+- Qt's translations were copied as they are, gaps and oddities included: French leaves
+  "&Options >>" in English; Turkish calls Alt "Seçenek".
+- Left out on purpose (the reasons are in the generator): `QGuiApplication` (its
+  `QT_LAYOUT_DIRECTION` would turn Arabic and Hebrew right-to-left), `QCocoaMenuItem` (macOS uses
+  it to decide which items move to the application menu), error text (it also goes to the debug
+  log), screen reader text, widgets OSCAR does not use.
+- Shortcuts in the `.ui` files are English text ("Shift+F2"). `QKeySequence` tries the translated
+  key names first and the English ones after, and no translation equals the English name of a
+  different key in any of the 31 files.
+- `reports.cpp` calls `setPrinterName("Print to File (PDF)")` on Linux. No printer has that name, so
+  the call does nothing; the PDF entry is chosen from the output format, and translating the entry
+  does not change that.
+- `oscar.pro` runs lrelease when qmake runs, not on each build. After a change to a `.ts` file an
+  incremental build keeps the old `.qm`; a build from scratch (nightly, release) has the new one.
+- Checked: all 31 files compile with lrelease without a warning; no existing string changed;
+  `ts_check_scripts.py` passes; a Windows test build in French loads the catalogue and its menus
+  keep all their shortcuts. Not seen: the Linux print dialog, GNOME buttons, macOS, and how a
+  translated shortcut looks in a menu.
+
+---
+
+## 2026-12-06 - Four small display faults: purge prompt date, long flag labels, a tooltip left in English, flow limitation unit (GitLab #477)
+
+**Files:** `oscar/mainwindow.cpp` (`on_actionPurgeCurrentDaysOximetry_triggered()`),
+`oscar/Graphs/gFlagsLine.cpp` (`gFlagsLine::paint()`), `oscar/Graphs/MinutesAtPressure.cpp`
+(`timeString()`), `oscar/SleepLib/common.cpp` (`STR_UNIT_Severity`)
+
+**Symptoms and causes:**
+- Data → Advanced → Purge Oximetry Data → Current Days asked "Are you sure you want to delete oximetry data
+  for" today's date, whichever day Daily showed. The Qt 6 half of a `#if QT_VERSION` pair formatted
+  `QDate::currentDate()`; the day that is deleted was always the one Daily shows.
+- Event Flags: a label wider than the label area ran out of it to the left. The area is
+  `gYAxis::Margin` (60) wide and the label was drawn right-aligned in it without a limit; labels
+  can be changed in Preferences.
+- Time at Pressure: the "hours, minutes and seconds" text stayed in English in every language.
+  `timeString()` gave `QObject::tr()` its strings in variables, which lupdate cannot read. The two
+  short strings were translated all the same because `gFlagsLine.cpp` has them as literals in the
+  same context; the long one exists only in the `Welcome` context.
+- Flow Limitation: the unit read "Severity (0-1)" for every device, while the BMC loader stores
+  grades 1 to 3 (and sets the axis to 0-3).
+
+**Fix:** The prompt formats the date that is deleted, and the `#if` is gone. The flag label is cut
+to the label area with an ellipsis (`GraphCard::elideSummary()`). `timeString()` has its strings as
+literals. The unit is "Severity".
+
+**Non-obvious:**
+- The tooltip of the label area gives the channel's full name, so a cut label can still be read.
+- Two new strings, untranslated until the next lupdate round: "Severity", and "%1 hours, %2 minutes
+  and %3 seconds" in the `QObject` context (the Welcome page's copy of that text is in its own
+  context and was deliberately not shared, to keep the two independent). So the Time at Pressure
+  text of an hour or more stays in English until then, as before.
+- "Severity (0-1)" stays in `shipped_channel_names.txt`, which lists what was shipped before.
+- No loader was changed; BMC grades are stored as before.
+- Not changed (also reported in #477): Statistics shows dates in the system's formats, as Daily,
+  Overview and Welcome do (`MedDateFormat`, `QLocale::system()` short format). That is the
+  application's convention, not a fault of Statistics.
+- Checked: compiles on Windows, MSVC, Qt 6.12. Not checked: any of the four in the running
+  application; macOS, Linux.
+
+---
+
+## 2026-12-05 - Daily and Overview: the green line cursor goes when the mouse leaves the graphs (GitLab #476)
+
+**Files:** `oscar/Graphs/gGraphView.cpp` (`leaveEvent()`, end of `paintView()`),
+`oscar/Graphs/gGraphView.h`, `oscar/Graphs/gLineChart.cpp`; comments in `gSummaryChart.cpp`,
+`gSummaryChart.h`, `overviewbars.h`
+
+**Symptom:** The green line stayed in the graphs when the mouse left them at the top or bottom,
+but went when it left towards a sidebar.
+
+**Root cause:** Nothing ever removed the line: the graphs draw it at the view's cursor time
+(`gGraphView::currentTime()`), which only `gGraph::mouseMoveEvent()` sets. Left and right of the
+plot that time is held at the first or last time shown, and the painters draw the line only
+strictly between the two, so it went there by accident. Same in 1.7.1.
+
+**Fix:** `leaveEvent()` clears the cursor time (`clearCurrentTime()`, time 0, which is in no
+plot), on both pages. This takes back the "or leaves" half of #426; the line still stays when the
+mouse stops.
+
+**Non-obvious:**
+- With no cursor time the view now sends `updateRange` instead of `updateCurrentTime(0)`, so the
+  page's status text shows the range, as with Line Cursor off. `updateCurrentTime(0)` makes the
+  pages show the view's empty text ("No Data Available"). By the code that is also what a page
+  was sent before the mouse had been over a graph; not looked at in the running application.
+- `gLineChart` leaves the cursor values out of the graph header while there is no cursor time;
+  at time 0 `Day::lookupValue()` gives 0.00 for every channel.
+- The line does not come back until the mouse moves: a context menu sends a leave event, and
+  closing it sends an enter event but no move.
+- Still stays: while the mouse is inside the view but on no graph (below the last one).
+- Checked: on Windows, MSVC, Qt 6.12; the developer tried the line cursor in the running
+  application and found its behaviour correct. Not checked: macOS, Linux.
+
+---
+
+## 2026-12-04 - Daily and Overview: the Graphs and Event Types lists stay open while rows are switched
+
+**Files:** `oscar/combostayopen.h` (new), `oscar/daily.cpp`, `oscar/overview.cpp`,
+`oscar/tests/combostayopentests.cpp`, `oscar/tests/combostayopentests.h` (new), `oscar/oscar.pro`
+
+**Symptom:** Switching a graph or an event type on or off made the pull-down close and open
+again, every time.
+
+**Root cause:** The pull-downs are `QComboBox`es used as lists of switches. `QComboBox` closes its
+popup when a row is chosen, and the `activated` handlers called `showPopup()` to bring it back.
+The page redraw had nothing to do with it.
+
+**Fix:** `ComboStayOpenFilter`, an event filter on the popup list, reports a click (or Enter,
+Return, Space) on a check row as `activated(row)` and keeps the event from `QComboBox`, so the
+popup is never closed. The handlers are unchanged apart from calling `showPopup()` only when the
+list is not already open.
+
+**Non-obvious:**
+- The filter must be installed after `QComboBox`'s own popup filter (the one installed last sees
+  an event first). `QComboBox::view()` has installed that one; a later `setView()` drops ours.
+- The guarded `showPopup()` stays because the mouse wheel and the arrow keys on the *closed* combo
+  box also reach `activated` and switch a row; opening the list shows which, as before.
+- The caption row (no check state) is left to `QComboBox` and still closes the list. F4 and
+  Alt+Down now close without switching the highlighted row.
+- A release that has no press on the same row does nothing, so the press that opens the list
+  cannot switch a row that appears under the pointer.
+- `QTest::mouseDClick()` on a widget sends only the double-click event, not the presses and
+  releases around it.
+- Checked: unit tests on Windows, MSVC, Qt 6.12 (71 suites, 795 passed, 0 failed, 9 skipped); the
+  click and key tests first show a plain `QComboBox` closing. Not clicked through in the running application,
+  and not tried on macOS or Linux, where the popup is drawn by another style.
+
+---
+
 ## 2026-12-03 - Unit tests: EventsTabTests replaced by EventsTreeTests (GitLab #332)
 
 **Files:** `oscar/tests/eventstreetests.cpp`, `oscar/tests/eventstreetests.h` (new),
@@ -10985,3 +11569,98 @@ marks the record as damaged, in `OpenCard()` and in `wmReadCardNights()`.
   cards: the 34 nights with day data are unchanged, and the 55 week-only nights match the device
   diary (AHI 1.79 against RDI 1.80 per hour, each night within 0.3). Not checked: other devices or
   firmware versions, Windows, macOS.
+
+---
+
+## 2026-12-07 - Share and privacy backup: a line break or backslash in a preference broke the package (GitLab #492)
+
+**Files:** `oscar/database/backup/profile_backup.cpp` (`exportPrivacyTable()`,
+`exportPrivacyPreferences()`), `oscar/database/backup/sql_exporter.h` (`escapeValue()` made public),
+`oscar/tests/backuppackagetests.cpp/.h`
+
+**Symptom:** A share, or a backup made with "Replace personal information with blanks", of a
+profile with a line break in a text value could not be restored: restore stops with "Line N of
+profile_preferences.sql could not be read; the package may be damaged." The usual case is two or
+more lines in the CPAP notes box of the profile (preference `CPAPNotes`). A backslash in a value
+would come back wrong instead (`\n` as a line break, `\\` as one backslash).
+
+**Root cause:** Privacy mode wrote `user_info`, `doctor_info` and `profile_preferences` with its own
+formatting code, which only doubled single quotes. An ordinary export goes through
+`SqlExporter::escapeValue()`, which also writes a backslash as `\\` and a line break as `\n`; restore
+undoes exactly that and reads one statement per line. So a privacy package held a statement split
+over two lines, which restore rejects.
+
+**Fix:** Both privacy writers format every value with `SqlExporter::escapeValue()`, as an ordinary
+export does.
+
+**Non-obvious:**
+- An ordinary backup was never affected; only the two privacy writers had their own formatting.
+- A share is always made in privacy mode, so every share went through them.
+- A package made before the fix cannot be repaired by restore; it has to be made again.
+- The old code wrote `profile_preferences.blob_value` as quoted text; it now goes out as a hex
+  literal, as in an ordinary export.
+- Checked: unit test `BackupPackageTests::testPrivacyBackupKeepsBackslashAndLineBreak` (privacy
+  backup, then restore). Before the fix restore failed with "Line 103 of profile_preferences.sql
+  could not be read"; after it the value comes back unchanged. Not checked: in the running app.
+
+---
+
+## 2026-12-07 - "Time over leak redline" in the thousands of percent on some ResMed nights (GitLab #494)
+
+**Files:** `oscar/SleepLib/session.cpp` (`Session::first(ChannelID)`, `last(ChannelID)`,
+`timeAboveThreshold()`); `oscar/tests/thresholdtimetests.cpp`, `.h`.
+
+**Symptom:** One night's Daily page showed 6772.160 % of time over the leak redline, and the
+Statistics page (and a printed report) showed 233.75 % of time above the leak threshold for the
+30 days that held that night. The leak graph of the night was normal.
+
+**Root cause:** Two faults that needed each other.
+1. `Session::first(ChannelID)` took the lowest first time of the channel's event lists. An empty
+   list reports 0, so a channel with an empty list got 0 as its first time, and that was saved
+   (`session_channels.first_time`). The ResMed loader leaves an empty list when a session's data
+   ends on an out of range value (`buildEventList()` starts a new list that nothing is added to);
+   here the leak rate peaked at 118.8 L/min just before the end. Empty lists are not saved, so
+   after a restart only the 0 was left.
+2. `Session::timeAboveThreshold()` scales the share of readings above the threshold by the
+   channel's first-to-last span. With a first time of 0 the span was about 52 years, so a few
+   seconds of high leak became some 586 hours.
+
+**Fix:**
+- `first(ChannelID)` and `last(ChannelID)` skip empty lists.
+- `timeAboveThreshold()` keeps the channel's span inside the session's own start and end, so
+  sessions already saved with a first time of 0 give the right figure without a re-import.
+
+**Non-obvious:**
+- In a test database, 66 of 14,666 ResMed sessions had 0 as the first time of the leak
+  channel, from 2018 to 2024. Counting every channel with readings (event flags included),
+  421 ResMed sessions and 3 of 70 CMS50 sessions had one; no BMC or Viatom session did. The
+  session looked at had one stored leak list, with a correct first time.
+- The stored 0 is not repaired; nothing else uses it as a time (`Day::first()` and the graphs
+  treat 0 as "none").
+- The span scaling dates from the 2.1.0 fix for the 1000x leak percentage on waveform leak
+  channels, so 2.1.0 and 2.1.1 have this fault too.
+- The ResMed loader still leaves the empty list; it was not changed.
+- Checked: `ThresholdTimeTests` (4 cases; all failed before the fix, with 2,575,758 minutes
+  where 0.3 was expected). The night's stored time weights, put through the old and the new
+  calculation outside OSCAR, give 6772.159 % and 0.173 %. Not checked: in the running app.
+
+## 2026-12-08 - Modern Daily page, Statistics card: bold on the wrong text
+
+**Symptom:** On the Modern Daily page the Statistics card's column titles looked unbolded in
+dark mode, and "Time over leak redline" was plain with its percentage in bold: the reverse of
+the Classic page.
+
+**Root cause:** Two choices in `DailyDetailsPanel::statisticsCard()`, not a font fault.
+1. The column titles were bold but drawn in `Theme::Role::Ink2` (text moved 28 % towards the
+   surface). On a dark surface, bold in that grey reads as lighter than the white rows under it.
+2. The lines under the table ("Total time in apnea", "Time over leak redline", ramp times) had a
+   plain label and a bold value, in light and in dark mode alike. Classic has it the other way.
+
+**Fix:** The column titles use `Role::Ink`. The lines under the table follow Classic: label
+bold and value plain, with the two ramp lines' labels plain.
+
+**Non-obvious:**
+- The fonts were the same in both modes; screenshots of the old build show the same weights
+  in light and dark. Light mode only looked right because dark grey bold on white still
+  reads as bold.
+- Checked: screenshots of the running app in dark and light mode, before and after.

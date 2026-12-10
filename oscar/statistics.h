@@ -228,6 +228,14 @@ class Statistics : public QObject
 
     QString GenerateHTML();
     DoctorReport doctorReport(const QDate &from, const QDate &to, const StatisticsSections &sections);
+
+
+    /*! \brief The Statistics of the days \a from to \a to as HTML for paper, with the parts
+        \a sections asks for. Unlike GenerateHTML() it neither reads nor changes the report mode
+        and dates saved for the Statistics page, and it takes personal data and serial numbers
+        from \a sections, not from the application's settings. The settings table counts only
+        the nights inside the period. Empty when the dates are invalid, reversed or outside
+        the profile's data. */
     QString periodHtml(const QDate &from, const QDate &to, const StatisticsSections &sections);
 
 
@@ -277,11 +285,14 @@ class Statistics : public QObject
     QList<QDate> record_worst_ahi;
 
 private:
+    //! The period and parts of a periodHtml() call
     struct ReportSelection {
         QDate from;
         QDate to;
         StatisticsSections sections;
     };
+    //! Set only while periodHtml() runs; empty for the Statistics page itself, which then
+    //! reads the profile's saved report mode and dates through the accessors below
     std::optional<ReportSelection> m_report;
 
     int reportMode() const;

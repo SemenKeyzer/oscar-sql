@@ -13,7 +13,9 @@
  * The export supports:
  *   - Full profile export (all sessions)
  *   - Partial (date-range) export — only sessions in [startDate, endDate]
- *   - Privacy mode — personal data fields in user_info / doctor_info blanked
+ *   - Privacy mode — personal data fields in user_info / doctor_info blanked,
+ *     folder paths left out
+ *   - For a share: a neutral profile name, replaced device serial numbers, no journal
  *   - Optional inclusion of disabled sessions
  *
  * Implementation phases:
@@ -30,6 +32,7 @@
 #include <atomic>
 
 #include <QDate>
+#include <QHash>
 #include <QJsonObject>
 #include <QObject>
 #include <QString>
@@ -151,6 +154,13 @@ public:
      *   phone, address, country, height, gender.
      * Fields blanked in \c doctor_info: name, phone, email, practice_name,
      *   address, patient_id.
+     * In \c profile_preferences: the same personal details and the \c UserName
+     *   preference are blanked; the remembered folders ("Last...Path" keys) and any
+     *   other value that is an absolute path are left out, since they hold the
+     *   computer account name.
+     *
+     * The profile name, the device serial numbers and the journal stay; see
+     * setNeutralProfileName(), setReplaceSerials() and setExcludeJournal().
      *
      * The manifest records \c privacy_applied: true so the recipient knows
      * personal data was removed.
@@ -160,6 +170,43 @@ public:
      * \param enable  true to blank personal data fields.
      */
     void setPrivacyMode(bool enable);
+
+    /*!
+     * \brief Name the profile "p<id>" in the package instead of by its real name.
+     *
+     * The name is replaced in the \c profiles row (with its \c data_folder) and in the
+     * manifest, so a restore creates a profile called "p<id>".  Used by the Share dialog;
+     * a backup keeps the real name, also in privacy mode.
+     *
+     * Default: false.
+     */
+    void setNeutralProfileName(bool enable);
+
+    /*!
+     * \brief Replace the devices' serial numbers with stand-ins.
+     *
+     * Each serial number gets a random stand-in ("anon-" and eight hex digits), new for
+     * every package, in the \c machines.serial_number column and in any entry of the
+     * \c properties JSON whose value is the serial number.  Text that merely contains the
+     * serial number is not touched.  The \c LastSDCardSerial preference is left out.
+     *
+     * A device is matched at import by loader and serial number, so a card imported into
+     * a profile restored from such a package makes a second device.  Not for packages with
+     * SD card data, whose folders and files carry the serial numbers.
+     *
+     * Default: false.
+     */
+    void setReplaceSerials(bool enable);
+
+    /*!
+     * \brief Leave the journal (notes, bookmarks, weight) out of the package.
+     *
+     * The journal is a device of type MT_JOURNAL; it and its sessions are not exported,
+     * and the manifest's counts leave them out.
+     *
+     * Default: false (the journal is exported).
+     */
+    void setExcludeJournal(bool enable);
 
     /*!
      * \brief Enable or disable inclusion of the profile's on-disk SD card data.
@@ -380,20 +427,29 @@ private:
     QString buildSessionDateFilter() const;
 
     /*!
-     * \brief WHERE body selecting the machines to export (the journal machine is
-     *        left out in privacy mode).
+     * \brief WHERE body selecting the devices to export: the profile's, without the
+     *        journal when it is excluded.
      */
     QString machineWhereClause() const;
 
     /*!
-     * \brief WHERE body selecting the sessions to export: the exported machines,
-     *        the date range, and the enabled flag.  Used for the export and for
-     *        the manifest counts, so the two always agree.
+     * \brief WHERE body selecting the sessions to export: those of the exported devices,
+     *        in the date range, enabled ones only if disabled sessions are left out.
+     *
+     * Used for the export and for the manifest's counts, so the two always agree.
      */
     QString sessionWhereClause() const;
 
-    //! Neutral profile name written into privacy-mode packages instead of the real one.
-    QString privacyUsername() const;
+    //! The name a share gives the profile: "p<id>".
+    QString neutralProfileName() const;
+
+    /*!
+     * \brief The stand-in for \a serial in this package; made on first use.
+     *
+     * The same serial number gets the same stand-in throughout one package, and a new
+     * one in the next.
+     */
+    QString serialStandIn(const QString& serial);
 
     /*!
      * \brief Resolve the profile's on-disk data directory path.
@@ -420,7 +476,11 @@ private:
     bool    m_includeDisabled = true; ///< Include disabled sessions.
     bool    m_compress        = true; ///< Compress the .oscar package.
     bool    m_privacyMode     = false;///< Blank personal data fields.
+    bool    m_neutralName     = false;///< Name the profile "p<id>" in the package.
+    bool    m_replaceSerials  = false;///< Replace device serial numbers with stand-ins.
+    bool    m_excludeJournal  = false;///< Leave the journal device and its sessions out.
     bool    m_includeSDData   = false;///< Include profile's on-disk SD card data.
+    QHash<QString, QString> m_serialStandIns; ///< Serial number → its stand-in in this package.
     QDate   m_startDate;          ///< Export start date (invalid = no filter).
     QDate   m_endDate;            ///< Export end date (invalid = no filter).
     QString m_profileDataDir;     ///< Resolved Profiles/<username> path (set in createBackup).

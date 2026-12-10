@@ -84,6 +84,27 @@ public:
      */
     static Machine* matchMachineFolder(const QList<Machine*>& machines, const QString& folderName);
 
+    /*! \brief What a folder offered as the source of an import turns out to be */
+    enum class SourceFolderKind {
+        Oscar1Profile,      //!< An OSCAR 1.x profile folder (holds machines.xml): can be imported.
+        Oscar2Data,         //!< An OSCAR 2 data folder, or a folder inside one.
+        AboveOscar1Profile, //!< An OSCAR 1.x data or Profiles folder: the profiles are below it.
+        Other               //!< Nothing recognised.
+    };
+
+    /*!
+     * \brief Tell what kind of folder the user picked as the source of an import
+     * \param path the folder picked
+     * \return its kind; only SourceFolderKind::Oscar1Profile can be imported
+     *
+     * A folder with machines.xml is an OSCAR 1.x profile. Without it, the folder and the
+     * two above it are looked at, nearest first, so the user can be told what they picked
+     * (GitLab #479): oscar.db marks an OSCAR 2 data folder, whose profile folders are two
+     * levels below it and never hold machines.xml; an OSCAR 1.x data folder, or its
+     * Profiles folder, is one or two levels too high.
+     */
+    static SourceFolderKind classifySourceFolder(const QString& path);
+
 public slots:
     /*! \brief Request cancellation of an in-progress import. Safe to call from a signal. */
     void cancel() { m_cancelled = true; }

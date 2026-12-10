@@ -31,6 +31,10 @@ class SummaryStatisticsTests : public QObject
 
 private slots:
     void initTestCase();
+    void testOverviewChartHasDataOnlyInsideItsNights();
+    void testOverviewChartWithoutItsChannelHasNoData();
+    void testSessionTimesChartHasDataOnNights();
+    void testJournalGraphDaysInsidePeriod();
     void testSessionRowHoldsUnintentionalLeak();
     void testDailyRowHolds95thPercentile();
     void testDailyRowLeavesUnintentionalAvgEmpty();
@@ -45,6 +49,11 @@ private slots:
     void testRefillLeavesUncomputedPercentileEmpty();
     void testReportUsesRequestedSectionsAndPrivacy();
     void testStatisticsPdf();
+    void testOverviewChartHasDataOnlyInsideItsNights();
+    void testOverviewChartWithoutItsChannelHasNoData();
+    void testSessionTimesChartHasDataOnNights();
+    void testJournalGraphDaysInsidePeriod();
+
     void testManualScoringInClinicianReport();
     void testWelcomeAnalysisCardsUseSavedRows();
     void cleanupTestCase();

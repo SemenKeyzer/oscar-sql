@@ -187,6 +187,7 @@ void Scanner::start(int timeoutMs)
 #endif
     m_agent.stop();
     m_seen.clear();
+    m_notLeLogged.clear();
     m_viatomSeen = 0;
     qDebug().noquote() << "ViatomBle::Scanner: scanning for" << timeoutMs << "ms";
     m_agent.setLowEnergyDiscoveryTimeout(timeoutMs);

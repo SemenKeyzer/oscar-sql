@@ -1,5 +1,7 @@
 /* PDF Report Options
  *
+ * The choices of the Combined PDF Report: its period, its sections and how much of each.
+ *
  * Copyright (c) 2026 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
@@ -128,10 +130,13 @@ PdfReportOptions PdfReportOptions::fromMap(const QVariantMap &map)
 
 int estimatePages(const PdfReportOptions &o, int nights, int dailyGraphs, int overviewGraphs, int statisticsPages)
 {
-    int pages = o.clinician ? 1 : 0;
-    // a night's header takes about one graph's room on its first page, which holds six
-    if (o.daily) pages += nights * (1 + std::max(0, int(std::ceil((dailyGraphs - 5) / 6.0))));
-    if (o.overview) pages += std::max(1, int(std::ceil(overviewGraphs / 6.0)));
+    int pages = 1 + int(o.clinician);   // the title page
     if (o.statistics) pages += statisticsPages;
+    if (o.overview) pages += std::max(1, int(std::ceil(overviewGraphs / 6.0)));
+    if (o.daily) {
+        // a night's header takes about one graph's room on its first page, which holds six
+        pages += nights * (1 + std::max(0, int(std::ceil((dailyGraphs - 5) / 6.0))));
+        if (nights > 1) pages += 1;   // the index of nights
+    }
     return pages;
 }

@@ -673,7 +673,7 @@
   </action>
   <action name="action_Import_OSCAR_Data">
    <property name="text">
-    <string>Import from OSCAR...</string>
+    <string>Import from OSCAR 1.x...</string>
    </property>
    <property name="toolTip">
     <string>Import profile from file-based OSCAR</string>

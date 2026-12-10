@@ -21,6 +21,13 @@ private slots:
     void testShortHtml();
     void testLongTable();
     void testAfterAnotherPage();
+    void testPageCountMatchesDrawing();
+    void testFooterTakesRoom();
+    void testPageNumberText();
+    void testPageSizeFollowsPaper();
+    void testReportFrontAndIndexPages();
+    void testTextIsBlackInDarkMode();
+    void testDrawsOnlyThePageAskedFor();
 
 private:
     class QApplication *m_app = nullptr;

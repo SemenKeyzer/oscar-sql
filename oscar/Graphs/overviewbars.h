@@ -123,7 +123,8 @@ int daySlot(double plotLeft, double plotWidth, int days, double x);
 
     The cursor time is what a graph made of the mouse position (gGraph::mouseMoveEvent()). It is
     turned back into that position, to the pixel, so the slot is the one daySlot() gives the graph
-    under the mouse. Unlike the mouse position it is kept when the mouse stops or leaves.
+    under the mouse. Unlike the mouse position it is kept when the mouse stops; it is dropped
+    (set to 0, which is in no plot) when the mouse leaves the view.
     \returns The slot as daySlot(); -1 when \a time is not between \a minx and \a maxx */
 int daySlotAtTime(double plotLeft, double plotWidth, int days, qint64 minx, qint64 maxx, double time);
 

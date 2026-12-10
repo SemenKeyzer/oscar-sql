@@ -243,10 +243,21 @@ float getOpenGLVersion()
 // set, because nothing clears it and sync() has already written it to the registry;
 // main() then falls back to the software engine on the next launch. Every normal exit
 // clears it, so a leftover flag always means "the last run died while drawing".
-void armGraphicsCrashSentinel()
+//
+// The details go in a key of their own rather than replacing the flag, so a build that
+// knows only the flag still reads it the same way.
+void armGraphicsCrashSentinel(const QString &step, const QString &dataFolder)
 {
+    QString run = QString("OSCAR %1 (process %2) started %3 at %4")
+                      .arg(getVersion().toString())
+                      .arg(QCoreApplication::applicationPid())
+                      .arg(step, QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss"));
+    if (!dataFolder.isEmpty())
+        run += ", data folder " + QDir::toNativeSeparators(dataFolder);
+
     QSettings settings;
     settings.setValue(GFXCrashSentinelSetting, true);
+    settings.setValue(GFXCrashSentinelInfoSetting, run);
     settings.sync();
 }
 
@@ -254,6 +265,7 @@ void disarmGraphicsCrashSentinel()
 {
     QSettings settings;
     settings.remove(GFXCrashSentinelSetting);
+    settings.remove(GFXCrashSentinelInfoSetting);
     settings.sync();
 }
 #endif
@@ -982,7 +994,8 @@ void initializeStrings()
     STR_UNIT_BreathsPerMinute = QObject::tr("Breaths/min"); // Breaths per minute
     STR_UNIT_Unknown = QString("?");
     STR_UNIT_Ratio = QObject::tr("ratio");
-    STR_UNIT_Severity = QObject::tr("Severity (0-1)");
+    // No range in the name: it differs by device (ResMed 0-1, BMC grades 1-3).
+    STR_UNIT_Severity = QObject::tr("Severity");
     STR_UNIT_Degrees = QObject::tr("Degrees");
 
     STR_MessageBox_Question = QObject::tr("Question");

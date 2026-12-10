@@ -12,6 +12,8 @@
 #ifndef COLORSCHEME_H
 #define COLORSCHEME_H
 
+#include <QPalette>
+
 /*! \namespace ColorScheme
     \brief Applies the user's light/dark choice (AppSetting->colorScheme()) to the application
 
@@ -55,6 +57,25 @@ bool nativeDialogsMatch();
  *  Does nothing elsewhere, or when the choice doesn't differ from macOS's scheme.
  */
 void reapplyAfterShow();
+
+/*! \brief Returns \a palette with its inactive Highlight, HighlightedText and Accent set to the
+ *         active ones
+ *
+ *  Accent only with Qt 6.6 and later, which introduced it.
+ *
+ *  Qt's Windows palette gives inactive windows the window colour as Highlight and Accent, which
+ *  greys out list selections but also empties the progress bar of the windows11 and Fusion
+ *  styles whenever OSCAR loses the focus (GitLab #490).
+ */
+QPalette progressBarPalette(const QPalette &palette);
+
+/*! \brief Gives every QProgressBar the application palette with progressBarPalette()'s change
+ *
+ *  So a progress bar keeps its colour when another window is active, as native Windows progress
+ *  bars do. Qt drops class palettes when the theme changes or the whole application palette is
+ *  set, so this is called at the end of apply() and again after every theme change.
+ */
+void applyProgressBarPalette();
 
 } // namespace ColorScheme
 

@@ -376,7 +376,7 @@ Size: %2</source>
 <context>
     <name>CheckUpdates</name>
     <message>
-        <location filename="../oscar/checkupdates.cpp" line="259"/>
+        <location filename="../oscar/checkupdates.cpp" line="262"/>
         <source>Checking for newer OSCAR versions</source>
         <translation type="unfinished">Έλεγχος για νεότερες εκδόσεις OSCAR</translation>
     </message>
@@ -762,178 +762,183 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Εμφάνιση / απόκρυψη διαθέσιμων γραφημάτων.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="425"/>
+        <location filename="../oscar/daily.cpp" line="432"/>
         <source>Breakdown</source>
         <translation>Ανάλυση</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="425"/>
+        <location filename="../oscar/daily.cpp" line="432"/>
         <source>events</source>
         <translation>Περιστατικα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="439"/>
+        <location filename="../oscar/daily.cpp" line="446"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="440"/>
+        <location filename="../oscar/daily.cpp" line="447"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="499"/>
-        <location filename="../oscar/daily.cpp" line="499"/>
+        <location filename="../oscar/daily.cpp" line="508"/>
+        <location filename="../oscar/daily.cpp" line="511"/>
         <source>Time at Pressure</source>
         <translation>Χρόνος στην πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="726"/>
+        <location filename="../oscar/daily.cpp" line="509"/>
+        <source>Time spent at each pressure during the part of the day shown in the graphs</source>
+        <translation type="unfinished">Χρόνος σε κάθε πίεση κατά το τμήμα της ημέρας που εμφανίζεται στα γραφήματα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/daily.cpp" line="742"/>
         <source>Clinical Mode</source>
         <translation type="unfinished">Κλινική Λειτουργία</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="726"/>
+        <location filename="../oscar/daily.cpp" line="742"/>
         <source> Disabling Sessions requires Permissive Mode be set in OSCAR Preferences in the Clinical tab.</source>
         <translation type="unfinished"> Η απενεργοποίηση Συνεδριών απαιτεί να έχει οριστεί Επιτρεπτική Λειτουργία στις Προτιμήσεις OSCAR στην καρτέλα Κλινική.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="807"/>
+        <location filename="../oscar/daily.cpp" line="823"/>
         <source>No %1 events are recorded on this day</source>
         <translation>Αριθμός %1 Περιστατικα που καταγράφικαν αυτή τη μέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1174"/>
+        <location filename="../oscar/daily.cpp" line="1190"/>
         <source>%1 event</source>
         <translation>%1 Περιστατικο</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1175"/>
+        <location filename="../oscar/daily.cpp" line="1191"/>
         <source>%1 events</source>
         <translation>%1 Περιστατικα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1241"/>
+        <location filename="../oscar/daily.cpp" line="1269"/>
         <source>Session Start Times</source>
         <translation>Ώρες έναρξης Συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1242"/>
+        <location filename="../oscar/daily.cpp" line="1270"/>
         <source>Session End Times</source>
         <translation>Ώρες Λήξης Συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1273"/>
+        <location filename="../oscar/daily.cpp" line="1299"/>
         <source>All</source>
         <translation type="unfinished">Όλα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1313"/>
+        <location filename="../oscar/daily.cpp" line="1341"/>
         <source>%L1 min</source>
         <translation type="unfinished">%L1 λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1314"/>
+        <location filename="../oscar/daily.cpp" line="1342"/>
         <source>%L1 h %L2 min</source>
         <translation type="unfinished">%L1 ώρ. %L2 λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1328"/>
-        <location filename="../oscar/daily.cpp" line="1399"/>
+        <location filename="../oscar/daily.cpp" line="1356"/>
+        <location filename="../oscar/daily.cpp" line="1427"/>
         <source>%1: %2</source>
         <extracomment>A calendar tooltip line: a label, then what belongs to it (device and time, a count)</extracomment>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1355"/>
+        <location filename="../oscar/daily.cpp" line="1383"/>
         <source>Sleep position</source>
         <translation type="unfinished">Θέση ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1362"/>
+        <location filename="../oscar/daily.cpp" line="1390"/>
         <source>No data for this day</source>
         <translation type="unfinished">Δεν υπάρχουν δεδομένα για αυτή την ημέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1369"/>
+        <location filename="../oscar/daily.cpp" line="1397"/>
         <source>Legend: %1</source>
         <translation type="unfinished">Υπόμνημα: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1382"/>
+        <location filename="../oscar/daily.cpp" line="1410"/>
         <source>weight %1</source>
         <translation type="unfinished">βάρος %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1388"/>
+        <location filename="../oscar/daily.cpp" line="1416"/>
         <source>feeling %1/100</source>
         <translation type="unfinished">αίσθηση %1/100</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1389"/>
+        <location filename="../oscar/daily.cpp" line="1417"/>
         <source>feeling %1/10</source>
         <translation type="unfinished">αίσθηση %1/10</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1395"/>
+        <location filename="../oscar/daily.cpp" line="1423"/>
         <source>notes</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal has notes</extracomment>
         <translation type="unfinished">σημειώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1402"/>
+        <location filename="../oscar/daily.cpp" line="1430"/>
         <source>empty</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal entry holds nothing</extracomment>
         <translation type="unfinished">κενό</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1403"/>
+        <location filename="../oscar/daily.cpp" line="1431"/>
         <source>Journal: %1</source>
         <translation type="unfinished">Ημερολόγιο: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1444"/>
+        <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and oximetry</source>
         <translation type="unfinished">κόκκινο = CPAP και οξυμετρία</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1444"/>
+        <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and movement data</source>
         <translation type="unfinished">κόκκινο = CPAP και δεδομένα κίνησης</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1447"/>
+        <location filename="../oscar/daily.cpp" line="1475"/>
         <source>blue = CPAP</source>
         <translation type="unfinished">μπλε = CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1453"/>
+        <location filename="../oscar/daily.cpp" line="1481"/>
         <source>green = oximetry</source>
         <translation type="unfinished">πράσινο = οξυμετρία</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1458"/>
+        <location filename="../oscar/daily.cpp" line="1486"/>
         <source>underlined = journal entry</source>
         <translation type="unfinished">υπογραμμισμένο = καταχώριση ημερολογίου</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1463"/>
+        <location filename="../oscar/daily.cpp" line="1491"/>
         <source>italic = bookmarks</source>
         <translation type="unfinished">πλάγια = σελιδοδείκτες</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1468"/>
+        <location filename="../oscar/daily.cpp" line="1496"/>
         <source>shaded background = sleep stages</source>
         <translation type="unfinished">σκιασμένο φόντο = φάσεις ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1473"/>
+        <location filename="../oscar/daily.cpp" line="1501"/>
         <source>line above = sleep position</source>
         <translation type="unfinished">γραμμή από πάνω = θέση ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1650"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="559"/>
+        <location filename="../oscar/daily.cpp" line="1687"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="564"/>
         <source>Session Information</source>
         <translation>Πληροφορίες συνεδρίας</translation>
     </message>
@@ -943,20 +948,20 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Οξυμετρικές συνεδρίες</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1676"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="527"/>
+        <location filename="../oscar/daily.cpp" line="1713"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="532"/>
         <source>Duration</source>
         <translation>Διάρκεια</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1724"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="485"/>
+        <location filename="../oscar/daily.cpp" line="1761"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="490"/>
         <source>DEVICE SETTINGS ERROR</source>
         <translation type="unfinished">ΣΦΑΛΜΑ ΡΥΘΜΙΣΕΩΝ ΣΥΣΚΕΥΗΣ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1727"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="509"/>
+        <location filename="../oscar/daily.cpp" line="1764"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="514"/>
         <source>Device Settings</source>
         <translation type="unfinished">Ρυθμίσεις Συσκευής</translation>
     </message>
@@ -1011,23 +1016,23 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="unfinished">Βήματα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1807"/>
+        <location filename="../oscar/daily.cpp" line="1844"/>
         <source>(Mode and Pressure settings missing; yesterday&apos;s shown.)</source>
         <translation type="unfinished">(Λείπουν ρυθμίσεις Λειτουργίας και Πίεσης· εμφανίζονται οι χθεσινές.)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1896"/>
+        <location filename="../oscar/daily.cpp" line="1933"/>
         <source>General</source>
         <translation type="unfinished">Γενικά</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1940"/>
+        <location filename="../oscar/daily.cpp" line="1977"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="171"/>
         <source>This CPAP device does NOT record detailed data</source>
         <translation type="unfinished">Αυτή η συσκευή CPAP ΔΕΝ καταγράφει λεπτομερή δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1952"/>
+        <location filename="../oscar/daily.cpp" line="1989"/>
         <source>Obstructive and Central shares of the %1</source>
         <translation type="unfinished">Ποσοστά Αποφρακτικών και Κεντρικών επί του %1</translation>
     </message>
@@ -1052,23 +1057,23 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="unfinished">Ύπνος Χωρίς Μάσκα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2392"/>
+        <location filename="../oscar/daily.cpp" line="2429"/>
         <source>no data :(</source>
         <translation type="unfinished">δεν υπάρχουν δεδομένα :(</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2393"/>
+        <location filename="../oscar/daily.cpp" line="2430"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="172"/>
         <source>Sorry, this device only provides compliance data.</source>
         <translation type="unfinished">Λυπούμαστε, αυτή η συσκευή παρέχει μόνο δεδομένα συμμόρφωσης.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2415"/>
+        <location filename="../oscar/daily.cpp" line="2452"/>
         <source>No CPAP data is available for this day</source>
         <translation type="unfinished">Δεν υπάρχουν διαθέσιμα δεδομένα CPAP για αυτή την ημέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3149"/>
+        <location filename="../oscar/daily.cpp" line="3193"/>
         <source>This bookmark is in a currently disabled area..</source>
         <translation>Αυτός ο σελιδοδείκτης βρίσκεται σε μια περιοχή με ειδικές ανάγκες.</translation>
     </message>
@@ -1098,81 +1103,83 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Μοντέλο %1 - %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1803"/>
+        <location filename="../oscar/daily.cpp" line="1840"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="339"/>
         <source>PAP Mode: %1</source>
         <translation>Λειτουργία PAP: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1853"/>
+        <location filename="../oscar/daily.cpp" line="1890"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="205"/>
         <source>This day just contains summary data, only limited information is available.</source>
         <translation>Αυτή η μέρα περιέχει μόνο σύνοψη δεδομένων, υπάρχουν μόνο περιορισμένες πληροφορίες.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1858"/>
+        <location filename="../oscar/daily.cpp" line="1895"/>
         <location filename="../oscar/dailydetails.cpp" line="382"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="410"/>
         <source>Total ramp time</source>
         <translation>Συνολικός χρόνος ράμπας</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1858"/>
+        <location filename="../oscar/daily.cpp" line="1895"/>
         <location filename="../oscar/dailydetails.cpp" line="386"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="411"/>
         <source>Time outside of ramp</source>
         <translation>Χρόνος εκτός ράμπας</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1905"/>
+        <location filename="../oscar/daily.cpp" line="1942"/>
         <source>Start</source>
         <translation>Αρχή</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1905"/>
+        <location filename="../oscar/daily.cpp" line="1942"/>
         <source>End</source>
         <translation>Τέλος</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2107"/>
+        <location filename="../oscar/daily.cpp" line="2144"/>
         <source>Unable to display Pie Chart on this system</source>
         <translation>Δεν είναι δυνατή η εμφάνιση του Πίνακα πίτας σε αυτό το σύστημα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2431"/>
+        <location filename="../oscar/daily.cpp" line="2468"/>
         <source>&quot;Nothing&apos;s here!&quot;</source>
         <translation>&quot;Τίποτα δεν είναι εδώ!&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2434"/>
+        <location filename="../oscar/daily.cpp" line="2471"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="168"/>
         <source>No data is available for this day.</source>
         <translation>Δεν υπάρχουν διαθέσιμα δεδομένα για αυτήν την ημέρα.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1758"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="475"/>
+        <location filename="../oscar/daily.cpp" line="1795"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="480"/>
         <source>Oximeter Information</source>
         <translation>πληροφορίες Οξύμετρο</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="276"/>
+        <location filename="../oscar/daily.cpp" line="283"/>
         <source>Details</source>
         <translation>Λεπτομέριες</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>Click to %1 this session.</source>
         <translation>Κάντε κλικ στο %1 αυτή την περίοδο σύνδεσης.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>disable</source>
         <translation>καθιστώ ανίκανο</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>enable</source>
         <translation>επιτρέπω</translation>
     </message>
@@ -1187,8 +1194,8 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>%1ώ %2λ %3δ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1733"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="490"/>
+        <location filename="../oscar/daily.cpp" line="1770"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="495"/>
         <source>&lt;b&gt;Please Note:&lt;/b&gt; All settings shown below are based on assumptions that nothing has changed since previous days.</source>
         <translation>&lt;b&gt; Σημείωση: &lt;/b&gt; Όλες οι παρακάτω ρυθμίσεις βασίζονται σε υποθέσεις που δεν έχουν αλλάξει από τις προηγούμενες ημέρες.</translation>
     </message>
@@ -1208,8 +1215,8 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Χρησιμοποιείται Βάση SpO2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1825"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="417"/>
+        <location filename="../oscar/daily.cpp" line="1862"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="422"/>
         <source>Statistics</source>
         <translation>Στατιστικά</translation>
     </message>
@@ -1224,65 +1231,65 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>Χρόνο πάνω από διαρροή κόκκινη υπογράμμιση</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2076"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="433"/>
+        <location filename="../oscar/daily.cpp" line="2113"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="438"/>
         <source>Event Breakdown</source>
         <translation>Κατανομή εκδήλωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2383"/>
+        <location filename="../oscar/daily.cpp" line="2420"/>
         <source>Sessions all off!</source>
         <translation>Συνεδρίες όλοι σβηστοί!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2385"/>
+        <location filename="../oscar/daily.cpp" line="2422"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="183"/>
         <source>Sessions exist for this day but are switched off.</source>
         <translation>Υπάρχουν συνεδρίες για αυτήν την ημέρα, αλλά είναι απενεργοποιημένες.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2388"/>
+        <location filename="../oscar/daily.cpp" line="2425"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="189"/>
         <source>Impossibly short session</source>
         <translation>Ανέφικτα σύντομη συνεδρίαση</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2389"/>
+        <location filename="../oscar/daily.cpp" line="2426"/>
         <source>Zero hours??</source>
         <translation>Μηδέν ώρες ??</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2394"/>
+        <location filename="../oscar/daily.cpp" line="2431"/>
         <source>Complain to your Equipment Provider!</source>
         <translation>Παραπονεθείτε στον Πάροχο του εξοπλισμό σας!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2807"/>
+        <location filename="../oscar/daily.cpp" line="2844"/>
         <source>Pick a Color</source>
         <translation>Διαλέξτε χρώμα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3100"/>
+        <location filename="../oscar/daily.cpp" line="3144"/>
         <source>Bookmark at %1</source>
         <translation>Αποθηκεύετε με σελιδοδείκτη στο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="219"/>
+        <location filename="../oscar/daily.h" line="224"/>
         <source>Hide All Events</source>
         <translation type="unfinished">Απόκρυψη όλων των συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="220"/>
+        <location filename="../oscar/daily.h" line="225"/>
         <source>Show All Events</source>
         <translation type="unfinished">Εμφάνιση όλων των συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="221"/>
+        <location filename="../oscar/daily.h" line="226"/>
         <source>Hide All Graphs</source>
         <translation type="unfinished">Απόκρυψη Όλων των Γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="222"/>
+        <location filename="../oscar/daily.h" line="227"/>
         <source>Show All Graphs</source>
         <translation type="unfinished">Εμφάνιση Όλων των Γραφημάτων</translation>
     </message>
@@ -2076,7 +2083,7 @@ Some files may still be present.</source>
         <translation type="unfinished">Δεν υπάρχει αρκετός ελεύθερος χώρος: η αντιγραφή χρειάζεται περίπου %1 MB αλλά είναι διαθέσιμα μόνο %2 MB.</translation>
     </message>
     <message>
-        <location filename="../oscar/database/database_manager.cpp" line="576"/>
+        <location filename="../oscar/database/database_manager.cpp" line="586"/>
         <source>A database corruption or I/O error was detected in %1.
 
 Error: %2
@@ -2096,36 +2103,36 @@ Recommended actions:
 <context>
     <name>DateErrorDisplay</name>
     <message>
-        <location filename="../oscar/overview.cpp" line="1216"/>
+        <location filename="../oscar/overview.cpp" line="1262"/>
         <source>ERROR
 The start date MUST be before the end date</source>
         <translation type="unfinished">ΣΦΑΛΜΑ
 Η ημερομηνία έναρξης ΠΡΕΠΕΙ να είναι πριν από την ημερομηνία λήξης</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1219"/>
+        <location filename="../oscar/overview.cpp" line="1265"/>
         <source>The entered start date %1 is after the end date %2</source>
         <translation type="unfinished">Η εισαχθείσα ημερομηνία έναρξης %1 είναι μετά την ημερομηνία λήξης %2</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1220"/>
+        <location filename="../oscar/overview.cpp" line="1266"/>
         <source>
 Hint: Change the end date first</source>
         <translation type="unfinished">
 Υπόδειξη: Αλλάξτε πρώτα την ημερομηνία λήξης</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1222"/>
+        <location filename="../oscar/overview.cpp" line="1268"/>
         <source>The entered end date %1 </source>
         <translation type="unfinished">Η εισαχθείσα ημερομηνία λήξης %1 </translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1223"/>
+        <location filename="../oscar/overview.cpp" line="1269"/>
         <source>is before the start date %1</source>
         <translation type="unfinished">είναι πριν από την ημερομηνία έναρξης %1</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1224"/>
+        <location filename="../oscar/overview.cpp" line="1270"/>
         <source>
 Hint: Change the start date first</source>
         <translation type="unfinished">
@@ -3390,12 +3397,13 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
 <context>
     <name>ImportProfile</name>
     <message>
-        <location filename="../oscar/importprofile.ui" line="14"/>
         <source>Import Profile from OSCAR 1.0</source>
-        <translation type="unfinished">Εισαγωγή Προφίλ από OSCAR 1.0</translation>
+        <translation type="obsolete">Εισαγωγή Προφίλ από OSCAR 1.0</translation>
     </message>
     <message>
+        <location filename="../oscar/importprofile.ui" line="14"/>
         <location filename="../oscar/importprofile.ui" line="41"/>
+        <location filename="../oscar/importprofile.cpp" line="130"/>
         <source>Import Profile from OSCAR 1.x</source>
         <translation type="unfinished">Εισαγωγή Προφίλ από OSCAR 1.x</translation>
     </message>
@@ -3440,17 +3448,42 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
         <translation type="unfinished">Εισαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="97"/>
+        <location filename="../oscar/importprofile.cpp" line="98"/>
         <source>Select Profile Folder from OSCAR 1.x</source>
         <translation type="unfinished">Επιλογή Φακέλου Προφίλ από OSCAR 1.x</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="107"/>
+        <location filename="../oscar/importprofile.cpp" line="110"/>
+        <source>Select the folder named after the profile you want to import. It is inside the Profiles folder of the OSCAR 1.x data folder (usually OSCAR_Data).</source>
+        <translation type="unfinished">Επιλέξτε τον φάκελο που έχει το όνομα του προφίλ που θέλετε να εισαγάγετε. Βρίσκεται μέσα στον φάκελο Profiles του φακέλου δεδομένων του OSCAR 1.x (συνήθως OSCAR_Data).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="115"/>
+        <source>The selected folder is part of an OSCAR 2 data folder. This import reads OSCAR 1.x profiles only.</source>
+        <translation type="unfinished">Ο επιλεγμένος φάκελος είναι μέρος ενός φακέλου δεδομένων του OSCAR 2. Αυτή η εισαγωγή διαβάζει μόνο προφίλ του OSCAR 1.x.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="116"/>
+        <source>To move a profile between OSCAR 2 data folders, open the data folder that has it and use File ▸ Profiles ▸ Backup Profile..., then use File ▸ Profiles ▸ Restore Profile... in this one.</source>
+        <translation type="unfinished">Για να μεταφέρετε ένα προφίλ μεταξύ φακέλων δεδομένων του OSCAR 2, ανοίξτε τον φάκελο δεδομένων που το περιέχει και χρησιμοποιήστε Αρχείο ▸ Προφίλ ▸ Αντίγραφο ασφαλείας προφίλ... και, στη συνέχεια, χρησιμοποιήστε Αρχείο ▸ Προφίλ ▸ Επαναφορά προφίλ... σε αυτόν εδώ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="120"/>
+        <source>The selected folder holds OSCAR 1.x profiles, but is not a profile itself.</source>
+        <translation type="unfinished">Ο επιλεγμένος φάκελος περιέχει προφίλ του OSCAR 1.x, αλλά δεν είναι ο ίδιος προφίλ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="127"/>
+        <source>The selected folder is not an OSCAR 1.x profile.</source>
+        <translation type="unfinished">Ο επιλεγμένος φάκελος δεν είναι προφίλ του OSCAR 1.x.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="137"/>
         <source>Examining Profile</source>
         <translation type="unfinished">Εξέταση Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="108"/>
+        <location filename="../oscar/importprofile.cpp" line="138"/>
         <source>Examining %1...
 
 Please wait...</source>
@@ -3459,24 +3492,22 @@ Please wait...</source>
 Παρακαλώ περιμένετε...</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="119"/>
         <source>Invalid Profile</source>
-        <translation type="unfinished">Μη Έγκυρο Προφίλ</translation>
+        <translation type="obsolete">Μη Έγκυρο Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="120"/>
         <source>The selected folder does not appear to be a valid OSCAR profile.
 Please select a folder that contains machines.xml</source>
-        <translation type="unfinished">Ο επιλεγμένος φάκελος δεν φαίνεται να είναι έγκυρο προφίλ OSCAR.
+        <translation type="obsolete">Ο επιλεγμένος φάκελος δεν φαίνεται να είναι έγκυρο προφίλ OSCAR.
 Παρακαλώ επιλέξτε έναν φάκελο που περιέχει το αρχείο machines.xml</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="133"/>
+        <location filename="../oscar/importprofile.cpp" line="152"/>
         <source>Large Profile</source>
         <translation type="unfinished">Μεγάλο Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="134"/>
+        <location filename="../oscar/importprofile.cpp" line="153"/>
         <source>This profile is %1 GB in size.
 Import may take a significant amount of time.
 
@@ -3487,32 +3518,32 @@ Do you want to continue?</source>
 Θέλετε να συνεχίσετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="148"/>
+        <location filename="../oscar/importprofile.cpp" line="167"/>
         <source>Source: %1</source>
         <translation type="unfinished">Πηγή: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="149"/>
+        <location filename="../oscar/importprofile.cpp" line="168"/>
         <source>Ready to import. Enter a name for the new profile.</source>
         <translation type="unfinished">Έτοιμο για εισαγωγή. Εισάγετε ένα όνομα για το νέο προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="183"/>
+        <location filename="../oscar/importprofile.cpp" line="202"/>
         <source>Please select a source profile folder.</source>
         <translation type="unfinished">Παρακαλώ επιλέξτε έναν φάκελο προφίλ πηγής.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="188"/>
+        <location filename="../oscar/importprofile.cpp" line="207"/>
         <source>Please enter a profile name.</source>
         <translation type="unfinished">Παρακαλώ εισάγετε ένα όνομα προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="208"/>
+        <location filename="../oscar/importprofile.cpp" line="227"/>
         <source>Profile name exists. Using: %1</source>
         <translation type="unfinished">Το όνομα προφίλ υπάρχει ήδη. Χρήση: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="212"/>
+        <location filename="../oscar/importprofile.cpp" line="231"/>
         <source>Ready to import.</source>
         <translation type="unfinished">Έτοιμο για εισαγωγή.</translation>
     </message>
@@ -3520,285 +3551,446 @@ Do you want to continue?</source>
 <context>
     <name>InsightsPage</name>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="87"/>
+        <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>1 night</source>
         <translation type="unfinished">1 νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="87"/>
+        <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>%1 nights</source>
         <translation type="unfinished">%1 νύχτες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="147"/>
+        <location filename="../oscar/insightspage.cpp" line="154"/>
         <source>Insights</source>
         <translation type="unfinished">Παρατηρήσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="149"/>
+        <location filename="../oscar/insightspage.cpp" line="156"/>
         <source>Patterns across many nights. For one night, use Daily.</source>
         <translation type="unfinished">Μοτίβα σε βάθος πολλών νυχτών. Για μία νύχτα, χρησιμοποιήστε τα Καθημερινά.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="153"/>
+        <location filename="../oscar/insightspage.cpp" line="160"/>
         <source>Last %1 days: %2 – %3</source>
         <translation type="unfinished">Τελευταίες %1 ημέρες: %2 – %3</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="163"/>
+        <location filename="../oscar/insightspage.cpp" line="170"/>
         <source>EXPERIMENTAL FEATURE</source>
         <translation type="unfinished">ΠΕΙΡΑΜΑΤΙΚΗ ΛΕΙΤΟΥΡΓΙΑ</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="164"/>
+        <location filename="../oscar/insightspage.cpp" line="171"/>
         <source>Insights is new and still being tested. What it shows and how it is worked out may change in later versions. Check anything that matters against Daily and Statistics.</source>
         <translation type="unfinished">Οι Παρατηρήσεις είναι νέες και βρίσκονται ακόμη υπό δοκιμή. Όσα εμφανίζουν και ο τρόπος υπολογισμού τους μπορεί να αλλάξουν σε επόμενες εκδόσεις. Ελέγξτε οτιδήποτε έχει σημασία με τα Καθημερινά και τα Στατιστικά.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="172"/>
         <source>Settings changes</source>
-        <translation type="unfinished">Αλλαγές ρυθμίσεων</translation>
+        <translation type="obsolete">Αλλαγές ρυθμίσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="173"/>
         <source>Each row is a period with the same settings, newest first. Its %1 is compared with the row below, allowing for normal night-to-night variation. Earlier periods of fewer than %2 nights are left out.</source>
-        <translation type="unfinished">Κάθε γραμμή είναι μια περίοδος με τις ίδιες ρυθμίσεις, με τη νεότερη πρώτη. Ο δείκτης %1 της συγκρίνεται με τη γραμμή από κάτω, λαμβάνοντας υπόψη τη φυσιολογική διακύμανση από νύχτα σε νύχτα. Παλαιότερες περίοδοι με λιγότερες από %2 νύχτες παραλείπονται.</translation>
+        <translation type="obsolete">Κάθε γραμμή είναι μια περίοδος με τις ίδιες ρυθμίσεις, με τη νεότερη πρώτη. Ο δείκτης %1 της συγκρίνεται με τη γραμμή από κάτω, λαμβάνοντας υπόψη τη φυσιολογική διακύμανση από νύχτα σε νύχτα. Παλαιότερες περίοδοι με λιγότερες από %2 νύχτες παραλείπονται.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Period</source>
-        <translation type="unfinished">Περίοδος</translation>
+        <translation type="obsolete">Περίοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Nights</source>
-        <translation type="unfinished">Νύχτες</translation>
+        <translation type="obsolete">Νύχτες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="185"/>
+        <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Mode</source>
         <translation type="unfinished">Τρόπος</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="185"/>
-        <location filename="../oscar/insightspage.cpp" line="330"/>
+        <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Pressure</source>
         <translation type="unfinished">Πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="186"/>
+        <location filename="../oscar/insightspage.cpp" line="368"/>
         <source>Relief</source>
         <translation type="unfinished">Ανακούφιση</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="216"/>
         <source>Different from the row below</source>
-        <translation type="unfinished">Διαφέρει από τη γραμμή από κάτω</translation>
+        <translation type="obsolete">Διαφέρει από τη γραμμή από κάτω</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="226"/>
         <source>First period: nothing to compare with.</source>
-        <translation type="unfinished">Πρώτη περίοδος: δεν υπάρχει κάτι για σύγκριση.</translation>
+        <translation type="obsolete">Πρώτη περίοδος: δεν υπάρχει κάτι για σύγκριση.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="229"/>
         <source>Device changed</source>
-        <translation type="unfinished">Αλλαγή συσκευής</translation>
+        <translation type="obsolete">Αλλαγή συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="231"/>
         <source>New device: %1. Not compared with the previous device, which may score events differently.</source>
-        <translation type="unfinished">Νέα συσκευή: %1. Δεν συγκρίνεται με την προηγούμενη συσκευή, η οποία μπορεί να καταμετρά τα συμβάντα διαφορετικά.</translation>
+        <translation type="obsolete">Νέα συσκευή: %1. Δεν συγκρίνεται με την προηγούμενη συσκευή, η οποία μπορεί να καταμετρά τα συμβάντα διαφορετικά.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="234"/>
         <source>Too few nights</source>
-        <translation type="unfinished">Πολύ λίγες νύχτες</translation>
+        <translation type="obsolete">Πολύ λίγες νύχτες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>This period has %1. A comparison needs at least %2.</source>
-        <translation type="unfinished">Αυτή η περίοδος έχει %1. Για σύγκριση χρειάζονται τουλάχιστον %2.</translation>
+        <translation type="obsolete">Αυτή η περίοδος έχει %1. Για σύγκριση χρειάζονται τουλάχιστον %2.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="245"/>
+        <location filename="../oscar/insightspage.cpp" line="429"/>
         <source>Lower</source>
         <translation type="unfinished">Χαμηλότερος</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="247"/>
         <source>%1 fell from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">Ο δείκτης %1 μειώθηκε από %2 σε %3, περισσότερο από τη φυσιολογική διακύμανση από νύχτα σε νύχτα.</translation>
+        <translation type="obsolete">Ο δείκτης %1 μειώθηκε από %2 σε %3, περισσότερο από τη φυσιολογική διακύμανση από νύχτα σε νύχτα.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="251"/>
+        <location filename="../oscar/insightspage.cpp" line="435"/>
         <source>Higher</source>
         <translation type="unfinished">Υψηλότερος</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="253"/>
         <source>%1 rose from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">Ο δείκτης %1 αυξήθηκε από %2 σε %3, περισσότερο από τη φυσιολογική διακύμανση από νύχτα σε νύχτα.</translation>
+        <translation type="obsolete">Ο δείκτης %1 αυξήθηκε από %2 σε %3, περισσότερο από τη φυσιολογική διακύμανση από νύχτα σε νύχτα.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="260"/>
         <source>Small change</source>
-        <translation type="unfinished">Μικρή αλλαγή</translation>
+        <translation type="obsolete">Μικρή αλλαγή</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="261"/>
         <source>%1 %2 then %3: a change of less than %4 events/h.</source>
-        <translation type="unfinished">%1 %2 και μετά %3: αλλαγή μικρότερη από %4 συμβάντα/ώρα.</translation>
+        <translation type="obsolete">%1 %2 και μετά %3: αλλαγή μικρότερη από %4 συμβάντα/ώρα.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="264"/>
         <source>No real change</source>
-        <translation type="unfinished">Καμία ουσιαστική αλλαγή</translation>
+        <translation type="obsolete">Καμία ουσιαστική αλλαγή</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="265"/>
         <source>%1 %2 then %3: within normal night-to-night variation.</source>
-        <translation type="unfinished">%1 %2 και μετά %3: εντός της φυσιολογικής διακύμανσης από νύχτα σε νύχτα.</translation>
+        <translation type="obsolete">%1 %2 και μετά %3: εντός της φυσιολογικής διακύμανσης από νύχτα σε νύχτα.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="271"/>
         <source>Change %1 events/h; 95% range %2 to %3</source>
-        <translation type="unfinished">Αλλαγή %1 συμβάντα/ώρα· εύρος 95% από %2 έως %3</translation>
+        <translation type="obsolete">Αλλαγή %1 συμβάντα/ώρα· εύρος 95% από %2 έως %3</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="286"/>
         <source>The range comes from redrawing the nights of both periods 1,000 times. If it includes 0, the change is within normal variation.</source>
-        <translation type="unfinished">Το εύρος προκύπτει από την επανάληψη της κλήρωσης των νυχτών και των δύο περιόδων 1.000 φορές. Αν περιλαμβάνει το 0, η αλλαγή είναι εντός της φυσιολογικής διακύμανσης.</translation>
+        <translation type="obsolete">Το εύρος προκύπτει από την επανάληψη της κλήρωσης των νυχτών και των δύο περιόδων 1.000 φορές. Αν περιλαμβάνει το 0, η αλλαγή είναι εντός της φυσιολογικής διακύμανσης.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="305"/>
+        <location filename="../oscar/insightspage.cpp" line="508"/>
         <source>Time at maximum pressure</source>
         <translation type="unfinished">Χρόνος στη μέγιστη πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="308"/>
+        <location filename="../oscar/insightspage.cpp" line="511"/>
         <source>of mask-on time</source>
         <translation type="unfinished">του χρόνου με τη μάσκα</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="310"/>
+        <location filename="../oscar/insightspage.cpp" line="513"/>
         <source>Time within %1 %2 of the maximum pressure setting (IPAP for automatic bilevel).</source>
         <translation type="unfinished">Χρόνος σε απόσταση έως %1 %2 από τη ρύθμιση μέγιστης πίεσης (IPAP στο αυτόματο Bi-Level).</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="318"/>
+        <location filename="../oscar/insightspage.cpp" line="520"/>
         <source>Events by pressure</source>
         <translation type="unfinished">Συμβάντα ανά πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="319"/>
         <source>Obstructive apneas and hypopneas per hour, by the pressure when each began (EPAP for automatic bilevel). The highest:</source>
-        <translation type="unfinished">Αποφρακτικές άπνοιες και υπόπνοιες ανά ώρα, με βάση την πίεση κατά την έναρξη της καθεμιάς (EPAP στο αυτόματο Bi-Level). Οι υψηλότερες τιμές:</translation>
+        <translation type="obsolete">Αποφρακτικές άπνοιες και υπόπνοιες ανά ώρα, με βάση την πίεση κατά την έναρξη της καθεμιάς (EPAP στο αυτόματο Bi-Level). Οι υψηλότερες τιμές:</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="323"/>
+        <location filename="../oscar/insightspage.cpp" line="544"/>
         <source>Not enough time at any one pressure yet.</source>
         <translation type="unfinished">Δεν υπάρχει ακόμη αρκετός χρόνος σε καμία πίεση.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="330"/>
         <source>Time</source>
-        <translation type="unfinished">Διάρκεια</translation>
+        <translation type="obsolete">Διάρκεια</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="331"/>
         <source>Events/h</source>
-        <translation type="unfinished">Συμβάντα/ώρα</translation>
+        <translation type="obsolete">Συμβάντα/ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="340"/>
         <source>%1 h</source>
-        <translation type="unfinished">%1 ώρ.</translation>
+        <translation type="obsolete">%1 ώρ.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="351"/>
+        <location filename="../oscar/insightspage.cpp" line="236"/>
+        <source>%1: %2 %3</source>
+        <extracomment>Hover text of a night&apos;s bar: its date, the value&apos;s name (AHI or RDI) and the value</extracomment>
+        <translation type="unfinished">%1: %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="350"/>
+        <source>Since the latest settings change</source>
+        <translation type="unfinished">Από την τελευταία αλλαγή ρυθμίσεων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="355"/>
+        <source>The settings have not changed on the %1. Nights on other devices are not compared with it, since devices may score events differently.</source>
+        <translation type="unfinished">Οι ρυθμίσεις δεν έχουν αλλάξει στη συσκευή %1. Οι νύχτες σε άλλες συσκευές δεν συγκρίνονται με αυτήν, καθώς οι συσκευές μπορεί να καταγράφουν τα συμβάντα διαφορετικά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="358"/>
+        <source>The settings have not changed in the data OSCAR holds.</source>
+        <translation type="unfinished">Οι ρυθμίσεις δεν έχουν αλλάξει στα δεδομένα που διαθέτει το OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="366"/>
+        <source>Changed on %1</source>
+        <translation type="unfinished">Αλλαγή στις %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="373"/>
+        <source>%1: %2 → %3</source>
+        <extracomment>A setting&apos;s name, its old value and its new value, e.g. &quot;Pressure: 7-12 → 8-14&quot;</extracomment>
+        <translation type="unfinished">%1: %2 → %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="403"/>
+        <source>%1 of a night before the change</source>
+        <translation type="unfinished">%1 μιας νύχτας πριν από την αλλαγή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="404"/>
+        <source>after it</source>
+        <translation type="unfinished">μετά από αυτήν</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="406"/>
+        <source>%1 of all the nights on that side</source>
+        <translation type="unfinished">%1 όλων των νυχτών σε εκείνη την πλευρά</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="417"/>
+        <source>Too early</source>
+        <translation type="unfinished">Πολύ νωρίς</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="418"/>
+        <source>%1 since the change. A comparison needs at least %2.</source>
+        <translation type="unfinished">%1 από την αλλαγή. Για σύγκριση χρειάζονται τουλάχιστον %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="421"/>
+        <source>No comparison</source>
+        <translation type="unfinished">Χωρίς σύγκριση</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="422"/>
+        <source>The settings before the change were used for only %1. A comparison needs at least %2.</source>
+        <translation type="unfinished">Οι ρυθμίσεις πριν από την αλλαγή χρησιμοποιήθηκαν μόνο για %1. Για σύγκριση χρειάζονται τουλάχιστον %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="431"/>
+        <source>%1 was lower after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation type="unfinished">Η τιμή %1 ήταν χαμηλότερη μετά την αλλαγή: %2 πριν, %3 μετά. Η διαφορά είναι μεγαλύτερη από τη διακύμανση μεταξύ των νυχτών.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="437"/>
+        <source>%1 was higher after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation type="unfinished">Το %1 ήταν υψηλότερο μετά την αλλαγή: %2 πριν, %3 μετά. Η διαφορά είναι μεγαλύτερη από όσο διαφέρουν οι νύχτες μεταξύ τους.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="441"/>
+        <source>Little or no change</source>
+        <translation type="unfinished">Μικρή ή καμία αλλαγή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="443"/>
+        <source>%1 was %2 before and %3 after: a difference of less than %4 events/h either way.</source>
+        <translation type="unfinished">Το %1 ήταν %2 πριν και %3 μετά: διαφορά μικρότερη από %4 συμβάντα/ώρα προς οποιαδήποτε κατεύθυνση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="448"/>
+        <source>Can&apos;t say yet</source>
+        <translation type="unfinished">Δεν μπορεί να εκτιμηθεί ακόμη</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="449"/>
+        <source>%1 was %2 before and %3 after, but the nights vary too much to say whether that is a real difference.</source>
+        <translation type="unfinished">Το %1 ήταν %2 πριν και %3 μετά, αλλά οι νύχτες διαφέρουν πολύ μεταξύ τους για να πούμε αν πρόκειται για πραγματική διαφορά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="452"/>
+        <source>More nights on these settings may settle it.</source>
+        <translation type="unfinished">Περισσότερες νύχτες με αυτές τις ρυθμίσεις ίσως δώσουν απάντηση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="456"/>
+        <source>Difference %1 events/h, likely between %2 and %3 (95% range). %4 before, %5 after.</source>
+        <translation type="unfinished">Διαφορά %1 συμβάντα/ώρα, πιθανότατα μεταξύ %2 και %3 (εύρος 95%). %4 πριν, %5 μετά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="469"/>
+        <source>The range allows for how much the nights on each side differ from each other. If it includes 0, the difference could be normal variation.</source>
+        <translation type="unfinished">Το εύρος λαμβάνει υπόψη πόσο διαφέρουν μεταξύ τους οι νύχτες σε κάθε πλευρά. Αν περιλαμβάνει το 0, η διαφορά μπορεί να οφείλεται σε φυσιολογική διακύμανση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="478"/>
+        <source>Only the first %1 after the change are used, up to %2, so that both sides are close to the change.</source>
+        <translation type="unfinished">Χρησιμοποιούνται μόνο οι πρώτες %1 μετά την αλλαγή, έως %2, ώστε και οι δύο πλευρές να είναι κοντά στην αλλαγή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="483"/>
+        <source>%1 of each night before and after the change</source>
+        <translation type="unfinished">%1 κάθε νύχτας πριν και μετά την αλλαγή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="486"/>
+        <source>Up to %1 nights on each side of the change.</source>
+        <translation type="unfinished">Έως %1 νύχτες σε κάθε πλευρά της αλλαγής.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="488"/>
+        <source>Only nights on the %1 are used, since devices may score events differently.</source>
+        <translation type="unfinished">Χρησιμοποιούνται μόνο νύχτες με το %1, καθώς οι συσκευές ενδέχεται να καταγράφουν τα συμβάντα διαφορετικά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="491"/>
+        <source>Other things may have changed at the same time (mask, weight, sleeping position, illness), so this shows what happened after the change, not what caused it. Earlier changes are listed in &lt;a href=&apos;#&apos;&gt;Statistics&lt;/a&gt;.</source>
+        <translation type="unfinished">Άλλα πράγματα μπορεί να άλλαξαν ταυτόχρονα (μάσκα, βάρος, θέση ύπνου, ασθένεια), οπότε αυτό δείχνει τι συνέβη μετά την αλλαγή, όχι τι το προκάλεσε. Οι προηγούμενες αλλαγές αναφέρονται στα &lt;a href=&apos;#&apos;&gt;Στατιστικά&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="521"/>
+        <source>Obstructive apneas and hypopneas per hour at each pressure (%1), by the pressure when each began (EPAP for automatic bilevel). Under each pressure: the hours spent at it.</source>
+        <translation type="unfinished">Αποφρακτικές άπνοιες και υπόπνοιες ανά ώρα σε κάθε πίεση (%1), βάσει της πίεσης κατά την έναρξη καθεμιάς (EPAP για αυτόματο bilevel). Κάτω από κάθε πίεση: οι ώρες που καταγράφηκαν σε αυτήν.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="534"/>
+        <source>%1
+%2 h</source>
+        <extracomment>Under a bar: a pressure, and below it the hours spent at that pressure</extracomment>
+        <translation type="unfinished">%1
+%2 ώ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="539"/>
+        <source>%1 %2: %3 events/h in %4 h</source>
+        <translation type="unfinished">%1 %2: %3 συμβάντα/ώρα σε %4 ώ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="546"/>
+        <source>Events per hour at each pressure</source>
+        <translation type="unfinished">Συμβάντα ανά ώρα σε κάθε πίεση</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="552"/>
+        <source>Fewer than %1 events: too few to rely on</source>
+        <translation type="unfinished">Λιγότερα από %1 συμβάντα: πολύ λίγα για να είναι αξιόπιστα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="558"/>
         <source>Pressures used for less than %1 hours are left out.</source>
         <translation type="unfinished">Πιέσεις που χρησιμοποιήθηκαν για λιγότερο από %1 ώρες παραλείπονται.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="370"/>
+        <location filename="../oscar/insightspage.cpp" line="579"/>
         <source>Nights to read with care</source>
         <translation type="unfinished">Νύχτες που θέλουν προσοχή στην ανάγνωση</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="371"/>
+        <location filename="../oscar/insightspage.cpp" line="580"/>
         <source>%1 of %2 nights have a reason their %3 may be less reliable than it looks.</source>
         <translation type="unfinished">%1 από %2 νύχτες έχουν κάποιον λόγο για τον οποίο ο δείκτης %3 μπορεί να είναι λιγότερο αξιόπιστος απ&apos; όσο φαίνεται.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="379"/>
+        <location filename="../oscar/insightspage.cpp" line="582"/>
+        <source>Click a date to open that night in Daily.</source>
+        <translation type="unfinished">Κάντε κλικ σε μια ημερομηνία για να ανοίξετε εκείνη τη νύχτα στην Ημερήσια προβολή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="589"/>
         <source>Large leak over %1% of the night</source>
         <translation type="unfinished">Μεγάλη διαρροή για πάνω από %1% της νύχτας</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="380"/>
+        <location filename="../oscar/insightspage.cpp" line="590"/>
         <source>Used less than %1 hours</source>
         <translation type="unfinished">Χρήση για λιγότερο από %1 ώρες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="382"/>
+        <location filename="../oscar/insightspage.cpp" line="592"/>
         <source>More than %1 sessions</source>
         <translation type="unfinished">Περισσότερες από %1 συνεδρίες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="383"/>
+        <location filename="../oscar/insightspage.cpp" line="593"/>
         <source>Summary data only</source>
         <translation type="unfinished">Μόνο συνοπτικά δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="404"/>
+        <location filename="../oscar/insightspage.cpp" line="614"/>
+        <source>Show fewer</source>
+        <translation type="unfinished">Εμφάνιση λιγότερων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="615"/>
+        <source>Show all %1</source>
+        <translation type="unfinished">Εμφάνιση όλων των %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="645"/>
         <source>Usage pattern</source>
         <translation type="unfinished">Μοτίβο χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="408"/>
+        <location filename="../oscar/insightspage.cpp" line="649"/>
         <source>Mask usually comes off</source>
         <translation type="unfinished">Η μάσκα συνήθως βγαίνει στις</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="410"/>
+        <location filename="../oscar/insightspage.cpp" line="651"/>
         <source>Spread, middle half of nights</source>
         <translation type="unfinished">Διασπορά, μεσαίο μισό των νυχτών</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="411"/>
+        <location filename="../oscar/insightspage.cpp" line="652"/>
         <source>%1 min</source>
         <translation type="unfinished">%1 λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="412"/>
+        <location filename="../oscar/insightspage.cpp" line="653"/>
         <source>Sessions a night</source>
         <translation type="unfinished">Συνεδρίες ανά νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="491"/>
+        <location filename="../oscar/insightspage.cpp" line="732"/>
         <source>Insights needs CPAP data. Import a night to see it here.</source>
         <translation type="unfinished">Οι Παρατηρήσεις χρειάζονται δεδομένα CPAP. Εισαγάγετε μια νύχτα για να τη δείτε εδώ.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="504"/>
+        <location filename="../oscar/insightspage.cpp" line="745"/>
         <source>Insights describes what happened. It doesn&apos;t tell you what to change: talk to your clinician before changing settings.</source>
         <translation type="unfinished">Οι Παρατηρήσεις περιγράφουν τι συνέβη. Δεν σας λένε τι να αλλάξετε: μιλήστε με τον κλινικό ιατρό σας πριν αλλάξετε ρυθμίσεις.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="507"/>
+        <location filename="../oscar/insightspage.cpp" line="750"/>
+        <source>Settings</source>
+        <translation type="unfinished">Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="754"/>
         <source>Pressure (automatic modes), last %1 days</source>
         <translation type="unfinished">Πίεση (αυτόματοι τρόποι λειτουργίας), τελευταίες %1 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="511"/>
+        <location filename="../oscar/insightspage.cpp" line="758"/>
         <source>Data and habits, last %1 days</source>
         <translation type="unfinished">Δεδομένα και συνήθειες, τελευταίες %1 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="516"/>
         <source>Settings, whole history</source>
-        <translation type="unfinished">Ρυθμίσεις, όλο το ιστορικό</translation>
+        <translation type="obsolete">Ρυθμίσεις, όλο το ιστορικό</translation>
     </message>
 </context>
 <context>
@@ -4056,60 +4248,65 @@ Do you want to continue?</source>
         <translation type="vanished">Συνολική εικόνα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1184"/>
-        <location filename="../oscar/mainwindow.cpp" line="3346"/>
+        <location filename="../oscar/mainwindow.ui" line="1190"/>
+        <location filename="../oscar/mainwindow.cpp" line="3433"/>
         <source>Oximetry</source>
         <translation>Οξυμετρία</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1594"/>
-        <location filename="../oscar/mainwindow.cpp" line="4384"/>
-        <location filename="../oscar/mainwindow.cpp" line="4416"/>
+        <location filename="../oscar/mainwindow.cpp" line="1609"/>
+        <location filename="../oscar/mainwindow.cpp" line="4471"/>
+        <location filename="../oscar/mainwindow.cpp" line="4503"/>
         <source>Import</source>
         <translation>Εισαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="549"/>
+        <location filename="../oscar/mainwindow.ui" line="550"/>
         <source>Help</source>
         <translation>Βοήθεια</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="553"/>
+        <location filename="../oscar/mainwindow.ui" line="554"/>
         <source>Troubleshooting</source>
         <translation>Αντιμετώπιση προβλημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="622"/>
+        <location filename="../oscar/mainwindow.ui" line="623"/>
         <source>Rebuild CPAP Data</source>
         <translation>Επαναδημιουργία δεδομένων CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="652"/>
+        <location filename="../oscar/mainwindow.ui" line="653"/>
         <source>Correct device clock errors (timezone, travel, DST, reset)</source>
         <translation type="unfinished">Διόρθωση σφαλμάτων ρολογιού συσκευών (ζώνη ώρας, ταξίδια, θερινή ώρα, επαναφορά)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="699"/>
+        <location filename="../oscar/mainwindow.ui" line="674"/>
+        <source>Import from OSCAR 1.x...</source>
+        <translation type="unfinished">Εισαγωγή από OSCAR 1.x...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.ui" line="700"/>
         <source>Show Daily view</source>
         <translation>Εμφάνιση ημερήσιας προβολής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="710"/>
+        <location filename="../oscar/mainwindow.ui" line="711"/>
         <source>Show Overview view</source>
         <translation>Εμφάνιση προβολής &quot;Επισκόπηση&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="759"/>
+        <location filename="../oscar/mainwindow.ui" line="760"/>
         <source>Maximize window</source>
         <translation>Μεγιστοποίηση παραθύρου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="781"/>
+        <location filename="../oscar/mainwindow.ui" line="782"/>
         <source>Reset sizes of graphs</source>
         <translation>Επαναφορά μεγεθών γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="812"/>
+        <location filename="../oscar/mainwindow.ui" line="818"/>
         <source>Online How-To Guide</source>
         <translation type="unfinished">Διαδικτυακός οδηγός χρήσης</translation>
     </message>
@@ -4118,84 +4315,84 @@ Do you want to continue?</source>
         <translation type="obsolete">Εγχειρίδιο αναφοράς OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="846"/>
+        <location filename="../oscar/mainwindow.ui" line="852"/>
         <source>Show Right Sidebar</source>
         <translation>Εμφάνιση δεξιάς πλευρικής γραμμής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="860"/>
+        <location filename="../oscar/mainwindow.ui" line="866"/>
         <source>Show Statistics view</source>
         <translation>Εμφάνιση προβολής στατιστικών στοιχείων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="906"/>
+        <location filename="../oscar/mainwindow.ui" line="912"/>
         <source>New...</source>
         <translation type="unfinished">Νέο...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="909"/>
+        <location filename="../oscar/mainwindow.ui" line="915"/>
         <source>Create a new OSCAR database in a chosen folder</source>
         <translation type="unfinished">Δημιουργία νέας βάσης δεδομένων OSCAR σε επιλεγμένο φάκελο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="914"/>
+        <location filename="../oscar/mainwindow.ui" line="920"/>
         <source>Open...</source>
         <translation type="unfinished">Άνοιγμα...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="917"/>
+        <location filename="../oscar/mainwindow.ui" line="923"/>
         <source>Open an existing OSCAR database folder</source>
         <translation type="unfinished">Άνοιγμα υπάρχοντος φακέλου βάσης δεδομένων OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="922"/>
+        <location filename="../oscar/mainwindow.ui" line="928"/>
         <source>Delete...</source>
         <translation type="unfinished">Διαγραφή...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="925"/>
+        <location filename="../oscar/mainwindow.ui" line="931"/>
         <source>Permanently delete a non-active OSCAR database</source>
         <translation type="unfinished">Οριστική διαγραφή μη ενεργής βάσης δεδομένων OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="945"/>
-        <location filename="../oscar/mainwindow.cpp" line="2436"/>
+        <location filename="../oscar/mainwindow.ui" line="951"/>
+        <location filename="../oscar/mainwindow.cpp" line="2473"/>
         <source>Purge All Time Corrections</source>
         <translation type="unfinished">Εκκαθάριση Όλων των Διορθώσεων Ώρας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="975"/>
+        <location filename="../oscar/mainwindow.ui" line="981"/>
         <source>Show Daily Left Sidebar</source>
         <translation>Εμφάνιση ημερήσια αριστερή πλευρική γραμμή</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="992"/>
+        <location filename="../oscar/mainwindow.ui" line="998"/>
         <source>Show Daily Calendar</source>
         <translation>Εμφάνιση ημερήσιου ημερολογίου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1005"/>
-        <location filename="../oscar/mainwindow.cpp" line="5163"/>
+        <location filename="../oscar/mainwindow.ui" line="1011"/>
+        <location filename="../oscar/mainwindow.cpp" line="5244"/>
         <source>Import Journal</source>
         <translation type="unfinished">Εισαγωγή Ημερολογίου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1026"/>
+        <location filename="../oscar/mainwindow.ui" line="1032"/>
         <source>Share Profile...</source>
         <translation type="unfinished">Κοινή Χρήση Προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1029"/>
+        <location filename="../oscar/mainwindow.ui" line="1035"/>
         <source>Prepare profile data for sharing with another OSCAR user</source>
         <translation type="unfinished">Προετοιμασία δεδομένων προφίλ για κοινή χρήση με άλλον χρήστη OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1052"/>
+        <location filename="../oscar/mainwindow.ui" line="1058"/>
         <source>Create zip of CPAP data card</source>
         <translation>Δημιουργία zip της κάρτας δεδομένων CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1057"/>
+        <location filename="../oscar/mainwindow.ui" line="1063"/>
         <source>Create zip of OSCAR diagnostic logs</source>
         <translation type="unfinished">Δημιουργία αρχείου zip με διαγνωστικά αρχεία καταγραφής OSCAR</translation>
     </message>
@@ -4204,47 +4401,47 @@ Do you want to continue?</source>
         <translation type="vanished">Δημιουργία φερμουάρ για όλα τα δεδομένα του OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1104"/>
+        <location filename="../oscar/mainwindow.ui" line="1110"/>
         <source>Report an Issue</source>
         <translation>Αναφέρετε ένα πρόβλημα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1109"/>
+        <location filename="../oscar/mainwindow.ui" line="1115"/>
         <source>System Information</source>
         <translation>Πληροφορίες συστήματος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1123"/>
+        <location filename="../oscar/mainwindow.ui" line="1129"/>
         <source>Show Pie Chart on Daily page</source>
         <translation>Εμφάνιση πίνακα πίτας στην ημερήσια σελίδα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="587"/>
+        <location filename="../oscar/mainwindow.ui" line="588"/>
         <source>Advanced</source>
         <translation>Προχωρημένος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1153"/>
+        <location filename="../oscar/mainwindow.ui" line="1159"/>
         <source>Show Personal Data</source>
         <translation type="unfinished">Εμφάνιση Προσωπικών Δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1037"/>
+        <location filename="../oscar/mainwindow.ui" line="1043"/>
         <source>Show Performance Information</source>
         <translation>Εμφάνιση πληροφοριών απόδοσης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="817"/>
+        <location filename="../oscar/mainwindow.ui" line="823"/>
         <source>OSCAR 2 Reference Guide</source>
         <translation type="unfinished">Οδηγός αναφοράς OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1070"/>
+        <location filename="../oscar/mainwindow.ui" line="1076"/>
         <source>CSV Export Wizard</source>
         <translation>Οδηγός εξαγωγής CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1099"/>
+        <location filename="../oscar/mainwindow.ui" line="1105"/>
         <source>Export for Review</source>
         <translation>Εξαγωγή για αναθεώρηση</translation>
     </message>
@@ -4253,23 +4450,23 @@ Do you want to continue?</source>
         <translation type="vanished">Ε&amp;ξοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="691"/>
-        <location filename="../oscar/mainwindow.cpp" line="235"/>
+        <location filename="../oscar/mainwindow.ui" line="692"/>
+        <location filename="../oscar/mainwindow.cpp" line="237"/>
         <source>Exit</source>
         <translation>Εξοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="770"/>
+        <location filename="../oscar/mainwindow.ui" line="771"/>
         <source>Show Debug Pane</source>
         <translation>Εμφάνιση παραθύρου εντοπισμού σφαλμάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="989"/>
+        <location filename="../oscar/mainwindow.ui" line="995"/>
         <source>Daily Calendar</source>
         <translation>Καθημερινό ημερολόγιο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="972"/>
+        <location filename="../oscar/mainwindow.ui" line="978"/>
         <source>Daily Sidebar</source>
         <translation>Ημερήσια πλευρική γραμμή</translation>
     </message>
@@ -4289,7 +4486,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="473"/>
-        <location filename="../oscar/mainwindow.ui" line="686"/>
+        <location filename="../oscar/mainwindow.ui" line="687"/>
         <source>Profiles</source>
         <translation>Προφίλ</translation>
     </message>
@@ -4329,38 +4526,38 @@ Do you want to continue?</source>
         <translation type="unfinished">Πρόσφατα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="519"/>
+        <location filename="../oscar/mainwindow.ui" line="520"/>
         <source>View</source>
         <translation type="unfinished">Προβολή</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="523"/>
+        <location filename="../oscar/mainwindow.ui" line="524"/>
         <source>Reset Graphs</source>
         <translation type="unfinished">Επαναφορά Γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="583"/>
+        <location filename="../oscar/mainwindow.ui" line="584"/>
         <source>Data</source>
         <translation type="unfinished">Δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="591"/>
+        <location filename="../oscar/mainwindow.ui" line="592"/>
         <source>Purge Oximetry Data</source>
         <translation>Δεδομένα καθαρισμού οξυμετρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="597"/>
+        <location filename="../oscar/mainwindow.ui" line="598"/>
         <source>Purge ALL Device Data</source>
         <translation type="unfinished">Εκκαθάριση ΟΛΩΝ των Δεδομένων Συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="602"/>
-        <location filename="../oscar/mainwindow.ui" line="1169"/>
+        <location filename="../oscar/mainwindow.ui" line="603"/>
+        <location filename="../oscar/mainwindow.ui" line="1175"/>
         <source>Purge Current Selected Day</source>
         <translation type="unfinished">Εκκαθάριση Τρέχουσας Επιλεγμένης Ημέρας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="649"/>
+        <location filename="../oscar/mainwindow.ui" line="650"/>
         <source>Time Corrections...</source>
         <translation type="unfinished">Διορθώσεις Ώρας...</translation>
     </message>
@@ -4369,88 +4566,92 @@ Do you want to continue?</source>
         <translation type="obsolete">Ρύθμιση σφαλμάτων ρολογιού συσκευής (ζώνη ώρας, ταξίδι, θερινή ώρα, επαναφορά)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="657"/>
+        <location filename="../oscar/mainwindow.ui" line="658"/>
         <source>Drift Analysis...</source>
         <translation type="unfinished">Ανάλυση Απόκλισης...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="660"/>
+        <location filename="../oscar/mainwindow.ui" line="661"/>
         <source>Analyze and model clock drift over time</source>
         <translation type="unfinished">Ανάλυση και μοντελοποίηση απόκλισης ρολογιού στο χρόνο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="665"/>
+        <location filename="../oscar/mainwindow.ui" line="666"/>
         <source>Import CPAP Card Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων Κάρτας CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="673"/>
         <source>Import from OSCAR...</source>
-        <translation type="unfinished">Εισαγωγή από OSCAR...</translation>
+        <translation type="obsolete">Εισαγωγή από OSCAR...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="676"/>
+        <location filename="../oscar/mainwindow.ui" line="677"/>
         <source>Import profile from file-based OSCAR</source>
         <translation type="unfinished">Εισαγωγή προφίλ από αρχείο OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="681"/>
-        <location filename="../oscar/mainwindow.cpp" line="2315"/>
+        <location filename="../oscar/mainwindow.ui" line="682"/>
+        <location filename="../oscar/mainwindow.cpp" line="2350"/>
         <source>Preferences</source>
         <translation type="unfinished">Προτιμήσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="696"/>
+        <location filename="../oscar/mainwindow.ui" line="697"/>
         <source>View Daily</source>
         <translation type="unfinished">Προβολή Ημερήσια</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="707"/>
+        <location filename="../oscar/mainwindow.ui" line="708"/>
         <source>View Overview</source>
         <translation type="unfinished">Προβολή Επισκόπησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="718"/>
+        <location filename="../oscar/mainwindow.ui" line="719"/>
         <source>View Welcome</source>
         <translation type="unfinished">Προβολή Καλωσορίσματος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="743"/>
+        <location filename="../oscar/mainwindow.ui" line="744"/>
         <source>Use AntiAliasing</source>
         <translation type="unfinished">Χρήση Αντιολίσθησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="748"/>
+        <location filename="../oscar/mainwindow.ui" line="749"/>
         <source>About OSCAR</source>
         <translation type="unfinished">Σχετικά με το OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="756"/>
+        <location filename="../oscar/mainwindow.ui" line="757"/>
         <source>Maximize Toggle</source>
         <translation type="unfinished">Εναλλαγή Μεγιστοποίησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="778"/>
+        <location filename="../oscar/mainwindow.ui" line="779"/>
         <source>Reset Graph Heights</source>
         <translation type="unfinished">Επαναφορά Ύψους Γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="786"/>
+        <location filename="../oscar/mainwindow.ui" line="787"/>
         <source>Take Screenshot</source>
         <translation type="unfinished">Λήψη Στιγμιότυπου Οθόνης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="794"/>
+        <location filename="../oscar/mainwindow.ui" line="795"/>
         <source>Oximetry Wizard</source>
         <translation type="unfinished">Οδηγός οξυμετρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="802"/>
+        <location filename="../oscar/mainwindow.ui" line="803"/>
+        <source>Combined PDF Report...</source>
+        <translation type="unfinished">Συνδυασμένη αναφορά PDF...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.ui" line="808"/>
         <source>Print Report</source>
         <translation type="unfinished">Εκτύπωση Αναφοράς</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="807"/>
+        <location filename="../oscar/mainwindow.ui" line="813"/>
         <source>Edit Profile</source>
         <translation type="unfinished">Επεξεργασία Προφίλ</translation>
     </message>
@@ -4459,230 +4660,230 @@ Do you want to continue?</source>
         <translation type="obsolete">Διαδικτυακός Οδηγός Χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="822"/>
+        <location filename="../oscar/mainwindow.ui" line="828"/>
         <source>Frequently Asked Questions</source>
         <translation type="unfinished">Συχνές Ερωτήσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="827"/>
+        <location filename="../oscar/mainwindow.ui" line="833"/>
         <source>Automatic Oximetry Cleanup</source>
         <translation type="unfinished">Αυτόματος Καθαρισμός Οξυμετρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="832"/>
+        <location filename="../oscar/mainwindow.ui" line="838"/>
         <source>Change User</source>
         <translation type="unfinished">Αλλαγή Χρήστη</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="843"/>
+        <location filename="../oscar/mainwindow.ui" line="849"/>
         <source>Right Sidebar</source>
         <translation type="unfinished">Δεξιά Πλαϊνή Μπάρα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="854"/>
-        <location filename="../oscar/mainwindow.ui" line="857"/>
+        <location filename="../oscar/mainwindow.ui" line="860"/>
+        <location filename="../oscar/mainwindow.ui" line="863"/>
         <source>View Statistics</source>
         <translation>Προβολή στατιστικών στοιχείων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="868"/>
+        <location filename="../oscar/mainwindow.ui" line="874"/>
         <source>View Insights</source>
         <translation type="unfinished">Προβολή Παρατηρήσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="871"/>
+        <location filename="../oscar/mainwindow.ui" line="877"/>
         <source>Show Insights view</source>
         <translation type="unfinished">Εμφάνιση προβολής Παρατηρήσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="876"/>
+        <location filename="../oscar/mainwindow.ui" line="882"/>
         <source>Import ZEO Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων ZEO</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="881"/>
+        <location filename="../oscar/mainwindow.ui" line="887"/>
         <source>Import Dreem Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων Dreem</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="886"/>
+        <location filename="../oscar/mainwindow.ui" line="892"/>
         <source>Import Apple Health Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="891"/>
+        <location filename="../oscar/mainwindow.ui" line="897"/>
         <source>Import RemStar MSeries Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων RemStar MSeries</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="896"/>
+        <location filename="../oscar/mainwindow.ui" line="902"/>
         <source>Sleep Disorder Terms Glossary</source>
         <translation type="unfinished">Γλωσσάριο Όρων Διαταραχών Ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="901"/>
+        <location filename="../oscar/mainwindow.ui" line="907"/>
         <source>Change Language</source>
         <translation type="unfinished">Αλλαγή Γλώσσας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="930"/>
+        <location filename="../oscar/mainwindow.ui" line="936"/>
         <source>Import Somnopose Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων Somnopose</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="935"/>
+        <location filename="../oscar/mainwindow.ui" line="941"/>
         <source>Import Viatom/Wellue Data</source>
         <translation type="unfinished">Εισαγωγή Δεδομένων Viatom/Wellue</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="953"/>
+        <location filename="../oscar/mainwindow.ui" line="959"/>
         <source>Show Line Cursor</source>
         <translation type="unfinished">Εμφάνιση Κέρσορα Γραμμής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1000"/>
+        <location filename="../oscar/mainwindow.ui" line="1006"/>
         <source>Export Journal...</source>
         <translation type="unfinished">Εξαγωγή Ημερολογίου...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1010"/>
+        <location filename="../oscar/mainwindow.ui" line="1016"/>
         <source>Backup Profile...</source>
         <translation type="unfinished">Δημιουργία αντιγράφου ασφαλείας προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1013"/>
+        <location filename="../oscar/mainwindow.ui" line="1019"/>
         <source>Back up the current profile to a .oscar file</source>
         <translation type="unfinished">Δημιουργία αντιγράφου ασφαλείας του τρέχοντος προφίλ σε αρχείο .oscar</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1018"/>
+        <location filename="../oscar/mainwindow.ui" line="1024"/>
         <source>Restore Profile...</source>
         <translation type="unfinished">Επαναφορά προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1021"/>
+        <location filename="../oscar/mainwindow.ui" line="1027"/>
         <source>Restore a profile from a .oscar backup file</source>
         <translation type="unfinished">Επαναφορά προφίλ από αρχείο αντιγράφου ασφαλείας .oscar</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1042"/>
+        <location filename="../oscar/mainwindow.ui" line="1048"/>
         <source>Check database integrity</source>
         <translation type="unfinished">Έλεγχος ακεραιότητας βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1047"/>
+        <location filename="../oscar/mainwindow.ui" line="1053"/>
         <source>Compress database (rarely needed)</source>
         <translation type="unfinished">Συμπίεση βάσης δεδομένων (σπάνια απαιτείται)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1062"/>
+        <location filename="../oscar/mainwindow.ui" line="1068"/>
         <source>Create zip of OSCAR database</source>
         <translation type="unfinished">Δημιουργία zip της βάσης δεδομένων OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1075"/>
+        <location filename="../oscar/mainwindow.ui" line="1081"/>
         <source>Version 1 CSV Reports...</source>
         <translation type="unfinished">Αναφορές CSV Έκδοση 1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1078"/>
+        <location filename="../oscar/mainwindow.ui" line="1084"/>
         <source>Export data in OSCAR 1.7.x CSV format</source>
         <translation type="unfinished">Εξαγωγή δεδομένων σε μορφή CSV του OSCAR 1.7.x</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1083"/>
+        <location filename="../oscar/mainwindow.ui" line="1089"/>
         <source>Manage Reports...</source>
         <translation type="unfinished">Διαχείριση αναφορών...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1086"/>
+        <location filename="../oscar/mainwindow.ui" line="1092"/>
         <source>Manage CSV export report definitions</source>
         <translation type="unfinished">Διαχείριση ορισμών αναφοράς εξαγωγής CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1091"/>
+        <location filename="../oscar/mainwindow.ui" line="1097"/>
         <source>Journal Notes...</source>
         <translation type="unfinished">Σημειώσεις ημερολογίου...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1094"/>
+        <location filename="../oscar/mainwindow.ui" line="1100"/>
         <source>Export journal notes for a date range to HTML or Markdown</source>
         <translation type="unfinished">Εξαγωγή σημειώσεων ημερολογίου για εύρος ημερομηνιών σε HTML ή Markdown</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1120"/>
+        <location filename="../oscar/mainwindow.ui" line="1126"/>
         <source>Show Pie Chart</source>
         <translation type="unfinished">Εμφάνιση γραφήματος πίτας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1131"/>
+        <location filename="../oscar/mainwindow.ui" line="1137"/>
         <source>Standard - CPAP, APAP</source>
         <translation type="unfinished">Τυπικό - CPAP, APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1134"/>
+        <location filename="../oscar/mainwindow.ui" line="1140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Standard graph order, good for CPAP, APAP,  Basic BPAP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Τυπική σειρά γραφημάτων, κατάλληλη για CPAP, APAP, Basic BPAP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1139"/>
+        <location filename="../oscar/mainwindow.ui" line="1145"/>
         <source>Advanced - BPAP, ASV</source>
         <translation type="unfinished">Για προχωρημένους - BPAP, ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1142"/>
+        <location filename="../oscar/mainwindow.ui" line="1148"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Advanced graph order, good for BPAP w/BU, ASV, AVAPS, IVAPS&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Σειρά γραφημάτων για προχωρημένους, κατάλληλη για BPAP w/BU, ASV, AVAPS, IVAPS&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1161"/>
+        <location filename="../oscar/mainwindow.ui" line="1167"/>
         <source>Check For Updates</source>
         <translation type="unfinished">Έλεγχος για ενημερώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1174"/>
+        <location filename="../oscar/mainwindow.ui" line="1180"/>
         <source>Purge Range of Days...</source>
         <translation type="unfinished">Εκκαθάριση εύρους ημερών...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1179"/>
-        <location filename="../oscar/mainwindow.cpp" line="3345"/>
+        <location filename="../oscar/mainwindow.ui" line="1185"/>
+        <location filename="../oscar/mainwindow.cpp" line="3432"/>
         <source>CPAP</source>
         <translation type="unfinished">CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1189"/>
-        <location filename="../oscar/mainwindow.cpp" line="3347"/>
+        <location filename="../oscar/mainwindow.ui" line="1195"/>
+        <location filename="../oscar/mainwindow.cpp" line="3434"/>
         <source>Sleep Stage</source>
         <translation type="unfinished">Φάση ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1194"/>
-        <location filename="../oscar/mainwindow.cpp" line="3348"/>
+        <location filename="../oscar/mainwindow.ui" line="1200"/>
+        <location filename="../oscar/mainwindow.cpp" line="3435"/>
         <source>Position</source>
         <translation type="unfinished">Θέση</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1199"/>
-        <location filename="../oscar/mainwindow.cpp" line="3349"/>
+        <location filename="../oscar/mainwindow.ui" line="1205"/>
+        <location filename="../oscar/mainwindow.cpp" line="3436"/>
         <source>All except Notes</source>
         <translation type="unfinished">Όλα εκτός από σημειώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1204"/>
-        <location filename="../oscar/mainwindow.cpp" line="3350"/>
+        <location filename="../oscar/mainwindow.ui" line="1210"/>
+        <location filename="../oscar/mainwindow.cpp" line="3437"/>
         <source>All including Notes</source>
         <translation type="unfinished">Όλα συμπεριλαμβανομένων των σημειώσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="940"/>
+        <location filename="../oscar/mainwindow.ui" line="946"/>
         <source>Current Days</source>
         <translation>Τρέχουσες ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="884"/>
-        <location filename="../oscar/mainwindow.cpp" line="2255"/>
-        <location filename="../oscar/mainwindow.cpp" line="3985"/>
+        <location filename="../oscar/mainwindow.cpp" line="902"/>
+        <location filename="../oscar/mainwindow.cpp" line="2283"/>
+        <location filename="../oscar/mainwindow.cpp" line="4072"/>
         <source>Welcome</source>
         <translation>καλως ΗΡΘΑΤΕ</translation>
     </message>
@@ -4691,39 +4892,39 @@ Do you want to continue?</source>
         <translation type="vanished">&amp;Σχετικά με</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1392"/>
-        <location filename="../oscar/mainwindow.cpp" line="3537"/>
+        <location filename="../oscar/mainwindow.cpp" line="1410"/>
+        <location filename="../oscar/mainwindow.cpp" line="3624"/>
         <source>Please wait, importing from backup folder(s)...</source>
         <translation>Περιμένετε, εισάγοντας από το φάκελο ή τα αντίγραφα ασφαλείας ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1309"/>
+        <location filename="../oscar/mainwindow.cpp" line="1327"/>
         <source>Import Problem</source>
         <translation>Πρόβλημα εισαγωγής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="233"/>
+        <location filename="../oscar/mainwindow.cpp" line="235"/>
         <source>About</source>
         <translation type="unfinished">Σχετικά</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="422"/>
+        <location filename="../oscar/mainwindow.cpp" line="425"/>
         <source>CSV Export Wizard...</source>
         <translation type="unfinished">Οδηγός Εξαγωγής CSV...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="870"/>
+        <location filename="../oscar/mainwindow.cpp" line="888"/>
         <source>Finishing profile &quot;%1&quot;</source>
         <translation type="unfinished">Ολοκλήρωση προφίλ &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1214"/>
-        <location filename="../oscar/mainwindow.cpp" line="4608"/>
+        <location filename="../oscar/mainwindow.cpp" line="1232"/>
+        <location filename="../oscar/mainwindow.cpp" line="4695"/>
         <source>Importing CPAP data</source>
         <translation type="unfinished">Εισαγωγή δεδομένων CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1309"/>
+        <location filename="../oscar/mainwindow.cpp" line="1327"/>
         <source>Couldn&apos;t find any valid Device Data at
 
 %1</source>
@@ -4732,7 +4933,7 @@ Do you want to continue?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1506"/>
+        <location filename="../oscar/mainwindow.cpp" line="1523"/>
         <source>Please insert your CPAP data card...</source>
         <translation>Εισαγάγετε την κάρτα δεδομένων CPAP ...</translation>
     </message>
@@ -4741,17 +4942,17 @@ Do you want to continue?</source>
         <translation type="vanished">Η πρόσβαση στην εισαγωγή έχει αποκλειστεί κατά τη διάρκεια της επανεκτίμησης.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1629"/>
+        <location filename="../oscar/mainwindow.cpp" line="1644"/>
         <source>Importing Profile </source>
         <translation type="unfinished">Εισαγωγή Προφίλ </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1666"/>
+        <location filename="../oscar/mainwindow.cpp" line="1681"/>
         <source>Import Complete</source>
         <translation type="unfinished">Η Εισαγωγή Ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1667"/>
+        <location filename="../oscar/mainwindow.cpp" line="1682"/>
         <source>Profile &apos;%1&apos; has been successfully imported.
 
 You can now select it from the profile selector.</source>
@@ -4760,67 +4961,67 @@ You can now select it from the profile selector.</source>
 Τώρα μπορείτε να το επιλέξετε από τον επιλογέα προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1333"/>
-        <location filename="../oscar/mainwindow.cpp" line="1680"/>
-        <location filename="../oscar/mainwindow.cpp" line="4511"/>
+        <location filename="../oscar/mainwindow.cpp" line="1351"/>
+        <location filename="../oscar/mainwindow.cpp" line="1695"/>
+        <location filename="../oscar/mainwindow.cpp" line="4598"/>
         <source>Import Failed</source>
         <translation type="unfinished">Η Εισαγωγή Απέτυχε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="162"/>
+        <location filename="../oscar/mainwindow.cpp" line="164"/>
         <source>Filter bookmarks</source>
         <translation type="unfinished">Φιλτράρισμα σελιδοδεικτών</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="163"/>
+        <location filename="../oscar/mainwindow.cpp" line="165"/>
         <source>Clear the filter</source>
         <translation type="unfinished">Καθαρισμός του φίλτρου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="358"/>
+        <location filename="../oscar/mainwindow.cpp" line="360"/>
         <source>Insights</source>
         <translation type="unfinished">Παρατηρήσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="808"/>
+        <location filename="../oscar/mainwindow.cpp" line="826"/>
         <source>Opening %1</source>
         <translation type="unfinished">Άνοιγμα %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="933"/>
-        <location filename="../oscar/mainwindow.cpp" line="4373"/>
+        <location filename="../oscar/mainwindow.cpp" line="951"/>
+        <location filename="../oscar/mainwindow.cpp" line="4460"/>
         <source>%1 (Profile: %2)%3</source>
         <translation type="unfinished">%1 (Προφίλ: %2)%3</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1070"/>
+        <location filename="../oscar/mainwindow.cpp" line="1088"/>
         <source>OSCAR cannot draw its window with either of its graphics engines on this computer.</source>
         <translation type="unfinished">Το OSCAR δεν μπορεί να σχεδιάσει το παράθυρό του με καμία από τις μηχανές γραφικών του σε αυτόν τον υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1071"/>
+        <location filename="../oscar/mainwindow.cpp" line="1089"/>
         <source>Please update your graphics driver, then start OSCAR while holding down the Shift key.</source>
         <translation type="unfinished">Ενημερώστε το πρόγραμμα οδήγησης γραφικών και στη συνέχεια ξεκινήστε το OSCAR κρατώντας πατημένο το πλήκτρο Shift.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1084"/>
+        <location filename="../oscar/mainwindow.cpp" line="1102"/>
         <source>OSCAR could not draw its window using the software graphics engine.</source>
         <translation type="unfinished">Το OSCAR δεν μπόρεσε να σχεδιάσει το παράθυρό του με τη μηχανή γραφικών λογισμικού.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1085"/>
+        <location filename="../oscar/mainwindow.cpp" line="1103"/>
         <source>OSCAR will restart using your graphics card&apos;s OpenGL driver.</source>
         <translation type="unfinished">Το OSCAR θα επανεκκινήσει με το πρόγραμμα οδήγησης OpenGL της κάρτας γραφικών σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1245"/>
-        <location filename="../oscar/mainwindow.cpp" line="4468"/>
+        <location filename="../oscar/mainwindow.cpp" line="1263"/>
+        <location filename="../oscar/mainwindow.cpp" line="4555"/>
         <source>Database Locked</source>
         <translation type="unfinished">Η Βάση Δεδομένων είναι Κλειδωμένη</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1246"/>
-        <location filename="../oscar/mainwindow.cpp" line="4469"/>
+        <location filename="../oscar/mainwindow.cpp" line="1264"/>
+        <location filename="../oscar/mainwindow.cpp" line="4556"/>
         <source>Cannot import data: the OSCAR database is locked by another application.
 
 If you have the database open in a SQLite viewer or editor, please close it and try again.
@@ -4833,8 +5034,8 @@ Error: %1</source>
 Σφάλμα: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1334"/>
-        <location filename="../oscar/mainwindow.cpp" line="4512"/>
+        <location filename="../oscar/mainwindow.cpp" line="1352"/>
+        <location filename="../oscar/mainwindow.cpp" line="4599"/>
         <source>The imported data could not be saved to the database. No data was stored.
 
 If you have the OSCAR database open in another application (e.g., a SQLite viewer or editor), please close it and try again.
@@ -4847,36 +5048,36 @@ Error: %1</source>
 Σφάλμα: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1594"/>
-        <location filename="../oscar/mainwindow.cpp" line="4384"/>
-        <location filename="../oscar/mainwindow.cpp" line="4416"/>
+        <location filename="../oscar/mainwindow.cpp" line="1609"/>
+        <location filename="../oscar/mainwindow.cpp" line="4471"/>
+        <location filename="../oscar/mainwindow.cpp" line="4503"/>
         <source>Please open or create a profile before importing data.</source>
         <translation type="unfinished">Παρακαλώ ανοίξτε ή δημιουργήστε ένα προφίλ πριν από την εισαγωγή δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1646"/>
+        <location filename="../oscar/mainwindow.cpp" line="1661"/>
         <source>Import Cancelled</source>
         <translation type="unfinished">Η εισαγωγή ακυρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1647"/>
+        <location filename="../oscar/mainwindow.cpp" line="1662"/>
         <source>Profile import was cancelled. Any partial data has been removed.</source>
         <translation type="unfinished">Η εισαγωγή προφίλ ακυρώθηκε. Τυχόν μερικά δεδομένα έχουν αφαιρεθεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1681"/>
+        <location filename="../oscar/mainwindow.cpp" line="1696"/>
         <source>Failed to import profile:
 %1</source>
         <translation type="unfinished">Αποτυχία εισαγωγής προφίλ:
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1757"/>
+        <location filename="../oscar/mainwindow.cpp" line="1772"/>
         <source>Different CPAP Machine Detected</source>
         <translation type="unfinished">Εντοπίστηκε Διαφορετική Συσκευή CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1758"/>
+        <location filename="../oscar/mainwindow.cpp" line="1773"/>
         <source>This SD card is from a different machine than the last one imported into this profile.
 
 Last imported: %1
@@ -4891,84 +5092,84 @@ Are you sure you want to import from this card into this profile?</source>
 Είστε σίγουροι ότι θέλετε να εισαγάγετε από αυτή την κάρτα σε αυτό το προφίλ;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1763"/>
+        <location filename="../oscar/mainwindow.cpp" line="1778"/>
         <source>Continue</source>
         <translation type="unfinished">Συνέχεια</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1777"/>
+        <location filename="../oscar/mainwindow.cpp" line="1792"/>
         <source>CPAP Data Located</source>
         <translation>Τα δεδομένα CPAP βρίσκονται</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1812"/>
+        <location filename="../oscar/mainwindow.cpp" line="1827"/>
         <source>Import Reminder</source>
         <translation>Υπενθύμιση εισαγωγής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1828"/>
+        <location filename="../oscar/mainwindow.cpp" line="1843"/>
         <source>Find your CPAP data card</source>
         <translation type="unfinished">Βρείτε την κάρτα δεδομένων CPAP σας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1862"/>
+        <location filename="../oscar/mainwindow.cpp" line="1877"/>
         <source>No supported data was found</source>
         <translation type="unfinished">Δεν βρέθηκαν υποστηριζόμενα δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1885"/>
+        <location filename="../oscar/mainwindow.cpp" line="1900"/>
         <source>Importing Data</source>
         <translation>Εισαγωγή δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2055"/>
+        <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Classic pages</source>
         <translation type="unfinished">Μετάβαση στις κλασικές σελίδες</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2055"/>
+        <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Modern pages</source>
         <translation type="unfinished">Μετάβαση στις σύγχρονες σελίδες</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2076"/>
+        <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to light mode</source>
         <translation type="unfinished">Μετάβαση σε φωτεινή λειτουργία</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2076"/>
+        <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to dark mode</source>
         <translation type="unfinished">Μετάβαση σε σκοτεινή λειτουργία</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2172"/>
+        <location filename="../oscar/mainwindow.cpp" line="2200"/>
         <source>No bookmarks yet. Add them on the Daily page.</source>
         <translation type="unfinished">Δεν υπάρχουν ακόμη σελιδοδείκτες. Προσθέστε τους στη σελίδα Καθημερινά.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2173"/>
+        <location filename="../oscar/mainwindow.cpp" line="2201"/>
         <source>No bookmarks match the filter.</source>
         <translation type="unfinished">Κανένας σελιδοδείκτης δεν ταιριάζει με το φίλτρο.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2315"/>
-        <location filename="../oscar/mainwindow.cpp" line="2377"/>
-        <location filename="../oscar/mainwindow.cpp" line="2412"/>
+        <location filename="../oscar/mainwindow.cpp" line="2350"/>
+        <location filename="../oscar/mainwindow.cpp" line="2414"/>
+        <location filename="../oscar/mainwindow.cpp" line="2449"/>
         <source>Please open or create a profile first.</source>
         <translation type="unfinished">Παρακαλώ ανοίξτε ή δημιουργήστε πρώτα ένα προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2377"/>
+        <location filename="../oscar/mainwindow.cpp" line="2414"/>
         <source>Time Corrections</source>
         <translation type="unfinished">Διορθώσεις Ώρας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2412"/>
+        <location filename="../oscar/mainwindow.cpp" line="2449"/>
         <source>Drift Analysis</source>
         <translation type="unfinished">Ανάλυση Απόκλισης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2437"/>
+        <location filename="../oscar/mainwindow.cpp" line="2474"/>
         <source>This will permanently delete all time corrections for every device in this profile.
 
 Are you sure?</source>
@@ -4977,12 +5178,17 @@ Are you sure?</source>
 Είστε σίγουροι;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2815"/>
+        <location filename="../oscar/mainwindow.cpp" line="2861"/>
+        <source>The screenshot folder &quot;%1&quot; cannot be used. Choose where to save this screenshot.</source>
+        <translation type="unfinished">Ο φάκελος στιγμιοτύπων &quot;%1&quot; δεν μπορεί να χρησιμοποιηθεί. Επιλέξτε πού θα αποθηκευτεί αυτό το στιγμιότυπο.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2872"/>
         <source>Choose where to save screenshot</source>
         <translation>Επιλέξτε από πού να αποθηκεύσετε το στιγμιότυπο οθόνης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2815"/>
+        <location filename="../oscar/mainwindow.cpp" line="2872"/>
         <source>Image files (*.png)</source>
         <translation>Αρχεία εικόνας (*.png)</translation>
     </message>
@@ -4991,110 +5197,110 @@ Are you sure?</source>
         <translation type="vanished">Ο οδηγός χρήσης θα ανοίξει στο προεπιλεγμένο πρόγραμμα περιήγησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2979"/>
+        <location filename="../oscar/mainwindow.cpp" line="3066"/>
         <source>The FAQ is not yet implemented</source>
         <translation>Οι συνήθεις ερωτήσεις δεν έχουν ακόμη εφαρμοστεί</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3150"/>
-        <location filename="../oscar/mainwindow.cpp" line="3170"/>
+        <location filename="../oscar/mainwindow.cpp" line="3237"/>
+        <location filename="../oscar/mainwindow.cpp" line="3257"/>
         <source>If you can read this, the restart command didn&apos;t work. You will have to do it yourself manually.</source>
         <translation>Εάν μπορείτε να διαβάσετε αυτό, η εντολή επανεκκίνησης δεν λειτούργησε. Θα πρέπει να το κάνετε μόνοι σας με το χέρι.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3222"/>
+        <location filename="../oscar/mainwindow.cpp" line="3309"/>
         <source>Purging Data</source>
         <translation type="unfinished">Εκκαθάριση δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3292"/>
+        <location filename="../oscar/mainwindow.cpp" line="3379"/>
         <source>Purging data for %1...</source>
         <translation type="unfinished">Εκκαθάριση δεδομένων για %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3351"/>
+        <location filename="../oscar/mainwindow.cpp" line="3438"/>
         <source>Unknown</source>
         <translation type="unfinished">Αγνωστος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3356"/>
+        <location filename="../oscar/mainwindow.cpp" line="3443"/>
         <source>Confirm Purge</source>
         <translation type="unfinished">Επιβεβαίωση Εκκαθάρισης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3357"/>
+        <location filename="../oscar/mainwindow.cpp" line="3444"/>
         <source>&lt;p&gt;Purge &lt;b&gt;%1&lt;/b&gt; data from &lt;b&gt;%2&lt;/b&gt; to &lt;b&gt;%3&lt;/b&gt; (%4 day(s)).&lt;/p&gt;&lt;p&gt;Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;Εκκαθάριση δεδομένων &lt;b&gt;%1&lt;/b&gt; από &lt;b&gt;%2&lt;/b&gt; έως &lt;b&gt;%3&lt;/b&gt; (%4 ημέρα/ες).&lt;/p&gt;&lt;p&gt;Είστε &lt;b&gt;απολύτως σίγουροι&lt;/b&gt; ότι θέλετε να συνεχίσετε;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3375"/>
+        <location filename="../oscar/mainwindow.cpp" line="3462"/>
         <source>Purging data...</source>
         <translation type="unfinished">Εκκαθάριση δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3387"/>
+        <location filename="../oscar/mainwindow.cpp" line="3474"/>
         <source>Purging %1...</source>
         <translation type="unfinished">Εκκαθάριση %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3401"/>
+        <location filename="../oscar/mainwindow.cpp" line="3488"/>
         <source>Purge Range of Days</source>
         <translation type="unfinished">Εκκαθάριση Εύρους Ημερών</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3402"/>
+        <location filename="../oscar/mainwindow.cpp" line="3489"/>
         <source>No data was found in the selected date range.</source>
         <translation type="unfinished">Δεν βρέθηκαν δεδομένα στο επιλεγμένο εύρος ημερομηνιών.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3409"/>
-        <location filename="../oscar/mainwindow.cpp" line="3693"/>
+        <location filename="../oscar/mainwindow.cpp" line="3496"/>
+        <location filename="../oscar/mainwindow.cpp" line="3780"/>
         <source>Updating daily summaries...</source>
         <translation type="unfinished">Ενημέρωση ημερήσιων συνόψεων...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3429"/>
-        <location filename="../oscar/mainwindow.cpp" line="3732"/>
+        <location filename="../oscar/mainwindow.cpp" line="3516"/>
+        <location filename="../oscar/mainwindow.cpp" line="3819"/>
         <source>Refreshing the display...</source>
         <translation type="unfinished">Ανανέωση της προβολής...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3497"/>
+        <location filename="../oscar/mainwindow.cpp" line="3584"/>
         <source>OSCAR does not recognize the backup data for the following device:</source>
         <translation type="unfinished">Το OSCAR δεν αναγνωρίζει τα δεδομένα αντιγράφου ασφαλείας για την ακόλουθη συσκευή:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3499"/>
+        <location filename="../oscar/mainwindow.cpp" line="3586"/>
         <source>Rebuilding will delete all of this device&apos;s data, and OSCAR may not be able to restore it from the backup. You would then have to import it again from the SD card or your own backups.</source>
         <translation type="unfinished">Η ανακατασκευή θα διαγράψει όλα τα δεδομένα αυτής της συσκευής και το OSCAR ενδέχεται να μην μπορεί να τα επαναφέρει από το αντίγραφο ασφαλείας. Τότε θα έπρεπε να τα εισαγάγετε ξανά από την κάρτα SD ή από τα δικά σας αντίγραφα ασφαλείας.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3600"/>
+        <location filename="../oscar/mainwindow.cpp" line="3687"/>
         <source>ResMed Oximetry Data</source>
         <translation type="unfinished">Δεδομένα οξυμετρίας ResMed</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3601"/>
+        <location filename="../oscar/mainwindow.cpp" line="3688"/>
         <source>OSCAR now shows the times your ResMed device recorded no SpO2 or pulse reading, such as with the finger out of the sensor, as gaps. Data imported by earlier versions filled those times with the last reading, which can show long SpO2 drops that did not happen.</source>
         <translation type="unfinished">Το OSCAR εμφανίζει πλέον ως κενά τα διαστήματα κατά τα οποία η συσκευή ResMed δεν κατέγραψε καμία μέτρηση SpO2 ή σφυγμού, για παράδειγμα με το δάχτυλο έξω από τον αισθητήρα. Τα δεδομένα που εισήχθησαν από παλαιότερες εκδόσεις γέμιζαν αυτά τα διαστήματα με την τελευταία μέτρηση, κάτι που μπορεί να δείχνει μεγάλες πτώσεις SpO2 που δεν συνέβησαν.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3604"/>
+        <location filename="../oscar/mainwindow.cpp" line="3691"/>
         <source>To correct it, rebuild the data of these devices from OSCAR&apos;s backup, or purge it and import it again from the SD card:</source>
         <translation type="unfinished">Για να το διορθώσετε, ανακατασκευάστε τα δεδομένα αυτών των συσκευών από το αντίγραφο ασφαλείας του OSCAR ή εκκαθαρίστε τα και εισαγάγετέ τα ξανά από την κάρτα SD:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3607"/>
+        <location filename="../oscar/mainwindow.cpp" line="3694"/>
         <source>Rebuild Now</source>
         <translation type="unfinished">Ανακατασκευή τώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3608"/>
+        <location filename="../oscar/mainwindow.cpp" line="3695"/>
         <source>Remind Me Later</source>
         <translation type="unfinished">Υπενθύμιση αργότερα</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3609"/>
+        <location filename="../oscar/mainwindow.cpp" line="3696"/>
         <source>Don&apos;t Remind Me</source>
         <translation type="unfinished">Χωρίς υπενθύμιση</translation>
     </message>
@@ -5103,58 +5309,58 @@ Are you sure?</source>
         <translation type="vanished">Δεν υπάρχει βοήθεια.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3907"/>
+        <location filename="../oscar/mainwindow.cpp" line="3994"/>
         <source>Recalculating summaries</source>
         <translation type="unfinished">Επανυπολογισμός συνόψεων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4023"/>
+        <location filename="../oscar/mainwindow.cpp" line="4110"/>
         <source>Apple Health Import</source>
         <translation type="unfinished">Εισαγωγή Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4024"/>
+        <location filename="../oscar/mainwindow.cpp" line="4111"/>
         <source>How much of your Apple Health history should be imported?</source>
         <translation type="unfinished">Πόσο μέρος του ιστορικού σας από το Apple Health πρέπει να εισαχθεί;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4027"/>
+        <location filename="../oscar/mainwindow.cpp" line="4114"/>
         <source>Overlapping CPAP history (recommended)</source>
         <translation type="unfinished">Επικαλυπτόμενο ιστορικό CPAP (προτείνεται)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4029"/>
+        <location filename="../oscar/mainwindow.cpp" line="4116"/>
         <source>Full history</source>
         <translation type="unfinished">Πλήρες ιστορικό</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4051"/>
-        <location filename="../oscar/mainwindow.cpp" line="4120"/>
+        <location filename="../oscar/mainwindow.cpp" line="4138"/>
+        <location filename="../oscar/mainwindow.cpp" line="4207"/>
         <source>%1 (%2 records)</source>
         <translation type="unfinished">%1 (%2 εγγραφές)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4061"/>
+        <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Apple Health Sleep Source</source>
         <translation type="unfinished">Πηγή Ύπνου Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4061"/>
+        <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Choose the source for sleep stages:</source>
         <translation type="unfinished">Επιλέξτε την πηγή για τα στάδια ύπνου:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4071"/>
+        <location filename="../oscar/mainwindow.cpp" line="4158"/>
         <source>Reading Apple Health export...</source>
         <translation type="unfinished">Ανάγνωση εξαγωγής Apple Health...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4102"/>
+        <location filename="../oscar/mainwindow.cpp" line="4189"/>
         <source>No matching Apple Watch source</source>
         <translation type="unfinished">Δεν βρέθηκε αντίστοιχη πηγή Apple Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4104"/>
+        <location filename="../oscar/mainwindow.cpp" line="4191"/>
         <source>Imported %1 sleep session(s) and %2 vitals session(s).
 Skipped %3 already-imported night(s).
 Sleep source: %4</source>
@@ -5163,42 +5369,42 @@ Sleep source: %4</source>
 Πηγή ύπνου: %4</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4113"/>
+        <location filename="../oscar/mainwindow.cpp" line="4200"/>
         <source>Vitals sources: %1</source>
         <translation type="unfinished">Πηγές ζωτικών ενδείξεων: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4114"/>
+        <location filename="../oscar/mainwindow.cpp" line="4201"/>
         <source>none</source>
         <translation type="unfinished">καμία</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4125"/>
+        <location filename="../oscar/mainwindow.cpp" line="4212"/>
         <source>Ignored vitals from: %1</source>
         <translation type="unfinished">Αγνοήθηκαν ζωτικά σημεία από: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4129"/>
+        <location filename="../oscar/mainwindow.cpp" line="4216"/>
         <source>Imported weight for %1 day(s).</source>
         <translation type="unfinished">Έγινε εισαγωγή βάρους για %1 ημέρα(ες).</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4132"/>
+        <location filename="../oscar/mainwindow.cpp" line="4219"/>
         <source>Apple Health Import Summary</source>
         <translation type="unfinished">Σύνοψη εισαγωγής Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4223"/>
+        <location filename="../oscar/mainwindow.cpp" line="4310"/>
         <source>Failed to restart OSCAR. Please restart it manually.</source>
         <translation type="unfinished">Αποτυχία επανεκκίνησης του OSCAR. Παρακαλώ επανεκκινήστε το χειροκίνητα.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4247"/>
+        <location filename="../oscar/mainwindow.cpp" line="4334"/>
         <source> (active)</source>
         <translation type="unfinished"> (ενεργό)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4257"/>
+        <location filename="../oscar/mainwindow.cpp" line="4344"/>
         <source>(none)</source>
         <translation type="unfinished">(κανένα)</translation>
     </message>
@@ -5217,40 +5423,39 @@ Use File ▸ Database ▸ Open to open an existing database.</source>
 Χρησιμοποιήστε Αρχείο ▸ Βάση Δεδομένων ▸ Άνοιγμα για να ανοίξετε μια υπάρχουσα βάση δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4279"/>
+        <location filename="../oscar/mainwindow.cpp" line="4366"/>
         <source>Select OSCAR Database Folder</source>
         <translation type="unfinished">Επιλογή Φακέλου Βάσης Δεδομένων OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4287"/>
-        <location filename="../oscar/mainwindow.cpp" line="4293"/>
+        <location filename="../oscar/mainwindow.cpp" line="4374"/>
+        <location filename="../oscar/mainwindow.cpp" line="4380"/>
         <source>Open Database</source>
         <translation type="unfinished">Άνοιγμα Βάσης Δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4288"/>
+        <location filename="../oscar/mainwindow.cpp" line="4375"/>
         <source>The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.</source>
         <translation type="unfinished">Ο επιλεγμένος φάκελος περιέχει δεδομένα OSCAR 1.x, τα οποία το OSCAR 2 δεν μπορεί να ανοίξει απευθείας.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4289"/>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR...</source>
-        <translation type="unfinished">Για να μεταφέρετε αυτά τα δεδομένα στο OSCAR 2, χρησιμοποιήστε το Αρχείο ▸ Προφίλ ▸ Εισαγωγή από OSCAR...</translation>
+        <translation type="obsolete">Για να μεταφέρετε αυτά τα δεδομένα στο OSCAR 2, χρησιμοποιήστε το Αρχείο ▸ Προφίλ ▸ Εισαγωγή από OSCAR...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4294"/>
+        <location filename="../oscar/mainwindow.cpp" line="4381"/>
         <source>The selected folder does not contain an OSCAR database.
 Please select a folder that contains an oscar.db file.</source>
         <translation type="unfinished">Ο επιλεγμένος φάκελος δεν περιέχει βάση δεδομένων OSCAR.
 Παρακαλώ επιλέξτε έναν φάκελο που περιέχει αρχείο oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4317"/>
+        <location filename="../oscar/mainwindow.cpp" line="4404"/>
         <source>Delete Database</source>
         <translation type="unfinished">Διαγραφή Βάσης Δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4318"/>
+        <location filename="../oscar/mainwindow.cpp" line="4405"/>
         <source>There are no inactive databases in the recent list to delete.
 
 Open databases with File ▸ Database ▸ Open first to add them to the recent list.</source>
@@ -5259,58 +5464,58 @@ Open databases with File ▸ Database ▸ Open first to add them to the recent l
 Ανοίξτε βάσεις δεδομένων με Αρχείο ▸ Βάση Δεδομένων ▸ Άνοιγμα πρώτα για να τις προσθέσετε στην πρόσφατη λίστα.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4532"/>
+        <location filename="../oscar/mainwindow.cpp" line="4619"/>
         <source>Import aborted: %1 file(s) already imported were kept</source>
         <translation type="unfinished">Η εισαγωγή διακόπηκε: %1 αρχείο(α) που είχαν ήδη εισαχθεί διατηρήθηκαν</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4675"/>
+        <location filename="../oscar/mainwindow.cpp" line="4762"/>
         <source>Importing %1 data</source>
         <translation type="unfinished">Εισαγωγή δεδομένων %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4788"/>
+        <location filename="../oscar/mainwindow.cpp" line="4875"/>
         <source>Importing data</source>
         <translation type="unfinished">Εισαγωγή δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4789"/>
+        <location filename="../oscar/mainwindow.cpp" line="4876"/>
         <source>Importing data, as requested on the command line...</source>
         <translation type="unfinished">Εισαγωγή δεδομένων, όπως ζητήθηκε από τη γραμμή εντολών...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4802"/>
+        <location filename="../oscar/mainwindow.cpp" line="4889"/>
         <source>Importing %1 data, as requested on the command line...</source>
         <translation type="unfinished">Εισαγωγή δεδομένων %1, όπως ζητήθηκε από τη γραμμή εντολών...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5082"/>
+        <location filename="../oscar/mainwindow.cpp" line="5163"/>
         <source>Purging oximetry data...</source>
         <translation type="unfinished">Εκκαθάριση δεδομένων οξυμετρίας...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5163"/>
-        <location filename="../oscar/mainwindow.cpp" line="5183"/>
+        <location filename="../oscar/mainwindow.cpp" line="5244"/>
+        <location filename="../oscar/mainwindow.cpp" line="5264"/>
         <source>No profile is currently open.</source>
         <translation type="unfinished">Δεν υπάρχει ανοιχτό προφίλ αυτή τη στιγμή.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5183"/>
+        <location filename="../oscar/mainwindow.cpp" line="5264"/>
         <source>Export Journal</source>
         <translation type="unfinished">Εξαγωγή Ημερολογίου</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5195"/>
+        <location filename="../oscar/mainwindow.cpp" line="5276"/>
         <source>%1&apos;s Journal</source>
         <translation>Εφημερίδα της %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5197"/>
+        <location filename="../oscar/mainwindow.cpp" line="5278"/>
         <source>Choose where to save the journal</source>
         <translation>Επιλέξτε πού να αποθηκεύσετε το ημερολόγιο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5486"/>
+        <location filename="../oscar/mainwindow.cpp" line="5567"/>
         <source>This will compact the database to reclaim unused disk space. It is most useful after deleting profiles.
 
 Current database size: %1
@@ -5327,7 +5532,7 @@ Continue?</source>
 Συνέχεια;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5532"/>
+        <location filename="../oscar/mainwindow.cpp" line="5613"/>
         <source>The database integrity check failed. Compression cannot proceed on a damaged database.
 
 Recommended actions:
@@ -5346,7 +5551,7 @@ For advanced recovery options, see the OSCAR documentation.</source>
 Για προχωρημένες επιλογές ανάκτησης, ανατρέξτε στην τεκμηρίωση του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5552"/>
+        <location filename="../oscar/mainwindow.cpp" line="5633"/>
         <source>Compressing database, please wait...
 
 This may take several minutes for large databases.</source>
@@ -5355,7 +5560,7 @@ This may take several minutes for large databases.</source>
 Αυτό ενδέχεται να διαρκέσει αρκετά λεπτά για μεγάλες βάσεις δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5624"/>
+        <location filename="../oscar/mainwindow.cpp" line="5705"/>
         <source>Compression succeeded but the database file could not be replaced.
 
 The original database is unchanged.</source>
@@ -5364,22 +5569,22 @@ The original database is unchanged.</source>
 Η αρχική βάση δεδομένων παραμένει αναλλοίωτη.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5640"/>
+        <location filename="../oscar/mainwindow.cpp" line="5721"/>
         <source>The compressed database could not be put in place, and OSCAR could not put the original database back.</source>
         <translation type="unfinished">Η συμπιεσμένη βάση δεδομένων δεν μπόρεσε να τοποθετηθεί στη θέση της και το OSCAR δεν μπόρεσε να επαναφέρει την αρχική βάση δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5642"/>
+        <location filename="../oscar/mainwindow.cpp" line="5723"/>
         <source>Your data is safe in this file:</source>
         <translation type="unfinished">Τα δεδομένα σας είναι ασφαλή σε αυτό το αρχείο:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5643"/>
+        <location filename="../oscar/mainwindow.cpp" line="5724"/>
         <source>OSCAR will now close. Before starting OSCAR again, rename that file to oscar.db.</source>
         <translation type="unfinished">Το OSCAR θα κλείσει τώρα. Πριν ξεκινήσετε ξανά το OSCAR, μετονομάστε αυτό το αρχείο σε oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5651"/>
+        <location filename="../oscar/mainwindow.cpp" line="5732"/>
         <source>Compression succeeded but the new file could not be put in place.
 
 The original database has been restored.</source>
@@ -5388,7 +5593,7 @@ The original database has been restored.</source>
 Η αρχική βάση δεδομένων έχει αποκατασταθεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5663"/>
+        <location filename="../oscar/mainwindow.cpp" line="5744"/>
         <source>Database compressed successfully.
 
 Before:    %1
@@ -5405,7 +5610,7 @@ OSCAR will restart when you press OK.</source>
 Το OSCAR θα επανεκκινήσει όταν πατήσετε OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5672"/>
+        <location filename="../oscar/mainwindow.cpp" line="5753"/>
         <source>Database compressed successfully.
 
 Size: %1
@@ -5422,115 +5627,130 @@ OSCAR will restart when you press OK.</source>
 Το OSCAR θα επανεκκινήσει όταν πατήσετε OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5795"/>
+        <location filename="../oscar/mainwindow.cpp" line="5876"/>
         <source>Copy to Clipboard</source>
         <translation type="unfinished">Αντιγραφή στο Πρόχειρο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5170"/>
-        <location filename="../oscar/mainwindow.cpp" line="5197"/>
+        <location filename="../oscar/mainwindow.cpp" line="5251"/>
+        <location filename="../oscar/mainwindow.cpp" line="5278"/>
         <source>XML Files (*.xml)</source>
         <translation>Αρχεία XML (* .xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4537"/>
+        <location filename="../oscar/mainwindow.cpp" line="4624"/>
         <source>There was a problem parsing %1 
 Data File: %2</source>
         <translation type="unfinished">Παρουσιάστηκε πρόβλημα κατά την ανάλυση του %1 
 Αρχείο Δεδομένων: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4541"/>
-        <location filename="../oscar/mainwindow.cpp" line="4544"/>
+        <location filename="../oscar/mainwindow.cpp" line="4628"/>
+        <location filename="../oscar/mainwindow.cpp" line="4631"/>
         <source>There was a problem opening %1 Data File: %2</source>
         <translation type="unfinished">Παρουσιάστηκε πρόβλημα κατά το άνοιγμα του αρχείου δεδομένων %1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4543"/>
+        <location filename="../oscar/mainwindow.cpp" line="4630"/>
         <source>%1 Data Import of %2 file(s) complete</source>
         <translation type="unfinished">Η εισαγωγή δεδομένων %1 από %2 αρχείο(-α) ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4533"/>
-        <location filename="../oscar/mainwindow.cpp" line="4545"/>
+        <location filename="../oscar/mainwindow.cpp" line="4620"/>
+        <location filename="../oscar/mainwindow.cpp" line="4632"/>
         <source>%1 Import Partial Success</source>
         <translation type="unfinished">%1 Μερική Επιτυχία Εισαγωγής</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2972"/>
+        <location filename="../oscar/mainwindow.cpp" line="2897"/>
+        <source>Screenshot copied to the clipboard</source>
+        <translation type="unfinished">Το στιγμιότυπο αντιγράφηκε στο πρόχειρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2905"/>
+        <source>Screenshot saved to file &quot;%1&quot; and copied to the clipboard</source>
+        <translation type="unfinished">Το στιγμιότυπο αποθηκεύτηκε στο αρχείο &quot;%1&quot; και αντιγράφηκε στο πρόχειρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="3059"/>
         <source>The OSCAR 2 Reference Guide will open in your default browser</source>
         <translation type="unfinished">Ο οδηγός αναφοράς OSCAR 2 θα ανοίξει στο προεπιλεγμένο πρόγραμμα περιήγησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4547"/>
+        <location filename="../oscar/mainwindow.cpp" line="4376"/>
+        <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x...</source>
+        <translation type="unfinished">Για να μεταφέρετε αυτά τα δεδομένα στο OSCAR 2, χρησιμοποιήστε Αρχείο ▸ Προφίλ ▸ Εισαγωγή από OSCAR 1.x...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="4634"/>
         <source>%1 Data Import complete</source>
         <translation type="unfinished">Η εισαγωγή δεδομένων %1 ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5154"/>
+        <location filename="../oscar/mainwindow.cpp" line="5235"/>
         <source>You must select and open the profile you wish to modify</source>
         <translation type="unfinished">Πρέπει να επιλέξετε και να ανοίξετε το προφίλ που επιθυμείτε να τροποποιήσετε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5168"/>
+        <location filename="../oscar/mainwindow.cpp" line="5249"/>
         <source>Choose where to read journal</source>
         <translation type="unfinished">Επιλέξτε πού θα διαβαστεί το ημερολόγιο</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5278"/>
+        <location filename="../oscar/mainwindow.cpp" line="5359"/>
         <source>Export review is not yet implemented</source>
         <translation>Η αναθεώρηση εξαγωγής δεν έχει ακόμη εφαρμοστεί</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5288"/>
+        <location filename="../oscar/mainwindow.cpp" line="5369"/>
         <source>Would you like to zip this card?</source>
         <translation>Θα θέλατε να παραλάβετε αυτήν την κάρτα;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5310"/>
-        <location filename="../oscar/mainwindow.cpp" line="5383"/>
-        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5391"/>
+        <location filename="../oscar/mainwindow.cpp" line="5464"/>
+        <location filename="../oscar/mainwindow.cpp" line="5785"/>
         <source>Choose where to save zip</source>
         <translation>Επιλέξτε πού να αποθηκεύσετε το φερμουάρ</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5310"/>
-        <location filename="../oscar/mainwindow.cpp" line="5383"/>
-        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5391"/>
+        <location filename="../oscar/mainwindow.cpp" line="5464"/>
+        <location filename="../oscar/mainwindow.cpp" line="5785"/>
         <source>ZIP files (*.zip)</source>
         <translation>Αρχεία ZIP (* .zip)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5357"/>
-        <location filename="../oscar/mainwindow.cpp" line="5397"/>
+        <location filename="../oscar/mainwindow.cpp" line="5438"/>
+        <location filename="../oscar/mainwindow.cpp" line="5478"/>
         <source>Creating zip...</source>
         <translation>Δημιουργία φερμουάρ ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5342"/>
+        <location filename="../oscar/mainwindow.cpp" line="5423"/>
         <source>Calculating size...</source>
         <translation>Υπολογισμός μεγέθους ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5430"/>
-        <location filename="../oscar/mainwindow.cpp" line="5457"/>
-        <location filename="../oscar/mainwindow.cpp" line="5461"/>
+        <location filename="../oscar/mainwindow.cpp" line="5511"/>
+        <location filename="../oscar/mainwindow.cpp" line="5538"/>
+        <location filename="../oscar/mainwindow.cpp" line="5542"/>
         <source>Check Database Integrity</source>
         <translation type="unfinished">Έλεγχος ακεραιότητας βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5434"/>
-        <location filename="../oscar/mainwindow.cpp" line="5526"/>
+        <location filename="../oscar/mainwindow.cpp" line="5515"/>
+        <location filename="../oscar/mainwindow.cpp" line="5607"/>
         <source>Checking database integrity, please wait...</source>
         <translation type="unfinished">Έλεγχος ακεραιότητας βάσης δεδομένων, παρακαλώ περιμένετε...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5458"/>
+        <location filename="../oscar/mainwindow.cpp" line="5539"/>
         <source>The database integrity check passed. No problems were found.</source>
         <translation type="unfinished">Ο έλεγχος ακεραιότητας της βάσης δεδομένων ολοκληρώθηκε επιτυχώς. Δεν βρέθηκαν προβλήματα.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5462"/>
+        <location filename="../oscar/mainwindow.cpp" line="5543"/>
         <source>The database integrity check found problems. Some data may be missing or corrupted.
 
 The integrity check covers the entire database, which may contain multiple profiles.
@@ -5553,14 +5773,14 @@ For advanced recovery options, see the OSCAR documentation.</source>
 Για προχωρημένες επιλογές ανάκτησης, ανατρέξτε στην τεκμηρίωση του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5485"/>
-        <location filename="../oscar/mainwindow.cpp" line="5500"/>
-        <location filename="../oscar/mainwindow.cpp" line="5531"/>
-        <location filename="../oscar/mainwindow.cpp" line="5577"/>
-        <location filename="../oscar/mainwindow.cpp" line="5623"/>
-        <location filename="../oscar/mainwindow.cpp" line="5639"/>
-        <location filename="../oscar/mainwindow.cpp" line="5650"/>
-        <location filename="../oscar/mainwindow.cpp" line="5678"/>
+        <location filename="../oscar/mainwindow.cpp" line="5566"/>
+        <location filename="../oscar/mainwindow.cpp" line="5581"/>
+        <location filename="../oscar/mainwindow.cpp" line="5612"/>
+        <location filename="../oscar/mainwindow.cpp" line="5658"/>
+        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5720"/>
+        <location filename="../oscar/mainwindow.cpp" line="5731"/>
+        <location filename="../oscar/mainwindow.cpp" line="5759"/>
         <source>Compress Database</source>
         <translation type="unfinished">Συμπίεση Βάσης Δεδομένων</translation>
     </message>
@@ -5573,7 +5793,7 @@ This may take several minutes. Continue?</source>
         <translation type="obsolete">Αυτό θα συμπιέσει τη βάση δεδομένων για να ανακτηθεί αχρησιμοποίητος χώρος στο δίσκο. Είναι πιο χρήσιμο μετά τη διαγραφή προφίλ.\n\nΤρέχον μέγεθος βάσης δεδομένων: %1\n\nΑυτό μπορεί να διαρκέσει αρκετά λεπτά. Συνέχεια;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5578"/>
+        <location filename="../oscar/mainwindow.cpp" line="5659"/>
         <source>Database compression failed:
 %1</source>
         <translation type="unfinished">Η συμπίεση της βάσης δεδομένων απέτυχε:
@@ -5596,28 +5816,28 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="obsolete">Η βάση δεδομένων συμπιέστηκε επιτυχώς.\n\nΜέγεθος: %1\n\nΔεν ανακτήθηκε χώρος — η βάση δεδομένων ήταν ήδη συμπιεσμένη.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5720"/>
+        <location filename="../oscar/mainwindow.cpp" line="5801"/>
         <source>Unable to create zip: the database is locked by another process.</source>
         <translation type="unfinished">Αδυναμία δημιουργίας zip: η βάση δεδομένων είναι κλειδωμένη από άλλη διεργασία.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5729"/>
+        <location filename="../oscar/mainwindow.cpp" line="5810"/>
         <source>Creating %1.zip...</source>
         <translation type="unfinished">Δημιουργία %1.zip...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5765"/>
+        <location filename="../oscar/mainwindow.cpp" line="5846"/>
         <source>Reporting issues is not yet implemented</source>
         <translation>Τα θέματα αναφοράς δεν έχουν ακόμη εφαρμοστεί</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1862"/>
-        <location filename="../oscar/mainwindow.cpp" line="5776"/>
+        <location filename="../oscar/mainwindow.cpp" line="1877"/>
+        <location filename="../oscar/mainwindow.cpp" line="5857"/>
         <source>OSCAR Information</source>
         <translation>Πληροφορίες OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="432"/>
+        <location filename="../oscar/mainwindow.cpp" line="435"/>
         <source>Help Browser</source>
         <translation>Βοήθεια του προγράμματος περιήγησης</translation>
     </message>
@@ -5626,7 +5846,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">%1 (Προφίλ: %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1811"/>
+        <location filename="../oscar/mainwindow.cpp" line="1826"/>
         <source>Please remember to select the root folder or drive letter of your data card, and not a folder inside it.</source>
         <translation>Θυμηθείτε να επιλέξετε τον ριζικό φάκελο ή το γράμμα μονάδας δίσκου της κάρτας δεδομένων σας και όχι έναν φάκελο μέσα σε αυτό.</translation>
     </message>
@@ -5635,12 +5855,12 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">Ανοίξτε πρώτα ένα προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2491"/>
+        <location filename="../oscar/mainwindow.cpp" line="2528"/>
         <source>Check for updates not implemented</source>
         <translation type="unfinished">Ο έλεγχος για ενημερώσεις δεν έχει υλοποιηθεί</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3512"/>
+        <location filename="../oscar/mainwindow.cpp" line="3599"/>
         <source>Are you sure you want to rebuild all CPAP data for the following device:
 
 </source>
@@ -5649,53 +5869,53 @@ No space was reclaimed — the database was already compact.</source>
 </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3523"/>
+        <location filename="../oscar/mainwindow.cpp" line="3610"/>
         <source>For some reason, OSCAR does not have any backups for the following device:</source>
         <translation type="unfinished">Για κάποιο λόγο, το OSCAR δεν έχει αντίγραφα ασφαλείας για την ακόλουθη συσκευή:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3525"/>
+        <location filename="../oscar/mainwindow.cpp" line="3612"/>
         <source>Provided you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your CPAP data&lt;/i&gt;, you can still complete this operation, but you will have to restore from your backups manually.</source>
         <translation>Με την προϋπόθεση ότι έχετε κάνει τα &lt;i&gt; αντίγραφα ασφαλείας &lt;b&gt; δικά σας &lt;/b&gt; για ΟΛΑ τα δεδομένα CPAP &lt;/i&gt;, μπορείτε να ολοκληρώσετε αυτήν την ενέργεια, αλλά θα πρέπει να επαναφέρετε από τα αντίγραφα ασφαλείας σας με μη αυτόματο τρόπο.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3500"/>
-        <location filename="../oscar/mainwindow.cpp" line="3526"/>
+        <location filename="../oscar/mainwindow.cpp" line="3587"/>
+        <location filename="../oscar/mainwindow.cpp" line="3613"/>
         <source>Are you really sure you want to do this?</source>
         <translation>Είστε σίγουροι ότι θέλετε να το κάνετε αυτό;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3540"/>
+        <location filename="../oscar/mainwindow.cpp" line="3627"/>
         <source>Because there are no internal backups to rebuild from, you will have to restore from your own.</source>
         <translation>Επειδή δεν υπάρχουν εσωτερικά αντίγραφα ασφαλείας για την αποκατάσταση, θα πρέπει να αποκαταστήσετε από τη δική σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3653"/>
+        <location filename="../oscar/mainwindow.cpp" line="3740"/>
         <source>Note as a precaution, the backup folder will be left in place.</source>
         <translation>Σημειώστε προληπτικά ότι ο φάκελος δημιουργίας αντιγράφων ασφαλείας θα παραμείνει στη θέση του.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3665"/>
+        <location filename="../oscar/mainwindow.cpp" line="3752"/>
         <source>Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?</source>
         <translation>Είστε &lt;b&gt; απολύτως σίγουροι &lt;/b&gt; που θέλετε να συνεχίσετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4164"/>
+        <location filename="../oscar/mainwindow.cpp" line="4251"/>
         <source>The Glossary will open in your default browser</source>
         <translation>Το Γλωσσάριο θα ανοίξει στο προεπιλεγμένο πρόγραμμα περιήγησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5067"/>
+        <location filename="../oscar/mainwindow.cpp" line="5154"/>
         <source>Are you sure you want to delete oximetry data for %1</source>
         <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε δεδομένα oximetry για %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5076"/>
+        <location filename="../oscar/mainwindow.cpp" line="5157"/>
         <source>&lt;b&gt;Please be aware you can not undo this operation!&lt;/b&gt;</source>
         <translation>&lt;b&gt;Λάβετε υπόψη ότι δεν μπορείτε να αναιρέσετε αυτήν την ενέργεια! &lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5113"/>
+        <location filename="../oscar/mainwindow.cpp" line="5194"/>
         <source>Select the day with valid oximetry data in daily view first.</source>
         <translation>Επιλέξτε την ημέρα με έγκυρα δεδομένα οξυμετρίας σε ημερήσια προβολή πρώτα.</translation>
     </message>
@@ -5704,7 +5924,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">Το προφίλ φόρτωσης &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1305"/>
+        <location filename="../oscar/mainwindow.cpp" line="1323"/>
         <source>Imported %1 CPAP session(s) from
 
 %2</source>
@@ -5713,12 +5933,12 @@ No space was reclaimed — the database was already compact.</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1305"/>
+        <location filename="../oscar/mainwindow.cpp" line="1323"/>
         <source>Import Success</source>
         <translation>Εισαγωγή επιτυχίας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1307"/>
+        <location filename="../oscar/mainwindow.cpp" line="1325"/>
         <source>Already up to date with CPAP data at
 
 %1</source>
@@ -5727,12 +5947,12 @@ No space was reclaimed — the database was already compact.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1307"/>
+        <location filename="../oscar/mainwindow.cpp" line="1325"/>
         <source>Up to date</source>
         <translation>Ενημερωμένος</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1513"/>
+        <location filename="../oscar/mainwindow.cpp" line="1530"/>
         <source>Choose a folder</source>
         <translation>Επιλέξτε ένα φάκελο</translation>
     </message>
@@ -5741,27 +5961,27 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">Δεν έχει επιλεγεί προφίλ για την εισαγωγή.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1598"/>
+        <location filename="../oscar/mainwindow.cpp" line="1613"/>
         <source>Import is already running in the background.</source>
         <translation>Η εισαγωγή εκτελείται ήδη στο παρασκήνιο.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1711"/>
+        <location filename="../oscar/mainwindow.cpp" line="1726"/>
         <source>A %1 file structure for a %2 was located at:</source>
         <translation>Μια δομή αρχείου %1 για ένα %2 βρέθηκε στο:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1713"/>
+        <location filename="../oscar/mainwindow.cpp" line="1728"/>
         <source>A %1 file structure was located at:</source>
         <translation>Μια δομή αρχείου %1 βρισκόταν στη διεύθυνση:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1607"/>
+        <location filename="../oscar/mainwindow.cpp" line="1622"/>
         <source>Would you like to import from this location?</source>
         <translation>Θα θέλατε να εισαγάγετε από αυτήν την τοποθεσία;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1782"/>
+        <location filename="../oscar/mainwindow.cpp" line="1797"/>
         <source>Specify</source>
         <translation>Προσδιορίζω</translation>
     </message>
@@ -5770,17 +5990,17 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">Η πρόσβαση στις προτιμήσεις έχει αποκλειστεί μέχρι να ολοκληρωθεί ο επανυπολογισμός.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2830"/>
+        <location filename="../oscar/mainwindow.cpp" line="2902"/>
         <source>There was an error saving screenshot to file &quot;%1&quot;</source>
         <translation>Παρουσιάστηκε σφάλμα κατά την αποθήκευση του στιγμιότυπου οθόνης στο αρχείο &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2832"/>
+        <location filename="../oscar/mainwindow.cpp" line="2907"/>
         <source>Screenshot saved to file &quot;%1&quot;</source>
         <translation>Το στιγμιότυπο οθόνης αποθηκεύτηκε στο αρχείο &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2965"/>
+        <location filename="../oscar/mainwindow.cpp" line="3052"/>
         <source>The How-To Guide will open in your default browser</source>
         <translation type="unfinished">Ο οδηγός χρήσης θα ανοίξει στο προεπιλεγμένο πρόγραμμα περιήγησης</translation>
     </message>
@@ -5789,59 +6009,59 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="obsolete">Το εγχειρίδιο αναφοράς OSCAR 2 θα ανοίξει στο προεπιλεγμένο πρόγραμμα περιήγησης</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3515"/>
+        <location filename="../oscar/mainwindow.cpp" line="3602"/>
         <source>Please note, that this could result in loss of data if OSCAR&apos;s backups have been disabled.</source>
         <translation>Σημειώστε ότι αυτό θα μπορούσε να οδηγήσει σε απώλεια δεδομένων αν τα αντίγραφα ασφαλείας του OSCAR έχουν απενεργοποιηθεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3541"/>
+        <location filename="../oscar/mainwindow.cpp" line="3628"/>
         <source>Would you like to import from your own backups now? (you will have no data visible for this device until you do)</source>
         <translation type="unfinished">Θέλετε να εισαγάγετε από τα δικά σας αντίγραφα ασφαλείας τώρα; (δεν θα έχετε ορατά δεδομένα για αυτή τη συσκευή μέχρι να το κάνετε)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3655"/>
+        <location filename="../oscar/mainwindow.cpp" line="3742"/>
         <source>OSCAR does not have any backups for this device!</source>
         <translation type="unfinished">Το OSCAR δεν έχει αντίγραφα ασφαλείας για αυτή τη συσκευή!</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3656"/>
+        <location filename="../oscar/mainwindow.cpp" line="3743"/>
         <source>Unless you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your data for this device&lt;/i&gt;, &lt;font size=+2&gt;you will lose this device&apos;s data &lt;b&gt;permanently&lt;/b&gt;!&lt;/font&gt;</source>
         <translation type="unfinished">Εκτός αν έχετε δημιουργήσει &lt;i&gt;τα &lt;b&gt;δικά&lt;/b&gt; σας αντίγραφα ασφαλείας για ΟΛΑ τα δεδομένα σας για αυτή τη συσκευή&lt;/i&gt;, &lt;font size=+2&gt;θα χάσετε τα δεδομένα αυτής της συσκευής &lt;b&gt;μόνιμα&lt;/b&gt;!&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3662"/>
+        <location filename="../oscar/mainwindow.cpp" line="3749"/>
         <source>You are about to &lt;font size=+2&gt;obliterate&lt;/font&gt; OSCAR&apos;s device database for the following device:&lt;/p&gt;</source>
         <translation type="unfinished">Πρόκειται να &lt;font size=+2&gt;διαγράψετε οριστικά&lt;/font&gt; τη βάση δεδομένων συσκευής του OSCAR για την ακόλουθη συσκευή:&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3676"/>
+        <location filename="../oscar/mainwindow.cpp" line="3763"/>
         <source>Purging data for %1 %2...</source>
         <translation type="unfinished">Εκκαθάριση δεδομένων για %1 %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3737"/>
+        <location filename="../oscar/mainwindow.cpp" line="3824"/>
         <source>A file permission error caused the purge process to fail; you will have to delete the following folder manually:</source>
         <translation type="unfinished">Ένα σφάλμα δικαιωμάτων αρχείου προκάλεσε αποτυχία της διαδικασίας εκκαθάρισης· θα πρέπει να διαγράψετε τον ακόλουθο φάκελο χειροκίνητα:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4151"/>
+        <location filename="../oscar/mainwindow.cpp" line="4238"/>
         <source>There was a problem opening MSeries block File: </source>
         <translation>Παρουσιάστηκε πρόβλημα κατά το άνοιγμα του αρχείου MSeries Αρχείο: </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4155"/>
+        <location filename="../oscar/mainwindow.cpp" line="4242"/>
         <source>MSeries Import complete</source>
         <translation>Η εισαγωγή του MSeries ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1780"/>
+        <location filename="../oscar/mainwindow.cpp" line="1795"/>
         <source>Yes</source>
         <translation>Ναí</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1764"/>
-        <location filename="../oscar/mainwindow.cpp" line="1781"/>
-        <location filename="../oscar/mainwindow.cpp" line="3375"/>
+        <location filename="../oscar/mainwindow.cpp" line="1779"/>
+        <location filename="../oscar/mainwindow.cpp" line="1796"/>
+        <location filename="../oscar/mainwindow.cpp" line="3462"/>
         <source>Cancel</source>
         <translation>Ματαíωση</translation>
     </message>
@@ -5849,42 +6069,42 @@ No space was reclaimed — the database was already compact.</source>
 <context>
     <name>MinMaxWidget</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2435"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2477"/>
         <source>Auto-Fit</source>
         <translation>Αυτόματη προσαρμογή</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2436"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2478"/>
         <source>Defaults</source>
         <translation>Προεπιλογές</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2437"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2479"/>
         <source>Override</source>
         <translation>Καταπατώ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2438"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2480"/>
         <source>The Y-Axis scaling mode, &apos;Auto-Fit&apos; for automatic scaling, &apos;Defaults&apos; for settings according to manufacturer, and &apos;Override&apos; to choose your own.</source>
         <translation>Ο τρόπος κλιμάκωσης του άξονα Υ, το &apos;Auto-Fit&apos; για αυτόματη κλιμάκωση, &apos;Defaults&apos; για τις ρυθμίσεις σύμφωνα με τον κατασκευαστή και &apos;Override&apos; για να επιλέξετε το δικό σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2444"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2486"/>
         <source>The Minimum Y-Axis value.. Note this can be a negative number if you wish.</source>
         <translation>Η ελάχιστη τιμή αξόνων Y. Σημειώστε ότι αυτό μπορεί να είναι ένας αρνητικός αριθμός εάν το επιθυμείτε.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2445"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2487"/>
         <source>The Maximum Y-Axis value.. Must be greater than Minimum to work.</source>
         <translation>Η μέγιστη τιμή αξόνων Y .. Πρέπει να είναι μεγαλύτερη από το ελάχιστο για εργασία.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2488"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2530"/>
         <source>Scaling Mode</source>
         <translation>Λειτουργία κλιμάκωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2516"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2558"/>
         <source>This button resets the Min and Max to match the Auto-Fit</source>
         <translation>Αυτό το κουμπί επαναφέρει τα Min και Max για να ταιριάζει με το Auto-Fit</translation>
     </message>
@@ -5897,7 +6117,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation>Επεξεργασία προφίλ χρήστη</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="73"/>
+        <location filename="../oscar/newprofile.ui" line="68"/>
         <source>I agree to all the conditions above.</source>
         <translation>Συμφωνώ με όλες τις παραπάνω προϋποθέσεις.</translation>
     </message>
@@ -5922,222 +6142,221 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">...εις διπλούν...</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="161"/>
+        <location filename="../oscar/newprofile.ui" line="156"/>
         <source>Locale Settings</source>
         <translation>Ρυθμίσεις τοπικού συστήματος</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="220"/>
+        <location filename="../oscar/newprofile.ui" line="215"/>
         <source>Country</source>
         <translation>Χώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="188"/>
+        <location filename="../oscar/newprofile.ui" line="183"/>
         <source>TimeZone</source>
         <translation>Ζώνη ώρας</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="54"/>
         <source>about:blank</source>
-        <translation>about:blank</translation>
+        <translation type="vanished">about:blank</translation>
     </message>
     <message>
         <source>DST Zone</source>
         <translation type="vanished">Ζώνη DST</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="114"/>
+        <location filename="../oscar/newprofile.ui" line="109"/>
         <source>Profile Information</source>
         <translation type="unfinished">Πληροφορίες Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="140"/>
+        <location filename="../oscar/newprofile.ui" line="135"/>
         <source>Profile Name</source>
         <translation type="unfinished">Όνομα Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="252"/>
+        <location filename="../oscar/newprofile.ui" line="247"/>
         <source>Profile Name is required and may be any valid file name. &lt;font color=&quot;red&quot;&gt;For privacy, we recommend you not use your real name as the profile name.&lt;/font&gt; You can change the profile name at any time.</source>
         <translation type="unfinished">Το Όνομα Προφίλ είναι υποχρεωτικό και μπορεί να είναι οποιοδήποτε έγκυρο όνομα αρχείου. &lt;font color=&quot;red&quot;&gt;Για λόγους προστασίας προσωπικών δεδομένων, συνιστούμε να μην χρησιμοποιείτε το πραγματικό σας όνομα ως όνομα προφίλ.&lt;/font&gt; Μπορείτε να αλλάξετε το όνομα προφίλ ανά πάσα στιγμή.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="287"/>
+        <location filename="../oscar/newprofile.ui" line="282"/>
         <source>Personal Information (for reports)</source>
         <translation>Προσωπικές πληροφορίες (για αναφορές)</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="311"/>
+        <location filename="../oscar/newprofile.ui" line="306"/>
         <source>First Name</source>
         <translation>Ονομα</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="321"/>
+        <location filename="../oscar/newprofile.ui" line="316"/>
         <source>Last Name</source>
         <translation>Επίθετο</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="331"/>
+        <location filename="../oscar/newprofile.ui" line="326"/>
         <source>It&apos;s totally ok to fib or skip this, but your rough age is needed to enhance accuracy of certain calculations.</source>
         <translation>Είναι τελείως εντάξει για να περάσετε ή να παραλείψετε αυτό, αλλά η ογκώδης ηλικία σας είναι απαραίτητη για την ενίσχυση της ακρίβειας ορισμένων υπολογισμών.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="334"/>
+        <location filename="../oscar/newprofile.ui" line="329"/>
         <source>D.O.B.</source>
         <translation>Ημερομηνια γεννησης.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="350"/>
+        <location filename="../oscar/newprofile.ui" line="345"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Biological (birth) gender is sometimes needed to enhance the accuracy of a few calculations, feel free to leave this blank and skip any of them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Το βιολογικό (γέννηση) φύλο χρειάζεται μερικές φορές για να αυξήσει την ακρίβεια κάποιων υπολογισμών, μη διστάσετε να αφήσετε αυτό το κενό και να παραλείψετε οποιοδήποτε από αυτά.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="353"/>
+        <location filename="../oscar/newprofile.ui" line="348"/>
         <source>Gender</source>
         <translation>Γένος</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="366"/>
+        <location filename="../oscar/newprofile.ui" line="361"/>
         <source>Male</source>
         <translation>Αρσενικός</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="371"/>
+        <location filename="../oscar/newprofile.ui" line="366"/>
         <source>Female</source>
         <translation>Θηλυκός</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="387"/>
+        <location filename="../oscar/newprofile.ui" line="382"/>
         <source>Height</source>
         <translation>Υψος</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="442"/>
+        <location filename="../oscar/newprofile.ui" line="437"/>
         <source>Metric</source>
         <translation>Μετρικός</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="447"/>
+        <location filename="../oscar/newprofile.ui" line="442"/>
         <source>English</source>
         <translation>Αγγλικά</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="460"/>
+        <location filename="../oscar/newprofile.ui" line="455"/>
         <source>Contact Information</source>
         <translation>Στοιχεία επικοινωνίας</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="487"/>
-        <location filename="../oscar/newprofile.ui" line="835"/>
+        <location filename="../oscar/newprofile.ui" line="482"/>
+        <location filename="../oscar/newprofile.ui" line="830"/>
         <source>Address</source>
         <translation>Διεύθυνση</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="510"/>
-        <location filename="../oscar/newprofile.ui" line="872"/>
+        <location filename="../oscar/newprofile.ui" line="505"/>
+        <location filename="../oscar/newprofile.ui" line="867"/>
         <source>Email</source>
         <translation>διεύθυνση ηλεκτρονικού ταχυδρομείου</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="520"/>
-        <location filename="../oscar/newprofile.ui" line="862"/>
+        <location filename="../oscar/newprofile.ui" line="515"/>
+        <location filename="../oscar/newprofile.ui" line="857"/>
         <source>Phone</source>
         <translation>Τηλέφωνο</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="549"/>
+        <location filename="../oscar/newprofile.ui" line="544"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Personal information is displayed on printed reports and on the Statistics page if &lt;span style=&quot; font-style:italic;&quot;&gt;View/Show Personal Data&lt;/span&gt; menu item is selected. It is not otherwise displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Τα προσωπικά στοιχεία εμφανίζονται στις εκτυπωμένες αναφορές και στη σελίδα Στατιστικών εάν είναι επιλεγμένο το στοιχείο μενού &lt;span style=&quot; font-style:italic;&quot;&gt;Προβολή/Εμφάνιση Προσωπικών Δεδομένων&lt;/span&gt;. Διαφορετικά δεν εμφανίζονται.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="584"/>
+        <location filename="../oscar/newprofile.ui" line="579"/>
         <source>CPAP Treatment Information</source>
         <translation>Πληροφορίες επεξεργασίας CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="611"/>
+        <location filename="../oscar/newprofile.ui" line="606"/>
         <source>Date Diagnosed</source>
         <translation>Ημερομηνία διάγνωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="625"/>
+        <location filename="../oscar/newprofile.ui" line="620"/>
         <source>Untreated AHI</source>
         <translation>Μη επεξεργασμένο AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="639"/>
+        <location filename="../oscar/newprofile.ui" line="634"/>
         <source>CPAP Mode</source>
         <translation>Λειτουργία CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="647"/>
+        <location filename="../oscar/newprofile.ui" line="642"/>
         <source>CPAP</source>
         <translation>CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="652"/>
+        <location filename="../oscar/newprofile.ui" line="647"/>
         <source>APAP</source>
         <translation>APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="657"/>
+        <location filename="../oscar/newprofile.ui" line="652"/>
         <source>Bi-Level</source>
         <translation>Bi-Level</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="662"/>
+        <location filename="../oscar/newprofile.ui" line="657"/>
         <source>ASV</source>
         <translation>ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="670"/>
+        <location filename="../oscar/newprofile.ui" line="665"/>
         <source>RX Pressure</source>
         <translation>Rx Πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="687"/>
+        <location filename="../oscar/newprofile.ui" line="682"/>
         <source>Notes</source>
         <translation type="unfinished">Σημειώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="729"/>
-        <location filename="../oscar/newprofile.ui" line="901"/>
+        <location filename="../oscar/newprofile.ui" line="724"/>
+        <location filename="../oscar/newprofile.ui" line="896"/>
         <source>These fields are for your information and are not displayed other than in this dialog.</source>
         <translation type="unfinished">Αυτά τα πεδία είναι για τη δική σας πληροφόρηση και δεν εμφανίζονται πουθενά εκτός από αυτό το παράθυρο διαλόγου.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="764"/>
+        <location filename="../oscar/newprofile.ui" line="759"/>
         <source>Doctors / Clinic Information</source>
         <translation>Πληροφορίες ιατρών / κλινικών</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="791"/>
+        <location filename="../oscar/newprofile.ui" line="786"/>
         <source>Doctors Name</source>
         <translation>Όνομα Ιατρού</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="808"/>
+        <location filename="../oscar/newprofile.ui" line="803"/>
         <source>Practice Name</source>
         <translation>Όνομα πρακτικής</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="818"/>
+        <location filename="../oscar/newprofile.ui" line="813"/>
         <source>Patient ID</source>
         <translation>Αναγνωριστικό ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1035"/>
+        <location filename="../oscar/newprofile.ui" line="1030"/>
         <source>Cancel</source>
         <translation type="unfinished">Ματαίωση</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1051"/>
+        <location filename="../oscar/newprofile.ui" line="1046"/>
         <source>Back</source>
         <translation type="unfinished">Πίσω</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1067"/>
-        <location filename="../oscar/newprofile.cpp" line="357"/>
-        <location filename="../oscar/newprofile.cpp" line="366"/>
+        <location filename="../oscar/newprofile.ui" line="1062"/>
+        <location filename="../oscar/newprofile.cpp" line="364"/>
+        <location filename="../oscar/newprofile.cpp" line="373"/>
         <source>Next</source>
         <translation type="unfinished">Επόμενο</translation>
     </message>
@@ -6146,7 +6365,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">&amp;Επόμενο</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="462"/>
+        <location filename="../oscar/newprofile.cpp" line="469"/>
         <source>Select Country</source>
         <translation>Επιλέξτε χώρα</translation>
     </message>
@@ -6176,38 +6395,38 @@ No space was reclaimed — the database was already compact.</source>
         <translation>Η χρήση αυτού του λογισμικού είναι εξ ολοκλήρου με δική σας ευθύνη.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="333"/>
+        <location filename="../oscar/newprofile.cpp" line="340"/>
         <source>Profile Name Already In Use</source>
         <translation type="unfinished">Το Όνομα Προφίλ Χρησιμοποιείται Ήδη</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="334"/>
+        <location filename="../oscar/newprofile.cpp" line="341"/>
         <source>The name &quot;%1&quot; is already used by another profile. Please choose a different name.</source>
         <translation type="unfinished">Το όνομα &quot;%1&quot; χρησιμοποιείται ήδη από άλλο προφίλ. Παρακαλώ επιλέξτε διαφορετικό όνομα.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="338"/>
-        <location filename="../oscar/newprofile.cpp" line="343"/>
+        <location filename="../oscar/newprofile.cpp" line="345"/>
+        <location filename="../oscar/newprofile.cpp" line="350"/>
         <source>Rename Failed</source>
         <translation type="unfinished">Αποτυχία μετονομασίας</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="339"/>
+        <location filename="../oscar/newprofile.cpp" line="346"/>
         <source>Could not store the new profile name in the database. The profile keeps its old name.</source>
         <translation type="unfinished">Δεν ήταν δυνατή η αποθήκευση του νέου ονόματος προφίλ στη βάση δεδομένων. Το προφίλ διατηρεί το παλιό του όνομα.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="344"/>
+        <location filename="../oscar/newprofile.cpp" line="351"/>
         <source>Could not rename the profile directory. Check that no files in the profile are open and that you have write permission.</source>
         <translation type="unfinished">Δεν ήταν δυνατή η μετονομασία του καταλόγου προφίλ. Βεβαιωθείτε ότι δεν υπάρχουν ανοιχτά αρχεία στο προφίλ και ότι διαθέτετε δικαιώματα εγγραφής.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="355"/>
+        <location filename="../oscar/newprofile.cpp" line="362"/>
         <source>Finish</source>
         <translation type="unfinished">Τέλος</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="527"/>
+        <location filename="../oscar/newprofile.cpp" line="534"/>
         <source>Close this window</source>
         <translation type="unfinished">Κλείσιμο αυτού του παραθύρου</translation>
     </message>
@@ -6246,12 +6465,12 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">Οι κωδικοί πρόσβασης δεν ταιριάζουν</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="255"/>
+        <location filename="../oscar/newprofile.cpp" line="262"/>
         <source>Profile Changes</source>
         <translation>Προφίλ αλλαγών</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="255"/>
+        <location filename="../oscar/newprofile.cpp" line="262"/>
         <source>Accept and save this information?</source>
         <translation>Αποδεχτείτε και αποθηκεύστε αυτές τις πληροφορίες;</translation>
     </message>
@@ -6429,15 +6648,15 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
     </message>
     <message>
         <location filename="../oscar/overview.ui" line="122"/>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>Custom</source>
         <translation>Επιλέγω</translation>
     </message>
     <message>
         <location filename="../oscar/overview.ui" line="127"/>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>Snapshot</source>
         <translation type="unfinished">Στιγμιότυπο</translation>
     </message>
@@ -6487,12 +6706,12 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
         <translation>Γραφικές παραστάσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="169"/>
+        <location filename="../oscar/overview.cpp" line="172"/>
         <source>[Date Widget]</source>
         <translation type="unfinished">[Γραφικό Στοιχείο Ημερομηνίας]</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="301"/>
+        <location filename="../oscar/overview.cpp" line="305"/>
         <source>Respiratory
 Disturbance
 Index</source>
@@ -6501,7 +6720,7 @@ Index</source>
 Δείκτης</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="303"/>
+        <location filename="../oscar/overview.cpp" line="307"/>
         <source>Apnea
 Hypopnea
 Index</source>
@@ -6510,37 +6729,37 @@ Index</source>
 Δείκτης</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="312"/>
+        <location filename="../oscar/overview.cpp" line="316"/>
         <source>Usage</source>
         <translation>Χρήση</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="312"/>
+        <location filename="../oscar/overview.cpp" line="316"/>
         <source>Usage
 (hours)</source>
         <translation>Χρήση
 (ώρες)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="318"/>
-        <location filename="../oscar/overview.cpp" line="318"/>
+        <location filename="../oscar/overview.cpp" line="322"/>
+        <location filename="../oscar/overview.cpp" line="322"/>
         <source>Session Times</source>
         <translation>Ώρες συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="330"/>
+        <location filename="../oscar/overview.cpp" line="334"/>
         <source>Total Time in Apnea</source>
         <translation>Συνολικός χρόνος στην άπνοια</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="330"/>
+        <location filename="../oscar/overview.cpp" line="334"/>
         <source>Total Time in Apnea
 (Minutes)</source>
         <translation>Συνολικός χρόνος στην άπνοια
 (Λεπτά)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="399"/>
+        <location filename="../oscar/overview.cpp" line="403"/>
         <source>Body
 Mass
 Index</source>
@@ -6549,90 +6768,90 @@ Index</source>
 Δείκτης</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="406"/>
+        <location filename="../oscar/overview.cpp" line="410"/>
         <source>How you felt
 (1-10)</source>
         <translation type="unfinished">Πως αισθάνθηκες
 (0-10) {1-10)?}</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 week</source>
         <translation type="unfinished">1 εβδομάδα</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>2 weeks</source>
         <translation type="unfinished">2 εβδομάδες</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 month</source>
         <translation type="unfinished">1 μήνας</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>3 months</source>
         <translation type="unfinished">3 μήνες</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="455"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
         <source>1 year</source>
         <translation type="unfinished">1 έτος</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>All</source>
         <translation type="unfinished">Όλα</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1W</source>
         <translation type="unfinished">1Ε</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>2W</source>
         <translation type="unfinished">2Ε</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1M</source>
         <translation type="unfinished">1Μ</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>3M</source>
         <translation type="unfinished">3Μ</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1Y</source>
         <translation type="unfinished">1Χ</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="469"/>
+        <location filename="../oscar/overview.cpp" line="506"/>
         <source>Keep the dates now shown as the Custom range</source>
         <translation type="unfinished">Διατήρηση των ημερομηνιών που εμφανίζονται τώρα ως προσαρμοσμένο εύρος</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="964"/>
+        <location filename="../oscar/overview.cpp" line="1010"/>
         <source>1 night</source>
         <translation type="unfinished">1 νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="964"/>
+        <location filename="../oscar/overview.cpp" line="1010"/>
         <source>%1 nights</source>
         <translation type="unfinished">%1 νύχτες</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="253"/>
+        <location filename="../oscar/overview.h" line="274"/>
         <source>Hide All Graphs</source>
         <translation type="unfinished">Απόκρυψη Όλων των Γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="254"/>
+        <location filename="../oscar/overview.h" line="275"/>
         <source>Show All Graphs</source>
         <translation type="unfinished">Εμφάνιση Όλων των Γραφημάτων</translation>
     </message>
@@ -6667,7 +6886,7 @@ Index</source>
 <context>
     <name>OximeterImport</name>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="147"/>
+        <location filename="../oscar/oximeterimport.cpp" line="166"/>
         <source>Oximeter Import Wizard</source>
         <translation>Οδηγός εισαγωγής οξύμετρου</translation>
     </message>
@@ -6757,7 +6976,7 @@ Index</source>
         <translation type="obsolete">Σελίδα Πληροφοριών</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="342"/>
+        <location filename="../oscar/oximeterimport.cpp" line="360"/>
         <source>Cancel</source>
         <translation type="unfinished">Ματαίωση</translation>
     </message>
@@ -6904,17 +7123,17 @@ Index</source>
         <translation type="vanished">Το όνομα του οξυμέτρου είναι διαφορετικό. Εάν έχετε μόνο ένα και το μοιράζεστε μεταξύ των προφίλ, ορίστε το όνομα στην ίδια και στα δύο προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1135"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1244"/>
         <source>&quot;%1&quot;, session %2</source>
         <translation>&quot;%1&quot;, περίοδος %2</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1159"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1268"/>
         <source>Nothing to import</source>
         <translation>Τίποτα για εισαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1160"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1269"/>
         <source>Your oximeter did not have any valid sessions.</source>
         <translation>Το οξύμετρο σας δεν έχει έγκυρες περιόδους σύνδεσης.</translation>
     </message>
@@ -6923,12 +7142,12 @@ Index</source>
         <translation type="vanished">Κλείσε</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1165"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1274"/>
         <source>Waiting for %1 to start</source>
         <translation>Αναμονή για την εκκίνηση του %1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1166"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1275"/>
         <source>Waiting for the device to start the upload process...</source>
         <translation>Αναμονή της συσκευής να ξεκινήσει τη διαδικασία μεταφόρτωσης ...</translation>
     </message>
@@ -6937,7 +7156,7 @@ Index</source>
         <translation type="vanished">Επιλέξτε επιλογή μεταφόρτωσης στο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1169"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1278"/>
         <source>You need to tell your oximeter to begin sending data to the computer.</source>
         <translation>Πρέπει να πείτε στο οξύμετρο σας να αρχίσει να στέλνει δεδομένα στον υπολογιστή.</translation>
     </message>
@@ -6958,152 +7177,153 @@ Index</source>
         <translation type="vanished">Η εισαγωγή του οξυμέτρου ολοκληρώθηκε ..</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="955"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1064"/>
         <source>Select a valid oximetry data file</source>
         <translation>Επιλέξτε ένα έγκυρο αρχείο δεδομένων οξυμετρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="954"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1063"/>
         <source>Oximetry Files (*.spo *.spor *.spo2 *.SpO2 *.dat)</source>
         <translation>Αρχεία οξυμετρίας (*.spo *.spor *.spo2 *.SpO2 *.dat)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="286"/>
+        <location filename="../oscar/oximeterimport.cpp" line="303"/>
         <source>Viatom/Wellue</source>
         <translation type="unfinished">Viatom/Wellue</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="287"/>
+        <location filename="../oscar/oximeterimport.cpp" line="304"/>
         <source>EMAY</source>
         <translation type="unfinished">EMAY</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="288"/>
         <source>Contec CMS50F v3.7+</source>
-        <translation type="unfinished">Contec CMS50F v3.7+</translation>
+        <translation type="obsolete">Contec CMS50F v3.7+</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="289"/>
         <source>Contec CMS50D+/E/F</source>
-        <translation type="unfinished">Contec CMS50D+/E/F</translation>
+        <translation type="obsolete">Contec CMS50D+/E/F</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="290"/>
+        <location filename="../oscar/oximeterimport.cpp" line="308"/>
         <source>ChoiceMMed MD300W1</source>
         <translation type="unfinished">ChoiceMMed MD300W1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="291"/>
+        <location filename="../oscar/oximeterimport.cpp" line="309"/>
         <source>Other oximeter (CSV)</source>
         <translation type="unfinished">Άλλο οξύμετρο (CSV)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Oximeter</source>
         <translation type="unfinished">Οξύμετρο</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Method</source>
         <translation type="unfinished">Μέθοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
+        <location filename="../oscar/oximeterimport.cpp" line="461"/>
         <source>Import</source>
         <translation type="unfinished">Εισαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="384"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Match to CPAP</source>
         <translation type="unfinished">Αντιστοίχιση με CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="339"/>
-        <location filename="../oscar/oximeterimport.cpp" line="447"/>
+        <location filename="../oscar/oximeterimport.cpp" line="357"/>
+        <location filename="../oscar/oximeterimport.cpp" line="474"/>
         <source>About oximetry in OSCAR</source>
         <translation type="unfinished">Σχετικά με την οξυμετρία στο OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="343"/>
+        <location filename="../oscar/oximeterimport.cpp" line="361"/>
         <source>Back</source>
         <translation type="unfinished">Πίσω</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="344"/>
-        <location filename="../oscar/oximeterimport.cpp" line="434"/>
-        <location filename="../oscar/oximeterimport.cpp" line="440"/>
+        <location filename="../oscar/oximeterimport.cpp" line="362"/>
+        <location filename="../oscar/oximeterimport.cpp" line="456"/>
+        <location filename="../oscar/oximeterimport.cpp" line="461"/>
+        <location filename="../oscar/oximeterimport.cpp" line="467"/>
         <source>Next</source>
         <translation type="unfinished">Επόμενο</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="384"/>
+        <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Summary</source>
         <translation type="unfinished">Σύνοψη</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="389"/>
+        <location filename="../oscar/oximeterimport.cpp" line="410"/>
         <source>USB cable</source>
         <translation type="unfinished">Καλώδιο USB</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="389"/>
-        <location filename="../oscar/oximeterimport.cpp" line="479"/>
+        <location filename="../oscar/oximeterimport.cpp" line="410"/>
+        <location filename="../oscar/oximeterimport.cpp" line="506"/>
         <source>Bluetooth</source>
         <translation type="unfinished">Bluetooth</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="390"/>
+        <location filename="../oscar/oximeterimport.cpp" line="411"/>
         <source>Serial cable</source>
         <translation type="unfinished">Σειριακό καλώδιο</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="390"/>
-        <location filename="../oscar/oximeterimport.cpp" line="484"/>
-        <location filename="../oscar/oximeterimport.cpp" line="485"/>
+        <location filename="../oscar/oximeterimport.cpp" line="409"/>
+        <location filename="../oscar/oximeterimport.cpp" line="411"/>
+        <location filename="../oscar/oximeterimport.cpp" line="513"/>
+        <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>Data files</source>
         <translation type="unfinished">Αρχεία δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="425"/>
+        <location filename="../oscar/oximeterimport.cpp" line="447"/>
         <source>Save</source>
         <translation type="unfinished">Αποθήκευση</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="427"/>
+        <location filename="../oscar/oximeterimport.cpp" line="449"/>
         <source>Finish</source>
         <translation type="unfinished">Τέλος</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="429"/>
+        <location filename="../oscar/oximeterimport.cpp" line="451"/>
         <source>Choose files...</source>
         <translation type="unfinished">Επιλογή αρχείων...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="431"/>
+        <location filename="../oscar/oximeterimport.cpp" line="453"/>
         <source>Connect</source>
         <translation type="unfinished">Σύνδεση</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="465"/>
+        <location filename="../oscar/oximeterimport.cpp" line="492"/>
         <source>Which oximeter do you have?</source>
         <translation type="unfinished">Ποιο οξύμετρο έχετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="470"/>
+        <location filename="../oscar/oximeterimport.cpp" line="497"/>
         <source>Choose your model. OSCAR remembers it for next time.</source>
         <translation type="unfinished">Επιλέξτε το μοντέλο σας. Το OSCAR θα το θυμάται για την επόμενη φορά.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="476"/>
+        <location filename="../oscar/oximeterimport.cpp" line="503"/>
         <source>O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</source>
         <translation type="unfinished">O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="477"/>
+        <location filename="../oscar/oximeterimport.cpp" line="504"/>
         <source>USB cable · Bluetooth · Data files</source>
         <translation type="unfinished">Καλώδιο USB · Bluetooth · Αρχεία δεδομένων</translation>
     </message>
@@ -7112,248 +7332,241 @@ Index</source>
         <translation type="obsolete">EMO-80 (οξύμετρο ύπνου Bluetooth)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="478"/>
         <source>EMO-80 only. SleepO2, EMO-90 and EMO-100 are not supported yet</source>
-        <translation type="unfinished">Μόνο EMO-80. Τα SleepO2, EMO-90 και EMO-100 δεν υποστηρίζονται ακόμη</translation>
+        <translation type="obsolete">Μόνο EMO-80. Τα SleepO2, EMO-90 και EMO-100 δεν υποστηρίζονται ακόμη</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="480"/>
         <source>CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
-        <translation type="unfinished">CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
+        <translation type="obsolete">CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="481"/>
-        <location filename="../oscar/oximeterimport.cpp" line="483"/>
         <source>Serial cable · Data files</source>
-        <translation type="unfinished">Σειριακό καλώδιο · Αρχεία δεδομένων</translation>
+        <translation type="obsolete">Σειριακό καλώδιο · Αρχεία δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="482"/>
         <source>CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</source>
-        <translation type="unfinished">CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</translation>
+        <translation type="obsolete">CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="484"/>
+        <location filename="../oscar/oximeterimport.cpp" line="513"/>
         <source>Data files (.dat) saved by its own software</source>
         <translation type="unfinished">Αρχεία δεδομένων (.dat) που αποθηκεύτηκαν από το δικό του λογισμικό</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="485"/>
+        <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row</source>
         <translation type="unfinished">Ένα αρχείο CSV με ημερομηνία και ώρα, SpO2 και σφυγμό σε κάθε γραμμή</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="548"/>
         <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable is marked when OSCAR finds it.</source>
-        <translation type="unfinished">Δεν είστε σίγουροι ποιο είναι; Συνδέστε το καλώδιο του οξυμέτρου: ένα καλώδιο Viatom/Wellue επισημαίνεται όταν το εντοπίσει το OSCAR.</translation>
+        <translation type="obsolete">Δεν είστε σίγουροι ποιο είναι; Συνδέστε το καλώδιο του οξυμέτρου: ένα καλώδιο Viatom/Wellue επισημαίνεται όταν το εντοπίσει το OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="559"/>
+        <location filename="../oscar/oximeterimport.cpp" line="610"/>
+        <location filename="../oscar/oximeterimport.cpp" line="615"/>
         <source>Cable found</source>
         <translation type="unfinished">Βρέθηκε καλώδιο</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="573"/>
+        <location filename="../oscar/oximeterimport.cpp" line="637"/>
         <source>How do you want to import?</source>
         <translation type="unfinished">Πώς θέλετε να κάνετε εισαγωγή;</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="613"/>
+        <location filename="../oscar/oximeterimport.cpp" line="676"/>
         <source>Through the USB cable</source>
         <translation type="unfinished">Μέσω του καλωδίου USB</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="614"/>
+        <location filename="../oscar/oximeterimport.cpp" line="757"/>
         <source>Use the cable that came with the oximeter. Close O2 Insight Pro first.</source>
         <translation type="unfinished">Χρησιμοποιήστε το καλώδιο που συνόδευε το οξύμετρο. Κλείστε πρώτα το O2 Insight Pro.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="615"/>
+        <location filename="../oscar/oximeterimport.cpp" line="677"/>
         <source>Over Bluetooth</source>
         <translation type="unfinished">Μέσω Bluetooth</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="616"/>
+        <location filename="../oscar/oximeterimport.cpp" line="678"/>
         <source>Through its serial cable</source>
         <translation type="unfinished">Μέσω του σειριακού του καλωδίου</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="617"/>
+        <location filename="../oscar/oximeterimport.cpp" line="679"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
         <translation type="unfinished">Ρύθμιση του ρολογιού του οξυμέτρου στην ώρα αυτού του υπολογιστή κατά τη σύνδεση</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="621"/>
+        <location filename="../oscar/oximeterimport.cpp" line="683"/>
         <source>From data files</source>
         <translation type="unfinished">Από αρχεία δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="629"/>
+        <location filename="../oscar/oximeterimport.cpp" line="691"/>
         <source>Oximeter name (optional):</source>
         <translation type="unfinished">Όνομα οξυμέτρου (προαιρετικό):</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="631"/>
-        <location filename="../oscar/oximeterimport.cpp" line="1290"/>
+        <location filename="../oscar/oximeterimport.cpp" line="693"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1399"/>
         <source>Oximeter (CSV)</source>
         <translation type="unfinished">Οξύμετρο (CSV)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="632"/>
+        <location filename="../oscar/oximeterimport.cpp" line="694"/>
         <source>Leave it empty to keep all CSV imports together. Give each of your oximeters its own name to keep their recordings apart.</source>
         <translation type="unfinished">Αφήστε το κενό για να μένουν μαζί όλες οι εισαγωγές CSV. Δώστε σε κάθε οξύμετρό σας δικό του όνομα για να μένουν ξεχωριστές οι καταγραφές τους.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="643"/>
+        <location filename="../oscar/oximeterimport.cpp" line="705"/>
         <source>Accepted format</source>
         <translation type="unfinished">Αποδεκτή μορφή</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="650"/>
+        <location filename="../oscar/oximeterimport.cpp" line="712"/>
         <source>One reading per row: date and time, SpO2 (%), pulse (bpm). Any sampling rate works, because each row has its own time.</source>
         <translation type="unfinished">Μία μέτρηση ανά γραμμή: ημερομηνία και ώρα, SpO2 (%), σφυγμός (bpm). Οποιοσδήποτε ρυθμός δειγματοληψίας λειτουργεί, επειδή κάθε γραμμή έχει τη δική της ώρα.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="652"/>
+        <location filename="../oscar/oximeterimport.cpp" line="714"/>
         <source>Date and time as &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (seconds optional; a &quot;T&quot; between date and time is fine). Local time, unless an offset such as &lt;tt&gt;+01:00&lt;/tt&gt; is given.</source>
         <translation type="unfinished">Ημερομηνία και ώρα ως &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (τα δευτερόλεπτα είναι προαιρετικά· ένα &quot;T&quot; ανάμεσα σε ημερομηνία και ώρα είναι αποδεκτό). Τοπική ώρα, εκτός αν δοθεί μετατόπιση όπως &lt;tt&gt;+01:00&lt;/tt&gt;.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="654"/>
+        <location filename="../oscar/oximeterimport.cpp" line="716"/>
         <source>The header is optional. With one, the columns can be in any order, and date and time can be two columns (&quot;Date&quot;, &quot;Time&quot;).</source>
         <translation type="unfinished">Η κεφαλίδα είναι προαιρετική. Με κεφαλίδα, οι στήλες μπορούν να είναι σε οποιαδήποτε σειρά, και η ημερομηνία και η ώρα μπορούν να είναι δύο στήλες (&quot;Date&quot;, &quot;Time&quot;).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="656"/>
+        <location filename="../oscar/oximeterimport.cpp" line="718"/>
         <source>Comma, semicolon or tab between fields.</source>
         <translation type="unfinished">Κόμμα, ερωτηματικό ή στηλοθέτης ανάμεσα στα πεδία.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="657"/>
+        <location filename="../oscar/oximeterimport.cpp" line="719"/>
         <source>An empty field or 0 means no reading at that moment.</source>
         <translation type="unfinished">Ένα κενό πεδίο ή 0 σημαίνει ότι δεν υπάρχει μέτρηση εκείνη τη στιγμή.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="658"/>
+        <location filename="../oscar/oximeterimport.cpp" line="720"/>
         <source>A pause of more than 5 minutes starts a new recording, so one file can hold several nights.</source>
         <translation type="unfinished">Μια παύση άνω των 5 λεπτών ξεκινά νέα καταγραφή, οπότε ένα αρχείο μπορεί να περιέχει πολλές νύχτες.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="659"/>
+        <location filename="../oscar/oximeterimport.cpp" line="721"/>
         <source>Files saved with &lt;i&gt;Export as CSV&lt;/i&gt; in Wellue&apos;s O2 Insight Pro import as they are.</source>
         <translation type="unfinished">Τα αρχεία που αποθηκεύτηκαν με &lt;i&gt;Export as CSV&lt;/i&gt; στο O2 Insight Pro της Wellue εισάγονται όπως είναι.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="686"/>
+        <location filename="../oscar/oximeterimport.cpp" line="748"/>
         <source>From a CSV file.</source>
         <translation type="unfinished">Από αρχείο CSV.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="687"/>
+        <location filename="../oscar/oximeterimport.cpp" line="749"/>
         <source>From your %1 oximeter.</source>
         <translation type="unfinished">Από το οξύμετρό σας %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="699"/>
         <source>Download straight from the oximeter over the USB cable that came with it, for models that support it. Close Contec&apos;s software first.</source>
-        <translation type="unfinished">Λήψη απευθείας από το οξύμετρο μέσω του καλωδίου USB που το συνόδευε, για τα μοντέλα που το υποστηρίζουν. Κλείστε πρώτα το λογισμικό της Contec.</translation>
+        <translation type="obsolete">Λήψη απευθείας από το οξύμετρο μέσω του καλωδίου USB που το συνόδευε, για τα μοντέλα που το υποστηρίζουν. Κλείστε πρώτα το λογισμικό της Contec.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="701"/>
+        <location filename="../oscar/oximeterimport.cpp" line="770"/>
         <source>Plug in the oximeter&apos;s USB cable, then choose upload in the oximeter&apos;s menu when OSCAR asks.</source>
         <translation type="unfinished">Συνδέστε το καλώδιο USB του οξυμέτρου και, όταν σας το ζητήσει το OSCAR, επιλέξτε αποστολή στο μενού του οξυμέτρου.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="713"/>
+        <location filename="../oscar/oximeterimport.cpp" line="789"/>
         <source>This version of OSCAR can&apos;t read the oximeter&apos;s USB cable.</source>
         <translation type="unfinished">Αυτή η έκδοση του OSCAR δεν μπορεί να διαβάσει το καλώδιο USB του οξυμέτρου.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="714"/>
+        <location filename="../oscar/oximeterimport.cpp" line="790"/>
         <source>Cable found, but OSCAR needs your permission to use it; the next page can set that up.</source>
         <translation type="unfinished">Βρέθηκε καλώδιο, αλλά το OSCAR χρειάζεται την άδειά σας για να το χρησιμοποιήσει· η επόμενη σελίδα μπορεί να τη ρυθμίσει.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="716"/>
+        <location filename="../oscar/oximeterimport.cpp" line="792"/>
         <source>Cable found on USB.</source>
         <translation type="unfinished">Βρέθηκε καλώδιο στο USB.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="717"/>
+        <location filename="../oscar/oximeterimport.cpp" line="793"/>
         <source>No cable found yet. Plug it in; OSCAR waits for it on the next page.</source>
         <translation type="unfinished">Δεν βρέθηκε ακόμη καλώδιο. Συνδέστε το· το OSCAR θα το περιμένει στην επόμενη σελίδα.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="724"/>
+        <location filename="../oscar/oximeterimport.cpp" line="800"/>
         <source>Bluetooth is ready.</source>
         <translation type="unfinished">Το Bluetooth είναι έτοιμο.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="730"/>
+        <location filename="../oscar/oximeterimport.cpp" line="806"/>
         <source>Put the oximeter in standby and close the Wellue/Viatom app on your phone. The oximeter switches itself off after about two minutes without a connection.</source>
         <translation type="unfinished">Θέστε το οξύμετρο σε αναμονή και κλείστε την εφαρμογή Wellue/Viatom στο τηλέφωνό σας. Το οξύμετρο απενεργοποιείται μόνο του μετά από περίπου δύο λεπτά χωρίς σύνδεση.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="732"/>
+        <location filename="../oscar/oximeterimport.cpp" line="808"/>
         <source>Binary data files generated by a Wellue/Viatom app.</source>
         <translation type="unfinished">Δυαδικά αρχεία δεδομένων που δημιουργήθηκαν από εφαρμογή Wellue/Viatom.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="733"/>
+        <location filename="../oscar/oximeterimport.cpp" line="809"/>
         <source>Recordings downloaded over the cable or Bluetooth are kept in your profile&apos;s Oximetry_Data folder, so they can be imported again later. OSCAR can set the oximeter&apos;s clock when it connects, which keeps oximetry in step with CPAP data.</source>
         <translation type="unfinished">Οι καταγραφές που λήφθηκαν μέσω καλωδίου ή Bluetooth φυλάσσονται στον φάκελο Oximetry_Data του προφίλ σας, ώστε να μπορούν να εισαχθούν ξανά αργότερα. Το OSCAR μπορεί να ρυθμίσει το ρολόι του οξυμέτρου κατά τη σύνδεση, ώστε η οξυμετρία να συμβαδίζει με τα δεδομένα CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="738"/>
+        <location filename="../oscar/oximeterimport.cpp" line="814"/>
         <source>Switch the oximeter on and close EMAY&apos;s app on your phone.</source>
         <translation type="unfinished">Ενεργοποιήστε το οξύμετρο και κλείστε την εφαρμογή της EMAY στο τηλέφωνό σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="739"/>
+        <location filename="../oscar/oximeterimport.cpp" line="815"/>
         <source>Recordings OSCAR downloaded earlier (.spo2), in your profile&apos;s Oximetry_Data folder.</source>
         <translation type="unfinished">Καταγραφές που έλαβε νωρίτερα το OSCAR (.spo2), στον φάκελο Oximetry_Data του προφίλ σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="740"/>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes. Only the EMO-80 can be downloaded from; EMAY&apos;s SleepO2, EMO-90 and EMO-100 use a different Bluetooth protocol, which OSCAR doesn&apos;t have yet.</source>
-        <translation type="unfinished">Το OSCAR μπορεί να ρυθμίσει το ρολόι του οξυμέτρου κατά τη σύνδεση και δεν διαγράφει ποτέ καταγραφές από αυτό. Η υποστήριξη EMAY γράφτηκε βάσει της εφαρμογής της EMAY και δεν έχει δοκιμαστεί ακόμη σε συσκευή: ενημερώστε μας πώς πήγε. Λήψη μπορεί να γίνει μόνο από το EMO-80· τα SleepO2, EMO-90 και EMO-100 της EMAY χρησιμοποιούν διαφορετικό πρωτόκολλο Bluetooth, το οποίο το OSCAR δεν διαθέτει ακόμη.</translation>
+        <translation type="obsolete">Το OSCAR μπορεί να ρυθμίσει το ρολόι του οξυμέτρου κατά τη σύνδεση και δεν διαγράφει ποτέ καταγραφές από αυτό. Η υποστήριξη EMAY γράφτηκε βάσει της εφαρμογής της EMAY και δεν έχει δοκιμαστεί ακόμη σε συσκευή: ενημερώστε μας πώς πήγε. Λήψη μπορεί να γίνει μόνο από το EMO-80· τα SleepO2, EMO-90 και EMO-100 της EMAY χρησιμοποιούν διαφορετικό πρωτόκολλο Bluetooth, το οποίο το OSCAR δεν διαθέτει ακόμη.</translation>
     </message>
     <message>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes.</source>
         <translation type="obsolete">Το OSCAR μπορεί να ρυθμίσει το ρολόι του οξυμέτρου κατά τη σύνδεση και δεν διαγράφει ποτέ καταγραφές από αυτό. Η υποστήριξη EMAY γράφτηκε βάσει της εφαρμογής της EMAY και δεν έχει δοκιμαστεί ακόμη σε συσκευή: ενημερώστε μας πώς πήγε.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="747"/>
+        <location filename="../oscar/oximeterimport.cpp" line="822"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row (format below).</source>
         <translation type="unfinished">Ένα αρχείο CSV με ημερομηνία και ώρα, SpO2 και σφυγμό σε κάθε γραμμή (μορφή παρακάτω).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="748"/>
+        <location filename="../oscar/oximeterimport.cpp" line="823"/>
         <source>Each recording is stored at its own time, so there is nothing to match to CPAP data. Recordings already in OSCAR are skipped.</source>
         <translation type="unfinished">Κάθε καταγραφή αποθηκεύεται στη δική της ώρα, οπότε δεν υπάρχει τίποτα για αντιστοίχιση με δεδομένα CPAP. Οι καταγραφές που υπάρχουν ήδη στο OSCAR παραλείπονται.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="752"/>
+        <location filename="../oscar/oximeterimport.cpp" line="827"/>
         <source>MedView .dat files saved by the ChoiceMMed software.</source>
         <translation type="unfinished">Αρχεία MedView .dat που αποθηκεύτηκαν από το λογισμικό της ChoiceMMed.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="753"/>
+        <location filename="../oscar/oximeterimport.cpp" line="828"/>
         <source>If you want to match the recording to CPAP data, import your CPAP data first.</source>
         <translation type="unfinished">Αν θέλετε να αντιστοιχίσετε την καταγραφή με δεδομένα CPAP, εισαγάγετε πρώτα τα δεδομένα CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="756"/>
+        <location filename="../oscar/oximeterimport.cpp" line="834"/>
         <source>Files saved by SpO2Review or a similar program (.spo, .spor, .spo2).</source>
         <translation type="unfinished">Αρχεία που αποθηκεύτηκαν από το SpO2Review ή παρόμοιο πρόγραμμα (.spo, .spor, .spo2).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="759"/>
         <source>OSCAR can&apos;t download yet from Contec&apos;s Bluetooth models, or from newer models whose USB cable isn&apos;t a serial cable. For those, save the recording with Contec&apos;s software and import the file.</source>
-        <translation type="unfinished">Το OSCAR δεν μπορεί ακόμη να κάνει λήψη από τα μοντέλα Bluetooth της Contec ή από νεότερα μοντέλα των οποίων το καλώδιο USB δεν είναι σειριακό καλώδιο. Για αυτά, αποθηκεύστε την καταγραφή με το λογισμικό της Contec και εισαγάγετε το αρχείο.</translation>
+        <translation type="obsolete">Το OSCAR δεν μπορεί ακόμη να κάνει λήψη από τα μοντέλα Bluetooth της Contec ή από νεότερα μοντέλα των οποίων το καλώδιο USB δεν είναι σειριακό καλώδιο. Για αυτά, αποθηκεύστε την καταγραφή με το λογισμικό της Contec και εισαγάγετε το αρχείο.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="806"/>
+        <location filename="../oscar/oximeterimport.cpp" line="890"/>
+        <location filename="../oscar/oximeterimport.cpp" line="906"/>
         <source>%n recording(s) imported into OSCAR.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7361,113 +7574,218 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="808"/>
+        <location filename="../oscar/oximeterimport.cpp" line="908"/>
         <source>No recordings were imported. Go back to download them, or check the download&apos;s messages for what went wrong.</source>
         <translation type="unfinished">Δεν εισήχθησαν καταγραφές. Επιστρέψτε για να τις λάβετε ή δείτε τα μηνύματα της λήψης για να μάθετε τι πήγε στραβά.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="810"/>
-        <location filename="../oscar/oximeterimport.cpp" line="1309"/>
+        <location filename="../oscar/oximeterimport.cpp" line="894"/>
+        <location filename="../oscar/oximeterimport.cpp" line="910"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1418"/>
         <source>Nothing was imported</source>
         <translation type="unfinished">Δεν εισήχθη τίποτα</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="871"/>
+        <location filename="../oscar/oximeterimport.cpp" line="305"/>
+        <source>Contec CMS50 Series (Current Models)</source>
+        <translation type="unfinished">Σειρά Contec CMS50 (Τρέχοντα μοντέλα)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="306"/>
+        <source>Contec CMS50 Series (Older/Obsolete Models)</source>
+        <translation type="unfinished">Σειρά Contec CMS50 (Παλαιότερα/Καταργημένα μοντέλα)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="307"/>
+        <source>Contec RS01</source>
+        <translation type="unfinished">Contec RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="505"/>
+        <source>EMO-80, SleepO2, EMO-90, EMO-100</source>
+        <translation type="unfinished">EMO-80, SleepO2, EMO-90, EMO-100</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="507"/>
+        <source>CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
+        <translation type="unfinished">CMS50F (συμπεριλαμβανομένης της Έκδοσης 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="508"/>
+        <source>USB cable · Serial cable · Bluetooth · Data files</source>
+        <translation type="unfinished">Καλώδιο USB · Σειριακό καλώδιο · Bluetooth · Αρχεία δεδομένων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="509"/>
+        <source>CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300</source>
+        <translation type="unfinished">CMS50D+, CMS50E, CMS50F (παλαιότερα μοντέλα), Pulox PO-200/300</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="510"/>
+        <source>Serial cable · Bluetooth · Data files</source>
+        <translation type="unfinished">Σειριακό καλώδιο · Bluetooth · Αρχεία δεδομένων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="511"/>
+        <source>Sleep apnea screen meter: SpO2, pulse and nasal airflow</source>
+        <translation type="unfinished">Συσκευή ελέγχου για άπνοια ύπνου: SpO2, σφυγμός και ρινική ροή αέρα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="512"/>
+        <source>USB cable · Data files</source>
+        <translation type="unfinished">Καλώδιο USB · Αρχεία δεδομένων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="559"/>
+        <source>Contec CMS50 Series
+Current Models</source>
+        <translation type="unfinished">Σειρά Contec CMS50
+Τρέχοντα μοντέλα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="560"/>
+        <source>Contec CMS50 Series
+Older/Obsolete Models</source>
+        <translation type="unfinished">Σειρά Contec CMS50
+Παλαιότερα/Καταργημένα μοντέλα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="592"/>
+        <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable, a Contec Version 2 cable and an RS01 are marked when OSCAR finds them.</source>
+        <translation type="unfinished">Δεν είστε σίγουροι ποιο είναι; Συνδέστε το καλώδιο του οξύμετρού σας: ένα καλώδιο Viatom/Wellue, ένα καλώδιο Contec Έκδοσης 2 και ένα RS01 επισημαίνονται όταν το OSCAR τα εντοπίσει.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="622"/>
+        <source>Device found</source>
+        <translation type="unfinished">Βρέθηκε συσκευή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="755"/>
+        <source>For Version 2 models (CMS50E/F, Pulox PO-400, Beurer PO 80 and others whose cable is a plain USB cable). Switch the oximeter on and close Contec&apos;s software first. New: please report how it goes.</source>
+        <translation type="unfinished">Για μοντέλα Έκδοσης 2 (CMS50E/F, Pulox PO-400, Beurer PO 80 και άλλα των οποίων το καλώδιο είναι απλό καλώδιο USB). Πρώτα ενεργοποιήστε το οξύμετρο και κλείστε το λογισμικό της Contec. Νέο: παρακαλούμε αναφέρετε πώς πήγε.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="767"/>
+        <source>Download straight from the oximeter over the USB cable that came with it, for models whose cable is a USB-to-serial cable. Close Contec&apos;s software first. Version 2 models: use &quot;Through the USB cable&quot; instead.</source>
+        <translation type="unfinished">Λήψη απευθείας από το οξύμετρο μέσω του καλωδίου USB που το συνόδευε, για μοντέλα των οποίων το καλώδιο είναι καλώδιο USB-σε-σειριακό. Πρώτα κλείστε το λογισμικό της Contec. Μοντέλα Έκδοσης 2: χρησιμοποιήστε αντί αυτού την επιλογή «Μέσω του καλωδίου USB».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="816"/>
+        <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s and Contec&apos;s apps and hasn&apos;t been tried on a device yet: please report how it goes, with OSCAR&apos;s debug log if it fails.</source>
+        <translation type="unfinished">Το OSCAR μπορεί να ρυθμίσει το ρολόι του οξυμέτρου κατά τη σύνδεση και δεν διαγράφει ποτέ εγγραφές από αυτό. Η υποστήριξη EMAY γράφτηκε με βάση τις εφαρμογές της EMAY και της Contec και δεν έχει δοκιμαστεί ακόμη σε συσκευή: παρακαλούμε αναφέρετε πώς πήγε, μαζί με το αρχείο καταγραφής αποσφαλμάτωσης του OSCAR αν αποτύχει.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="831"/>
+        <source>For models with Bluetooth LE. Switch the oximeter on, turn on its wireless setting if it has one, and close Contec&apos;s app on your phone. This is new and hasn&apos;t been tried on a device yet: please report how it goes.</source>
+        <translation type="unfinished">Για μοντέλα με Bluetooth LE. Ενεργοποιήστε το οξύμετρο, ενεργοποιήστε τη ρύθμιση ασύρματης σύνδεσης αν διαθέτει, και κλείστε την εφαρμογή της Contec στο τηλέφωνό σας. Αυτό είναι νέο και δεν έχει δοκιμαστεί ακόμη σε συσκευή: παρακαλούμε αναφέρετε πώς πήγε.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="837"/>
+        <source>Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter.</source>
+        <translation type="unfinished">Τα μοντέλα Έκδοσης 2, των οποίων το καλώδιο είναι απλό καλώδιο USB και όχι USB-σε-σειριακό, διαβάζονται μέσω του καλωδίου USB στην καρτέλα Τρέχοντα μοντέλα. Μέσω του καλωδίου USB και μέσω Bluetooth, το OSCAR δεν διαγράφει ποτέ εγγραφές από το οξύμετρο.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="892"/>
+        <source>No recordings were imported. Go back to import them, or check the list&apos;s messages for what went wrong.</source>
+        <translation type="unfinished">Δεν εισήχθη καμία εγγραφή. Επιστρέψτε για να τις εισαγάγετε ή ελέγξτε τα μηνύματα της λίστας για να δείτε τι πήγε στραβά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="971"/>
         <source>Please wait until the oximeter has finished uploading. Do not unplug it.</source>
         <translation type="unfinished">Περιμένετε μέχρι το οξύμετρο να ολοκληρώσει την αποστολή. Μην το αποσυνδέσετε.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="904"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1008"/>
         <source>The Viatom/Wellue data files were imported into OSCAR.</source>
         <translation type="unfinished">Τα αρχεία δεδομένων Viatom/Wellue εισήχθησαν στο OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="952"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1061"/>
         <source>Oximetry Files (*.dat)</source>
         <translation type="unfinished">Αρχεία οξυμετρίας (*.dat)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="953"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1062"/>
         <source>Recordings OSCAR downloaded (*.spo2)</source>
         <translation type="unfinished">Καταγραφές που έλαβε το OSCAR (*.spo2)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="971"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1080"/>
         <source>No Oximetry module could parse the given file:</source>
         <translation>Καμία μονάδα Οξυμετρίας δεν θα μπορούσε να αναλύσει το δεδομένο αρχείο:</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1006"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1115"/>
         <source>Try again</source>
         <translation type="unfinished">Δοκιμάστε ξανά</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1061"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1170"/>
         <source>Looking for the oximeter on its cable...</source>
         <translation type="unfinished">Αναζήτηση του οξυμέτρου στο καλώδιό του...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1090"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1199"/>
         <source>Connecting to your %1</source>
         <translation type="unfinished">Σύνδεση με το %1 σας</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1099"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1208"/>
         <source>No oximeter was found on a serial cable. Check that it is plugged in and switched on, and that no other program is using it.</source>
         <translation type="unfinished">Δεν βρέθηκε οξύμετρο σε σειριακό καλώδιο. Ελέγξτε ότι είναι συνδεδεμένο και ενεργοποιημένο και ότι κανένα άλλο πρόγραμμα δεν το χρησιμοποιεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1111"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1220"/>
         <source>Connecting to %1...</source>
         <translation type="unfinished">Σύνδεση με %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1168"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1277"/>
         <source>Select upload on your oximeter</source>
         <translation type="unfinished">Επιλέξτε αποστολή στο οξύμετρό σας</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1170"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1279"/>
         <source>Please connect your oximeter, enter its menu and select upload to commence data transfer...</source>
         <translation type="unfinished">Συνδέστε το οξύμετρό σας, μπείτε στο μενού του και επιλέξτε αποστολή για να ξεκινήσει η μεταφορά δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1192"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1301"/>
         <source>The oximeter did not start sending.</source>
         <translation type="unfinished">Το οξύμετρο δεν άρχισε να στέλνει.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1199"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1308"/>
         <source>%1 is uploading data...</source>
         <translation type="unfinished">Το %1 στέλνει δεδομένα...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1200"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1309"/>
         <source>Please wait until the oximeter upload process completes. Do not unplug your oximeter.</source>
         <translation type="unfinished">Περιμένετε μέχρι να ολοκληρωθεί η αποστολή από το οξύμετρο. Μην αποσυνδέσετε το οξύμετρό σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1217"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1326"/>
         <source>Oximeter import completed.</source>
         <translation type="unfinished">Η εισαγωγή από το οξύμετρο ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1235"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1344"/>
         <source>Choose CSV oximetry files</source>
         <translation type="unfinished">Επιλέξτε αρχεία οξυμετρίας CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1236"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1345"/>
         <source>CSV files (*.csv *.txt);;All files (*)</source>
         <translation type="unfinished">Αρχεία CSV (*.csv *.txt);;Όλα τα αρχεία (*)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1260"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1369"/>
         <source>%1: %2 more line(s) could not be read</source>
         <translation type="unfinished">%1: %2 ακόμη γραμμή(ές) δεν διαβάστηκαν</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1292"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1401"/>
         <source>%n recording(s) imported into OSCAR as &quot;%1&quot;.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7475,12 +7793,12 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1294"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1403"/>
         <source>No recordings were imported.</source>
         <translation type="unfinished">Δεν εισήχθησαν καταγραφές.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1297"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1406"/>
         <source>%n recording(s) were already in OSCAR.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7488,12 +7806,12 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1300"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1409"/>
         <source>Problems found:</source>
         <translation type="unfinished">Προβλήματα που βρέθηκαν:</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1305"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1414"/>
         <source>... and %n more.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7501,12 +7819,22 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1358"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1459"/>
+        <source>Contec RS01 recordings</source>
+        <translation type="unfinished">Εγγραφές Contec RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="1467"/>
+        <source>OSCAR copies each recording into your profile before reading it, and never writes to the RS01. Each recording carries its own start time. SpO2, pulse and the pleth wave are shown as the RS01 recorded them. The nasal airflow is shown from its resting level, with breathing in upwards, and is not smoothed.</source>
+        <translation type="unfinished">Το OSCAR αντιγράφει κάθε εγγραφή στο προφίλ σας πριν τη διαβάσει και δεν γράφει ποτέ στο RS01. Κάθε εγγραφή έχει τη δική της ώρα έναρξης. Το SpO2, ο σφυγμός και η κυματομορφή pleth εμφανίζονται όπως τα κατέγραψε το RS01. Η ρινική ροή αέρα εμφανίζεται με αφετηρία το επίπεδο ηρεμίας της, με την εισπνοή προς τα πάνω, και χωρίς εξομάλυνση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="1499"/>
         <source>These recordings carry their own start time, so there is nothing to match to CPAP data.</source>
         <translation type="unfinished">Αυτές οι καταγραφές έχουν τη δική τους ώρα έναρξης, οπότε δεν υπάρχει τίποτα για αντιστοίχιση με δεδομένα CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1365"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1506"/>
         <source>Import finished</source>
         <translation type="unfinished">Η εισαγωγή ολοκληρώθηκε</translation>
     </message>
@@ -7523,17 +7851,17 @@ Index</source>
         <translation type="vanished">Η εισαγωγή ζωντανής οξυμετρίας έχει σταματήσει</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1332"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1441"/>
         <source>Oximeter Session %1</source>
         <translation>Οξυμετρική συνεδρία %1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="449"/>
+        <location filename="../oscar/oximeterimport.cpp" line="476"/>
         <source>OSCAR gives you the ability to track Oximetry data alongside CPAP session data, which can give valuable insight into the effectiveness of CPAP treatment. It will also work standalone with your Pulse Oximeter, allowing you to store, track and review your recorded data.</source>
         <translation>Το OSCAR σάς δίνει τη δυνατότητα να παρακολουθείτε τα δεδομένα οξυμετρίας παράλληλα με τα δεδομένα της συνεδρίας CPAP, τα οποία μπορούν να δώσουν πολύτιμη εικόνα της αποτελεσματικότητας της θεραπείας με CPAP. Θα λειτουργεί επίσης αυτόνομα με το παλμικό οξύμετρο σας, επιτρέποντάς σας να αποθηκεύετε, να παρακολουθείτε και να ελέγχετε τα καταγεγραμμένα δεδομένα σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="451"/>
+        <location filename="../oscar/oximeterimport.cpp" line="478"/>
         <source>If you are trying to sync oximetry and CPAP data, please make sure you imported your CPAP sessions first before proceeding!</source>
         <translation>Αν προσπαθείτε να συγχρονίσετε δεδομένα οξυμετρίας και CPAP, βεβαιωθείτε ότι έχετε εισαγάγει πρώτα τις συνεδρίες CPAP πριν προχωρήσετε!</translation>
     </message>
@@ -7562,12 +7890,12 @@ Index</source>
         <translation type="vanished">Η Ζωντανή Εισαγωγή σταμάτησε</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1505"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1646"/>
         <source>%1 session(s) on %2, starting at %3</source>
         <translation>%1 συνεδρία (ες) στο %2, ξεκινώντας από %3</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1509"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1650"/>
         <source>No CPAP data available on %1</source>
         <translation>Δεν υπάρχουν διαθέσιμα δεδομένα CPAP στο %1</translation>
     </message>
@@ -7584,27 +7912,27 @@ Index</source>
         <translation type="vanished">Θέλω να χρησιμοποιήσω την ώρα που κατέγραψε ο υπολογιστής μου για αυτή τη συνεδρία ζωντανής οξυμετρίας.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1403"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1544"/>
         <source>I need to set the time manually, because my oximeter doesn&apos;t have an internal clock.</source>
         <translation>Πρέπει να ρυθμίσω την ώρα χειροκίνητα, επειδή το οξύμετρο μου δεν διαθέτει εσωτερικό ρολόι.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1473"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1614"/>
         <source>it overlaps the recording by %1%.</source>
         <translation type="unfinished">επικαλύπτει την καταγραφή κατά %1%.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1475"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1616"/>
         <source>its length is closest to the recording&apos;s, on the last night with CPAP data.</source>
         <translation type="unfinished">η διάρκειά της είναι η πλησιέστερη σε αυτή της καταγραφής, την τελευταία νύχτα με δεδομένα CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1477"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1618"/>
         <source>Suggested: the CPAP session starting %1, because %2 Choose another below if it isn&apos;t right.</source>
         <translation type="unfinished">Πρόταση: η συνεδρία CPAP που ξεκινά στις %1, επειδή %2 Επιλέξτε άλλη παρακάτω αν δεν είναι σωστή.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1587"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1728"/>
         <source>Something went wrong getting session data</source>
         <translation>Κάτι πήγε στραβά με την απόκτηση δεδομένων συνόδου</translation>
     </message>
@@ -7613,7 +7941,7 @@ Index</source>
         <translation type="vanished">Καλώς ήλθατε στον Οδηγό εισαγωγής οξύμετρου</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="448"/>
+        <location filename="../oscar/oximeterimport.cpp" line="475"/>
         <source>Pulse Oximeters are medical devices used to measure blood oxygen saturation. During extended Apnea events and abnormal breathing patterns, blood oxygen saturation levels can drop significantly, and can indicate issues that need medical attention.</source>
         <translation>Τα παλμικά οξύμετρα είναι ιατρικές συσκευές που χρησιμοποιούνται για τη μέτρηση του κορεσμού οξυγόνου στο αίμα. Κατά τη διάρκεια εκτεταμένων περιπτώσεων άπνοιας και μη φυσιολογικών ρυθμών αναπνοής, τα επίπεδα κορεσμού οξυγόνου στο αίμα μπορούν να μειωθούν σημαντικά και μπορεί να υποδεικνύουν ζητήματα που χρειάζονται ιατρική φροντίδα.</translation>
     </message>
@@ -7630,7 +7958,7 @@ Index</source>
         <translation type="vanished">Μπορεί επίσης να διαβάσει από τα αρχεία .dat του οξυμέτρου ChoiceMMed MD300W1.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="450"/>
+        <location filename="../oscar/oximeterimport.cpp" line="477"/>
         <source>Please remember:</source>
         <translation>Παρακαλώ θυμηθείτε:</translation>
     </message>
@@ -7639,12 +7967,12 @@ Index</source>
         <translation type="vanished">Σημαντικές σημειώσεις:</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="757"/>
+        <location filename="../oscar/oximeterimport.cpp" line="835"/>
         <source>Contec CMS50D+ devices do not have an internal clock, and do not record a starting time. If you do not have a CPAP session to link a recording to, you will have to enter the start time manually after the import process is completed.</source>
         <translation>Οι συσκευές Contec CMS50D + δεν διαθέτουν εσωτερικό ρολόι και δεν καταγράφουν χρόνο έναρξης. Αν δεν έχετε μια περίοδο λειτουργίας CPAP για να συνδέσετε μια εγγραφή, θα πρέπει να εισαγάγετε την ώρα έναρξης με το χέρι μετά την ολοκλήρωση της διαδικασίας εισαγωγής.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="452"/>
+        <location filename="../oscar/oximeterimport.cpp" line="479"/>
         <source>Even for devices with an internal clock, it is still recommended to get into the habit of starting oximeter records at the same time as CPAP sessions, because CPAP internal clocks tend to drift over time, and not all can be reset easily.</source>
         <translation>Ακόμα και για συσκευές με εσωτερικό ρολόι, συνιστάται ακόμη να έχετε τη συνήθεια να εκκινείτε αρχεία οξυμέτρου ταυτόχρονα με τις συνεδρίες CPAP, επειδή τα εσωτερικά ρολόγια CPAP τείνουν να μετακινούνται με την πάροδο του χρόνου και δεν μπορούν να επαναληφθούν εύκολα όλα.</translation>
     </message>
@@ -7686,6 +8014,300 @@ Index</source>
     <message>
         <source>Serial Port</source>
         <translation type="vanished">Σειριακή θύρα</translation>
+    </message>
+</context>
+<context>
+    <name>PdfReportDialog</name>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="66"/>
+        <source>Combined PDF Report</source>
+        <translation type="unfinished">Συνδυασμένη αναφορά PDF</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="72"/>
+        <source>Period</source>
+        <translation type="unfinished">Περίοδος</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 7 days</source>
+        <translation type="unfinished">Τελευταίες 7 ημέρες</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 30 days</source>
+        <translation type="unfinished">Τελευταίες 30 ημέρες</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 90 days</source>
+        <translation type="unfinished">Τελευταίες 90 ημέρες</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>From</source>
+        <translation type="unfinished">Από</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="78"/>
+        <source>Counted back from the last night with CPAP data</source>
+        <translation type="unfinished">Μετρώντας αντίστροφα από την τελευταία νύχτα με δεδομένα CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="90"/>
+        <source>to</source>
+        <translation type="unfinished">έως</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="95"/>
+        <source>Include</source>
+        <translation type="unfinished">Συμπερίληψη</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="98"/>
+        <source>Statistics of the period</source>
+        <translation type="unfinished">Στατιστικά της περιόδου</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="101"/>
+        <source>Changes to device settings</source>
+        <translation type="unfinished">Αλλαγές στις ρυθμίσεις της συσκευής</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="102"/>
+        <source>Oximetry (if there is data)</source>
+        <translation type="unfinished">Οξυμετρία (αν υπάρχουν δεδομένα)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="103"/>
+        <source>Device information</source>
+        <translation type="unfinished">Πληροφορίες συσκευής</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="109"/>
+        <source>Overview: the graphs now shown on the Overview tab, over the period</source>
+        <translation type="unfinished">Επισκόπηση: τα γραφήματα που εμφανίζονται τώρα στην καρτέλα Επισκόπηση, για την περίοδο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="112"/>
+        <source>Daily: each night as the Daily tab prints it</source>
+        <translation type="unfinished">Ημερήσια: κάθε νύχτα όπως την εκτυπώνει η καρτέλα Ημερήσια</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last night</source>
+        <translation type="unfinished">Τελευταία νύχτα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last 3</source>
+        <translation type="unfinished">Τελευταίες 3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last 7</source>
+        <translation type="unfinished">Τελευταίες 7</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>All nights of the period</source>
+        <translation type="unfinished">Όλες οι νύχτες της περιόδου</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="127"/>
+        <source>Personal data</source>
+        <translation type="unfinished">Προσωπικά δεδομένα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="129"/>
+        <source>Device serial numbers</source>
+        <translation type="unfinished">Σειριακοί αριθμοί συσκευών</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="133"/>
+        <source>Your name and contact details are printed, because View &gt; Show Personal Data is on.</source>
+        <translation type="unfinished">Το όνομα και τα στοιχεία επικοινωνίας σας εκτυπώνονται, επειδή η επιλογή Προβολή &gt; Εμφάνιση προσωπικών δεδομένων είναι ενεργή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="134"/>
+        <source>Your name and contact details are left out, because View &gt; Show Personal Data is off.</source>
+        <translation type="unfinished">Το όνομα και τα στοιχεία επικοινωνίας σας παραλείπονται, επειδή η επιλογή Προβολή &gt; Εμφάνιση προσωπικών δεδομένων είναι ανενεργή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="143"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Άκυρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="144"/>
+        <source>Create Report...</source>
+        <translation type="unfinished">Δημιουργία αναφοράς...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="225"/>
+        <source>All nights of the period (%1)</source>
+        <translation type="unfinished">Όλες οι νύχτες της περιόδου (%1)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="231"/>
+        <source>No nights with CPAP data in this period</source>
+        <translation type="unfinished">Δεν υπάρχουν νύχτες με δεδομένα CPAP σε αυτή την περίοδο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="232"/>
+        <source>About %1 pages</source>
+        <translation type="unfinished">Περίπου %1 σελίδες</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="244"/>
+        <source>%1 to %2</source>
+        <translation type="unfinished">%1 έως %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="245"/>
+        <source>OSCAR report %1</source>
+        <translation type="unfinished">Αναφορά OSCAR %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="246"/>
+        <source>OSCAR report %1 %2</source>
+        <translation type="unfinished">Αναφορά OSCAR %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="261"/>
+        <source>Save PDF Report</source>
+        <translation type="unfinished">Αποθήκευση αναφοράς PDF</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="262"/>
+        <source>PDF files (*.pdf)</source>
+        <translation type="unfinished">Αρχεία PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="267"/>
+        <source>Creating the report...</source>
+        <translation type="unfinished">Δημιουργία της αναφοράς...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="271"/>
+        <source>Cancelling...</source>
+        <translation type="unfinished">Ακύρωση...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
+        <source>The report is saved.</source>
+        <translation type="unfinished">Η αναφορά αποθηκεύτηκε.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="295"/>
+        <source>Open</source>
+        <translation type="unfinished">Άνοιγμα</translation>
+    </message>
+</context>
+<context>
+    <name>PdfReportWriter</name>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="105"/>
+        <source>There are no CPAP nights between these dates.</source>
+        <translation type="unfinished">Δεν υπάρχουν νύχτες CPAP μεταξύ αυτών των ημερομηνιών.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="111"/>
+        <source>Could not create a temporary PDF.</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η δημιουργία προσωρινού PDF.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="122"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="284"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="289"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="293"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="295"/>
+        <source>Could not write %1.</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η εγγραφή του %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="160"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="238"/>
+        <source>Statistics...</source>
+        <translation type="unfinished">Στατιστικά...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="175"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="245"/>
+        <source>Overview...</source>
+        <translation type="unfinished">Επισκόπηση...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="192"/>
+        <source>OSCAR Report</source>
+        <translation type="unfinished">Αναφορά OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="193"/>
+        <source>%1 to %2</source>
+        <translation type="unfinished">%1 έως %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="200"/>
+        <source>Nights with CPAP data</source>
+        <translation type="unfinished">Νύχτες με δεδομένα CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="203"/>
+        <source>Created</source>
+        <translation type="unfinished">Δημιουργήθηκε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="204"/>
+        <source>Contents</source>
+        <translation type="unfinished">Περιεχόμενα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="205"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Page</source>
+        <translation type="unfinished">Σελίδα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="214"/>
+        <source>Statistics</source>
+        <translation type="unfinished">Στατιστικά</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="219"/>
+        <source>%1 nights, %2 to %3</source>
+        <translation type="unfinished">%1 νύχτες, %2 έως %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Index of nights</source>
+        <translation type="unfinished">Ευρετήριο νυχτών</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
+        <source>last page</source>
+        <translation type="unfinished">τελευταία σελίδα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="257"/>
+        <source>Night %1 of %2...</source>
+        <translation type="unfinished">Νύχτα %1 από %2...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="261"/>
+        <source>Could not show the night of %1 on the Daily tab.</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η εμφάνιση της νύχτας της %1 στην καρτέλα Ημερήσια.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="273"/>
+        <source>Index of nights...</source>
+        <translation type="unfinished">Ευρετήριο νυχτών...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Night</source>
+        <translation type="unfinished">Νύχτα</translation>
     </message>
 </context>
 <context>
@@ -8039,12 +8661,12 @@ as this is the only value available on summary-only days.</source>
         <translation>Γενικές Ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3295"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3388"/>
         <source>Daily view navigation buttons will skip over days without data records</source>
         <translation>Τα κουμπιά πλοήγησης ημερήσιας προβολής θα παραλείψουν τις ημέρες χωρίς την εγγραφή δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3298"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3391"/>
         <source>Skip over Empty Days</source>
         <translation>Παράλειψη στις ημέρες άδειες</translation>
     </message>
@@ -8336,7 +8958,7 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2271"/>
         <location filename="../oscar/preferencesdialog.ui" line="2370"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="1981"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="2044"/>
         <source>Reset Channel</source>
         <translation type="unfinished">Επαναφορά καναλιού</translation>
     </message>
@@ -8346,102 +8968,165 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
         <translation>Εμφάνιση ειδοποίησης υπενθύμισης κατάργησης κάρτας στο τερματισμό λειτουργίας του OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2487"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2473"/>
+        <source>Save screenshots to:</source>
+        <translation type="unfinished">Αποθήκευση στιγμιότυπων οθόνης σε:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2483"/>
+        <source>Where a screenshot (F12) goes.
+Clipboard only: nothing is saved, paste the picture where you need it.
+Ask each time: choose the file name and folder for every screenshot.
+OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
+A folder I choose: saved in the folder named below.</source>
+        <translation type="unfinished">Πού αποθηκεύεται ένα στιγμιότυπο οθόνης (F12).
+Μόνο πρόχειρο: δεν αποθηκεύεται τίποτα, επικολλήστε την εικόνα όπου τη χρειάζεστε.
+Ερώτηση κάθε φορά: επιλέξτε όνομα αρχείου και φάκελο για κάθε στιγμιότυπο.
+Φάκελος δεδομένων OSCAR: αποθηκεύεται στον φάκελο Screenshots του φακέλου δεδομένων OSCAR.
+Φάκελος της επιλογής μου: αποθηκεύεται στον φάκελο που ορίζεται παρακάτω.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2491"/>
+        <source>Clipboard only</source>
+        <translation type="unfinished">Μόνο πρόχειρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2496"/>
+        <source>Ask each time</source>
+        <translation type="unfinished">Ερώτηση κάθε φορά</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2501"/>
+        <source>OSCAR Data folder</source>
+        <translation type="unfinished">Φάκελος δεδομένων OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2506"/>
+        <source>A folder I choose</source>
+        <translation type="unfinished">Φάκελος της επιλογής μου</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2531"/>
+        <source>Folder:</source>
+        <translation type="unfinished">Φάκελος:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2541"/>
+        <source>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</source>
+        <translation type="unfinished">Ο φάκελος όπου αποθηκεύονται τα στιγμιότυπα οθόνης. Αν δεν μπορεί να χρησιμοποιηθεί κατά τη λήψη ενός στιγμιότυπου, το OSCAR ρωτά πού να γίνει η αποθήκευση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2548"/>
+        <source>Browse...</source>
+        <translation type="unfinished">Αναζήτηση...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2557"/>
+        <source>Copies each saved screenshot to the clipboard as well, ready to paste.</source>
+        <translation type="unfinished">Αντιγράφει επίσης κάθε αποθηκευμένο στιγμιότυπο οθόνης στο πρόχειρο, έτοιμο για επικόλληση.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2560"/>
+        <source>Also copy the screenshot to the clipboard</source>
+        <translation type="unfinished">Αντιγραφή του στιγμιότυπου οθόνης και στο πρόχειρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2580"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
         <translation type="unfinished">Εμφάνιση της σελίδας Παρατηρήσεις: της καρτέλας της, του πλακιδίου της στο Καλωσόρισμα και της καταχώρισής της στο μενού Προβολή. Αποεπιλέξτε για απόκρυψη των Παρατηρήσεων.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2490"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2583"/>
         <source>Show Insights page</source>
         <translation type="unfinished">Εμφάνιση σελίδας Παρατηρήσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2592"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2685"/>
         <source>Check for new version every</source>
         <translation>Ελέγξτε για κάθε νέα έκδοση</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2615"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2708"/>
         <source>days.</source>
         <translation>ημέρες.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2645"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2738"/>
         <source>Last Checked For Updates: </source>
         <translation>Τελευταία Έλεγχος για ενημερώσεις: </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2658"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2751"/>
         <source>TextLabel</source>
         <translation>Ετικέτα κειμένου</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2755"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2848"/>
         <source>Graph Settings</source>
         <translation>Ρυθμίσεις γραφήματος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2771"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2864"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which tab to open on loading a profile. (Note: It will default to Profile if OSCAR is set to not open a profile on startup)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ποια καρτέλα ανοίγει κατά τη φόρτωση ενός προφίλ. (Σημείωση: Το προεπιλεγμένο προφίλ θα είναι εάν το OSCAR δεν έχει ανοίξει ένα προφίλ κατά την εκκίνηση)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2855"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2948"/>
         <source>Daily Graph Height</source>
         <translation type="unfinished">Ύψος γραφημάτων στα Καθημερινά</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3029"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3122"/>
         <source>Bar Tops</source>
         <translation>διάγραμμα ράβδων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3034"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3127"/>
         <source>Line Chart</source>
         <translation>Γράφημα γραμμής</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3048"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3141"/>
         <source>Default display height of Daily graphs in pixels</source>
         <translation type="unfinished">Προεπιλεγμένο ύψος προβολής των γραφημάτων στα Καθημερινά σε εικονοστοιχεία</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3067"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3160"/>
         <source>Overview Graph Height</source>
         <translation type="unfinished">Ύψος γραφημάτων στη Συνολική εικόνα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3083"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3176"/>
         <source>Default display height of Overview graphs in pixels</source>
         <translation type="unfinished">Προεπιλεγμένο ύψος προβολής των γραφημάτων στη Συνολική εικόνα σε εικονοστοιχεία</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3159"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3252"/>
         <source>Overview Linecharts</source>
         <translation>Επισκόπηση Linecharts</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2522"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2615"/>
         <source>Try changing this from the default setting (Desktop OpenGL) if you experience rendering problems with OSCAR&apos;s graphs.</source>
         <translation>Δοκιμάστε να την αλλάξετε από την προεπιλεγμένη ρύθμιση (Desktop OpenGL) αν αντιμετωπίζετε προβλήματα εμφάνισης με τα γραφήματα του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3104"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3197"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This makes scrolling when zoomed in easier on sensitive bidirectional TouchPads&lt;/p&gt;&lt;p&gt;50ms is recommended value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Αυτό κάνει την κύλιση όταν διευρύνεται ευκολότερα στις ευαίσθητες επισημάνσεις διπλής κατεύθυνσης. 50ms είναι η συνιστώμενη τιμή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2963"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3056"/>
         <source>How long you want the tooltips to stay visible.</source>
         <translation>Πόσο καιρό θέλετε οι συμβουλές εργαλείων να παραμένουν ορατές.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2951"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3044"/>
         <source>Scroll Dampening</source>
         <translation>Μετακινηθείτε</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2941"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3034"/>
         <source>Tooltip Timeout</source>
         <translation>Εργαλείο λήξης χρόνου</translation>
     </message>
@@ -8450,24 +9135,24 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
         <translation type="vanished">Προεπιλεγμένο ύψος προβολής γραφικών σε εικονοστοιχεία</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3021"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3114"/>
         <source>Graph Tooltips</source>
         <translation>Γραφήματα εργαλείων γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2897"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2990"/>
         <source>The visual method of displaying waveform overlay flags.
 </source>
         <translation>Η οπτική μέθοδος εμφάνισης σημαιών επικάλυψης κυματομορφής.
 </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2902"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2995"/>
         <source>Standard Bars</source>
         <translation>ιστογράμματα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2907"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3000"/>
         <source>Top Markers</source>
         <translation>Κορυφαίοι δείκτες</translation>
     </message>
@@ -8642,129 +9327,128 @@ p, li { white-space: pre-wrap; }
 &lt;p align=&quot;justify&quot; style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans&apos;; font-size:10pt;&quot;&gt;Η διαδικασία σειριακής εισαγωγής λαμβάνει την ώρα έναρξης από την πρώτη συνεδρία CPAP της προηγούμενης νύχτας. (Θυμηθείτε να εισαγάγετε πρώτα τα δεδομένα CPAP σας!)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2469"/>
         <source>Always save screenshots in the OSCAR Data folder</source>
-        <translation>Πάντα να αποθηκεύετε στιγμιότυπα οθόνης στο φάκελο OSCAR Data</translation>
+        <translation type="vanished">Πάντα να αποθηκεύετε στιγμιότυπα οθόνης στο φάκελο OSCAR Data</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2476"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2569"/>
         <source>Adds New, Open, Recent, and Delete items to File &gt; Database.
 Intended for support staff and developers.</source>
         <translation type="unfinished">Προσθέτει στοιχεία Νέο, Άνοιγμα, Πρόσφατα και Διαγραφή στο Αρχείο &gt; Βάση Δεδομένων.
 Προορίζεται για το προσωπικό υποστήριξης και τους προγραμματιστές.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2480"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2573"/>
         <source>Add database menu items</source>
         <translation type="unfinished">Προσθήκη στοιχείων μενού βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2544"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2637"/>
         <source>Check For Updates</source>
         <translation type="unfinished">Έλεγχος για Ενημερώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2559"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2652"/>
         <source>You are using a test version of OSCAR. Test versions check for updates automatically at least once every seven days.  You may set the interval to less than seven days.</source>
         <translation type="unfinished">Χρησιμοποιείτε μια δοκιμαστική έκδοση του OSCAR. Οι δοκιμαστικές εκδόσεις ελέγχουν αυτόματα για ενημερώσεις τουλάχιστον μία φορά κάθε επτά ημέρες. Μπορείτε να ορίσετε το διάστημα σε λιγότερο από επτά ημέρες.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2577"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2670"/>
         <source>Automatically check for updates</source>
         <translation type="unfinished">Αυτόματος έλεγχος για ενημερώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2599"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2692"/>
         <source>How often OSCAR should check for updates.</source>
         <translation type="unfinished">Πόσο συχνά το OSCAR πρέπει να ελέγχει για ενημερώσεις.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2680"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2773"/>
         <source>If you are interested in helping test new features and bugfixes early, click here.</source>
         <translation type="unfinished">Εάν ενδιαφέρεστε να βοηθήσετε στη δοκιμή νέων λειτουργιών και διορθώσεων σφαλμάτων νωρίς, κάντε κλικ εδώ.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2696"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2789"/>
         <source>If you would like to help test early versions of OSCAR, please see the Wiki page about testing OSCAR.  We welcome everyone who would like to test OSCAR, help develop OSCAR, and help with translations to existing or new languages. https://www.sleepfiles.com/OSCAR</source>
         <translation type="unfinished">Εάν θέλετε να βοηθήσετε στη δοκιμή πρώιμων εκδόσεων του OSCAR, παρακαλούμε δείτε τη σελίδα Wiki σχετικά με τη δοκιμή του OSCAR. Καλωσορίζουμε όλους όσους θέλουν να δοκιμάσουν το OSCAR, να βοηθήσουν στην ανάπτυξή του και να βοηθήσουν με μεταφράσεις σε υπάρχουσες ή νέες γλώσσες. https://www.sleepfiles.com/OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2761"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2854"/>
         <source>On Opening</source>
         <translation>Στο άνοιγμα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2774"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2778"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2867"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2871"/>
         <source>Profile</source>
         <translation>Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2783"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2822"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2876"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2915"/>
         <source>Welcome</source>
         <translation>καλως ΗΡΘΑΤΕ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2788"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2827"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2881"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2920"/>
         <source>Daily</source>
         <translation>Καθημερινά</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2798"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2837"/>
-        <location filename="../oscar/preferencesdialog.ui" line="3507"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2891"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2930"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3644"/>
         <source>Statistics</source>
         <translation>Στατιστική</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2806"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2899"/>
         <source>Switch Tabs</source>
         <translation>Μεταβείτε στις καρτέλες</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2817"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2910"/>
         <source>No change</source>
         <translation>Καμία αλλαγή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2845"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2938"/>
         <source>After Import</source>
         <translation>Μετά την εισαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2871"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2964"/>
         <source>Overlay Flags</source>
         <translation>Σημαίες επικάλυψης</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2881"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2974"/>
         <source>Line Thickness</source>
         <translation>Πάχος γραμμής</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2917"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3010"/>
         <source>The pixel thickness of line plots</source>
         <translation>Το πάχος εικονοστοιχείων των διαγραμμάτων γραμμής</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3169"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3262"/>
         <source>Grid Line Darkness</source>
         <translation type="unfinished">Σκοτεινότητα Γραμμών Πλέγματος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3181"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3274"/>
         <source>Controls the darkness of the horizontal grid lines on graphs. Higher values make the lines more visible. Default is 64.</source>
         <translation type="unfinished">Ελέγχει τη σκοτεινότητα των οριζόντιων γραμμών πλέγματος στα γραφήματα. Υψηλότερες τιμές κάνουν τις γραμμές πιο ορατές. Η προεπιλογή είναι 64.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3242"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3335"/>
         <source>Other Visual Settings</source>
         <translation>Άλλες οπτικές ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3248"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3341"/>
         <source>Anti-Aliasing applies smoothing to graph plots.. 
 Certain plots look more attractive with this on. 
 This also affects printed reports.
@@ -8777,97 +9461,117 @@ Try it and see if you like it.</source>
 Δοκιμάστε το και δείτε αν σας αρέσει.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3255"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3348"/>
         <source>Use Anti-Aliasing</source>
         <translation>Χρησιμοποιήστε το Anti-Aliasing</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3262"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3355"/>
         <source>Makes certain plots look more &quot;square waved&quot;.</source>
         <translation>Κάνει ορισμένα οικόπεδα να φαίνονται πιο &quot;τετράγωνα κύματα&quot;.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3265"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3358"/>
         <source>Square Wave Plots</source>
         <translation>Τετράγωνο κύμα οικόπεδα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3275"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3368"/>
         <source>Pixmap caching is a graphics acceleration technique. May cause problems with font drawing in graph display area on your platform.</source>
         <translation>Η προσωρινή αποθήκευση Pixmap είναι μια τεχνική επιτάχυνσης γραφικών. Μπορεί να προκαλέσει προβλήματα με την κατάρτιση γραμματοσειρών στην περιοχή εμφάνισης γραφικών στην πλατφόρμα σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3278"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3371"/>
         <source>Use Pixmap Caching</source>
         <translation>Χρήση της προσωρινής αποθήκευσης Pixmap</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3285"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3378"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These features have recently been pruned. They will come back later. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt; &lt;head/&gt; &lt;body&gt; &lt;p&gt; Αυτά τα χαρακτηριστικά έχουν πρόσφατα κλαδευτεί. Θα επιστρέψουν αργότερα. &lt;/p&gt; &lt;/body&gt; &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3288"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3381"/>
         <source>Animations &amp;&amp; Fancy Stuff</source>
         <translation>Κινούμενα Σχέδια και Γεγονότα Fancy</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3305"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3398"/>
         <source>Whether to allow changing yAxis scales by double clicking on yAxis labels</source>
         <translation>Είτε πρόκειται να επιτρέψετε την αλλαγή των κλιμάκων άξονα y κάνοντας διπλό κλικ στις ετικέτες x Axis</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3308"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3401"/>
         <source>Allow YAxis Scaling</source>
         <translation>Αφήστε την κλίμακα άξονα Y</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3315"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3408"/>
         <source>Combine machines with same capabilities in Changes to Device Settings report</source>
         <translation type="unfinished">Συνδυασμός συσκευών με παρόμοιες δυνατότητες στην αναφορά Αλλαγές στις Ρυθμίσεις Συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3318"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3411"/>
         <source>Combine similar machines</source>
         <translation type="unfinished">Συνδυασμός παρόμοιων συσκευών</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3328"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3421"/>
         <source>Include Serial Number</source>
         <translation>Συμπεριλάβετε τον σειριακό αριθμό</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3345"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3440"/>
+        <source>PDF page size</source>
+        <translation type="unfinished">Μέγεθος σελίδας PDF</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3450"/>
+        <source>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer&apos;s own paper.</source>
+        <translation type="unfinished">Μέγεθος σελίδας των αρχείων PDF που δημιουργεί το ίδιο το OSCAR, όπως η Συνδυασμένη αναφορά PDF. Μια αναφορά που αποστέλλεται σε εκτυπωτή χρησιμοποιεί το χαρτί του εκτυπωτή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3454"/>
+        <source>A4</source>
+        <translation type="unfinished">A4</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3459"/>
+        <source>US Letter</source>
+        <translation type="unfinished">US Letter</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3482"/>
         <source>For multiple sessions, displays a thin gray bar for each session at the top of the Event Flags, SpO2, Pulse, and Movement graphs.</source>
         <translation type="unfinished">Για πολλαπλές συνεδρίες, εμφανίζει μια λεπτή γκρι μπάρα για κάθε συνεδρία στην κορυφή των γραφημάτων Σημαιών Συμβάντων, SpO2, Παλμών και Κίνησης.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3348"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3485"/>
         <source>Enables SessionBar in Event Flags, SpO2, Pulse, and Movement Graphs</source>
         <translation type="unfinished">Ενεργοποιεί τη Μπάρα Συνεδρίας στα Γραφήματα Σημαιών Συμβάντων, SpO2, Παλμών και Κίνησης</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3368"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3505"/>
         <source>Colour scheme</source>
         <translation type="unfinished">Συνδυασμός χρωμάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3376"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3513"/>
         <source>Follow system</source>
         <translation type="unfinished">Όπως το σύστημα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3381"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3518"/>
         <source>Light</source>
         <translation type="unfinished">Ελαφρύς</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3386"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3523"/>
         <source>Dark</source>
         <translation type="unfinished">Σκοτεινό</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3409"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3546"/>
         <source>Use Qt&apos;s Fusion theme instead of the platform-native theme.
 Provides a consistent look across platforms.
 OSCAR will restart when you click OK.</source>
@@ -8876,12 +9580,12 @@ OSCAR will restart when you click OK.</source>
 Το OSCAR θα επανεκκινήσει όταν κάνετε κλικ στο OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3414"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3551"/>
         <source>Use Fusion theme (OSCAR will restart)</source>
         <translation type="unfinished">Χρήση θέματος Fusion (το OSCAR θα επανεκκινήσει)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2516"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2609"/>
         <source>Graphics Engine (Requires Restart)</source>
         <translation>Μηχανή γραφικών (απαιτείται επανεκκίνηση)</translation>
     </message>
@@ -9085,370 +9789,380 @@ This option must be enabled before import, otherwise a purge is required.</sourc
         <translation type="unfinished">Χρήση MessageBox για εμφάνιση Ειδοποιήσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2683"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2776"/>
         <source>I want to be notified of test versions. (Advanced users only please.)</source>
         <translation type="unfinished">Θέλω να ενημερώνομαι για δοκιμαστικές εκδόσεις. (Μόνο για προχωρημένους χρήστες.)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2726"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2819"/>
         <source>Appearance</source>
         <translation type="unfinished">Εμφάνιση</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3325"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3418"/>
         <source>Whether to include device serial number on device settings changes report</source>
         <translation type="unfinished">Εάν θα συμπεριληφθεί ο σειριακός αριθμός της συσκευής στην αναφορά αλλαγών ρυθμίσεων συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3335"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3428"/>
         <source>Print reports in black and white, which can be more legible on non-color printers</source>
         <translation type="unfinished">Εκτύπωση αναφορών σε ασπρόμαυρο, που μπορεί να είναι πιο ευανάγνωστο σε εκτυπωτές χωρίς χρώμα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3338"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3431"/>
         <source>Print reports in black and white (monochrome)</source>
         <translation type="unfinished">Εκτύπωση αναφορών σε ασπρόμαυρο (μονόχρωμο)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3355"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3492"/>
         <source>Needed for high Resolution displays where title overwrites labels</source>
         <translation type="unfinished">Απαραίτητο για οθόνες υψηλής ανάλυσης όπου ο τίτλος επικαλύπτει τις ετικέτες</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3358"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3495"/>
         <source>Disable daily graph titles</source>
         <translation type="unfinished">Απενεργοποίηση ημερήσιων τίτλων γραφήματος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3421"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3558"/>
         <source>Show tooltips, including those on graphs, in your system&apos;s colors instead of OSCAR&apos;s black on yellow.
 Follows high contrast themes, and dark mode if it was on when OSCAR started.</source>
         <translation type="unfinished">Εμφάνιση των συμβουλών οθόνης, και αυτών στα γραφήματα, με τα χρώματα του συστήματός σας αντί για το μαύρο σε κίτρινο του OSCAR.
 Ακολουθεί τα θέματα υψηλής αντίθεσης και τη σκοτεινή λειτουργία, αν ήταν ενεργή όταν ξεκίνησε το OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3425"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3562"/>
         <source>Use system tooltip colors</source>
         <translation type="unfinished">Χρήση χρωμάτων συστήματος για τις συμβουλές οθόνης</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3432"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3569"/>
         <source>Show the Modern Welcome, Daily and Overview pages. Untick to go back to the Classic pages.</source>
         <translation type="unfinished">Εμφάνιση των σύγχρονων σελίδων Καλωσόρισμα, Καθημερινά και Συνολική εικόνα. Αποεπιλέξτε για επιστροφή στις κλασικές σελίδες.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3435"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3572"/>
         <source>Use Modern design</source>
         <translation type="unfinished">Χρήση σύγχρονης σχεδίασης</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3444"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3581"/>
         <source>Welcome card colour</source>
         <translation type="unfinished">Χρώμα καρτών καλωσορίσματος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3451"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3588"/>
         <source>Plain: no card colour. By group: tint shows the kind of number. By status: green or red when the night is better or worse than both averages.</source>
         <translation type="unfinished">Απλό: χωρίς χρώμα στις κάρτες. Κατά ομάδα: η απόχρωση δείχνει το είδος του αριθμού. Κατά κατάσταση: πράσινο ή κόκκινο όταν η νύχτα είναι καλύτερη ή χειρότερη και από τους δύο μέσους όρους.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3455"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3592"/>
         <source>Plain</source>
         <translation type="unfinished">Απλό</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3460"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3597"/>
         <source>By group</source>
         <translation type="unfinished">Κατά ομάδα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3465"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3602"/>
         <source>By status</source>
         <translation type="unfinished">Κατά κατάσταση</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3526"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3663"/>
         <source>Every 3rd Line</source>
         <translation type="unfinished">Κάθε 3η Γραμμή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3531"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3668"/>
         <source>Every 2nd Line</source>
         <translation type="unfinished">Κάθε 2η Γραμμή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3536"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3673"/>
         <source>Disabled</source>
         <translation type="unfinished">Απενεργοποιημένο</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3560"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3697"/>
         <source> Alternating Color Spacing</source>
         <translation type="unfinished"> Εναλλασσόμενη Απόσταση Χρώματος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3582"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3719"/>
         <source>Fonts (Application wide settings)</source>
         <translation>Γραμματοσειρές (ρυθμίσεις ευρείας εφαρμογής)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3617"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3754"/>
         <source>Font</source>
         <translation>Γραμματοσειρά</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3636"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3773"/>
         <source>Size</source>
         <translation>Μέγεθος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3655"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3792"/>
         <source>Bold  </source>
         <translation>Τολμηρός  </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3677"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3814"/>
         <source>Italic</source>
         <translation>Πλαίσιο</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3690"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3827"/>
         <source>Application</source>
         <translation>Εφαρμογή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3754"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3891"/>
         <source>Graph Text</source>
         <translation>Γραφικό κείμενο</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3815"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3952"/>
         <source>Graph Titles</source>
         <translation>Τίτλοι γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3876"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4013"/>
         <source>Big  Text</source>
         <translation>Μεγάλο κείμενο</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3943"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="629"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="763"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4080"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="678"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="812"/>
         <source>Details</source>
         <translation>Λεπτομέριες</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3975"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4112"/>
         <source>Cancel</source>
         <translation type="unfinished">Ματαίωση</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3982"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4119"/>
         <source>Ok</source>
         <translation type="unfinished">Εντάξει</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="624"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="757"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="673"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="806"/>
         <source>Name</source>
         <translation>Ονομα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="625"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="758"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="674"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="807"/>
         <source>Color</source>
         <translation>Χρώμα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="627"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="676"/>
         <source>Flag Type</source>
         <translation>Τύπος σημαίας</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="628"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="762"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="677"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="811"/>
         <source>Label</source>
         <translation>Επιγραφή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="645"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="694"/>
         <source>CPAP Events</source>
         <translation>Εκδηλώσεις CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="646"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="695"/>
         <source>Oximeter Events</source>
         <translation>Οξύμετρο Γεγονότα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="647"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="696"/>
         <source>Positional Events</source>
         <translation>Θέματα γεγονότων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="648"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="697"/>
         <source>Sleep Stage Events</source>
         <translation>Εκδηλώσεις ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="649"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="698"/>
         <source>Unknown Events</source>
         <translation>Άγνωστα συμβάντα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="823"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="883"/>
         <source>Double click to change the descriptive name this channel.</source>
         <translation>Κάντε διπλό κλικ για να αλλάξετε το περιγραφικό όνομα αυτού του καναλιού.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="699"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="830"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="748"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="890"/>
         <source>Double click to change the default color for this channel plot/flag/data.</source>
         <translation>Κάντε διπλό κλικ για να αλλάξετε το προεπιλεγμένο χρώμα για αυτό το διάγραμμα / σημαία / δεδομένα του καναλιού.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2793"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2832"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="626"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="759"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2886"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2925"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="675"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="808"/>
         <source>Overview</source>
         <translation>ΣΦΑΙΡΙΚΗ ΕΙΚΟΝΑ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="144"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="153"/>
         <source>No CPAP devices detected</source>
         <translation type="unfinished">Δεν εντοπίστηκαν συσκευές CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="145"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="154"/>
         <source>Will you be using a ResMed brand device?</source>
         <translation type="unfinished">Θα χρησιμοποιείτε συσκευή της μάρκας ResMed;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="152"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="161"/>
         <source>&lt;p&gt;&lt;b&gt;Please Note:&lt;/b&gt; OSCAR&apos;s advanced session splitting capabilities are not possible with &lt;b&gt;ResMed&lt;/b&gt; devices due to a limitation in the way their settings and summary data is stored, and therefore they have been disabled for this profile.&lt;/p&gt;&lt;p&gt;On ResMed devices, days will &lt;b&gt;split at noon&lt;/b&gt; like in ResMed&apos;s commercial software.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;&lt;b&gt;Σημείωση:&lt;/b&gt; Οι προηγμένες δυνατότητες διαχωρισμού συνεδριών του OSCAR δεν είναι δυνατές με συσκευές &lt;b&gt;ResMed&lt;/b&gt; λόγω περιορισμού στον τρόπο αποθήκευσης των ρυθμίσεων και των δεδομένων σύνοψης, και επομένως έχουν απενεργοποιηθεί για αυτό το προφίλ.&lt;/p&gt;&lt;p&gt;Στις συσκευές ResMed, οι ημέρες θα &lt;b&gt;διαχωρίζονται στο μεσημέρι&lt;/b&gt; όπως στο εμπορικό λογισμικό της ResMed.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1527"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1590"/>
         <source>Must enable Permissive Mode (see Clinical Tab)</source>
         <translation type="unfinished">Πρέπει να ενεργοποιηθεί η Επιτρεπτική Λειτουργία (βλ. Καρτέλα Κλινικής)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="504"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="553"/>
         <source>Rolling (recommended)</source>
         <translation type="unfinished">Κυλιόμενη (συνιστάται)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="297"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="315"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 The moon or sun button at the right end of the tabs also switches between Light and Dark.</source>
         <translation type="unfinished">Όπως το σύστημα: φωτεινό ή σκοτεινό όπως έχει οριστεί στο λειτουργικό σας σύστημα. Φωτεινό ή Σκοτεινό: πάντα έτσι.
 Το κουμπί φεγγαριού ή ήλιου στο δεξί άκρο των καρτελών εναλλάσσει επίσης μεταξύ Φωτεινού και Σκοτεινού.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="299"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="317"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 OSCAR will restart when you click OK.</source>
         <translation type="unfinished">Όπως το σύστημα: φωτεινό ή σκοτεινό όπως έχει οριστεί στο λειτουργικό σας σύστημα. Φωτεινό ή Σκοτεινό: πάντα έτσι.
 Το OSCAR θα επανεκκινήσει όταν κάνετε κλικ στο OK.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="505"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="391"/>
+        <source>On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.</source>
+        <translation type="unfinished">Σε Linux, επικολλήστε το στιγμιότυπο οθόνης πριν κλείσετε το OSCAR: σε ορισμένα περιβάλλοντα επιφάνειας εργασίας το πρόχειρο αδειάζει όταν κλείνει το OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="410"/>
+        <source>Choose the folder for screenshots</source>
+        <translation type="unfinished">Επιλέξτε τον φάκελο για τα στιγμιότυπα οθόνης</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="554"/>
         <source>Whole night</source>
         <translation type="unfinished">Όλη η νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="506"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="555"/>
         <source>First hour</source>
         <translation type="unfinished">Πρώτη ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="507"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="556"/>
         <source>Manual</source>
         <translation type="unfinished">Χειροκίνητη</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="691"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="740"/>
         <source>Double click to change the descriptive name the &apos;%1&apos; channel.</source>
         <translation>Κάντε διπλό κλικ για να αλλάξετε το περιγραφικό όνομα το κανάλι &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="704"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="753"/>
         <source>Whether this flag has a dedicated overview chart.</source>
         <translation>Είτε αυτή η σημαία έχει ειδικό χάρτη επισκόπησης.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="714"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="763"/>
         <source>Here you can change the type of flag shown for this event</source>
         <translation>Εδώ μπορείτε να αλλάξετε τον τύπο της σημαίας που εμφανίζεται για αυτό το συμβάν</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="719"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="854"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="768"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="914"/>
         <source>This is the short-form label to indicate this channel on screen.</source>
         <translation>Αυτή είναι η ετικέτα μικρής μορφής για την ένδειξη αυτού του καναλιού στην οθόνη.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="725"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="860"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="774"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="920"/>
         <source>This is a description of what this channel does.</source>
         <translation>Αυτή είναι μια περιγραφή του τι κάνει αυτό το κανάλι.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="760"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="809"/>
         <source>Lower</source>
         <translation>χαμηλότερος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="761"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="810"/>
         <source>Upper</source>
         <translation>Ανώτερος</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="780"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="829"/>
         <source>CPAP Waveforms</source>
         <translation>CPAP κυματομορφές</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="781"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="830"/>
         <source>Oximeter Waveforms</source>
         <translation>Ομομετρικά κύματα</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="782"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="831"/>
         <source>Positional Waveforms</source>
         <translation>Θέση κυματομορφών</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="783"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="832"/>
         <source>Sleep Stage Waveforms</source>
         <translation>Κυματομορφές φάσης ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="839"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="899"/>
         <source>Whether a breakdown of this waveform displays in overview.</source>
         <translation>Είτε υπάρχει ανάλυση της κυματομορφής αυτής σε επισκόπηση.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="844"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="904"/>
         <source>Here you can set the &lt;b&gt;lower&lt;/b&gt; threshold used for certain calculations on the %1 waveform</source>
         <translation>Εδώ μπορείτε να ορίσετε το κατώτατο όριο &lt;b&gt; χαμηλότερο &lt;/b&gt; που χρησιμοποιείται για ορισμένους υπολογισμούς στην κυματομορφή %1</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="849"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="909"/>
         <source>Here you can set the &lt;b&gt;upper&lt;/b&gt; threshold used for certain calculations on the %1 waveform</source>
         <translation>Εδώ μπορείτε να ορίσετε το κατώτατο όριο &lt;b&gt; άνω &lt;/b&gt; που χρησιμοποιείται για ορισμένους υπολογισμούς στην κυματομορφή %1</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="964"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="973"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1024"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1033"/>
         <source>Resync Device Detected Events</source>
         <translation type="unfinished">Επανασυγχρονισμός Συμβάντων που Εντοπίζει η Συσκευή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="965"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1025"/>
         <source>Resyncing moves device detected events and changes their durations, and the changes are saved with your data.
 
 Turning this option off later will not restore the original positions and durations. Only purging the data and re-importing it from the SD card or OSCAR&apos;s backup will.
@@ -9461,7 +10175,7 @@ Are you sure you want to turn it on?</source>
 Είστε βέβαιοι ότι θέλετε να την ενεργοποιήσετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="974"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1034"/>
         <source>Device detected events that have already been resynced keep their changed positions and durations.
 
 To restore them, purge the data and re-import it from the SD card or OSCAR&apos;s backup.</source>
@@ -9470,17 +10184,17 @@ To restore them, purge the data and re-import it from the SD card or OSCAR&apos;
 Για να τα επαναφέρετε, εκκαθαρίστε τα δεδομένα και εισαγάγετέ τα ξανά από την κάρτα SD ή από το αντίγραφο ασφαλείας του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1009"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1069"/>
         <source>Data Processing Required</source>
         <translation>Απαιτείται επεξεργασία δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1839"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1902"/>
         <source>(empty)</source>
         <translation type="unfinished">(κενό)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1840"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1903"/>
         <source>Default: %1</source>
         <translation type="unfinished">Προεπιλογή: %1</translation>
     </message>
@@ -9493,7 +10207,7 @@ Are you sure you want to make these changes?</source>
 Είστε βέβαιοι ότι θέλετε να κάνετε αυτές τις αλλαγές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1019"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1079"/>
         <source>Data Reindex Required</source>
         <translation>Απαιτείται αναδημιουργία δεδομένων</translation>
     </message>
@@ -9506,12 +10220,12 @@ Are you sure you want to make these changes?</source>
 Είστε βέβαιοι ότι θέλετε να κάνετε αυτές τις αλλαγές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1026"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1086"/>
         <source>Restart Required</source>
         <translation>Απαιτείται επανεκκίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1027"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1087"/>
         <source>One or more of the changes you have made will require this application to be restarted, in order for these changes to come into effect.
 
 Would you like do this now?</source>
@@ -9520,27 +10234,27 @@ Would you like do this now?</source>
 Θα θέλατε να το κάνετε τώρα;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1469"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1532"/>
         <source>ResMed S9 devices routinely delete certain data from your SD card older than 7 and 30 days (depending on resolution).</source>
         <translation type="unfinished">Οι συσκευές ResMed S9 διαγράφουν τακτικά ορισμένα δεδομένα από την κάρτα SD που είναι παλαιότερα από 7 και 30 ημέρες (ανάλογα με την ανάλυση).</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1470"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1533"/>
         <source> If you ever need to reimport this data again (whether in OSCAR or ResScan) this data won&apos;t come back.</source>
         <translation> Αν ποτέ χρειαστεί να επανεισάγετε ξανά αυτά τα δεδομένα (είτε στο OSCAR είτε στο ResScan), αυτά τα δεδομένα δεν θα επανέλθουν.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1471"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1534"/>
         <source> If you need to conserve disk space, please remember to carry out manual backups.</source>
         <translation> Εάν θέλετε να εξοικονομήσετε χώρο στο δίσκο, παρακαλούμε να θυμάστε να κάνετε χειροκίνητα αντίγραφα ασφαλείας.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1472"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1535"/>
         <source> Are you sure you want to disable these backups?</source>
         <translation> Είστε βέβαιοι ότι θέλετε να απενεργοποιήσετε αυτά τα αντίγραφα ασφαλείας;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1617"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1680"/>
         <source>Switching off backups is not a good idea, because OSCAR needs these to rebuild the database if errors are found.
 
 </source>
@@ -9549,87 +10263,87 @@ Would you like do this now?</source>
 </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1618"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1681"/>
         <source>Are you really sure you want to do this?</source>
         <translation>Είστε σίγουροι ότι θέλετε να το κάνετε αυτό;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="129"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="138"/>
         <source>Flag</source>
         <translation>Σημαία</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="106"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="115"/>
         <source>Clinical Mode:</source>
         <translation type="unfinished">Κλινική Λειτουργία:</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="107"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="116"/>
         <source>Reports what is on the data card, all of it including any and all data deselected in the Permissive mode.</source>
         <translation type="unfinished">Αναφέρει ό,τι βρίσκεται στην κάρτα δεδομένων, όλα ανεξαιρέτως, συμπεριλαμβανομένων τυχόν δεδομένων που έχουν αποεπιλεγεί στη Λειτουργία Επιτρεπόμενου.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="108"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="117"/>
         <source>Basically replicates the reports and data stored on the devices data card.</source>
         <translation type="unfinished">Βασικά αναπαράγει τις αναφορές και τα δεδομένα που είναι αποθηκευμένα στην κάρτα δεδομένων της συσκευής.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="109"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="118"/>
         <source>This includes pap devices, oximeters, etc. Compliance reports fall under this mode.</source>
         <translation type="unfinished">Αυτό περιλαμβάνει συσκευές pap, οξύμετρα κ.λπ. Οι αναφορές συμμόρφωσης εμπίπτουν σε αυτή τη λειτουργία.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="110"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="119"/>
         <source>Compliance reports always include all data within the chosen Compliance period, even if otherwise deselected.</source>
         <translation type="unfinished">Οι αναφορές συμμόρφωσης περιλαμβάνουν πάντα όλα τα δεδομένα εντός της επιλεγμένης περιόδου Συμμόρφωσης, ακόμα και αν έχουν αποεπιλεγεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="112"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="121"/>
         <source>Permissive Mode:</source>
         <translation type="unfinished">Λειτουργία Επιτρεπόμενου:</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="113"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="122"/>
         <source>Allows user to select which data sets/ sessions to be used for calculations and display.</source>
         <translation type="unfinished">Επιτρέπει στον χρήστη να επιλέξει ποια σύνολα δεδομένων/συνεδρίες θα χρησιμοποιηθούν για υπολογισμούς και εμφάνιση.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="114"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="123"/>
         <source>Additional charts and calculations may be available that are not available from the vendor data.</source>
         <translation type="unfinished">Ενδέχεται να είναι διαθέσιμα επιπλέον γραφήματα και υπολογισμοί που δεν είναι διαθέσιμοι από τα δεδομένα του κατασκευαστή.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="115"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="124"/>
         <source>Enables Custom UserFlags displayed in the statistics Therapy Efficacy section</source>
         <translation type="unfinished">Ενεργοποιεί τις Προσαρμοσμένες Σημαίες Χρήστη που εμφανίζονται στην ενότητα Αποτελεσματικότητας Θεραπείας των στατιστικών</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="116"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="125"/>
         <source>Enables Steady Breathing Event Flags and Waveform (see CPAP tab)</source>
         <translation type="unfinished">Ενεργοποιεί τις Σημαίες Γεγονότων Σταθερής Αναπνοής και το Κυματόγραμμα (βλέπε καρτέλα CPAP)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="130"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="139"/>
         <source>Minor Flag</source>
         <translation>Μικρή σημαία</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="131"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="140"/>
         <source>Span</source>
         <translation>Σπιθαμή</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="132"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="141"/>
         <source>Always Minor</source>
         <translation>Πάντα Μικρά</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="409"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="458"/>
         <source>Never</source>
         <translation>Ποτέ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1010"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1070"/>
         <source>A data re/decompression procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
@@ -9638,7 +10352,7 @@ Are you sure you want to make these changes?</source>
 Είστε βέβαιοι ότι θέλετε να κάνετε αυτές τις αλλαγές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1020"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1080"/>
         <source>A data reindexing procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
@@ -9647,193 +10361,216 @@ Are you sure you want to make these changes?</source>
 Είστε βέβαιοι ότι θέλετε να κάνετε αυτές τις αλλαγές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1468"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1531"/>
         <source>This may not be a good idea</source>
         <translation>Αυτό μπορεί να μην είναι μια καλή ιδέα</translation>
     </message>
 </context>
 <context>
+    <name>PreferencesSearchBox</name>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="268"/>
+        <source>Search settings...</source>
+        <translation type="unfinished">Αναζήτηση ρυθμίσεων...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="270"/>
+        <source>Search settings</source>
+        <translation type="unfinished">Αναζήτηση ρυθμίσεων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="272"/>
+        <source>Settings found</source>
+        <translation type="unfinished">Βρέθηκαν ρυθμίσεις</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="300"/>
+        <source>Nothing found</source>
+        <translation type="unfinished">Δεν βρέθηκε τίποτα</translation>
+    </message>
+</context>
+<context>
     <name>ProfileImporter</name>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="59"/>
+        <location filename="../oscar/profileimporter.cpp" line="60"/>
         <source>Validating source profile...</source>
         <translation type="unfinished">Επικύρωση προφίλ πηγής...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="62"/>
+        <location filename="../oscar/profileimporter.cpp" line="63"/>
         <source>Invalid source profile: %1</source>
         <translation type="unfinished">Μη έγκυρο προφίλ πηγής: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="71"/>
+        <location filename="../oscar/profileimporter.cpp" line="72"/>
         <source>Failed to begin database transaction: %1</source>
         <translation type="unfinished">Αποτυχία έναρξης συναλλαγής βάσης δεδομένων: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="81"/>
+        <location filename="../oscar/profileimporter.cpp" line="82"/>
         <source>Copying profile structure...</source>
         <translation type="unfinished">Αντιγραφή δομής προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="94"/>
+        <location filename="../oscar/profileimporter.cpp" line="95"/>
         <source>Failed to copy machines.xml</source>
         <translation type="unfinished">Αποτυχία αντιγραφής του machines.xml</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="101"/>
+        <location filename="../oscar/profileimporter.cpp" line="102"/>
         <source>Creating profile in database...</source>
         <translation type="unfinished">Δημιουργία προφίλ στη βάση δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="109"/>
+        <location filename="../oscar/profileimporter.cpp" line="110"/>
         <source>Migrating profile metadata...</source>
         <translation type="unfinished">Μετεγκατάσταση μεταδεδομένων προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="124"/>
+        <location filename="../oscar/profileimporter.cpp" line="125"/>
         <source>Copying user information...</source>
         <translation type="unfinished">Αντιγραφή πληροφοριών χρήστη...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="208"/>
+        <location filename="../oscar/profileimporter.cpp" line="209"/>
         <source>Saving profile metadata...</source>
         <translation type="unfinished">Αποθήκευση μεταδεδομένων προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="210"/>
+        <location filename="../oscar/profileimporter.cpp" line="211"/>
         <source>Failed to commit profile metadata: %1</source>
         <translation type="unfinished">Αποτυχία δέσμευσης μεταδεδομένων προφίλ: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="223"/>
+        <location filename="../oscar/profileimporter.cpp" line="224"/>
         <source>Loading session data from files...</source>
         <translation type="unfinished">Φόρτωση δεδομένων συνεδρίας από αρχεία...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="255"/>
+        <location filename="../oscar/profileimporter.cpp" line="256"/>
         <source>Failed to begin transaction for summaries: %1</source>
         <translation type="unfinished">Αποτυχία έναρξης συναλλαγής για περιλήψεις: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="266"/>
+        <location filename="../oscar/profileimporter.cpp" line="267"/>
         <source>Calculating daily summaries...</source>
         <translation type="unfinished">Υπολογισμός ημερήσιων περιλήψεων...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="273"/>
+        <location filename="../oscar/profileimporter.cpp" line="274"/>
         <source>Saving profile data...</source>
         <translation type="unfinished">Αποθήκευση δεδομένων προφίλ...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="280"/>
+        <location filename="../oscar/profileimporter.cpp" line="281"/>
         <source>Failed to save profile to database</source>
         <translation type="unfinished">Αποτυχία αποθήκευσης προφίλ στη βάση δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="293"/>
+        <location filename="../oscar/profileimporter.cpp" line="294"/>
         <source>Committing final data...</source>
         <translation type="unfinished">Οριστικοποίηση τελικών δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="296"/>
+        <location filename="../oscar/profileimporter.cpp" line="297"/>
         <source>Failed to commit final data: %1</source>
         <translation type="unfinished">Αποτυχία δέσμευσης τελικών δεδομένων: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="315"/>
+        <location filename="../oscar/profileimporter.cpp" line="316"/>
         <source>Import complete!</source>
         <translation type="unfinished">Η εισαγωγή ολοκληρώθηκε!</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="331"/>
+        <location filename="../oscar/profileimporter.cpp" line="363"/>
         <source>Source path does not exist</source>
         <translation type="unfinished">Η διαδρομή προέλευσης δεν υπάρχει</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="336"/>
+        <location filename="../oscar/profileimporter.cpp" line="368"/>
         <source>Source is not a valid OSCAR profile (missing machines.xml)</source>
         <translation type="unfinished">Η πηγή δεν είναι έγκυρο προφίλ OSCAR (λείπει το αρχείο machines.xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="379"/>
+        <location filename="../oscar/profileimporter.cpp" line="411"/>
         <source>Failed to create machine folder: %1</source>
         <translation type="unfinished">Αποτυχία δημιουργίας φακέλου συσκευής: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="387"/>
+        <location filename="../oscar/profileimporter.cpp" line="419"/>
         <source>Scanning backup files...</source>
         <translation type="unfinished">Σάρωση αρχείων αντιγράφων ασφαλείας...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="447"/>
+        <location filename="../oscar/profileimporter.cpp" line="479"/>
         <source>Copying backup files: %1 / %2</source>
         <translation type="unfinished">Αντιγραφή αρχείων αντιγράφων ασφαλείας: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="507"/>
+        <location filename="../oscar/profileimporter.cpp" line="539"/>
         <source>Failed to load machines from database</source>
         <translation type="unfinished">Αποτυχία φόρτωσης συσκευών από τη βάση δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="711"/>
+        <location filename="../oscar/profileimporter.cpp" line="743"/>
         <source>No machine folders found in source profile</source>
         <translation type="unfinished">Δεν βρέθηκαν φάκελοι συσκευών στο προφίλ προέλευσης</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="730"/>
+        <location filename="../oscar/profileimporter.cpp" line="762"/>
         <source>Loading machine %1 of %2...</source>
         <translation type="unfinished">Φόρτωση συσκευής %1 από %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="749"/>
-        <location filename="../oscar/profileimporter.cpp" line="813"/>
+        <location filename="../oscar/profileimporter.cpp" line="781"/>
+        <location filename="../oscar/profileimporter.cpp" line="845"/>
         <source>Failed to start transaction for machine: %1</source>
         <translation type="unfinished">Αποτυχία έναρξης συναλλαγής για συσκευή: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="758"/>
+        <location filename="../oscar/profileimporter.cpp" line="790"/>
         <source>Saving sessions for machine %1 of %2...</source>
         <translation type="unfinished">Αποθήκευση συνεδριών για συσκευή %1 από %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="760"/>
-        <location filename="../oscar/profileimporter.cpp" line="823"/>
+        <location filename="../oscar/profileimporter.cpp" line="792"/>
+        <location filename="../oscar/profileimporter.cpp" line="855"/>
         <source>Failed to commit sessions for machine: %1</source>
         <translation type="unfinished">Αποτυχία δέσμευσης συνεδριών για συσκευή: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="821"/>
+        <location filename="../oscar/profileimporter.cpp" line="853"/>
         <source>Saving sessions...</source>
         <translation type="unfinished">Αποθήκευση συνεδριών...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="831"/>
-        <location filename="../oscar/profileimporter.cpp" line="836"/>
+        <location filename="../oscar/profileimporter.cpp" line="863"/>
+        <location filename="../oscar/profileimporter.cpp" line="868"/>
         <source>Could not match machine folder(s) to imported profile: %1</source>
         <translation type="unfinished">Αδυναμία αντιστοίχισης φακέλου/φακέλων συσκευής με το εισαγόμενο προφίλ: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="978"/>
+        <location filename="../oscar/profileimporter.cpp" line="1010"/>
         <source>Import cancelled by user</source>
         <translation type="unfinished">Η εισαγωγή ακυρώθηκε από τον χρήστη</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1051"/>
+        <location filename="../oscar/profileimporter.cpp" line="1083"/>
         <source>Loaded %1 of %2 sessions...</source>
         <translation type="unfinished">Φορτώθηκαν %1 από %2 συνεδρίες...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1056"/>
+        <location filename="../oscar/profileimporter.cpp" line="1088"/>
         <source>Session persistence failures: %1 session(s) and %2 event set(s) failed to store</source>
         <translation type="unfinished">Αποτυχίες διατήρησης συνεδρίας: %1 συνεδρία(ες) και %2 σύνολο(α) συμβάντων απέτυχαν να αποθηκευτούν</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1059"/>
+        <location filename="../oscar/profileimporter.cpp" line="1091"/>
         <source> (first failure: %1</source>
         <translation type="unfinished"> (πρώτη αποτυχία: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1061"/>
+        <location filename="../oscar/profileimporter.cpp" line="1093"/>
         <source>; SQL: %1</source>
         <translation type="unfinished">; SQL: %1</translation>
     </message>
@@ -9858,21 +10595,21 @@ Are you sure you want to make these changes?</source>
     <message>
         <location filename="../oscar/profileselector.ui" line="182"/>
         <location filename="../oscar/profileselector.cpp" line="103"/>
-        <location filename="../oscar/profileselector.cpp" line="522"/>
+        <location filename="../oscar/profileselector.cpp" line="523"/>
         <source>Open Profile</source>
         <translation type="unfinished">Άνοιγμα Προφίλ</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.ui" line="189"/>
         <location filename="../oscar/profileselector.cpp" line="105"/>
-        <location filename="../oscar/profileselector.cpp" line="523"/>
+        <location filename="../oscar/profileselector.cpp" line="524"/>
         <source>Edit Profile</source>
         <translation type="unfinished">Επεξεργασία Προφίλ</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.ui" line="196"/>
         <location filename="../oscar/profileselector.cpp" line="107"/>
-        <location filename="../oscar/profileselector.cpp" line="521"/>
+        <location filename="../oscar/profileselector.cpp" line="522"/>
         <source>New Profile</source>
         <translation type="unfinished">Νέο Προφίλ</translation>
     </message>
@@ -9889,7 +10626,7 @@ Are you sure you want to make these changes?</source>
         <translation>Επιλέξτε ή δημιουργήστε ένα προφίλ ...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.ui" line="284"/>
+        <location filename="../oscar/profileselector.ui" line="287"/>
         <location filename="../oscar/profileselector.cpp" line="109"/>
         <source>Destroy Profile</source>
         <translation>Καταστρέψτε το προφίλ</translation>
@@ -9951,12 +10688,12 @@ Are you sure you want to make these changes?</source>
         <translation type="vanished">Ρωτήστε στα φόρουμ πώς να το επαναφέρετε, είναι πραγματικά πολύ εύκολο.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="603"/>
+        <location filename="../oscar/profileselector.cpp" line="610"/>
         <source>Select a profile first</source>
         <translation>Επιλέξτε πρώτα ένα προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="661"/>
+        <location filename="../oscar/profileselector.cpp" line="673"/>
         <source>The selected profile does not appear to contain any data and cannot be removed by OSCAR</source>
         <translation type="unfinished">Το επιλεγμένο προφίλ δεν φαίνεται να περιέχει δεδομένα και δεν μπορεί να αφαιρεθεί από το OSCAR</translation>
     </message>
@@ -9965,7 +10702,7 @@ Are you sure you want to make these changes?</source>
         <translation type="vanished">Αν προσπαθείτε να διαγράψετε επειδή ξεχάσατε τον κωδικό πρόσβασης, πρέπει είτε να το επαναφέρετε είτε να διαγράψετε το φάκελο προφίλ με μη αυτόματο τρόπο.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="670"/>
+        <location filename="../oscar/profileselector.cpp" line="682"/>
         <source>You are about to destroy profile &apos;&lt;b&gt;%1&lt;/b&gt;&apos;.</source>
         <translation>Πρόκειται να καταστρέψετε το προφίλ &apos;&lt;b&gt; %1 &lt;/b&gt;&apos;.</translation>
     </message>
@@ -9999,127 +10736,171 @@ Are you sure you want to make these changes?</source>
         <translation type="unfinished">Έκδοση %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="461"/>
+        <location filename="../oscar/profileselector.cpp" line="462"/>
         <source>Open</source>
         <translation type="unfinished">Άνοιγμα</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="524"/>
+        <location filename="../oscar/profileselector.cpp" line="525"/>
         <source>Close Profile</source>
         <translation type="unfinished">Κλείσιμο προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="671"/>
+        <location filename="../oscar/profileselector.cpp" line="683"/>
         <source>Think carefully, as this will irretrievably delete the profile along with all &lt;b&gt;backup data&lt;/b&gt; stored under&lt;br/&gt;%1.</source>
         <translation type="unfinished">Σκεφτείτε προσεκτικά, καθώς αυτό θα διαγράψει μόνιμα το προφίλ μαζί με όλα τα &lt;b&gt;δεδομένα αντιγράφων ασφαλείας&lt;/b&gt; που είναι αποθηκευμένα στο&lt;br/&gt;%1.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="672"/>
+        <location filename="../oscar/profileselector.cpp" line="684"/>
         <source>Enter the word &lt;b&gt;DELETE&lt;/b&gt; below (exactly as shown) to confirm.</source>
         <translation>Εισαγάγετε τη λέξη &lt;b&gt;ΔΙΑΓΡΑΦΩ&lt;/b&gt; παρακάτω (ακριβώς όπως φαίνεται) για επιβεβαίωση.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="680"/>
+        <location filename="../oscar/profileselector.cpp" line="692"/>
         <source>Cancel</source>
         <translation type="unfinished">Ματαίωση</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="681"/>
+        <location filename="../oscar/profileselector.cpp" line="693"/>
         <source>Delete Profile</source>
         <translation type="unfinished">Διαγραφή Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="692"/>
+        <location filename="../oscar/profileselector.cpp" line="706"/>
         <source>DELETE</source>
         <translation>ΔΙΑΓΡΑΦΩ</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="693"/>
+        <location filename="../oscar/profileselector.cpp" line="708"/>
         <source>Sorry</source>
         <translation>Συγνώμη</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="693"/>
+        <location filename="../oscar/profileselector.cpp" line="708"/>
         <source>You need to enter DELETE in capital letters.</source>
         <translation>Πρέπει να εισάγετε ΔΙΑΓΡΑΦΩ με κεφαλαία γράμματα.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="707"/>
+        <location filename="../oscar/profileselector.cpp" line="722"/>
         <source>Preparing database for deletion...</source>
         <translation type="unfinished">Προετοιμασία βάσης δεδομένων για διαγραφή...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="713"/>
+        <location filename="../oscar/profileselector.cpp" line="728"/>
         <source>Deleting profile </source>
         <translation type="unfinished">Διαγραφή προφίλ </translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="738"/>
+        <location filename="../oscar/profileselector.cpp" line="753"/>
         <source>Failed to delete profile from database. The operation has been rolled back.</source>
         <translation type="unfinished">Αποτυχία διαγραφής προφίλ από τη βάση δεδομένων. Η λειτουργία έχει αναιρεθεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="754"/>
+        <location filename="../oscar/profileselector.cpp" line="769"/>
         <source>Deleting backup files...</source>
         <translation type="unfinished">Διαγραφή αρχείων αντιγράφων ασφαλείας...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="762"/>
+        <location filename="../oscar/profileselector.cpp" line="777"/>
         <source>There was an error deleting the profile directory, you need to manually remove it.</source>
         <translation>Παρουσιάστηκε σφάλμα κατά τη διαγραφή του καταλόγου προφίλ, πρέπει να το καταργήσετε με μη αυτόματο τρόπο.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="768"/>
-        <location filename="../oscar/profileselector.cpp" line="772"/>
+        <location filename="../oscar/profileselector.cpp" line="783"/>
+        <location filename="../oscar/profileselector.cpp" line="787"/>
         <source>Profile &apos;%1&apos; was successfully deleted</source>
         <translation type="unfinished">Το προφίλ &apos;%1&apos; διαγράφηκε επιτυχώς</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="787"/>
+        <location filename="../oscar/profileselector.cpp" line="802"/>
         <source>%1, %2</source>
         <translation type="unfinished">%1, %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="881"/>
+        <location filename="../oscar/profileselector.cpp" line="863"/>
+        <source>missing</source>
+        <translation type="unfinished">λείπει</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="930"/>
         <source>Name: </source>
         <translation type="unfinished">Όνομα: </translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="903"/>
+        <location filename="../oscar/profileselector.cpp" line="972"/>
+        <source>Profile folder not found</source>
+        <translation type="unfinished">Ο φάκελος προφίλ δεν βρέθηκε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="973"/>
+        <source>The folder for profile &quot;%1&quot; is missing:</source>
+        <translation type="unfinished">Ο φάκελος για το προφίλ &quot;%1&quot; λείπει:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="976"/>
+        <source>Your sleep data is stored in the database and is not affected. The folder only holds the backup copies of SD cards made during import.</source>
+        <translation type="unfinished">Τα δεδομένα ύπνου σας είναι αποθηκευμένα στη βάση δεδομένων και δεν επηρεάζονται. Ο φάκελος περιέχει μόνο τα αντίγραφα ασφαλείας των καρτών SD που δημιουργήθηκαν κατά την εισαγωγή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="977"/>
+        <source>If you still have this folder (for example on another computer or drive), click Cancel, copy it to the location above, then open the profile again.</source>
+        <translation type="unfinished">Αν εξακολουθείτε να έχετε αυτόν τον φάκελο (για παράδειγμα σε άλλον υπολογιστή ή δίσκο), κάντε κλικ στο Άκυρο, αντιγράψτε τον στην παραπάνω τοποθεσία και, στη συνέχεια, ανοίξτε ξανά το προφίλ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="978"/>
+        <source>Otherwise OSCAR can create a new empty folder. Backups of previously imported data will not be available.</source>
+        <translation type="unfinished">Διαφορετικά, το OSCAR μπορεί να δημιουργήσει έναν νέο κενό φάκελο. Τα αντίγραφα ασφαλείας των δεδομένων που εισήχθησαν προηγουμένως δεν θα είναι διαθέσιμα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="979"/>
+        <source>Create Empty Folder</source>
+        <translation type="unfinished">Δημιουργία κενού φακέλου</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="994"/>
+        <source>OSCAR could not create the folder:</source>
+        <translation type="unfinished">Το OSCAR δεν μπόρεσε να δημιουργήσει τον φάκελο:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="1001"/>
+        <source>This profile has no name or no entry in the database and cannot be opened.</source>
+        <translation type="unfinished">Αυτό το προφίλ δεν έχει όνομα ή καταχώριση στη βάση δεδομένων και δεν μπορεί να ανοίξει.</translation>
+    </message>
+    <message>
         <source>Something went wrong</source>
-        <translation type="unfinished">Κάτι πήγε στραβά</translation>
+        <translation type="obsolete">Κάτι πήγε στραβά</translation>
     </message>
     <message>
         <source>Profile &apos;%1&apos; was succesfully deleted</source>
         <translation type="vanished">Το προφίλ &apos;%1&apos; διαγράφηκε με επιτυχία</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>Bytes</source>
         <translation>Bytes</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>KB</source>
         <translation>KB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>MB</source>
         <translation>MB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>GB</source>
         <translation>GB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>TB</source>
         <translation>TB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>PB</source>
         <translation>PB</translation>
     </message>
@@ -10132,23 +10913,22 @@ Are you sure you want to make these changes?</source>
         <translation type="vanished">Εκδηλώσεις:</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="844"/>
+        <location filename="../oscar/profileselector.cpp" line="873"/>
         <source>Backups:</source>
         <translation>Δημιουργία αντιγράφων ασφαλείας:</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="845"/>
+        <location filename="../oscar/profileselector.cpp" line="876"/>
         <source>Database (all profiles):</source>
         <translation type="unfinished">Βάση δεδομένων (όλα τα προφίλ):</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="860"/>
-        <location filename="../oscar/profileselector.cpp" line="900"/>
+        <location filename="../oscar/profileselector.cpp" line="884"/>
         <source>Hide disk usage information</source>
         <translation>Απόκρυψη πληροφοριών χρήσης δίσκου</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="863"/>
+        <location filename="../oscar/profileselector.cpp" line="886"/>
         <source>Show disk usage information</source>
         <translation>Εμφάνιση πληροφοριών χρήσης δίσκου</translation>
     </message>
@@ -10157,27 +10937,27 @@ Are you sure you want to make these changes?</source>
         <translation type="vanished">Ονομα: %1, %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="884"/>
+        <location filename="../oscar/profileselector.cpp" line="933"/>
         <source>Phone: %1</source>
         <translation>Τηλέφωνο: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="887"/>
+        <location filename="../oscar/profileselector.cpp" line="936"/>
         <source>Email: &lt;a href=&apos;mailto:%1&apos;&gt;%1&lt;/a&gt;</source>
         <translation>ΗΛΕΚΤΡΟΝΙΚΗ ΔΙΕΥΘΥΝΣΗ: &lt;a href=&apos;mailto:%1&apos;&gt;%1&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="890"/>
+        <location filename="../oscar/profileselector.cpp" line="939"/>
         <source>Address:</source>
         <translation>Διεύθυνση:</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="893"/>
+        <location filename="../oscar/profileselector.cpp" line="942"/>
         <source>No profile information given</source>
         <translation>Δεν έχουν δοθεί πληροφορίες προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="896"/>
+        <location filename="../oscar/profileselector.cpp" line="944"/>
         <source>Profile: %1</source>
         <translation>Προφίλ: %1</translation>
     </message>
@@ -10251,7 +11031,7 @@ Are you sure you want to make these changes?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="728"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="731"/>
         <location filename="../oscar/Graphs/gOverviewGraph.cpp" line="1165"/>
         <source>No Data</source>
         <translation>Χωρίς δεδομένα</translation>
@@ -10345,76 +11125,76 @@ Are you sure you want to make these changes?</source>
         <translation>Δεκ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="950"/>
         <source>ft</source>
         <translation>ft</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="935"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="951"/>
         <source>lb</source>
         <translation>lb</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="936"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="952"/>
         <source>oz</source>
         <translation>oz</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="938"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="954"/>
         <source>cmH2O</source>
         <translation>cmH2O</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="489"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="490"/>
         <source>Med.</source>
         <translation>Διάμεσος</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="507"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="508"/>
         <source>Min: %1</source>
         <translation>Ελάχιστη: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="538"/>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="548"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="539"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="549"/>
         <source>Min: </source>
         <translation>Ελάχιστη: </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="543"/>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="553"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="544"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="554"/>
         <source>Max: </source>
         <translation>Μέγιστη: </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="572"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="573"/>
         <source>Max: %1</source>
         <translation>Μέγιστη: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="578"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="579"/>
         <source>%1 (%2 days): </source>
         <translation>%1 (%2 ημέρες): </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="580"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="581"/>
         <source>%1 (%2 day): </source>
         <translation>%1 (%2 ημέρα): </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="675"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="709"/>
         <source>% in %1</source>
         <translation>% σε %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="681"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="715"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="66"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="955"/>
         <source>Hours</source>
         <translation>Ωρες</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="687"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="721"/>
         <source>Min %1</source>
         <translation>Ελάχιστο %1</translation>
     </message>
@@ -10471,7 +11251,7 @@ Length: %1</source>
         <translation type="unfinished">Ώρες συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="274"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="283"/>
         <source>%1
 Length: %3
 Start: %2
@@ -10482,17 +11262,17 @@ Start: %2
 </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="276"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="285"/>
         <source>Mask On</source>
         <translation>Μάσκα ενεργοποιημένο</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="276"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="285"/>
         <source>Mask Off</source>
         <translation>Μάσκα απενεργοποιημένη</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="287"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="296"/>
         <source>%1
 Length: %3
 Start: %2</source>
@@ -10523,83 +11303,82 @@ TTIA: %1</translation>
         <translation type="unfinished">Συνολικός χρόνος στην άπνοια</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
         <source>Minutes</source>
         <translation>Λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="941"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
         <source>Seconds</source>
         <translation>Δευτερόλεπτα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="943"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="959"/>
         <source>h</source>
         <translation>h</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="944"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
         <source>m</source>
         <translation>m</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
         <source>s</source>
         <translation>s</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="946"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
         <source>ms</source>
         <translation>ms</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="947"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
         <source>Events/hr</source>
         <translation>Εκδηλώσεις / ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="950"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="966"/>
         <source>bpm</source>
         <translation>bpm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="952"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
         <source>Liters</source>
         <translation>Λίτρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="953"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
         <source>ml</source>
         <translation>ml</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="954"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
         <source>Breaths/min</source>
         <translation>Αναπνοές / λεπτό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
         <source>Severity (0-1)</source>
-        <translation>Σοβαρότητα (0-1)</translation>
+        <translation type="vanished">Σοβαρότητα (0-1)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="958"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
         <source>Degrees</source>
         <translation>Βαθμοί</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2925"/>
         <source>Error</source>
         <translation>Λάθος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1181"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1182"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1183"/>
@@ -10607,27 +11386,27 @@ TTIA: %1</translation>
         <translation>Προειδοποίηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="980"/>
         <source>Information</source>
         <translation>Πληροφορίες</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
         <source>Busy</source>
         <translation>Απασχολημένος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
         <source>Please Note</source>
         <translation>Παρακαλώ σημειώστε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
         <source>Graphs Switched Off</source>
         <translation>Τα γραφήματα είναι απενεργοποιημένα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="988"/>
         <source>Sessions Switched Off</source>
         <translation>Οι περίοδοι σύνδεσης απενεργοποιήθηκαν</translation>
     </message>
@@ -10652,76 +11431,76 @@ TTIA: %1</translation>
         <translation type="vanished">&amp;Αποθηκεύσετε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
         <source>BMI</source>
         <translation>BMI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="999"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
         <source>Weight</source>
         <translation>Βάρος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1001"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="230"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="230"/>
         <source>Pulse Rate</source>
         <translation>Καρδιακός σφυγμός</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1003"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="236"/>
         <source>Plethy</source>
         <translation>Πλήθος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
         <source>Pressure</source>
         <translation>Πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="989"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
         <source>Daily</source>
         <translation>Καθημερινά</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="990"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
         <source>Profile</source>
         <translation>Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
         <source>Overview</source>
         <translation>επισκόπηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1009"/>
         <source>Oximetry</source>
         <translation>Οξυμετρία</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
         <source>Oximeter</source>
         <translation>Οξύμετρο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="995"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
         <source>Event Flags</source>
         <translation>Σημαίες συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
         <source>Default</source>
         <translation>Προκαθορισμένο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="889"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="936"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2844"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="190"/>
@@ -10729,505 +11508,505 @@ TTIA: %1</translation>
         <translation>CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1002"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1019"/>
         <source>BiPAP</source>
         <translation>BiPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1003"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2847"/>
         <source>Bi-Level</source>
         <translation>Bi-Level</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
         <source>EPAP</source>
         <translation>EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1005"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1022"/>
         <source>EEPAP</source>
         <translation type="unfinished">EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
         <source>Min EEPAP</source>
         <translation type="unfinished">Ελάχιστο EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
         <source>Max EEPAP</source>
         <translation type="unfinished">Μέγιστο EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
         <source>Min EPAP</source>
         <translation>Ελάχιστο EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1009"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
         <source>Max EPAP</source>
         <translation>Μέγιστη EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
         <source>IPAP</source>
         <translation>IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1028"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
         <source>Min IPAP</source>
         <translation>Ελάχιστο IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
         <source>Max IPAP</source>
         <translation>Μέγιστη IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="191"/>
         <source>APAP</source>
         <translation>APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1014"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2849"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="197"/>
         <source>ASV</source>
         <translation>ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="339"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
         <source>AVAPS</source>
         <translation>AVAPS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1016"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
         <source>ST/ASV</source>
         <translation>ST/ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2910"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2937"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="207"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="186"/>
         <source>Humidifier</source>
         <translation>Υγραντήρας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="182"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>OH</source>
         <translation type="unfinished">ΑΥ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1022"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>CH</source>
         <translation type="unfinished">ΚΥ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="180"/>
         <source>OA</source>
         <translation>OA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="193"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>CA</source>
         <translation>CA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="195"/>
         <source>FL</source>
         <translation>FL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1028"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1045"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="217"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1046"/>
         <source>LE</source>
         <translation>LE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="214"/>
         <source>EP</source>
         <translation>EP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1048"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="199"/>
         <source>VS</source>
         <translation>VS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="201"/>
         <source>VS2</source>
         <translation>VS2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1034"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
         <source>RERA</source>
         <translation>RERA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2835"/>
         <source>PP</source>
         <translation>PP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1036"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
         <source>P</source>
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="197"/>
         <source>RE</source>
         <translation>RE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="211"/>
         <source>NR</source>
         <translation>NR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1056"/>
         <source>NRI</source>
         <translation>NRI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
         <source>O2</source>
         <translation>O2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>PC</source>
         <translation>PC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="220"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="223"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1061"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="226"/>
         <source>UF3</source>
         <translation>UF3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1046"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1063"/>
         <source>PS</source>
         <translation>PS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>AHI</source>
         <translation>AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
         <source>OAHI</source>
         <translation type="unfinished">OAHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1049"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
         <source>CAHI</source>
         <translation type="unfinished">CAHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>RDI</source>
         <translation>RDI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
         <source>AI</source>
         <translation>AI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
         <source>HI</source>
         <translation>HI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
         <source>UAI</source>
         <translation>UAI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
         <source>CAI</source>
         <translation>CAI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
         <source>FLI</source>
         <translation>FLI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1074"/>
         <source>REI</source>
         <translation>REI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
         <source>EPI</source>
         <translation>EPI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="176"/>
         <source>PB</source>
         <translation>PB</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
         <source>IE</source>
         <translation>IE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Insp. Time</source>
         <translation>Ώρα εισπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Exp. Time</source>
         <translation>Χρόνος λήξης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>Resp. Event</source>
         <translation>Αναπνευστικό συμβάν</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1085"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Flow Limitation</source>
         <translation>Περιορισμός ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
         <source>Flow Limit</source>
         <translation>Όριο ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="986"/>
         <source>SensAwake</source>
         <translation>SensAwake</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
         <source>Pat. Trig. Breath</source>
         <translation>Ελαφρό κτύπημα. Κομψός. Αναπνοή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
         <source>Tgt. Min. Vent</source>
         <translation>Στόχευση λεπτών εξαερισμού</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1073"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1090"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
         <source>Target Vent.</source>
         <translation>Στόχευση εξαερισμού.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1074"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1091"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Minute Vent.</source>
         <translation>Λεπτό άνεμο.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1092"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
         <source>Tidal Volume</source>
         <translation>Παλιρροιακός Όγκος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1093"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="391"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Resp. Rate</source>
         <translation>Ρυθμός αναπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2764"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2783"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
         <source>Snore</source>
         <translation>Ροχαλίζω</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1078"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
         <source>Leak</source>
         <translation>Διαρροή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1079"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
         <source>Leaks</source>
         <translation>Διαρροές</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
         <source>Large Leak</source>
         <translation>Μεγάλη διαρροή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>LL</source>
         <translation>LL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Total Leaks</source>
         <translation>Συνολικές διαρροές</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
         <source>Unintentional Leaks</source>
         <translation>Μη σκόπιμες διαρροές</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
         <source>MaskPressure</source>
         <translation>Μάσκα Πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1085"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1102"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
         <source>Flow Rate</source>
         <translation>Ρυθμός ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
         <source>Sleep Stage</source>
         <translation>Φάση ύπνου</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="41"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
         <source>Usage</source>
         <translation>Χρήση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
         <source>Sessions</source>
         <translation>Συνεδρίες</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1106"/>
         <source>Pr. Relief</source>
         <translation>Ανακούφιση πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
         <source>Device</source>
         <translation type="unfinished">Συσκευή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
         <source>No Data Available</source>
         <translation>Δεν υπάρχουν διαθέσιμα δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="345"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="357"/>
         <source>App key:</source>
         <translation>Κλειδί εφαρμογής:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="336"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="348"/>
         <source>Operating system:</source>
         <translation>Λειτουργικό σύστημα:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="341"/>
         <source>Built with Qt %1 on %2</source>
         <translation>Κατασκευάστηκε με Qt %1 στο %2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="337"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="349"/>
         <source>Graphics Engine:</source>
         <translation>Μηχανή γραφικών:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="338"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="350"/>
         <source>Graphics Engine type:</source>
         <translation>Γραφικά Τύπος κινητήρα:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="332"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="344"/>
         <source>Compiler:</source>
         <translation type="unfinished">Μεταγλωττιστής:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="928"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="944"/>
         <source>Software Engine</source>
         <translation>Μηχανή Λογισμικού</translation>
     </message>
@@ -11236,52 +12015,57 @@ TTIA: %1</translation>
         <translation type="vanished">ANGLE / OpenGLES</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="929"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="945"/>
         <source>Desktop OpenGL</source>
         <translation>Desktop OpenGL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="931"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="947"/>
         <source> m</source>
         <translation> m</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="932"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="948"/>
         <source> cm</source>
         <translation> cm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="933"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="949"/>
         <source>in</source>
         <translation type="unfinished">in</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="937"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="953"/>
         <source>kg</source>
         <translation type="unfinished">kg</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="942"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="958"/>
         <source>milliSeconds</source>
         <translation type="unfinished">χιλιοστά του δευτερολέπτου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="951"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
         <source>l/min</source>
         <translation type="unfinished">l/min</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="974"/>
+        <source>Severity</source>
+        <translation type="unfinished">Σοβαρότητα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/common.cpp" line="985"/>
         <source>Only Settings and Compliance Data Available</source>
         <translation type="unfinished">Διαθέσιμα Μόνο Δεδομένα Ρυθμίσεων και Συμμόρφωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
         <source>Summary Data Only</source>
         <translation type="unfinished">Μόνο Συνοπτικά Δεδομένα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
         <location filename="../oscar/datafolderdialog.cpp" line="233"/>
         <location filename="../oscar/datafolderdialog.cpp" line="303"/>
         <location filename="../oscar/main.cpp" line="199"/>
@@ -11289,29 +12073,29 @@ TTIA: %1</translation>
         <translation type="unfinished">Ματαίωση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="995"/>
         <source>Destroy</source>
         <translation type="unfinished">Καταστροφή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="996"/>
         <source>Save</source>
         <translation type="unfinished">Αποθήκευση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="983"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1000"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
         <source>Feeling</source>
         <translation type="unfinished">Αίσθηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1091"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
         <source>Bookmarks</source>
         <translation>Σελιδοδείκτες</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1078"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="881"/>
@@ -11320,157 +12104,157 @@ TTIA: %1</translation>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2841"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <source>Mode</source>
         <translation>Τρόπος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
         <source>Model</source>
         <translation>Μοντέλο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
         <source>Brand</source>
         <translation>Μάρκα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1114"/>
         <source>Serial</source>
         <translation>Αύξων αριθμός</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
         <source>Series</source>
         <translation>Σειρά</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
         <source>Channel</source>
         <translation>Κανάλι</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
         <source>Settings</source>
         <translation>Ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
         <source>Inclination</source>
         <translation>Κλίση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1121"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
         <source>Orientation</source>
         <translation>Προσανατολισμός</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1122"/>
         <source>Motion</source>
         <translation>Κίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
         <source>Name</source>
         <translation>Ονομα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
         <source>DOB</source>
         <translation>Ημερομηνια γεννησης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1109"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
         <source>Phone</source>
         <translation>Τηλέφωνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1110"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
         <source>Address</source>
         <translation>Διεύθυνση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
         <source>Email</source>
         <translation>διεύθυνση ηλεκτρονικού ταχυδρομείου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
         <source>Patient ID</source>
         <translation>Αναγνωριστικό ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
         <source>Date</source>
         <translation>Ημερομηνία</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
         <source>Bedtime</source>
         <translation>Ωρα ύπνου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
         <source>Wake-up</source>
         <translation>Ξύπνα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
         <source>Mask Time</source>
         <translation>Μάσκα Ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="896"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="970"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1135"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="943"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="202"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="273"/>
         <source>Unknown</source>
         <translation>Αγνωστος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1119"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
         <source>None</source>
         <translation>Κανένας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
         <source>Ready</source>
         <translation>Ετοιμος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1122"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
         <source>First</source>
         <translation>Πρώτα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1123"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1140"/>
         <source>Last</source>
         <translation>τελευταίος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1141"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
         <source>Start</source>
         <translation>Αρχή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1142"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
         <source>End</source>
         <translation>Τέλος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1143"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="259"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="367"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="373"/>
@@ -11479,7 +12263,7 @@ TTIA: %1</translation>
         <translation>Επί</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1144"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1094"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1305"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="366"/>
@@ -11489,58 +12273,58 @@ TTIA: %1</translation>
         <translation>Μακριά από</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1146"/>
         <source>Yes</source>
         <translation>Ναί</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="976"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="993"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1147"/>
         <source>No</source>
         <translation>Οχι</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1149"/>
         <source>Min</source>
         <translation>Ελάχιστο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1150"/>
         <source>Max</source>
         <translation>ανώτατο όριο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1151"/>
         <source>Med</source>
         <translation>Μεσαίο</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="124"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="128"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1153"/>
         <source>Average</source>
         <translation>Μέση τιμή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1154"/>
         <source>Median</source>
         <translation>Διάμεσος</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="493"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1138"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="494"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1155"/>
         <source>Avg</source>
         <translation>Μέγ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="491"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="492"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1156"/>
         <source>W-Avg</source>
         <translation>Σταθμισμένος μέσος όρος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2651"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2670"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="736"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="519"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="878"/>
@@ -11566,8 +12350,8 @@ TTIA: %1</translation>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="527"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="911"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="926"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1772"/>
-        <location filename="../oscar/mainwindow.cpp" line="4434"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1778"/>
+        <location filename="../oscar/mainwindow.cpp" line="4521"/>
         <source>Importing Sessions...</source>
         <translation>Εισαγωγή περιόδων σύνδεσης ...</translation>
     </message>
@@ -11618,7 +12402,7 @@ TTIA: %1</translation>
         <translation type="unfinished">Ελαφρά</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1128"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1096"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="285"/>
         <source>Standard</source>
@@ -11732,7 +12516,7 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1165"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1166"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="208"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="187"/>
         <source>Humidifier level</source>
         <translation type="unfinished">Επίπεδο υγραντήρα</translation>
     </message>
@@ -11768,8 +12552,8 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1210"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1212"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1963"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1965"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1971"/>
         <source>rRMV</source>
         <translation type="unfinished">rRMV</translation>
     </message>
@@ -11794,7 +12578,7 @@ TTIA: %1</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1239"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1929"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1935"/>
         <source>Artefact</source>
         <translation type="unfinished">Τεχνούργημα</translation>
     </message>
@@ -11859,7 +12643,7 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1277"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1279"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1939"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1945"/>
         <source>eFL</source>
         <extracomment>Displayname for &quot;epoch with flowlimitation&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">eFL</translation>
@@ -11990,7 +12774,7 @@ TTIA: %1</translation>
         <translation type="unfinished">HL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2705"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2724"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="340"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="202"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="842"/>
@@ -11998,9 +12782,9 @@ TTIA: %1</translation>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="1367"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="1857"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="2379"/>
-        <location filename="../oscar/mainwindow.cpp" line="1258"/>
-        <location filename="../oscar/mainwindow.cpp" line="4480"/>
-        <location filename="../oscar/mainwindow.cpp" line="4814"/>
+        <location filename="../oscar/mainwindow.cpp" line="1276"/>
+        <location filename="../oscar/mainwindow.cpp" line="4567"/>
+        <location filename="../oscar/mainwindow.cpp" line="4901"/>
         <source>Finishing up...</source>
         <translation>Τελειώνω...</translation>
     </message>
@@ -12065,7 +12849,7 @@ TTIA: %1</translation>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="744"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="462"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="894"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1753"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1759"/>
         <source>Backing Up Files...</source>
         <translation>Δημιουργία αντιγράφων ασφαλείας αρχείων ...</translation>
     </message>
@@ -12137,7 +12921,7 @@ TTIA: %1</translation>
         <translation>CPAP-Check</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="937"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2845"/>
         <source>AutoCPAP</source>
         <translation>AutoCPAP</translation>
@@ -12153,149 +12937,149 @@ TTIA: %1</translation>
         <translation>AutoBiLevel</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="416"/>
         <source>Import Error - Out of Memory</source>
         <translation type="unfinished">Σφάλμα Εισαγωγής - Εξάντληση Μνήμης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="417"/>
         <source>Additional memory could not be allocated during the import.</source>
         <translation type="unfinished">Δεν ήταν δυνατή η εκχώρηση επιπλέον μνήμης κατά την εισαγωγή.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="418"/>
         <source>Please try switching to 64-bit OSCAR or setting your preferences to ignore older sessions.</source>
         <translation type="unfinished">Παρακαλώ δοκιμάστε να μεταβείτε στο 64-bit OSCAR ή ορίστε τις προτιμήσεις σας ώστε να αγνοούνται παλαιότερες συνεδρίες.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
         <source>BMC Mode</source>
         <translation type="unfinished">Λειτουργία BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="891"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="938"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2850"/>
         <source>S</source>
         <translation>S</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="892"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="888"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2851"/>
         <source>S/T</source>
         <translation>S/T</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="893"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="940"/>
         <source>T</source>
         <translation type="unfinished">T</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="894"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="941"/>
         <source>Titration</source>
         <translation type="unfinished">Βαθμονόμηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="895"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="942"/>
         <source>AutoS</source>
         <translation type="unfinished">AutoS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
         <source>Reslex</source>
         <translation type="unfinished">Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
         <source>BMC Reslex is an exhalation pressure relief feature</source>
         <translation type="unfinished">Το BMC Reslex είναι μια λειτουργία ανακούφισης πίεσης εκπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="902"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="916"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="963"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1023"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="649"/>
         <source>1</source>
         <translation type="unfinished">1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="903"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="917"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="977"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="950"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1024"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="650"/>
         <source>2</source>
         <translation type="unfinished">2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="904"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="918"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="978"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="951"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="965"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1025"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="651"/>
         <source>3</source>
         <translation type="unfinished">3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="905"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1077"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="952"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1124"/>
         <source>Patient</source>
         <translation type="unfinished">Ασθενής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
         <source>Reslex Mode</source>
         <translation type="unfinished">Λειτουργία Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="919"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="979"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1026"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="652"/>
         <source>4</source>
         <translation type="unfinished">4</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="920"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="980"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1027"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="653"/>
         <source>5</source>
         <translation type="unfinished">5</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
         <source>SmartA</source>
         <translation type="unfinished">SmartA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
         <source>SmartB</source>
         <translation type="unfinished">SmartB</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
         <source>SmartC</source>
         <translation type="unfinished">SmartC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
         <source>Leak Alert</source>
         <translation type="unfinished">Ειδοποίηση Διαρροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
         <source>Air Tube Type</source>
         <translation type="unfinished">Τύπος Σωλήνα Αέρα</translation>
     </message>
@@ -12304,7 +13088,7 @@ TTIA: %1</translation>
         <translation type="obsolete">Κανονικό 22mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
         <source>Normal 15mm</source>
         <translation type="unfinished">Κανονικό 15mm</translation>
     </message>
@@ -12313,29 +13097,29 @@ TTIA: %1</translation>
         <translation type="obsolete">Θερμαινόμενο 22mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="959"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1006"/>
         <source>Normal 19mm</source>
         <translation type="unfinished">Κανονικός 19mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1008"/>
         <source>Heated 19mm</source>
         <translation type="unfinished">Θερμαινόμενος 19mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="962"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1009"/>
         <source>Heated 15mm</source>
         <translation type="unfinished">Θερμαινόμενος 15mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
         <source>Nasal Pillows</source>
         <translation type="unfinished">Ρινικά Μαξιλαράκια</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
         <source>Heated Tube Level</source>
         <translation type="unfinished">Επίπεδο Θερμαινόμενου Σωλήνα</translation>
     </message>
@@ -12356,9 +13140,9 @@ TTIA: %1</translation>
         <translation type="obsolete">InitialP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
         <source>Initial P</source>
         <translation type="unfinished">Αρχική Π</translation>
     </message>
@@ -12367,9 +13151,9 @@ TTIA: %1</translation>
         <translation type="obsolete">TreatP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
         <source>Treat P</source>
         <translation type="unfinished">Πίεση Θεραπείας</translation>
     </message>
@@ -12378,37 +13162,37 @@ TTIA: %1</translation>
         <translation type="obsolete">ManualP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
         <source>Manual P</source>
         <translation type="unfinished">Χειροκίνητη Π</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
         <source>Min APAP</source>
         <translation type="unfinished">Ελάχ APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
         <source>Max APAP</source>
         <translation type="unfinished">Μέγ APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
         <source>Sensitivity</source>
         <translation type="unfinished">Ευαισθησία</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
         <source>Initial EPAP</source>
         <translation type="unfinished">Αρχικό EPAP</translation>
     </message>
@@ -12417,51 +13201,51 @@ TTIA: %1</translation>
         <translation type="obsolete">ISens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
         <source>I Sens</source>
         <translation type="unfinished">Ευαισθ Εισπν</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1031"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1042"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1078"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1089"/>
         <source>Very Low</source>
         <translation type="unfinished">Πολύ Χαμηλή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1043"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1079"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1090"/>
         <source>Low</source>
         <translation type="unfinished">Χαμηλή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1033"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1044"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1091"/>
         <source>Medium Low</source>
         <translation type="unfinished">Μεσαία Χαμηλή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1034"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1092"/>
         <source>Medium</source>
         <translation type="unfinished">Μεσαίο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1035"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1046"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1093"/>
         <source>Medium High</source>
         <translation type="unfinished">Μεσαία Υψηλή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1036"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1047"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1094"/>
         <source>High</source>
         <translation type="unfinished">Υψηλή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1037"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1095"/>
         <source>Very High</source>
         <translation type="unfinished">Πολύ Υψηλή</translation>
     </message>
@@ -12470,16 +13254,16 @@ TTIA: %1</translation>
         <translation type="obsolete">ESens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
         <source>E Sens</source>
         <translation type="unfinished">Ευαισθ Εκπν</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
@@ -12487,9 +13271,9 @@ TTIA: %1</translation>
         <translation type="unfinished">Ελάχ Ti</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
@@ -12501,9 +13285,9 @@ TTIA: %1</translation>
         <translation type="obsolete">BackupRR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
         <source>Backup RR</source>
         <translation type="unfinished">Εφεδρικό RR</translation>
     </message>
@@ -12520,62 +13304,62 @@ TTIA: %1</translation>
         <translation type="obsolete">ΜέγιστοIPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
         <source>Reslex Availability</source>
         <translation type="unfinished">Διαθεσιμότητα Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
         <source>Reslex setting can be restricted to only clinician menu or may be made available for the user to change</source>
         <translation type="unfinished">Η ρύθμιση Reslex μπορεί να περιοριστεί μόνο στο μενού κλινικού ή να είναι διαθέσιμη για αλλαγή από τον χρήστη</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1123"/>
         <source>Clinician</source>
         <translation type="unfinished">Κλινικός</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Pres. Response</source>
         <translation type="unfinished">Απόκρ. Πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Shape of the pressure change the device applies as it adjusts</source>
         <translation type="unfinished">Σχήμα της αλλαγής πίεσης που εφαρμόζει η συσκευή καθώς προσαρμόζεται</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1130"/>
         <source>Fast</source>
         <translation type="unfinished">Γρήγορο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1235"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1282"/>
         <source>Reading data...</source>
         <translation type="unfinished">Ανάγνωση δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1309"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1362"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1356"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1409"/>
         <source>BMC Backup</source>
         <translation type="unfinished">Αντίγραφο ασφαλείας BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1328"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1375"/>
         <source>Backing up new nights...</source>
         <translation type="unfinished">Δημιουργία αντιγράφου ασφαλείας των νέων νυχτών...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1113"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1160"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.cpp" line="68"/>
         <source>Find sessions to import...</source>
         <translation type="unfinished">Εύρεση περιόδων για εισαγωγή...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/apex_loader.cpp" line="195"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="1364"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="1343"/>
         <source>Creating data backup...</source>
         <translation type="unfinished">Δημιουργία αντιγράφου ασφαλείας δεδομένων...</translation>
     </message>
@@ -12585,7 +13369,7 @@ TTIA: %1</translation>
         <translation type="unfinished">Ανάγνωση κάρτας Apex Medical...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1276"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1323"/>
         <source>Starting import...</source>
         <translation type="unfinished">Έναρξη εισαγωγής...</translation>
     </message>
@@ -12633,9 +13417,9 @@ TTIA: %1</translation>
         <translation>P-Flex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2868"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2892"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2894"/>
@@ -12859,7 +13643,7 @@ TTIA: %1</translation>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2908"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1977"/>
         <source>Humidifier Status</source>
         <translation>Κατάσταση υγραντήρα</translation>
     </message>
@@ -12960,18 +13744,18 @@ TTIA: %1</translation>
         <translation>12mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2991"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2993"/>
         <source>Auto On</source>
         <translation>Auto On</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3000"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3002"/>
         <source>Auto Off</source>
@@ -13049,93 +13833,119 @@ TTIA: %1</translation>
         <translation>Πρέπει να εκτελέσετε το Εργαλείο μετεγκατάστασης OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="829"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="833"/>
         <source>Launching Windows Explorer failed</source>
         <translation>Η εκκίνηση της Εξερεύνησης των Windows απέτυχε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="830"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="834"/>
         <source>Could not find explorer.exe in path to launch Windows Explorer.</source>
         <translation>Δεν βρέθηκε το explorer.exe στη διαδρομή για την εκκίνηση της Εξερεύνησης των Windows.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="892"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="896"/>
         <source>OSCAR %1 needs to upgrade its database for %2 %3 %4</source>
         <translation>Το OSCAR%1 πρέπει να αναβαθμίσει τη βάση δεδομένων του για %2 %3 %4</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="909"/>
         <source>&lt;b&gt;OSCAR maintains a backup of your devices data card that it uses for this purpose.&lt;/b&gt;</source>
         <translation>&lt;b&gt; Το OSCAR διατηρεί ένα αντίγραφο ασφαλείας της κάρτας δεδομένων των συσκευών που χρησιμοποιεί για το σκοπό αυτό. &lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="906"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="910"/>
         <source>&lt;i&gt;Your old device data should be regenerated provided this backup feature has not been disabled in preferences during a previous data import.&lt;/i&gt;</source>
         <translation type="unfinished">&lt;i&gt;Τα δεδομένα της παλιάς σας συσκευής θα πρέπει να αναδημιουργηθούν, εφόσον αυτή η λειτουργία αντιγράφου ασφαλείας δεν έχει απενεργοποιηθεί στις προτιμήσεις κατά τη διάρκεια προηγούμενης εισαγωγής δεδομένων.&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="918"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
         <source>OSCAR does not yet have any automatic card backups stored for this device.</source>
         <translation>Το OSCAR δεν διαθέτει ακόμη αυτόματα αποθηκευμένα αντίγραφα ασφαλείας για αυτήν τη συσκευή.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="919"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="923"/>
         <source>This means you will need to import this device data again afterwards from your own backups or data card.</source>
         <translation type="unfinished">Αυτό σημαίνει ότι θα χρειαστεί να εισαγάγετε ξανά τα δεδομένα αυτής της συσκευής από τα δικά σας αντίγραφα ασφαλείας ή την κάρτα δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="926"/>
         <location filename="../oscar/main.cpp" line="604"/>
         <source>Important:</source>
         <translation>Σπουδαίος:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="923"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="927"/>
         <source>If you are concerned, click No to exit, and backup your profile manually, before starting OSCAR again.</source>
         <translation>Εάν ανησυχείτε, κάντε κλικ στο Όχι για να τερματίσετε και να δημιουργήσετε αντίγραφο ασφαλείας του προφίλ σας με μη αυτόματο τρόπο πριν ξεκινήσετε ξανά το OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="924"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="928"/>
         <source>Are you ready to upgrade, so you can run the new version of OSCAR?</source>
         <translation>Είστε έτοιμοι για αναβάθμιση, ώστε να μπορείτε να εκτελέσετε τη νέα έκδοση του OSCAR;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="927"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="931"/>
         <source>Device Database Changes</source>
         <translation type="unfinished">Αλλαγές στη Βάση Δεδομένων Συσκευών</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="938"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="942"/>
         <source>Sorry, the purge operation failed, which means this version of OSCAR can&apos;t start.</source>
         <translation>Λυπούμαστε, η διαδικασία καθαρισμού απέτυχε, πράγμα που σημαίνει ότι αυτή η έκδοση του OSCAR δεν μπορεί να ξεκινήσει.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="943"/>
         <source>The device data folder needs to be removed manually.</source>
         <translation type="unfinished">Ο φάκελος δεδομένων συσκευής πρέπει να αφαιρεθεί χειροκίνητα.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="957"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="961"/>
         <source>Would you like to switch on automatic backups, so next time a new version of OSCAR needs to do so, it can rebuild from these?</source>
         <translation>Θα θέλατε να ενεργοποιήσετε τα αυτόματα αντίγραφα ασφαλείας, έτσι ώστε την επόμενη φορά που χρειάζεται μια νέα έκδοση του OSCAR, μπορεί να ξαναδοκιμάσει από αυτά;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="968"/>
         <source>OSCAR will now start the import wizard so you can reinstall your %1 data.</source>
         <translation>Το OSCAR θα ξεκινήσει τώρα τον οδηγό εισαγωγής ώστε να μπορέσετε να εγκαταστήσετε ξανά τα δεδομένα σας %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3188"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1606"/>
+        <source>The profile name is empty.</source>
+        <translation type="unfinished">Το όνομα του προφίλ είναι κενό.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1609"/>
+        <source>The profile name can&apos;t start or end with a space.</source>
+        <translation type="unfinished">Το όνομα του προφίλ δεν μπορεί να ξεκινά ή να τελειώνει με κενό διάστημα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1612"/>
+        <source>The profile name can&apos;t be &quot;.&quot;, &quot;..&quot; or end with a dot.</source>
+        <translation type="unfinished">Το όνομα του προφίλ δεν μπορεί να είναι &quot;.&quot;, &quot;..&quot; ή να τελειώνει με τελεία.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1617"/>
+        <source>The profile name can&apos;t contain any of these characters: %1</source>
+        <translation type="unfinished">Το όνομα του προφίλ δεν μπορεί να περιέχει κανέναν από αυτούς τους χαρακτήρες: %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1624"/>
+        <source>&quot;%1&quot; is reserved by Windows and can&apos;t be used as a profile name.</source>
+        <translation type="unfinished">Το &quot;%1&quot; είναι δεσμευμένο από τα Windows και δεν μπορεί να χρησιμοποιηθεί ως όνομα προφίλ.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3271"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3367"/>
         <source>Repairing Respiratory Event Records</source>
         <translation type="unfinished">Επιδιόρθωση εγγραφών αναπνευστικών συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3469"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3648"/>
         <source>Repairing BMC Session Times</source>
         <translation type="unfinished">Επιδιόρθωση ωρών συνεδριάσεων BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3603"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3782"/>
         <source>Recalculating Oximetry Events</source>
         <translation type="unfinished">Επανυπολογισμός συμβάντων οξυμετρίας</translation>
     </message>
@@ -13148,85 +13958,85 @@ TTIA: %1</translation>
         <translation type="vanished">Χρησιμοποιήστε το διαχειριστή αρχείων για να δημιουργήσετε ένα αντίγραφο του καταλόγου προφίλ σας, στη συνέχεια, στη συνέχεια, κάντε επανεκκίνηση του OSCAR και ολοκληρώστε τη διαδικασία αναβάθμισης.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1102"/>
         <source>Loading Channel Information</source>
         <translation type="unfinished">Φόρτωση Πληροφοριών Καναλιού</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1108"/>
         <source>Migrating Journal Data to Database</source>
         <translation type="unfinished">Μεταφορά Δεδομένων Ημερολογίου στη Βάση Δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1120"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1149"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3274"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3334"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1124"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1153"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3453"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3513"/>
         <source>Calculating Daily Summaries</source>
         <translation type="unfinished">Υπολογισμός Ημερήσιων Συνόψεων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1586"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1639"/>
         <source>Profile Name Conflict</source>
         <translation type="unfinished">Διένεξη Ονόματος Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1587"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1640"/>
         <source>A profile named &apos;%1&apos; already exists in the database but its directory is missing.</source>
         <translation type="unfinished">Ένα προφίλ με το όνομα &apos;%1&apos; υπάρχει ήδη στη βάση δεδομένων, αλλά ο κατάλογός του λείπει.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1588"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1641"/>
         <source>You cannot create a new profile with this name.</source>
         <translation type="unfinished">Δεν μπορείτε να δημιουργήσετε νέο προφίλ με αυτό το όνομα.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1589"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1642"/>
         <source>Options:</source>
         <translation type="unfinished">Επιλογές:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1590"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1643"/>
         <source>1. Choose a different profile name</source>
         <translation type="unfinished">1. Επιλέξτε διαφορετικό όνομα προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1591"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1644"/>
         <source>2. Restore the missing profile directory</source>
         <translation type="unfinished">2. Επαναφέρετε τον κατάλογο του προφίλ που λείπει</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1592"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1645"/>
         <source>3. Use OSCAR&apos;s profile management tools to permanently remove the old profile</source>
         <translation type="unfinished">3. Χρησιμοποιήστε τα εργαλεία διαχείρισης προφίλ του OSCAR για μόνιμη αφαίρεση του παλιού προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1597"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1650"/>
         <source>Profile Already Exists</source>
         <translation type="unfinished">Το Προφίλ Υπάρχει Ήδη</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1598"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1651"/>
         <source>A profile named &apos;%1&apos; already exists and is active.</source>
         <translation type="unfinished">Ένα προφίλ με το όνομα &apos;%1&apos; υπάρχει ήδη και είναι ενεργό.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1599"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1652"/>
         <source>Please choose a different name.</source>
         <translation type="unfinished">Παρακαλώ επιλέξτε διαφορετικό όνομα.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="926"/>
         <source>Once you upgrade, you &lt;font size=+1&gt;cannot&lt;/font&gt; use this profile with the previous version anymore.</source>
         <translation>Μόλις αναβαθμίσετε, &lt;font size=+1&gt; δεν μπορείτε &lt;/font&gt; να χρησιμοποιήσετε πάλι αυτό το προφίλ με την προηγούμενη έκδοση.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="944"/>
         <source>This folder currently resides at the following location:</source>
         <translation>Αυτός ο φάκελος βρίσκεται αυτή τη στιγμή στην ακόλουθη τοποθεσία:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="948"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="952"/>
         <source>Rebuilding from %1 Backup</source>
         <translation>Επανακατασκευή από %1 δημιουργία αντιγράφων ασφαλείας</translation>
     </message>
@@ -13318,12 +14128,12 @@ TTIA: %1</translation>
         <translation>Μέγιστη πίεση θεραπείας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="165"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="165"/>
         <source>Ramp Time</source>
@@ -13367,24 +14177,24 @@ TTIA: %1</translation>
         <translation>Δονητική φλύκταινα (VS2) </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>A ResMed data item: Trigger Cycle Event</source>
         <translation>Ένα στοιχείο δεδομένων ResMed: Event Cycle Trigger</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
         <source>Mask On Time</source>
         <translation>Μάσκα σε ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
         <source>Time started according to str.edf</source>
         <translation>Ο χρόνος ξεκίνησε σύμφωνα με το str.edf</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
         <source>Summary Only</source>
         <translation>Περίληψη μόνο</translation>
     </message>
@@ -13404,7 +14214,7 @@ TTIA: %1</translation>
         <translation>Ένας μερικώς παρεμποδισμένος αεραγωγός</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="191"/>
         <source>UA</source>
         <translation>UA</translation>
@@ -13460,97 +14270,97 @@ TTIA: %1</translation>
         <translation>Ένα οπτικό φωτοφραγματογράφημα που δείχνει καρδιακό ρυθμό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>A sudden (user definable) change in heart rate</source>
         <translation>Μια ξαφνική (καθορίσιμη από το χρήστη) αλλαγή στον καρδιακό ρυθμό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>A sudden (user definable) drop in blood oxygen saturation</source>
         <translation>Μια ξαφνική (καθορίσιμη από το χρήστη) πτώση του κορεσμού οξυγόνου αίματος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
         <source>Breathing flow rate waveform</source>
         <translation>Κοιλιακή μορφή ρυθμού ροής αναπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
         <source>Mask Pressure</source>
         <translation>Μάσκα Πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
         <source>Amount of air displaced per breath</source>
         <translation>Ποσότητα αέρα που μετατοπίζεται ανά αναπνοή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
         <source>Graph displaying snore volume</source>
         <translation>Γραφή που εμφανίζει όγκο ροχαλητού</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Minute Ventilation</source>
         <translation>Εξαερισμός λεπτών</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Amount of air displaced per minute</source>
         <translation>Ποσότητα αέρα που μετατοπίζεται ανά λεπτό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Respiratory Rate</source>
         <translation>Ρυθμός αναπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Rate of breaths per minute</source>
         <translation>Ρυθμός αναπνοών ανά λεπτό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Patient Triggered Breaths</source>
         <translation>Διαταραχές της αναπνοής του ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Percentage of breaths triggered by patient</source>
         <translation>Ποσοστό αναπνοών που προκαλούνται από τον ασθενή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Pat. Trig. Breaths</source>
         <translation>Διαταραχές της αναπνοής του ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
         <source>Leak Rate</source>
         <translation>Ποσοστό διαρροών</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
         <source>Rate of detected mask leakage</source>
         <translation>Ποσοστό ανίχνευσης διαρροής μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
         <source>Ratio between Inspiratory and Expiratory time</source>
         <translation>Αναλογία μεταξύ του χρόνου εισπνοής και της εκπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="972"/>
         <source>ratio</source>
         <translation>αναλογία</translation>
     </message>
@@ -13603,7 +14413,7 @@ TTIA: %1</translation>
         <translation>Μια ανώμαλη περίοδος αναπνοής του Cheyne Stokes</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="174"/>
         <source>CSR</source>
         <translation>CSR</translation>
@@ -13636,147 +14446,147 @@ TTIA: %1</translation>
         <translation>Ένα συμβάν καθορισμένο από το χρήστη ανιχνεύεται από τον επεξεργαστή κυματομορφής ροής του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>Perfusion Index</source>
         <translation>Δείκτης διάχυσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>A relative assessment of the pulse strength at the monitoring site</source>
         <translation>Σχετική εκτίμηση της αντοχής των παλμών στη θέση παρακολούθησης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>Perf. Index %</source>
         <translation>Δείκτης διάχυσης %</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
         <source>Mask Pressure (High frequency)</source>
         <translation>Πίεση μάσκας (υψηλή συχνότητα)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Expiratory Time</source>
         <translation>Χρόνος εκπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Time taken to breathe out</source>
         <translation>Χρόνος που απαιτείται για να αναπνέει</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Inspiratory Time</source>
         <translation>Εμπνευσμένος χρόνος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Time taken to breathe in</source>
         <translation>Χρόνος που απαιτείται για να εισπνεύσουμε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>Respiratory Event</source>
         <translation>Αναπνευστικό συμβάν</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Graph showing severity of flow limitations</source>
         <translation>Γράφημα που δείχνει τη σοβαρότητα των περιορισμών ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Flow Limit.</source>
         <translation>Όριο ροής.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
         <source>Target Minute Ventilation</source>
         <translation>Στόχευση λεπτού εξαερισμού</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>Maximum Leak</source>
         <translation>Μέγιστη διαρροή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>The maximum rate of mask leakage</source>
         <translation>Το μέγιστο ποσοστό διαρροής μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>Max Leaks</source>
         <translation>Μέγιστη διαρροή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>Graph showing running AHI for the past hour</source>
         <translation>Γράφημα που δείχνει την τρέχουσα AHI για την τελευταία ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Total Leak Rate</source>
         <translation>Συνολικό ποσοστό διαρροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Detected mask leakage including natural Mask leakages</source>
         <translation>Ανίχνευση διαρροής μάσκας, συμπεριλαμβανομένων φυσικών διαρροών μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median Leak Rate</source>
         <translation>Διάμεσος ρυθμός διαρροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median rate of detected mask leakage</source>
         <translation>Μέσος ρυθμός ανίχνευσης διαρροής μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median Leaks</source>
         <translation>Μέσες διαρροές</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>Graph showing running RDI for the past hour</source>
         <translation>Γράφημα που δείχνει την τρέχουσα RDI για την τελευταία ώρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
         <source>Sleep position in degrees</source>
         <translation>Θέση ύπνου σε μοίρες</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
         <source>Upright angle in degrees</source>
         <translation>Όρθια γωνία σε μοίρες</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
         <source>Movement</source>
         <translation>Κίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
         <source>Movement detector</source>
         <translation>Ανιχνευτής κίνησης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
         <source>CPAP Session contains summary data only</source>
         <translation>Η περίοδος CPAP περιέχει μόνο σύνοψη δεδομένων</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1077"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2840"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
         <source>PAP Mode</source>
         <translation>Λειτουργία PAP</translation>
     </message>
@@ -13917,383 +14727,400 @@ TTIA: %1</translation>
         <translation type="unfinished">Σήμα Χρήστη #3 (UF3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <source>Nasal Flow</source>
+        <translation type="unfinished">Ρινική ροή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <source>Nasal airflow from a sleep screener&apos;s cannula, as pressure: zero at rest, breathing in upwards</source>
+        <translation type="unfinished">Ρινική ροή αέρα από τη ρινική κάνουλα συσκευής προκαταρκτικού ελέγχου ύπνου, ως πίεση: μηδέν σε ηρεμία, η εισπνοή προς τα πάνω</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="240"/>
+        <location filename="../oscar/tests/rs01importtests.cpp" line="105"/>
+        <source>Pa</source>
+        <translation type="unfinished">Pa</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>Pulse Change (PC)</source>
         <translation type="unfinished">Μεταβολή Παλμού (PC)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>SpO2 Drop (SD)</source>
         <translation type="unfinished">Πτώση SpO2 (SD)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
         <source>I/E Value</source>
         <translation type="unfinished">Τιμή I/E</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>Apnea Hypopnea Index (AHI)</source>
         <translation type="unfinished">Δείκτης Άπνοιας Υπόπνοιας (AHI)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>Respiratory Disturbance Index (RDI)</source>
         <translation type="unfinished">Δείκτης Αναπνευστικής Διαταραχής (RDI)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
         <source>PAP Device Mode</source>
         <translation>Λειτουργία συσκευής PAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="337"/>
         <source>APAP (Variable)</source>
         <translation>APAP (μεταβλητή)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="337"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="341"/>
         <source>ASV (Fixed EPAP)</source>
         <translation>ASV (Σταθερό EPAP)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="338"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="342"/>
         <source>ASV (Variable EPAP)</source>
         <translation>ASV (μεταβλητή EPAP)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
         <source>Steady Breathing</source>
         <translation type="unfinished">Σταθερή Αναπνοή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
         <source>Variation in minute ventilation</source>
         <translation type="unfinished">Μεταβολή στον ανά λεπτό αερισμό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>Steady breathing (SB)</source>
         <translation type="unfinished">Σταθερή Αναπνοή (SB)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>Low variation in minute ventilation</source>
         <translation type="unfinished">Χαμηλή μεταβολή στον ανά λεπτό αερισμό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>SB</source>
         <translation type="unfinished">SB</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="351"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
         <source>Height</source>
         <translation>Υψος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
         <source>Physical Height</source>
         <translation>Φυσικό Ύψος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
         <source>Notes</source>
         <translation>Σημειώσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
         <source>Bookmark Notes</source>
         <translation>Σημειώσεις σημειώσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
         <source>Body Mass Index</source>
         <translation>Δείκτη μάζας σώματος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
         <source>How you feel (1 = like crap, 10 = unstoppable)</source>
         <translation type="unfinished">Πώς νιώθεις (0 = σαν χάλια, 10 = ασταμάτητη) {1 ?} {10 ?}</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
         <source>Bookmark Start</source>
         <translation>Σημειώστε την έναρξη</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
         <source>Bookmark End</source>
         <translation>Σελιδοδείκτης Τέλος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
         <source>Last Updated</source>
         <translation>Τελευταία ενημέρωση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
         <source>Journal Notes</source>
         <translation>Σημειώσεις περιοδικών</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
         <source>Journal</source>
         <translation>Ημερολόγιο διάφορων πράξεων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
         <source>1=Awake 2=REM 3=Light Sleep 4=Deep Sleep</source>
         <translation>1 = Ξυπνήστε 2 = REM 3 = Ελαφρύς ύπνος 4 = Deep Sleep</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
         <source>Brain Wave</source>
         <translation>Κύμα του εγκεφάλου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
         <source>BrainWave</source>
         <translation>BrainWave</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
         <source>Awakenings</source>
         <translation>Αφυπνίσεις</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
         <source>Number of Awakenings</source>
         <translation>Αριθμός Αφυπνίσεων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
         <source>Morning Feel</source>
         <translation>Πρωινή αίσθηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
         <source>How you felt in the morning</source>
         <translation>Πώς νιώσατε το πρωί</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
         <source>Time Awake</source>
         <translation>Ώρα Ξυπνήστε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
         <source>Time spent awake</source>
         <translation>Ώρα ξοδευμένος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time In REM Sleep</source>
         <translation>Ώρα σε ύπνο REM</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time spent in REM Sleep</source>
         <translation>Χρόνος που δαπανάται στο REM Sleep</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time in REM Sleep</source>
         <translation>Ώρα σε ύπνο REM</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time In Light Sleep</source>
         <translation>Χρόνος στην ανοιχτή νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time spent in light sleep</source>
         <translation>Χρόνος που ξοδεύεται σε ανοιχτό ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time in Light Sleep</source>
         <translation>Ώρα στην Ελαφριά ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time In Deep Sleep</source>
         <translation>Χρόνος σε βαθύ ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time spent in deep sleep</source>
         <translation>Ο χρόνος που περνάει σε βαθύ ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time in Deep Sleep</source>
         <translation>Ώρα σε βαθιά ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
         <source>Time to Sleep</source>
         <translation>Ωρα για ύπνο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
         <source>Time taken to get to sleep</source>
         <translation>Ώρα για να κοιμηθείς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>Zeo ZQ</source>
         <translation>Zeo ZQ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>Zeo sleep quality measurement</source>
         <translation>Μέτρηση ποιότητας ύπνου Zeo</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>ZEO ZQ</source>
         <translation>ZEO ZQ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Respiratory Rate (Watch)</source>
         <translation type="unfinished">Αναπνευστικός Ρυθμός (Watch)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Breaths per minute measured by Apple Watch</source>
         <translation type="unfinished">Αναπνοές ανά λεπτό μετρημένες από το Apple Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Resp. Rate (Watch)</source>
         <translation type="unfinished">Αναπν. Ρυθμός (Watch)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart Rate Variability (SDNN)</source>
         <translation type="unfinished">Μεταβλητότητα Καρδιακού Ρυθμού (SDNN)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart rate variability measured by Apple Watch</source>
         <translation type="unfinished">Μεταβλητότητα καρδιακού ρυθμού μετρημένη από το Apple Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>HRV (SDNN)</source>
         <translation type="unfinished">HRV (SDNN)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Breathing Disturbances</source>
         <translation type="unfinished">Αναπνευστικές Διαταραχές</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Apple&apos;s per-night sleep-breathing-disturbance count</source>
         <translation type="unfinished">Αριθμός αναπνευστικών διαταραχών ύπνου ανά νύχτα από την Apple</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist Temperature</source>
         <translation type="unfinished">Θερμοκρασία Καρπού</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist temperature measured by Apple Watch, stored in Celsius</source>
         <translation type="unfinished">Θερμοκρασία καρπού μετρημένη από το Apple Watch, αποθηκευμένη σε Κελσίου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
         <source>Pressure Wave</source>
         <translation type="unfinished">Κύμα Πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
         <source>Flow Abnormality</source>
         <translation type="unfinished">Ανωμαλία Ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
         <source>I/E Ratio %</source>
         <translation type="unfinished">Αναλογία I/E %</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
         <source>Inspiration duration compared to expiration duration expressed as a percentage</source>
         <translation type="unfinished">Διάρκεια εισπνοής σε σύγκριση με τη διάρκεια εκπνοής εκφρασμένη ως ποσοστό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
         <source>Debugging channel #1</source>
         <translation>Κανάλι εντοπισμού σφαλμάτων # 1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
         <source>Test #1</source>
         <translation>Δοκιμή # 1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>For internal use only</source>
         <translation type="unfinished">Μόνο για εσωτερική χρήση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>Debugging channel #2</source>
         <translation>Κανάλι εντοπισμού σφαλμάτων # 2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>Test #2</source>
         <translation>Δοκιμή # 2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="851"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="855"/>
         <source>Zero</source>
         <translation>Μηδέν</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="855"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="859"/>
         <source>Leak Redline Threshold</source>
         <translation type="unfinished">Κατώφλι Redline Διαρροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="857"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="861"/>
         <source>Upper Threshold</source>
         <translation>Ανώτερο όριο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="860"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="864"/>
         <source>Lower Threshold</source>
         <translation>Κάτω όριο</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1372"/>
+        <location filename="../oscar/main.cpp" line="1392"/>
         <source>As you did not select a data folder, OSCAR will exit.</source>
         <translation>Καθώς δεν επιλέξατε φάκελο δεδομένων, το OSCAR θα εξέλθει.</translation>
     </message>
@@ -14323,12 +15150,12 @@ TTIA: %1</translation>
         <translation type="vanished">προς το </translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1032"/>
+        <location filename="../oscar/main.cpp" line="1049"/>
         <source>OSCAR crashed due to an incompatibility with your graphics hardware.</source>
         <translation type="unfinished">Το OSCAR κατέρρευσε λόγω ασυμβατότητας με το υλικό γραφικών σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1033"/>
+        <location filename="../oscar/main.cpp" line="1050"/>
         <source>To resolve this, OSCAR has reverted to a slower but more compatible method of drawing.</source>
         <translation type="unfinished">Για να επιλυθεί αυτό, το OSCAR επέστρεψε σε μια πιο αργή αλλά πιο συμβατή μέθοδο σχεδίασης.</translation>
     </message>
@@ -14579,87 +15406,87 @@ Cleaning up, please wait...</source>
         <translation type="unfinished">Η Αναβάθμιση της Βάσης Δεδομένων Απέτυχε</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1154"/>
+        <location filename="../oscar/main.cpp" line="1171"/>
         <source>OSCAR is set up to run as a portable application, but cannot write to its settings folder:</source>
         <translation type="unfinished">Το OSCAR είναι ρυθμισμένο να εκτελείται ως φορητή εφαρμογή, αλλά δεν μπορεί να γράψει στον φάκελο ρυθμίσεών του:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1156"/>
+        <location filename="../oscar/main.cpp" line="1173"/>
         <source>Copy the OSCAR folder to a location you can write to, such as a USB drive, or remove %1 from it to run OSCAR normally.</source>
         <translation type="unfinished">Αντιγράψτε τον φάκελο του OSCAR σε μια θέση όπου μπορείτε να γράψετε, όπως μια μονάδα USB, ή αφαιρέστε το %1 από αυτόν για να εκτελείτε το OSCAR κανονικά.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1175"/>
+        <location filename="../oscar/main.cpp" line="1192"/>
         <source>OSCAR Portable</source>
         <translation type="unfinished">OSCAR Portable</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1176"/>
+        <location filename="../oscar/main.cpp" line="1193"/>
         <source>The &quot;%1&quot; folder is inside a folder named after the download:</source>
         <translation type="unfinished">Ο φάκελος «%1» βρίσκεται μέσα σε φάκελο που έχει το όνομα της λήψης:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1178"/>
+        <location filename="../oscar/main.cpp" line="1195"/>
         <source>OSCAR keeps your data and settings in a &quot;%1&quot; folder next to &quot;%2&quot;, so they would be kept in that folder too, and a newer version of OSCAR Portable extracted the same way would not find them.</source>
         <translation type="unfinished">Το OSCAR διατηρεί τα δεδομένα και τις ρυθμίσεις σας σε φάκελο «%1» δίπλα στο «%2», οπότε θα διατηρούνταν κι αυτά σε εκείνον τον φάκελο, και μια νεότερη έκδοση του OSCAR Portable που αποσυμπιέζεται με τον ίδιο τρόπο δεν θα τα έβρισκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1181"/>
+        <location filename="../oscar/main.cpp" line="1198"/>
         <source>We recommend that you quit, move the &quot;%1&quot; folder to %2, and start OSCAR from there.</source>
         <translation type="unfinished">Συνιστούμε να κάνετε έξοδο, να μετακινήσετε τον φάκελο «%1» στο %2 και να ξεκινάτε το OSCAR από εκεί.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1183"/>
+        <location filename="../oscar/main.cpp" line="1200"/>
         <source>Quit</source>
         <translation type="unfinished">Έξοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1184"/>
+        <location filename="../oscar/main.cpp" line="1201"/>
         <source>Continue Here</source>
         <translation type="unfinished">Συνέχεια εδώ</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1288"/>
+        <location filename="../oscar/main.cpp" line="1308"/>
         <source>Your graphics hardware does not support the version of OpenGL that OSCAR needs.</source>
         <translation type="unfinished">Το υλικό γραφικών σας δεν υποστηρίζει την έκδοση του OpenGL που απαιτεί το OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1289"/>
+        <location filename="../oscar/main.cpp" line="1309"/>
         <source>OSCAR will restart using a slower but more compatible method of drawing.</source>
         <translation type="unfinished">Το OSCAR θα επανεκκινήσει χρησιμοποιώντας μια πιο αργή αλλά πιο συμβατή μέθοδο σχεδίασης.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1293"/>
+        <location filename="../oscar/main.cpp" line="1313"/>
         <source>OSCAR was unable to restart itself. Please start OSCAR again.</source>
         <translation type="unfinished">Το OSCAR δεν μπόρεσε να επανεκκινηθεί από μόνο του. Παρακαλώ ξεκινήστε ξανά το OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1371"/>
+        <location filename="../oscar/main.cpp" line="1391"/>
         <source>OSCAR will exit without changing your data folder.</source>
         <translation type="unfinished">Το OSCAR θα τερματιστεί χωρίς να αλλάξει τον φάκελο δεδομένων σας.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1396"/>
+        <location filename="../oscar/main.cpp" line="1416"/>
         <source>Locate your OSCAR 2 data folder</source>
         <translation type="unfinished">Εντοπίστε τον φάκελο δεδομένων OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1407"/>
+        <location filename="../oscar/main.cpp" line="1427"/>
         <source>This folder contains OSCAR 1.x data, not OSCAR 2 data.</source>
         <translation type="unfinished">Αυτός ο φάκελος περιέχει δεδομένα OSCAR 1.x, όχι δεδομένα OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1408"/>
+        <location filename="../oscar/main.cpp" line="1428"/>
         <source>This folder does not contain an OSCAR 2 database.</source>
         <translation type="unfinished">Αυτός ο φάκελος δεν περιέχει βάση δεδομένων OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1409"/>
+        <location filename="../oscar/main.cpp" line="1429"/>
         <source>Not an OSCAR 2 data folder</source>
         <translation type="unfinished">Δεν είναι φάκελος δεδομένων OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1411"/>
+        <location filename="../oscar/main.cpp" line="1431"/>
         <source>Choose another folder, or Cancel to return to the previous screen.</source>
         <translation type="unfinished">Επιλέξτε έναν άλλο φάκελο, ή Ακύρωση για επιστροφή στην προηγούμενη οθόνη.</translation>
     </message>
@@ -14680,7 +15507,7 @@ Cleaning up, please wait...</source>
         <translation type="vanished">Επιλέξτε ή δημιουργήστε ένα νέο φάκελο για δεδομένα OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1373"/>
+        <location filename="../oscar/main.cpp" line="1393"/>
         <source>Next time you run OSCAR, you will be asked again.</source>
         <translation>Την επόμενη φορά που θα εκτελέσετε το OSCAR, θα σας ζητηθεί ξανά.</translation>
     </message>
@@ -14693,92 +15520,92 @@ Cleaning up, please wait...</source>
         <translation type="vanished">Την επόμενη φορά που θα εκτελέσετε το OSCAR, θα σας ζητηθεί ξανά.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1427"/>
+        <location filename="../oscar/main.cpp" line="1447"/>
         <source>Data directory:</source>
         <translation>Κατάλογος δεδομένων:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1429"/>
+        <location filename="../oscar/main.cpp" line="1449"/>
         <source>Portable mode:</source>
         <translation type="unfinished">Φορητή λειτουργία:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1430"/>
+        <location filename="../oscar/main.cpp" line="1450"/>
         <source>settings in %1</source>
         <translation type="unfinished">ρυθμίσεις στο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1431"/>
+        <location filename="../oscar/main.cpp" line="1451"/>
         <source>Database schema:</source>
         <translation type="unfinished">Σχήμα βάσης δεδομένων:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1438"/>
+        <location filename="../oscar/main.cpp" line="1458"/>
         <source>Unable to create the OSCAR data folder at</source>
         <translation type="unfinished">Δεν είναι δυνατή η δημιουργία του φακέλου δεδομένων OSCAR στο</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1451"/>
+        <location filename="../oscar/main.cpp" line="1471"/>
         <source>Unable to write to OSCAR data directory</source>
         <translation type="unfinished">Δεν είναι δυνατή η εγγραφή στον κατάλογο δεδομένων OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1452"/>
+        <location filename="../oscar/main.cpp" line="1472"/>
         <source>Error code</source>
         <translation type="unfinished">Κωδικός σφάλματος</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1453"/>
+        <location filename="../oscar/main.cpp" line="1473"/>
         <source>OSCAR cannot continue and is exiting.</source>
         <translation type="unfinished">Το OSCAR δεν μπορεί να συνεχίσει και τερματίζεται.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1480"/>
+        <location filename="../oscar/main.cpp" line="1500"/>
         <source>This OSCAR database folder is already open in another instance of OSCAR.</source>
         <translation type="unfinished">Αυτός ο φάκελος βάσης δεδομένων OSCAR είναι ήδη ανοιχτός σε άλλη παρουσία του OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1481"/>
+        <location filename="../oscar/main.cpp" line="1501"/>
         <source>Folder:</source>
         <translation type="unfinished">Φάκελος:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1482"/>
+        <location filename="../oscar/main.cpp" line="1502"/>
         <source>Close the other OSCAR instance before opening this database.</source>
         <translation type="unfinished">Κλείστε την άλλη παρουσία OSCAR πριν ανοίξετε αυτή τη βάση δεδομένων.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1484"/>
+        <location filename="../oscar/main.cpp" line="1504"/>
         <source>(Other instance process ID: %1)</source>
         <translation type="unfinished">(Αναγνωριστικό διεργασίας άλλης παρουσίας: %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1496"/>
+        <location filename="../oscar/main.cpp" line="1516"/>
         <source>Unable to write to debug log. You can still use the debug pane (Help/Troubleshooting/Show Debug Pane) but the debug log will not be written to disk.</source>
         <translation type="unfinished">Δεν είναι δυνατή η εγγραφή στο αρχείο καταγραφής εντοπισμού σφαλμάτων. Μπορείτε ακόμα να χρησιμοποιήσετε το παράθυρο εντοπισμού σφαλμάτων (Βοήθεια/Αντιμετώπιση προβλημάτων/Εμφάνιση παραθύρου εντοπισμού σφαλμάτων), αλλά το αρχείο καταγραφής δεν θα αποθηκευτεί στο δίσκο.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1526"/>
+        <location filename="../oscar/main.cpp" line="1546"/>
         <source>Database Error</source>
         <translation type="unfinished">Σφάλμα βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1566"/>
+        <location filename="../oscar/main.cpp" line="1586"/>
         <source>Check Database Integrity</source>
         <translation type="unfinished">Έλεγχος ακεραιότητας βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1562"/>
+        <location filename="../oscar/main.cpp" line="1582"/>
         <source>Checking database integrity, please wait...</source>
         <translation type="unfinished">Έλεγχος ακεραιότητας βάσης δεδομένων, παρακαλώ περιμένετε...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1593"/>
+        <location filename="../oscar/main.cpp" line="1613"/>
         <source>Database Integrity Warning</source>
         <translation type="unfinished">Προειδοποίηση ακεραιότητας βάσης δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1594"/>
+        <location filename="../oscar/main.cpp" line="1614"/>
         <source>OSCAR detected that the previous session ended unexpectedly, and the database integrity check found problems.
 
 Some data may be missing or corrupted.
@@ -14817,29 +15644,29 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="obsolete">Κάντε κλικ στο [OK] για να μεταβείτε στην επόμενη οθόνη ή στο [Όχι] αν δεν επιθυμείτε να χρησιμοποιήσετε δεδομένα OSCAR 1.x.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1767"/>
+        <location filename="../oscar/main.cpp" line="1787"/>
         <source>Version &quot;%1&quot; is invalid, cannot continue!</source>
         <translation>Η έκδοση &quot;%1&quot; δεν είναι έγκυρη, δεν μπορεί να συνεχιστεί!</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1776"/>
+        <location filename="../oscar/main.cpp" line="1796"/>
         <source>The version of OSCAR you are running (%1) is OLDER than the one used to create this data (%2).</source>
         <translation>Η έκδοση του OSCAR που εκτελείτε (%1) είναι παλαιότερη από αυτή που χρησιμοποιήθηκε για τη δημιουργία αυτών των δεδομένων (%2).</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1780"/>
+        <location filename="../oscar/main.cpp" line="1800"/>
         <source>It is likely that doing this will cause data corruption, are you sure you want to do this?</source>
         <translation>Είναι πιθανό ότι αυτό θα προκαλέσει καταστροφή δεδομένων, είστε σίγουροι ότι θέλετε να το κάνετε αυτό;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
         <source>Question</source>
         <translation>Ερώτηση</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1370"/>
-        <location filename="../oscar/main.cpp" line="1437"/>
-        <location filename="../oscar/main.cpp" line="1456"/>
+        <location filename="../oscar/main.cpp" line="1390"/>
+        <location filename="../oscar/main.cpp" line="1457"/>
+        <location filename="../oscar/main.cpp" line="1476"/>
         <source>Exiting</source>
         <translation>Έξοδος</translation>
     </message>
@@ -14848,174 +15675,179 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="vanished">Είστε βέβαιοι ότι θέλετε να χρησιμοποιήσετε αυτόν τον φάκελο;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="515"/>
+        <location filename="../oscar/mainwindow.cpp" line="521"/>
         <source>OSCAR Reminder</source>
         <translation>Υπενθύμιση OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="515"/>
+        <location filename="../oscar/mainwindow.cpp" line="521"/>
         <source>Don&apos;t forget to place your datacard back in your CPAP device</source>
         <translation type="unfinished">Μην ξεχάσετε να τοποθετήσετε ξανά την κάρτα δεδομένων σας στη συσκευή CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="756"/>
+        <location filename="../oscar/mainwindow.cpp" line="774"/>
         <source>You can only work with one instance of an individual OSCAR profile at a time.</source>
         <translation>Μπορείτε να εργαστείτε μόνο με μια εμφάνιση ενός μεμονωμένου προφίλ OSCAR τη φορά.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="757"/>
+        <location filename="../oscar/mainwindow.cpp" line="775"/>
         <source>If you are using cloud storage, make sure OSCAR is closed and syncing has completed first on the other computer before proceeding.</source>
         <translation>Εάν χρησιμοποιείτε χώρο αποθήκευσης στο νέφος, βεβαιωθείτε ότι το OSCAR είναι κλειστό και ότι ο συγχρονισμός έχει ολοκληρωθεί πρώτα στον άλλο υπολογιστή πριν προχωρήσετε.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="810"/>
+        <location filename="../oscar/mainwindow.cpp" line="828"/>
         <source>Loading profile &quot;%1&quot;...</source>
         <translation>Το προφίλ φόρτωσης &quot;%1&quot; ...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1542"/>
+        <location filename="../oscar/mainwindow.cpp" line="1559"/>
         <source>Chromebook file system detected, but no removable device found
 </source>
         <translation type="unfinished">Εντοπίστηκε σύστημα αρχείων Chromebook, αλλά δεν βρέθηκε αφαιρούμενη συσκευή
 </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1543"/>
+        <location filename="../oscar/mainwindow.cpp" line="1560"/>
         <source>You must share your SD card with Linux using the ChromeOS Files program</source>
         <translation type="unfinished">Πρέπει να μοιραστείτε την κάρτα SD σας με το Linux χρησιμοποιώντας το πρόγραμμα Αρχεία του ChromeOS</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3876"/>
+        <location filename="../oscar/mainwindow.cpp" line="3963"/>
         <source>Recompressing Session Files</source>
         <translation type="unfinished">Επανασυμπίεση Αρχείων Συνεδρίας</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5320"/>
+        <location filename="../oscar/mainwindow.cpp" line="5401"/>
         <source>Please select a location for your zip other than the data card itself!</source>
         <translation>Επιλέξτε μια τοποθεσία για το φερμουάρ σας εκτός από την ίδια την κάρτα δεδομένων!</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5369"/>
-        <location filename="../oscar/mainwindow.cpp" line="5421"/>
-        <location filename="../oscar/mainwindow.cpp" line="5755"/>
+        <location filename="../oscar/mainwindow.cpp" line="5450"/>
+        <location filename="../oscar/mainwindow.cpp" line="5502"/>
+        <location filename="../oscar/mainwindow.cpp" line="5836"/>
         <source>Unable to create zip!</source>
         <translation>Δεν είναι δυνατή η δημιουργία φερμουάρ!</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1511"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1574"/>
         <source>Are you sure you want to reset all your channel colors and settings to defaults?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλα τα χρώματα και τις ρυθμίσεις των καναλιών σας στις προεπιλογές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1552"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1615"/>
         <source>Are you sure you want to reset all your oximetry settings to defaults?</source>
         <translation type="unfinished">Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλες τις ρυθμίσεις οξυμετρίας στις προεπιλογές;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1667"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1730"/>
         <source>Are you sure you want to reset all your waveform channel colors and settings to defaults?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλα τα χρώματα καναλιών κυματομορφών και τις ρυθμίσεις σας στις προεπιλογές;</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="44"/>
+        <location filename="../oscar/reports.cpp" line="45"/>
         <source>There are no graphs visible to print</source>
         <translation>Δεν υπάρχουν γραφήματα ορατά για εκτύπωση</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="59"/>
+        <location filename="../oscar/reports.cpp" line="61"/>
         <source>Would you like to show bookmarked areas in this report?</source>
         <translation>Θα θέλατε να εμφανίσετε σελιδοδείκτες σε αυτήν την αναφορά;</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="103"/>
+        <location filename="../oscar/reports.cpp" line="104"/>
         <source>Printing %1 Report</source>
         <translation>Εκτύπωση αναφοράς %1</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="134"/>
+        <location filename="../oscar/reports.cpp" line="161"/>
         <source>%1 Report</source>
         <translation>%1 Αναφορά</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="192"/>
+        <location filename="../oscar/reports.cpp" line="220"/>
         <source>: %1 hours, %2 minutes, %3 seconds
 </source>
         <translation>: %1 ώρες, %2 λεπτά, %3 δευτερόλεπτα
 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="247"/>
+        <location filename="../oscar/reports.cpp" line="275"/>
         <source>RDI	%1
 </source>
         <translation>RDI	%1
 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="249"/>
+        <location filename="../oscar/reports.cpp" line="277"/>
         <source>AHI	%1
 </source>
         <translation>AHI	%1
 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="281"/>
+        <location filename="../oscar/reports.cpp" line="311"/>
         <source>AI=%1 HI=%2 CAI=%3 </source>
         <translation>AI=%1 HI=%2 CAI=%3 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="290"/>
+        <location filename="../oscar/reports.cpp" line="320"/>
         <source>OHI=%1 CHI=%2 </source>
         <translation type="unfinished">OHI=%1 CHI=%2 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="291"/>
+        <location filename="../oscar/reports.cpp" line="321"/>
         <source>OAHI=%1 CAHI=%2 </source>
         <translation type="unfinished">OAHI=%1 CAHI=%2 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="297"/>
+        <location filename="../oscar/reports.cpp" line="327"/>
         <source>REI=%1 VSI=%2 FLI=%3 PB/CSR=%4%%</source>
         <translation>REI=%1 VSI=%2 FLI=%3 PB/CSR=%4%%</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="301"/>
+        <location filename="../oscar/reports.cpp" line="331"/>
         <source>UAI=%1 </source>
         <translation>UAI=%1 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="303"/>
+        <location filename="../oscar/reports.cpp" line="333"/>
         <source>NRI=%1 LKI=%2 EPI=%3</source>
         <translation>NRI=%1 LKI=%2 EPI=%3</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="306"/>
+        <location filename="../oscar/reports.cpp" line="336"/>
         <source>AI=%1 </source>
         <translation type="unfinished">AI=%1 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="382"/>
+        <location filename="../oscar/reports.cpp" line="414"/>
         <source>Reporting from %1 to %2</source>
         <translation>Αναφορά από %1 σε %2</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="448"/>
+        <location filename="../oscar/reports.cpp" line="480"/>
         <source>Entire Day&apos;s Flow Waveform</source>
         <translation>Ολόκληρη η ροή της ημέρας</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="450"/>
+        <location filename="../oscar/reports.cpp" line="482"/>
         <source>Current Selection</source>
         <translation>Τρέχουσα επιλογή</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="460"/>
+        <location filename="../oscar/reports.cpp" line="492"/>
         <source>Entire Day</source>
         <translation>Ολόκληρη μέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="583"/>
+        <location filename="../oscar/htmlpages.cpp" line="96"/>
         <source>Page %1 of %2</source>
         <translation>Σελίδα %1 του %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/htmlpages.cpp" line="96"/>
+        <source>Page %1</source>
+        <translation type="unfinished">Σελίδα %1</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gOverviewGraph.cpp" line="933"/>
@@ -15043,80 +15875,80 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation>(Μόνο περίληψη)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="755"/>
+        <location filename="../oscar/mainwindow.cpp" line="773"/>
         <source>There is a lockfile already present for this profile &apos;%1&apos;, claimed on &apos;%2&apos;.</source>
         <translation>Υπάρχει ήδη κλειδωμένο αρχείο κλειδώματος για αυτό το προφίλ &apos;%1&apos;, το οποίο αξιώνεται στο &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="334"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="338"/>
         <source>Fixed Bi-Level</source>
         <translation>Σταθερό επίπεδο δύο επιπέδων</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="335"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="339"/>
         <source>Auto Bi-Level (Fixed PS)</source>
         <translation>Auto Bi-Level (Σταθερό PS)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="336"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="340"/>
         <source>Auto Bi-Level (Variable PS)</source>
         <translation>Auto Bi-επίπεδο (μεταβλητό PS)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1539"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1563"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1546"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1570"/>
         <source>ERROR:NOT AVAILABLE</source>
         <translation type="unfinished">ΣΦΑΛΜΑ: ΔΕΝ ΕΙΝΑΙ ΔΙΑΘΕΣΙΜΟ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1588"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1595"/>
         <source>varies</source>
         <translation type="unfinished">ποικίλλει</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1640"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1647"/>
         <source>n/a</source>
         <translation>n/a</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1657"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1664"/>
         <source>Fixed %1 (%2)</source>
         <translation>Σταθερό %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1660"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1667"/>
         <source>Min %1 Max %2 (%3)</source>
         <translation>Ελάχιστο %1 Μέγιστο %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1664"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1671"/>
         <source>EPAP %1 IPAP %2 (%3)</source>
         <translation>EPAP %1 IPAP %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1668"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1675"/>
         <source>PS %1 over %2-%3 (%4)</source>
         <translation>PS %1 πάνω από %2-%3 (%4)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1673"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1687"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1680"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1694"/>
         <source>Min EPAP %1 Max IPAP %2 PS %3-%4 (%5)</source>
         <translation>Ελάχιστο EPAP %1 Μέγιστο IPAP %2 PS %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1678"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1685"/>
         <source>Min EEPAP %1 Max EEPAP %2 PDIFF %3-%4 (%5)</source>
         <translation type="unfinished">Ελάχ. EEPAP %1 Μέγ. EEPAP %2 PDIFF %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1683"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1704"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1690"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1711"/>
         <source>EPAP %1 PS %2-%3 (%4)</source>
         <translation>EPAP %1 PS %2-%3 (%4)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1697"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1704"/>
         <source>EPAP %1-%2 PS %3-%4 (%5)</source>
         <translation type="unfinished">EPAP %1-%2 PS %3-%4 (%5)</translation>
     </message>
@@ -15185,17 +16017,17 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="77"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="112"/>
         <source>DeVilbiss</source>
         <translation>DeVilbiss</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="77"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="112"/>
         <source>Intellipap</source>
         <translation>Intellipap</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="85"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="120"/>
         <source>SmartFlex Settings</source>
         <translation>Ρυθμίσεις SmartFlex</translation>
     </message>
@@ -15277,93 +16109,101 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">Zeo Sleep Manager</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="206"/>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="216"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="217"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="227"/>
         <source>Selection Length</source>
         <translation type="unfinished">Μήκος Επιλογής</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="278"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="289"/>
         <source>Database Outdated
 Please Rebuild CPAP Data</source>
         <translation>Η βάση δεδομένων είναι ξεπερασμένη
 Παρακαλούμε ξαναχτίστε τα δεδομένα CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="463"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="196"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="484"/>
         <source> (%2 min, %3 sec)</source>
         <translation> (%2 λεπτά, %3 δευτερόλεπτα)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="465"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="198"/>
+        <source>%1 hours, %2 minutes and %3 seconds</source>
+        <translation type="unfinished">%1 ώρες, %2 λεπτά και %3 δευτερόλεπτα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="202"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="204"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="486"/>
         <source> (%3 sec)</source>
         <translation> (%3 δευτερόλεπτα)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="476"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="478"/>
         <source>Pop out Graph</source>
         <translation>Αναδύστε το γράφημα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="546"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="567"/>
         <source>The popout window is full. You should capture the existing
 popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Το αναδυόμενο παράθυρο είναι πλήρες. Θα πρέπει να καταγράψετε το υπάρχον
 αναδυόμενο παράθυρο, να το διαγράψετε και στη συνέχεια να αναδύσετε ξανά αυτό το γράφημα.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1767"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1799"/>
         <source>There is no data to graph</source>
         <translation>Δεν υπάρχουν δεδομένα στο γράφημα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1889"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1923"/>
         <source>d MMM yyyy [ %1 - %2 ]</source>
         <translation>d MMM yyyy [ %1 - %2 ]</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1764"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1796"/>
         <source>Your machine doesn&apos;t record data to graph in Daily View</source>
         <translation type="unfinished">Η συσκευή σας δεν καταγράφει δεδομένα για γράφημα στην Ημερήσια Προβολή</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2720"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2762"/>
         <source>Hide All Events</source>
         <translation>Απόκρυψη όλων των συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2721"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2763"/>
         <source>Show All Events</source>
         <translation>Εμφάνιση όλων των συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="814"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="846"/>
         <source>Unpin %1 Graph</source>
         <translation>Απελευθερώστε το %1 γράφημα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="816"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="848"/>
         <source>Popout %1 Graph</source>
         <translation>Αναφορά %1 Γραφή</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="815"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="847"/>
         <source>Pin %1 Graph</source>
         <translation>Pin %1 Γράφημα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="717"/>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1105"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="720"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1108"/>
         <source>Plots Disabled</source>
         <translation>Τα οικόπεδα είναι απενεργοποιημένα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1181"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1184"/>
         <source>Duration %1:%2:%3</source>
         <translation>Διάρκεια %1:%2:%3</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1182"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1185"/>
         <source>AHI %1</source>
         <translation>AHI %1</translation>
     </message>
@@ -15393,12 +16233,12 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>CMS50F</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2674"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2693"/>
         <source>Backing up files...</source>
         <translation type="unfinished">Δημιουργία αντιγράφων ασφαλείας αρχείων...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2681"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2700"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="251"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="181"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="536"/>
@@ -15408,47 +16248,47 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Ανάγνωση αρχείων δεδομένων...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2746"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2748"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2765"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2767"/>
         <source>SmartFlex Mode</source>
         <translation>Λειτουργία SmartFlex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2747"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2766"/>
         <source>Intellipap pressure relief mode.</source>
         <translation>Λειτουργία ανακούφισης πίεσης Intellipap.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2753"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2772"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="208"/>
         <source>Ramp Only</source>
         <translation>Μόνο Ramp</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="910"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2754"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="957"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2773"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="209"/>
         <source>Full Time</source>
         <translation>Πλήρης απασχόληση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2757"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2759"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2776"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2778"/>
         <source>SmartFlex Level</source>
         <translation>Επίπεδο SmartFlex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2758"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2777"/>
         <source>Intellipap pressure relief level.</source>
         <translation>Επίπεδο ανακούφισης πίεσης Intellipap.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2765"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2784"/>
         <source>Snoring event.</source>
         <translation type="unfinished">Συμβάν ροχαλητού.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2766"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2785"/>
         <source>SN</source>
         <translation type="unfinished">ΡΧ</translation>
     </message>
@@ -15474,7 +16314,7 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <source>CPAP Mode</source>
         <translation>Λειτουργία CPAP</translation>
@@ -15522,7 +16362,7 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="213"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
         <source>Exhale Pressure Relief Level</source>
         <translation>Επίπεδο ανακούφισης πίεσης εκπνοής</translation>
     </message>
@@ -15538,19 +16378,19 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1975"/>
         <source>Humid. Status</source>
         <translation>Κατάσταση υγραντήρα</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1976"/>
         <source>Humidifier Enabled Status</source>
         <translation>Κατάσταση ενεργοποιημένου υγραντήρα</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1978"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1984"/>
         <source>Humid. Level</source>
         <translation>Επίπεδο υγραντήρα</translation>
     </message>
@@ -15743,16 +16583,16 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Η συσκευή ξεκινά αυτόματα με την αναπνοή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1019"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1168"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2940"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="209"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="188"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="1012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1979"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1980"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1985"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1986"/>
         <source>Humidity Level</source>
         <translation>Επίπεδο υγρασίας</translation>
     </message>
@@ -15830,7 +16670,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Response</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1129"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="286"/>
         <source>Soft</source>
         <translation type="unfinished">Soft</translation>
@@ -15920,7 +16760,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Ανάλυση αρχείων STR.edf ...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1145"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="934"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2951"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3042"/>
@@ -15928,9 +16768,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Αυτο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="268"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="268"/>
         <source>Mask</source>
@@ -15947,13 +16787,13 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Μαξιλάρια</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1014"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="271"/>
         <source>Full Face</source>
         <translation>ΟΛΟΚΛΗΡΟ ΠΡΟΣΩΠΟ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="968"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1015"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="272"/>
         <source>Nasal</source>
         <translation>Ρινικός</translation>
@@ -15978,7 +16818,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="vanished">SOMNOsoft2</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="478"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="488"/>
         <source>Snapshot %1</source>
         <translation>Στιγμιότυπο %1</translation>
     </message>
@@ -15993,7 +16833,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>CMS50E/F</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/machine.cpp" line="847"/>
+        <location filename="../oscar/SleepLib/machine.cpp" line="848"/>
         <source>Loading %1 data for %2...</source>
         <translation>Φόρτωση δεδομένων %1 για %2 ...</translation>
     </message>
@@ -16022,7 +16862,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="vanished">Φόρτωση δεδομένων περίληψης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/machine.cpp" line="1178"/>
+        <location filename="../oscar/SleepLib/machine.cpp" line="1170"/>
         <source>Loading %1 sessions from database...</source>
         <translation type="unfinished">Φόρτωση %1 συνεδριών από τη βάση δεδομένων...</translation>
     </message>
@@ -16032,52 +16872,52 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>Παρακαλώ περιμένετε...</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="344"/>
+        <location filename="../oscar/statistics.cpp" line="346"/>
         <source>Permissive Mode</source>
         <translation type="unfinished">Επιεικής λειτουργία</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="347"/>
+        <location filename="../oscar/statistics.cpp" line="349"/>
         <source>Total disabled sessions: %1, found in %2 days</source>
         <translation type="unfinished">Συνολικές απενεργοποιημένες συνεδρίες: %1, που βρέθηκαν σε %2 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="349"/>
+        <location filename="../oscar/statistics.cpp" line="351"/>
         <source>Total disabled sessions: %1</source>
         <translation type="unfinished">Συνολικές απενεργοποιημένες συνεδρίες: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="352"/>
+        <location filename="../oscar/statistics.cpp" line="354"/>
         <source>Duration of longest disabled session: %1 minutes, Total duration of all disabled sessions: %2 minutes.</source>
         <translation type="unfinished">Διάρκεια μεγαλύτερης απενεργοποιημένης συνεδρίας: %1 λεπτά, Συνολική διάρκεια όλων των απενεργοποιημένων συνεδριών: %2 λεπτά.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="355"/>
+        <location filename="../oscar/statistics.cpp" line="357"/>
         <source>The reporting period is %1 days between %2 and %3</source>
         <translation type="unfinished">Η περίοδος αναφοράς είναι %1 ημέρες μεταξύ %2 και %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="365"/>
+        <location filename="../oscar/statistics.cpp" line="367"/>
         <source>Updating Statistics cache</source>
         <translation>Ενημέρωση της προσωρινής μνήμης στατιστικών στοιχείων</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1015"/>
+        <location filename="../oscar/statistics.cpp" line="1028"/>
         <source>Usage Statistics</source>
         <translation>Στατιστικά χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1259"/>
+        <location filename="../oscar/statistics.cpp" line="1272"/>
         <source>Everything</source>
         <translation type="unfinished">Τα παντα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2354"/>
+        <location filename="../oscar/statistics.cpp" line="2427"/>
         <source>Not available for all devices in this period</source>
         <translation type="unfinished">Δεν είναι διαθέσιμο για όλες τις συσκευές σε αυτήν την περίοδο</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1155"/>
+        <location filename="../oscar/overview.cpp" line="1201"/>
         <source>Loading summaries</source>
         <translation>Φόρτωση περιλήψεων</translation>
     </message>
@@ -16261,7 +17101,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Έλεγχος για ενημερώσεις OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/checkupdates.cpp" line="285"/>
+        <location filename="../oscar/checkupdates.cpp" line="286"/>
         <source>Unable to check for updates. Please try again later.</source>
         <translation type="unfinished">Αδυναμία ελέγχου για ενημερώσεις. Παρακαλώ δοκιμάστε ξανά αργότερα.</translation>
     </message>
@@ -16291,34 +17131,34 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Prisma Smart</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
         <source>iPR</source>
         <translation type="unfinished">iPR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
         <source>Resvent Exhale Pressure Relief</source>
         <translation type="unfinished">Resvent Exhale Pressure Relief</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
         <source>iPR Level</source>
         <translation type="unfinished">iPR Level</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="120"/>
         <source>Resvent</source>
         <translation type="unfinished">Resvent</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="120"/>
         <source>iBreeze</source>
         <translation type="unfinished">iBreeze</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="129"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="128"/>
         <source>IPR: </source>
         <translation type="unfinished">IPR: </translation>
     </message>
@@ -16355,24 +17195,24 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Αυτή η σελίδα σε άλλες γλώσσες:</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3430"/>
-        <location filename="../oscar/overview.cpp" line="858"/>
+        <location filename="../oscar/daily.cpp" line="3475"/>
+        <location filename="../oscar/overview.cpp" line="904"/>
         <source>%1 Graphs</source>
         <translation type="unfinished">Γραφήματα %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3434"/>
-        <location filename="../oscar/overview.cpp" line="862"/>
+        <location filename="../oscar/daily.cpp" line="3479"/>
+        <location filename="../oscar/overview.cpp" line="908"/>
         <source>%1 of %2 Graphs</source>
         <translation type="unfinished">%1 από %2 Γραφήματα</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3471"/>
+        <location filename="../oscar/daily.cpp" line="3516"/>
         <source>%1 Event Types</source>
         <translation type="unfinished">%1 Τύποι Συμβάντων</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3475"/>
+        <location filename="../oscar/daily.cpp" line="3520"/>
         <source>%1 of %2 Event Types</source>
         <translation type="unfinished">%1 από %2 Τύποι Συμβάντων</translation>
     </message>
@@ -16382,8 +17222,8 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Η ειδοποίηση λήγει σε %1 δευτερόλεπτα.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="111"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="141"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="142"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.h" line="26"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.h" line="27"/>
         <source>BMC</source>
@@ -16591,27 +17431,27 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">Βάρος: %1 lbs</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="226"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="240"/>
         <source>Lowest pressure</source>
         <translation type="unfinished">Χαμηλότερη πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="227"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="241"/>
         <source>Highest pressure</source>
         <translation type="unfinished">Υψηλότερη πίεση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="228"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="242"/>
         <source>The middle of the night&apos;s pressures</source>
         <translation type="unfinished">Το μέσο των πιέσεων της νύχτας</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="229"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="243"/>
         <source>At or below this %1% of the time</source>
         <translation type="unfinished">Σε αυτή την τιμή ή κάτω από αυτή το %1% του χρόνου</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="336"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="352"/>
         <source>Peak Pressure</source>
         <translation type="unfinished">Μέγιστη Πίεση</translation>
     </message>
@@ -16663,59 +17503,59 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">Watch Sleep</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="221"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="200"/>
         <source>Mask Leak Setting</source>
         <translation type="unfinished">Ρύθμιση Διαρροής Μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="222"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="201"/>
         <source>Theoretical mask leak at 12 cmH2O</source>
         <translation type="unfinished">Θεωρητική διαρροή μάσκας στα 12 cmH2O</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="223"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="202"/>
         <source>Mask Leak</source>
         <translation type="unfinished">Διαρροή Μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="236"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="213"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="215"/>
         <source>Comfort Control Plus</source>
         <translation type="unfinished">Comfort Control Plus</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="235"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="214"/>
         <source>Comfort Control Plus level</source>
         <translation type="unfinished">Επίπεδο Comfort Control Plus</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="246"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="248"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="225"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>Patient Circuit</source>
         <translation type="unfinished">Κύκλωμα Ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="247"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="226"/>
         <source>Patient circuit diameter</source>
         <translation type="unfinished">Διάμετρος κυκλώματος ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="248"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>mm</source>
         <translation type="unfinished">mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="254"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="233"/>
         <source>15 mm</source>
         <translation type="unfinished">15 mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="255"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="234"/>
         <source>22 mm</source>
         <translation type="unfinished">22 mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="967"/>
         <source>Reading %1 card...</source>
         <translation type="unfinished">Ανάγνωση κάρτας %1...</translation>
     </message>
@@ -17121,17 +17961,17 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">SoftPAP: </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="845"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="846"/>
         <source>unknown device</source>
         <translation type="unfinished">άγνωστη συσκευή</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1873"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1879"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
         <translation type="unfinished">Το αντίγραφο ασφαλείας του OSCAR για αυτήν τη συσκευή περιέχει τις νύχτες από %1 και μετά. Παλαιότερες νύχτες δεν μπορούν να επαναφερθούν από αυτό.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1916"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -17139,7 +17979,7 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1914"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1920"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -17147,282 +17987,282 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1918"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1924"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
         <translation type="unfinished">Πριν από την επαναδημιουργία, εισαγάγετε αποθηκευμένα αντίγραφα των καρτών που περιέχουν αυτές τις νύχτες, ώστε να προστεθούν στο αντίγραφο ασφαλείας.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1930"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
         <source>Falsification of a signal which stops event detection. e.g. change in position, coughing, speaking, swallowing etc.</source>
         <translation type="unfinished">Παραποίηση σήματος που διακόπτει την ανίχνευση συμβάντων, π.χ. αλλαγή θέσης, βήχας, ομιλία, κατάποση κ.λπ.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1932"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1938"/>
         <source>Art</source>
         <extracomment>Displayname on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">Art</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1942"/>
         <source>Epoch flow limitation</source>
         <translation type="unfinished">Εποχή με περιορισμό ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1937"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
         <source>An epoch with flowlimitation.</source>
         <translation type="unfinished">Μια εποχή με περιορισμό ροής.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
         <source>Epoch Snore</source>
         <translation type="unfinished">Εποχή με ροχαλητό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1944"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
         <source>An epoch with snoring.</source>
         <translation type="unfinished">Μια εποχή με ροχαλητό.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1946"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
         <source>eSN</source>
         <extracomment>Displayname for &quot;epoch with snoring&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">eSN</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
         <source>Epoch mild Obstruction</source>
         <translation type="unfinished">Εποχή με ήπια απόφραξη</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
         <source>An epoch with mild obstruction.</source>
         <translation type="unfinished">Μια εποχή με ήπια απόφραξη.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
         <source>emO</source>
         <extracomment>Displayname for &quot;epoch with mild obstruction&quot; on the graph-legend - keep this short!</extracomment>
         <translation type="unfinished">emO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1961"/>
         <source>Epoch severe Obstruction</source>
         <translation type="unfinished">Εποχή με σοβαρή απόφραξη</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1962"/>
         <source>An epoch with severe obstruction.</source>
         <translation type="unfinished">Μια εποχή με σοβαρή απόφραξη.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
         <source>esO</source>
         <extracomment>Displayname for &quot;epoch with severe Obstruction&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">esO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
         <source>Relative respiratory minute volume (100 = reference value of the device)</source>
         <translation type="unfinished">Σχετικός αναπνευστικός όγκος ανά λεπτό (100 = τιμή αναφοράς της συσκευής)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1994"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
         <source>Humid. Usage</source>
         <translation type="unfinished">Χρήση υγρ.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1995"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
         <source>Percentage of time the humidifier was used (for the entire day)</source>
         <translation type="unfinished">Ποσοστό του χρόνου που χρησιμοποιήθηκε ο υγραντήρας (για ολόκληρη την ημέρα)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
         <source>Humidifier Usage</source>
         <translation type="unfinished">Χρήση υγραντήρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2008"/>
         <source>SoftPAP Lock</source>
         <translation type="unfinished">Κλείδωμα SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2007"/>
         <source>Shows if the SoftPAP setting can be changed</source>
         <translation type="unfinished">Δείχνει αν η ρύθμιση SoftPAP μπορεί να αλλάξει</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2005"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2058"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
         <source>Available</source>
         <translation type="unfinished">Διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2012"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2065"/>
         <source>Locked</source>
         <translation type="unfinished">Κλειδωμένο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2009"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
         <source>SoftPAP Level</source>
         <translation type="unfinished">Επίπεδο SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2010"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
         <source>Breathing Relief Level</source>
         <translation type="unfinished">Επίπεδο ανακούφισης αναπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
         <source>Gentle</source>
         <translation type="unfinished">Ήπιο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
         <source>Normal</source>
         <translation type="unfinished">Κανονικό</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2023"/>
         <source>Breathing relief with inhalation assistance</source>
         <translation type="unfinished">Ανακούφιση αναπνοής με υποβοήθηση εισπνοής</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2020"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2026"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2028"/>
         <source>Soft Start</source>
         <translation type="unfinished">Ήπια εκκίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2027"/>
         <source>Soft Start (Ramp) Status</source>
         <translation type="unfinished">Κατάσταση ήπιας εκκίνησης (αναβαθμίδα)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2032"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2034"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
         <source>Pressure Rise</source>
         <translation type="unfinished">Αύξηση πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2033"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
         <source>Speed of pressure increase</source>
         <translation type="unfinished">Ταχύτητα αύξησης της πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2035"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2041"/>
         <source>cmH2O/s</source>
         <translation type="unfinished">cmH2O/s</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
         <source>Masktest Pressure</source>
         <translation type="unfinished">Πίεση δοκιμής μάσκας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
         <source>Pressure for the Masktest at startup</source>
         <translation type="unfinished">Πίεση για τη δοκιμή μάσκας κατά την εκκίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2050"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2052"/>
         <source>Automatic Start</source>
         <translation type="unfinished">Αυτόματη εκκίνηση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2053"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2055"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2061"/>
         <source>Patient Information Menu</source>
         <translation type="unfinished">Μενού πληροφοριών ασθενούς</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2060"/>
         <source>Shows if the patient menu is available</source>
         <translation type="unfinished">Δείχνει αν το μενού ασθενούς είναι διαθέσιμο</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2062"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2068"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2070"/>
         <source>Therapy Diary</source>
         <translation type="unfinished">Ημερολόγιο θεραπείας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2069"/>
         <source>Shows if the therapy diary is saved on the SD card</source>
         <translation type="unfinished">Δείχνει αν το ημερολόγιο θεραπείας αποθηκεύεται στην κάρτα SD</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2073"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2079"/>
         <source>Automatic Storage</source>
         <translation type="unfinished">Αυτόματη αποθήκευση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2072"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
         <source>Shows which information is automatically saved to the SD card after each session</source>
         <translation type="unfinished">Δείχνει ποιες πληροφορίες αποθηκεύονται αυτόματα στην κάρτα SD μετά από κάθε συνεδρία</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="134"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2076"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2086"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
         <location filename="../oscar/overviewstats.cpp" line="97"/>
         <source>Compliance</source>
         <translation type="unfinished">Συμμόρφωση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
         <source>Compliance + efficacy</source>
         <translation type="unfinished">Συμμόρφωση + αποτελεσματικότητα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2084"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2094"/>
         <source>Detailed signal data</source>
         <translation type="unfinished">Λεπτομερή δεδομένα σήματος</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2081"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2089"/>
         <source>Manual Storage</source>
         <translation type="unfinished">Χειροκίνητη αποθήκευση</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
         <source>Shows which information is saved to the SD card by holding down the Info key</source>
         <translation type="unfinished">Δείχνει ποιες πληροφορίες αποθηκεύονται στην κάρτα SD κρατώντας πατημένο το πλήκτρο Info</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2091"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
         <source>Total usage time</source>
         <translation type="unfinished">Συνολικός χρόνος χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
         <source>Total usage time of this device by you (at import)</source>
         <translation type="unfinished">Συνολικός χρόνος χρήσης αυτής της συσκευής από εσάς (κατά την εισαγωγή)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2103"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
         <source>Total therapy time</source>
         <translation type="unfinished">Συνολικός χρόνος θεραπείας</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2104"/>
         <source>Total therapy time of this device by you (at import)</source>
         <translation type="unfinished">Συνολικός χρόνος θεραπείας με αυτή τη συσκευή (κατά την εισαγωγή)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2109"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2111"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2115"/>
         <source>Total humidifier time</source>
         <extracomment>Name
 ----------
@@ -17430,15 +18270,15 @@ Displayname</extracomment>
         <translation type="unfinished">Συνολικός χρόνος υγραντήρα</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2113"/>
         <source>Total usage time of the humidifier by you (at import)</source>
         <extracomment>Explanation</extracomment>
         <translation type="unfinished">Συνολικός χρόνος χρήσης του υγραντήρα από εσάς (κατά την εισαγωγή)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2115"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2116"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2117"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2122"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2123"/>
         <source>Firmware Version</source>
         <translation type="unfinished">Έκδοση υλικολογισμικού</translation>
     </message>
@@ -17558,6 +18398,272 @@ Displayname</extracomment>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1018"/>
         <source>Humidifier setting</source>
         <translation type="unfinished">Ρύθμιση υγραντήρα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="113"/>
+        <source>%1: the header can&apos;t be read (%2).</source>
+        <translation type="unfinished">%1: δεν είναι δυνατή η ανάγνωση της κεφαλίδας (%2).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="119"/>
+        <source>Could not create the folder %1.</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η δημιουργία του φακέλου %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="124"/>
+        <source>%1: could not copy %2.</source>
+        <translation type="unfinished">%1: δεν ήταν δυνατή η αντιγραφή του %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="128"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="155"/>
+        <source>%1: the recording contains no usable samples.</source>
+        <translation type="unfinished">%1: η καταγραφή δεν περιέχει αξιοποιήσιμα δείγματα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="167"/>
+        <source>%1: the session could not be added.</source>
+        <translation type="unfinished">%1: δεν ήταν δυνατή η προσθήκη της συνεδρίας.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="172"/>
+        <source>%1: that night already has another oximeter&apos;s recording.</source>
+        <translation type="unfinished">%1: για εκείνη τη νύχτα υπάρχει ήδη καταγραφή από άλλο οξύμετρο.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="176"/>
+        <source>%1: the recording could not be saved.</source>
+        <translation type="unfinished">%1: δεν ήταν δυνατή η αποθήκευση της καταγραφής.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="100"/>
+        <source>header too short (%1 bytes)</source>
+        <translation type="unfinished">η κεφαλίδα είναι πολύ μικρή (%1 byte)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="103"/>
+        <source>no start time in the header</source>
+        <translation type="unfinished">δεν υπάρχει ώρα έναρξης στην κεφαλίδα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="111"/>
+        <source>unreadable record layout in the header</source>
+        <translation type="unfinished">μη αναγνώσιμη διάταξη εγγραφών στην κεφαλίδα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="112"/>
+        <source>header too short for %1 signals</source>
+        <translation type="unfinished">η κεφαλίδα είναι πολύ μικρή για %1 σήματα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="128"/>
+        <source>unreadable signal description in the header</source>
+        <translation type="unfinished">μη αναγνώσιμη περιγραφή σήματος στην κεφαλίδα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="140"/>
+        <source>no header (.HD) in %1</source>
+        <translation type="unfinished">δεν υπάρχει κεφαλίδα (.HD) στο %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
+        <source>no segments (.SEG)</source>
+        <translation type="unfinished">δεν υπάρχουν τμήματα (.SEG)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
+        <source>no readable records</source>
+        <translation type="unfinished">δεν υπάρχουν αναγνώσιμες εγγραφές</translation>
+    </message>
+</context>
+<context>
+    <name>RS01ClockSetter</name>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="175"/>
+        <source>setting the clock is not available on this system</source>
+        <translation type="unfinished">η ρύθμιση του ρολογιού δεν είναι διαθέσιμη σε αυτό το σύστημα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="176"/>
+        <source>the RS01 was not found on USB (switch it on before plugging in the cable)</source>
+        <translation type="unfinished">το RS01 δεν βρέθηκε στο USB (ενεργοποιήστε το πριν συνδέσετε το καλώδιο)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="177"/>
+        <source>OSCAR needs your permission to use the RS01&apos;s USB connection</source>
+        <translation type="unfinished">το OSCAR χρειάζεται την άδειά σας για να χρησιμοποιήσει τη σύνδεση USB του RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="178"/>
+        <source>the RS01 could not be opened (another program may be using it)</source>
+        <translation type="unfinished">δεν ήταν δυνατό το άνοιγμα του RS01 (ίσως το χρησιμοποιεί άλλο πρόγραμμα)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="179"/>
+        <source>the device did not answer as an RS01</source>
+        <translation type="unfinished">η συσκευή δεν απάντησε ως RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="180"/>
+        <source>the RS01 did not answer</source>
+        <translation type="unfinished">το RS01 δεν απάντησε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="181"/>
+        <source>the RS01 did not confirm the new time</source>
+        <translation type="unfinished">το RS01 δεν επιβεβαίωσε τη νέα ώρα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="182"/>
+        <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
+        <translation type="unfinished">η ημερομηνία του υπολογιστή είναι εκτός των ετών που υποστηρίζει το RS01 (2000–2127)</translation>
+    </message>
+</context>
+<context>
+    <name>RS01Page</name>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="69"/>
+        <source>Recording</source>
+        <translation type="unfinished">Καταγραφή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="69"/>
+        <source>Status</source>
+        <translation type="unfinished">Κατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="75"/>
+        <source>Choose folder…</source>
+        <translation type="unfinished">Επιλογή φακέλου…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="77"/>
+        <source>A folder with the device&apos;s recordings (MMDDhhmm folders), or the device itself</source>
+        <translation type="unfinished">Ένας φάκελος με τις καταγραφές της συσκευής (φάκελοι MMDDhhmm) ή η ίδια η συσκευή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="79"/>
+        <source>Set the RS01&apos;s clock</source>
+        <translation type="unfinished">Ρύθμιση του ρολογιού του RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="81"/>
+        <source>Sets the RS01&apos;s clock to this computer&apos;s time, over its USB cable. Recordings already made keep the time they were made at.</source>
+        <translation type="unfinished">Ρυθμίζει το ρολόι του RS01 στην ώρα αυτού του υπολογιστή, μέσω του καλωδίου USB του. Οι καταγραφές που έχουν ήδη γίνει διατηρούν την ώρα κατά την οποία έγιναν.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="85"/>
+        <source>Allow OSCAR to use the RS01</source>
+        <translation type="unfinished">Να επιτρέπεται στο OSCAR η χρήση του RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="121"/>
+        <source>The device is mounted with write access. macOS may then write its own files to it, and the device damages its recordings after that. Unplugging is not enough: unmount it and mount it read-only in Terminal, then press Choose folder…:</source>
+        <translation type="unfinished">Η συσκευή είναι προσαρτημένη με δικαίωμα εγγραφής. Το macOS μπορεί τότε να γράψει δικά του αρχεία σε αυτήν, και μετά από αυτό η συσκευή καταστρέφει τις καταγραφές της. Η αποσύνδεση δεν αρκεί: αποπροσαρτήστε την και προσαρτήστε την μόνο για ανάγνωση στο Terminal και, στη συνέχεια, πατήστε Επιλογή φακέλου…:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="125"/>
+        <source>OSCAR itself never writes to the device.</source>
+        <translation type="unfinished">Το ίδιο το OSCAR δεν γράφει ποτέ στη συσκευή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="130"/>
+        <source>The RS01&apos;s clock was set to %1.</source>
+        <translation type="unfinished">Το ρολόι του RS01 ρυθμίστηκε σε %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="132"/>
+        <source>The clock was not set: %1.</source>
+        <translation type="unfinished">Το ρολόι δεν ρυθμίστηκε: %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="140"/>
+        <source>Setting the clock…</source>
+        <translation type="unfinished">Ρύθμιση του ρολογιού…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="149"/>
+        <source>Waiting for your password...</source>
+        <translation type="unfinished">Αναμονή για τον κωδικό πρόσβασής σας...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="162"/>
+        <source>Not changed: the password prompt was cancelled.</source>
+        <translation type="unfinished">Χωρίς αλλαγή: το αίτημα κωδικού πρόσβασης ακυρώθηκε.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="163"/>
+        <source>The permission could not be set up (%1).</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η ρύθμιση της άδειας (%1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="164"/>
+        <source>exit code %1</source>
+        <translation type="unfinished">κωδικός εξόδου %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="218"/>
+        <source>Plug the RS01 in (switched on before the cable): OSCAR lists its recordings when its disk appears. Or choose a folder with a copy of its recordings.</source>
+        <translation type="unfinished">Συνδέστε το RS01 (ενεργοποιημένο πριν από τη σύνδεση του καλωδίου): το OSCAR εμφανίζει τις καταγραφές του όταν εμφανιστεί ο δίσκος του. Ή επιλέξτε έναν φάκελο με αντίγραφο των καταγραφών του.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="233"/>
+        <source>RS01 recordings</source>
+        <translation type="unfinished">Καταγραφές RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="252"/>
+        <source>the header can&apos;t be read</source>
+        <translation type="unfinished">η κεφαλίδα δεν μπορεί να διαβαστεί</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="256"/>
+        <source>%1, %2</source>
+        <translation type="unfinished">%1, %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="260"/>
+        <location filename="../oscar/rs01page.cpp" line="301"/>
+        <location filename="../oscar/tests/rs01importtests.cpp" line="229"/>
+        <source>already in OSCAR</source>
+        <translation type="unfinished">ήδη στο OSCAR</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../oscar/rs01page.cpp" line="264"/>
+        <source>%n recording(s) in %1. Tick the ones to import.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="265"/>
+        <source>No RS01 recordings in %1.</source>
+        <translation type="unfinished">Δεν υπάρχουν καταγραφές RS01 στο %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="289"/>
+        <source>importing…</source>
+        <translation type="unfinished">εισαγωγή…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="297"/>
+        <source>imported</source>
+        <translation type="unfinished">εισήχθη</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="314"/>
+        <source>Imported %1, failed %2: see the list.</source>
+        <translation type="unfinished">Εισήχθησαν %1, απέτυχαν %2: δείτε τη λίστα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="315"/>
+        <source>Imported %1.</source>
+        <translation type="unfinished">Εισήχθησαν %1.</translation>
     </message>
 </context>
 <context>
@@ -18624,10 +19730,12 @@ Create it?</source>
     <name>RestoreDialog</name>
     <message>
         <location filename="../oscar/restoredialog.ui" line="14"/>
-        <location filename="../oscar/restoredialog.cpp" line="413"/>
-        <location filename="../oscar/restoredialog.cpp" line="588"/>
-        <location filename="../oscar/restoredialog.cpp" line="598"/>
-        <location filename="../oscar/restoredialog.cpp" line="613"/>
+        <location filename="../oscar/restoredialog.cpp" line="425"/>
+        <location filename="../oscar/restoredialog.cpp" line="602"/>
+        <location filename="../oscar/restoredialog.cpp" line="612"/>
+        <location filename="../oscar/restoredialog.cpp" line="627"/>
+        <location filename="../oscar/restoredialog.cpp" line="704"/>
+        <location filename="../oscar/restoredialog.cpp" line="720"/>
         <source>Restore Profile</source>
         <translation type="unfinished">Επαναφορά Προφίλ</translation>
     </message>
@@ -18747,8 +19855,8 @@ Create it?</source>
     </message>
     <message>
         <location filename="../oscar/restoredialog.ui" line="432"/>
-        <location filename="../oscar/restoredialog.cpp" line="749"/>
-        <location filename="../oscar/restoredialog.cpp" line="791"/>
+        <location filename="../oscar/restoredialog.cpp" line="780"/>
+        <location filename="../oscar/restoredialog.cpp" line="830"/>
         <source>Cancel</source>
         <translation type="unfinished">Ακύρωση</translation>
     </message>
@@ -18777,138 +19885,138 @@ Create it?</source>
         <translation type="obsolete">Κλείσε</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="58"/>
+        <location filename="../oscar/restoredialog.cpp" line="59"/>
         <source>Cancelling...</source>
         <translation type="unfinished">Ακύρωση σε εξέλιξη...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="120"/>
+        <location filename="../oscar/restoredialog.cpp" line="132"/>
         <source>Partial (date range)</source>
         <translation type="unfinished">Μερικό (εύρος ημερομηνιών)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="128"/>
+        <location filename="../oscar/restoredialog.cpp" line="140"/>
         <source>(not recorded)</source>
         <translation type="unfinished">(δεν καταγράφηκε)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="131"/>
+        <location filename="../oscar/restoredialog.cpp" line="143"/>
         <source>Full export</source>
         <translation type="unfinished">Πλήρης εξαγωγή</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="132"/>
+        <location filename="../oscar/restoredialog.cpp" line="144"/>
         <source>All dates</source>
         <translation type="unfinished">Όλες οι ημερομηνίες</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="135"/>
+        <location filename="../oscar/restoredialog.cpp" line="147"/>
         <source>Yes</source>
         <translation type="unfinished">Ναί</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="135"/>
+        <location filename="../oscar/restoredialog.cpp" line="147"/>
         <source>No</source>
         <translation type="unfinished">Οχι</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="258"/>
-        <location filename="../oscar/restoredialog.cpp" line="682"/>
+        <location filename="../oscar/restoredialog.cpp" line="270"/>
+        <location filename="../oscar/restoredialog.cpp" line="696"/>
         <source>Profile name cannot be empty.</source>
         <translation type="unfinished">Το όνομα προφίλ δεν μπορεί να είναι κενό.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="295"/>
+        <location filename="../oscar/restoredialog.cpp" line="307"/>
         <source>Rename — import as &quot;%1&quot;</source>
         <translation type="unfinished">Μετονομασία — εισαγωγή ως &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="314"/>
+        <location filename="../oscar/restoredialog.cpp" line="326"/>
         <source>A profile named &quot;%1&quot; already exists. Select a resolution option.</source>
         <translation type="unfinished">Υπάρχει ήδη ένα προφίλ με το όνομα &quot;%1&quot;. Επιλέξτε μια επιλογή επίλυσης.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="316"/>
+        <location filename="../oscar/restoredialog.cpp" line="328"/>
         <source>Package validated successfully.</source>
         <translation type="unfinished">Το πακέτο επαληθεύτηκε επιτυχώς.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="323"/>
+        <location filename="../oscar/restoredialog.cpp" line="335"/>
         <source>WARNING: SD card images in profile will be deleted and replaced by those in the backup file.</source>
         <translation type="unfinished">ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εικόνες κάρτας SD στο προφίλ θα διαγραφούν και θα αντικατασταθούν από αυτές στο αρχείο αντιγράφου ασφαλείας.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="393"/>
+        <location filename="../oscar/restoredialog.cpp" line="405"/>
         <source>Detected: %1</source>
         <translation type="unfinished">Εντοπίστηκε: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="396"/>
+        <location filename="../oscar/restoredialog.cpp" line="408"/>
         <source>Proton Drive links require manual download</source>
         <translation type="unfinished">Οι σύνδεσμοι Proton Drive απαιτούν μη αυτόματη λήψη</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="399"/>
+        <location filename="../oscar/restoredialog.cpp" line="411"/>
         <source>Unrecognized service — you may need to download the file manually</source>
         <translation type="unfinished">Μη αναγνωρισμένη υπηρεσία — ίσως χρειαστεί να κατεβάσετε το αρχείο χειροκίνητα</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="414"/>
+        <location filename="../oscar/restoredialog.cpp" line="426"/>
         <source>The URL you entered is not valid.</source>
         <translation type="unfinished">Η διεύθυνση URL που εισαγάγατε δεν είναι έγκυρη.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="440"/>
+        <location filename="../oscar/restoredialog.cpp" line="453"/>
         <source>Downloading from %1...</source>
         <translation type="unfinished">Λήψη από %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="462"/>
+        <location filename="../oscar/restoredialog.cpp" line="475"/>
         <source>Downloading... (%1 / %2)</source>
         <translation type="unfinished">Λήψη... (%1 / %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="472"/>
+        <location filename="../oscar/restoredialog.cpp" line="485"/>
         <source>Downloading... (%1 received)</source>
         <translation type="unfinished">Λήψη... (%1 ελήφθη)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="481"/>
+        <location filename="../oscar/restoredialog.cpp" line="494"/>
         <source>Download complete. Validating...</source>
         <translation type="unfinished">Η λήψη ολοκληρώθηκε. Επαλήθευση...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="499"/>
+        <location filename="../oscar/restoredialog.cpp" line="513"/>
         <source>Download failed.</source>
         <translation type="unfinished">Η λήψη απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="501"/>
+        <location filename="../oscar/restoredialog.cpp" line="515"/>
         <source>Download Failed</source>
         <translation type="unfinished">Αποτυχία λήψης</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="518"/>
+        <location filename="../oscar/restoredialog.cpp" line="532"/>
         <source>Open Backup Package</source>
         <translation type="unfinished">Άνοιγμα πακέτου αντιγράφου ασφαλείας</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="520"/>
+        <location filename="../oscar/restoredialog.cpp" line="534"/>
         <source>OSCAR Backup Files (*.oscar);;All Files (*)</source>
         <translation type="unfinished">Αρχεία αντιγράφων ασφαλείας OSCAR (*.oscar);;Όλα τα αρχεία (*)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="554"/>
+        <location filename="../oscar/restoredialog.cpp" line="568"/>
         <source>Validating...</source>
         <translation type="unfinished">Επικύρωση...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="587"/>
+        <location filename="../oscar/restoredialog.cpp" line="601"/>
         <source>Validation failed: %1</source>
         <translation type="unfinished">Η επικύρωση απέτυχε: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="589"/>
+        <location filename="../oscar/restoredialog.cpp" line="603"/>
         <source>The selected file is not a valid backup package.
 
 %1</source>
@@ -18917,12 +20025,12 @@ Create it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="597"/>
+        <location filename="../oscar/restoredialog.cpp" line="611"/>
         <source>Incompatible: %1</source>
         <translation type="unfinished">Μη συμβατό: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="599"/>
+        <location filename="../oscar/restoredialog.cpp" line="613"/>
         <source>This backup cannot be restored.
 
 %1</source>
@@ -18931,7 +20039,7 @@ Create it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="614"/>
+        <location filename="../oscar/restoredialog.cpp" line="628"/>
         <source>This backup was created with an older database schema (v%1; current is v%2).
 
 Your sleep session data will be fully restored. Some settings or report configurations may not be restored and will be regenerated by OSCAR on first use.
@@ -18944,12 +20052,26 @@ Click Validate to continue.</source>
 Κάντε κλικ στο Επικύρωση για να συνεχίσετε.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="709"/>
+        <location filename="../oscar/restoredialog.cpp" line="705"/>
+        <source>Please choose a different profile name.
+
+%1</source>
+        <translation type="unfinished">Επιλέξτε ένα διαφορετικό όνομα προφίλ.
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="721"/>
+        <source>The profile &quot;%1&quot; is open. Open a different profile (or close this one) before replacing it, or choose Rename.</source>
+        <translation type="unfinished">Το προφίλ &quot;%1&quot; είναι ανοιχτό. Ανοίξτε ένα διαφορετικό προφίλ (ή κλείστε αυτό) πριν το αντικαταστήσετε ή επιλέξτε Μετονομασία.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="740"/>
         <source>Confirm Replace — Backup Data Will Be Deleted</source>
         <translation type="unfinished">Επιβεβαίωση Αντικατάστασης — Τα Δεδομένα Αντιγράφου Ασφαλείας Θα Διαγραφούν</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="710"/>
+        <location filename="../oscar/restoredialog.cpp" line="741"/>
         <source>WARNING: The existing profile &quot;%1&quot; contains a Backup directory that holds CPAP backup data.
 
 Because this restore package includes SD card data, the entire profile directory — including all CPAP backup data — will be permanently deleted and replaced.
@@ -18962,12 +20084,12 @@ This cannot be undone. Are you sure you want to continue?</source>
 Αυτή η ενέργεια δεν μπορεί να αναιρεθεί. Είστε σίγουροι ότι θέλετε να συνεχίσετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="719"/>
+        <location filename="../oscar/restoredialog.cpp" line="750"/>
         <source>Confirm Replace</source>
         <translation type="unfinished">Επιβεβαίωση Αντικατάστασης</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="720"/>
+        <location filename="../oscar/restoredialog.cpp" line="751"/>
         <source>This will permanently delete the existing profile and all its data.
 
 Are you sure you want to replace it?</source>
@@ -18976,42 +20098,52 @@ Are you sure you want to replace it?</source>
 Είστε σίγουροι ότι θέλετε να το αντικαταστήσετε;</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="752"/>
+        <location filename="../oscar/restoredialog.cpp" line="783"/>
         <source>Starting restore...</source>
         <translation type="unfinished">Έναρξη επαναφοράς...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="768"/>
+        <location filename="../oscar/restoredialog.cpp" line="799"/>
         <source>Restore complete.</source>
         <translation type="unfinished">Η επαναφορά ολοκληρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="780"/>
+        <location filename="../oscar/restoredialog.cpp" line="813"/>
+        <location filename="../oscar/restoredialog.cpp" line="816"/>
         <source>Restore Complete</source>
         <translation type="unfinished">Η Επαναφορά Ολοκληρώθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="781"/>
+        <location filename="../oscar/restoredialog.cpp" line="814"/>
         <source>Profile &quot;%1&quot; restored successfully.</source>
         <translation type="unfinished">Το προφίλ &quot;%1&quot; αποκαταστάθηκε επιτυχώς.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="796"/>
+        <location filename="../oscar/restoredialog.cpp" line="817"/>
+        <source>Profile &quot;%1&quot; was restored, but its SD card data could not be copied. Any files the profile folder already had were left unchanged.
+
+%2</source>
+        <translation type="unfinished">Το προφίλ &quot;%1&quot; επαναφέρθηκε, αλλά δεν ήταν δυνατή η αντιγραφή των δεδομένων της κάρτας SD του. Όσα αρχεία υπήρχαν ήδη στον φάκελο του προφίλ παρέμειναν αμετάβλητα.
+
+%2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="835"/>
         <source>Restore cancelled.</source>
         <translation type="unfinished">Η επαναφορά ακυρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="798"/>
+        <location filename="../oscar/restoredialog.cpp" line="837"/>
         <source>Restore failed.</source>
         <translation type="unfinished">Η επαναφορά απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="799"/>
+        <location filename="../oscar/restoredialog.cpp" line="838"/>
         <source>Restore Failed</source>
         <translation type="unfinished">Αποτυχία Επαναφοράς</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="800"/>
+        <location filename="../oscar/restoredialog.cpp" line="839"/>
         <source>The restore could not be completed. The database was not modified.
 
 %1</source>
@@ -19714,45 +20846,65 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">Απλοποίηση ονόματος αρχείου</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="184"/>
+        <location filename="../oscar/sharedialog.ui" line="186"/>
+        <source>Each device&apos;s serial number is replaced with a random value. Untick this if the person helping you needs the real serial number, or will import your data card into the restored profile: with replaced numbers the card is imported as a second device.</source>
+        <translation type="unfinished">Ο σειριακός αριθμός κάθε συσκευής αντικαθίσταται με μια τυχαία τιμή. Αποεπιλέξτε το αν το άτομο που σας βοηθά χρειάζεται τον πραγματικό σειριακό αριθμό ή αν θα εισαγάγει την κάρτα δεδομένων σας στο προφίλ που επαναφέρθηκε: με αντικατεστημένους αριθμούς, η κάρτα εισάγεται ως δεύτερη συσκευή.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="189"/>
+        <source>Replace device serial numbers</source>
+        <translation type="unfinished">Αντικατάσταση σειριακών αριθμών συσκευών</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="199"/>
+        <source>Leaves your journal (notes, bookmarks, weight) out of the file. Notes are shared exactly as you wrote them, so tick this if they hold anything the recipient does not need to see.</source>
+        <translation type="unfinished">Εξαιρεί το ημερολόγιό σας (σημειώσεις, σελιδοδείκτες, βάρος) από το αρχείο. Οι σημειώσεις κοινοποιούνται ακριβώς όπως τις γράψατε, οπότε επιλέξτε το αν περιέχουν οτιδήποτε δεν χρειάζεται να δει ο παραλήπτης.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="202"/>
+        <source>Exclude the journal</source>
+        <translation type="unfinished">Εξαίρεση του ημερολογίου</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="212"/>
         <source>Destination</source>
         <translation type="unfinished">Προορισμός</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="193"/>
+        <location filename="../oscar/sharedialog.ui" line="221"/>
         <source>Share via:</source>
         <translation type="unfinished">Κοινή χρήση μέσω:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="221"/>
+        <location filename="../oscar/sharedialog.ui" line="249"/>
         <source>Directory:</source>
         <translation type="unfinished">Κατάλογος:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="231"/>
+        <location filename="../oscar/sharedialog.ui" line="259"/>
         <source>Browse...</source>
         <translation type="unfinished">Αναζήτηση...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="238"/>
+        <location filename="../oscar/sharedialog.ui" line="266"/>
         <source>File:</source>
         <translation type="unfinished">Αρχείο:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="248"/>
+        <location filename="../oscar/sharedialog.ui" line="276"/>
         <location filename="../oscar/sharedialog.cpp" line="257"/>
         <source>(select a directory first)</source>
         <translation type="unfinished">(επιλέξτε πρώτα έναν κατάλογο)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="263"/>
+        <location filename="../oscar/sharedialog.ui" line="291"/>
         <source>Not signed in to Dropbox.</source>
         <translation type="unfinished">Δεν έχετε συνδεθεί στο Dropbox.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="286"/>
-        <location filename="../oscar/sharedialog.ui" line="327"/>
-        <location filename="../oscar/sharedialog.ui" line="368"/>
+        <location filename="../oscar/sharedialog.ui" line="314"/>
+        <location filename="../oscar/sharedialog.ui" line="355"/>
+        <location filename="../oscar/sharedialog.ui" line="396"/>
         <location filename="../oscar/sharedialog.cpp" line="296"/>
         <location filename="../oscar/sharedialog.cpp" line="307"/>
         <location filename="../oscar/sharedialog.cpp" line="318"/>
@@ -19760,32 +20912,32 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">Σύνδεση...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="304"/>
+        <location filename="../oscar/sharedialog.ui" line="332"/>
         <source>Not signed in to Google Drive.</source>
         <translation type="unfinished">Δεν έχετε συνδεθεί στο Google Drive.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="345"/>
+        <location filename="../oscar/sharedialog.ui" line="373"/>
         <source>Not signed in to OneDrive.</source>
         <translation type="unfinished">Δεν έχετε συνδεθεί στο OneDrive.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="410"/>
+        <location filename="../oscar/sharedialog.ui" line="438"/>
         <source>Share link will appear here after upload</source>
         <translation type="unfinished">Ο σύνδεσμος κοινοποίησης θα εμφανιστεί εδώ μετά την αποστολή</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="420"/>
+        <location filename="../oscar/sharedialog.ui" line="448"/>
         <source>Copy Link</source>
         <translation type="unfinished">Αντιγραφή Συνδέσμου</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="435"/>
+        <location filename="../oscar/sharedialog.ui" line="463"/>
         <source>Open Containing Folder</source>
         <translation type="unfinished">Άνοιγμα Φακέλου Αρχείου</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="458"/>
+        <location filename="../oscar/sharedialog.ui" line="486"/>
         <location filename="../oscar/sharedialog.cpp" line="342"/>
         <location filename="../oscar/sharedialog.cpp" line="346"/>
         <location filename="../oscar/sharedialog.cpp" line="350"/>
@@ -19793,8 +20945,8 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">Κοινοποίηση</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="468"/>
-        <location filename="../oscar/sharedialog.cpp" line="491"/>
+        <location filename="../oscar/sharedialog.ui" line="496"/>
+        <location filename="../oscar/sharedialog.cpp" line="511"/>
         <source>Cancel</source>
         <translation type="unfinished">Ακύρωση</translation>
     </message>
@@ -19837,7 +20989,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="294"/>
-        <location filename="../oscar/sharedialog.cpp" line="701"/>
+        <location filename="../oscar/sharedialog.cpp" line="724"/>
         <source>Signed in to Dropbox.</source>
         <translation type="unfinished">Συνδεδεμένος στο Dropbox.</translation>
     </message>
@@ -19848,7 +21000,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="305"/>
-        <location filename="../oscar/sharedialog.cpp" line="854"/>
+        <location filename="../oscar/sharedialog.cpp" line="877"/>
         <source>Signed in to Google Drive.</source>
         <translation type="unfinished">Συνδεδεμένος στο Google Drive.</translation>
     </message>
@@ -19859,7 +21011,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="316"/>
-        <location filename="../oscar/sharedialog.cpp" line="877"/>
+        <location filename="../oscar/sharedialog.cpp" line="900"/>
         <source>Signed in to OneDrive.</source>
         <translation type="unfinished">Συνδεδεμένος στο OneDrive.</translation>
     </message>
@@ -19874,17 +21026,51 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">Δημιουργία Αρχείου</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="429"/>
+        <location filename="../oscar/sharedialog.cpp" line="427"/>
+        <source>The file contains session data, events, and machine settings for the selected date range</source>
+        <translation type="unfinished">Το αρχείο περιέχει δεδομένα συνεδριών, συμβάντα και ρυθμίσεις συσκευής για το επιλεγμένο εύρος ημερομηνιών</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="428"/>
+        <source>Personal information (name, date of birth, contact and doctor details, folder paths) is removed, and the profile is given a neutral name</source>
+        <translation type="unfinished">Τα προσωπικά στοιχεία (όνομα, ημερομηνία γέννησης, στοιχεία επικοινωνίας και γιατρού, διαδρομές φακέλων) αφαιρούνται και στο προφίλ δίνεται ένα ουδέτερο όνομα</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="430"/>
+        <source>Device serial numbers are replaced with random values</source>
+        <translation type="unfinished">Οι σειριακοί αριθμοί των συσκευών αντικαθίστανται με τυχαίες τιμές</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="431"/>
+        <source>Device serial numbers are included</source>
+        <translation type="unfinished">Οι σειριακοί αριθμοί των συσκευών περιλαμβάνονται</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="433"/>
+        <source>Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as you wrote them</source>
+        <translation type="unfinished">Το ημερολόγιό σας (σημειώσεις, σελιδοδείκτες, βάρος) περιλαμβάνεται. Οι σημειώσεις κοινοποιούνται ακριβώς όπως τις γράψατε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="437"/>
+        <source>You are about to share a file containing your sleep therapy data.</source>
+        <translation type="unfinished">Πρόκειται να κοινοποιήσετε ένα αρχείο που περιέχει τα δεδομένα της θεραπείας ύπνου σας.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="441"/>
+        <source>Make sure you trust the recipient before sharing this data.</source>
+        <translation type="unfinished">Βεβαιωθείτε ότι εμπιστεύεστε τον παραλήπτη πριν κοινοποιήσετε αυτά τα δεδομένα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="453"/>
         <source>Sharing Medical Data</source>
         <translation type="unfinished">Κοινοποίηση Ιατρικών Δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="434"/>
+        <location filename="../oscar/sharedialog.cpp" line="458"/>
         <source>&lt;b&gt;Important: You are sharing medical data&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;Σημαντικό: Κοινοποιείτε ιατρικά δεδομένα&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="438"/>
         <source>You are about to share a file containing your sleep therapy data.
 
 • The file contains session data, events, and machine settings
@@ -19892,7 +21078,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
 • Personal information (name, DOB, contact details) will be removed
 
 Make sure you trust the recipient before sharing this data.</source>
-        <translation type="unfinished">Πρόκειται να κοινοποιήσετε ένα αρχείο που περιέχει τα δεδομένα θεραπείας ύπνου σας.
+        <translation type="obsolete">Πρόκειται να κοινοποιήσετε ένα αρχείο που περιέχει τα δεδομένα θεραπείας ύπνου σας.
 
 • Το αρχείο περιέχει δεδομένα συνεδριών, συμβάντα και ρυθμίσεις συσκευής
   για το επιλεγμένο εύρος ημερομηνιών
@@ -19901,87 +21087,87 @@ Make sure you trust the recipient before sharing this data.</source>
 Βεβαιωθείτε ότι εμπιστεύεστε τον παραλήπτη πριν κοινοποιήσετε αυτά τα δεδομένα.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="448"/>
+        <location filename="../oscar/sharedialog.cpp" line="466"/>
         <source>I understand this data will be shared with another person</source>
         <translation type="unfinished">Κατανοώ ότι αυτά τα δεδομένα θα κοινοποιηθούν σε άλλο άτομο</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="454"/>
+        <location filename="../oscar/sharedialog.cpp" line="472"/>
         <source>Continue</source>
         <translation type="unfinished">Συνέχεια</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="606"/>
+        <location filename="../oscar/sharedialog.cpp" line="626"/>
         <source>Select Output Directory</source>
         <translation type="unfinished">Επιλογή Καταλόγου Εξόδου</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="623"/>
-        <location filename="../oscar/sharedialog.cpp" line="645"/>
+        <location filename="../oscar/sharedialog.cpp" line="643"/>
+        <location filename="../oscar/sharedialog.cpp" line="665"/>
         <source>Share Profile</source>
         <translation type="unfinished">Κοινοποίηση Προφίλ</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="623"/>
+        <location filename="../oscar/sharedialog.cpp" line="643"/>
         <source>No profile selected.</source>
         <translation type="unfinished">Δεν έχει επιλεγεί προφίλ.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="634"/>
+        <location filename="../oscar/sharedialog.cpp" line="654"/>
         <source>Creating file...</source>
         <translation type="unfinished">Δημιουργία αρχείου...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="646"/>
+        <location filename="../oscar/sharedialog.cpp" line="666"/>
         <source>Please select an output directory.</source>
         <translation type="unfinished">Παρακαλώ επιλέξτε έναν κατάλογο εξόδου.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="691"/>
-        <location filename="../oscar/sharedialog.cpp" line="844"/>
+        <location filename="../oscar/sharedialog.cpp" line="714"/>
         <location filename="../oscar/sharedialog.cpp" line="867"/>
+        <location filename="../oscar/sharedialog.cpp" line="890"/>
         <source>Opening browser for sign in...</source>
         <translation type="unfinished">Άνοιγμα προγράμματος περιήγησης για σύνδεση...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="703"/>
+        <location filename="../oscar/sharedialog.cpp" line="726"/>
         <source>Dropbox sign in failed.</source>
         <translation type="unfinished">Η σύνδεση στο Dropbox απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="732"/>
+        <location filename="../oscar/sharedialog.cpp" line="755"/>
         <source>File created: %1  (%2)</source>
         <translation type="unfinished">Το αρχείο δημιουργήθηκε: %1  (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="736"/>
-        <location filename="../oscar/sharedialog.cpp" line="801"/>
+        <location filename="../oscar/sharedialog.cpp" line="759"/>
+        <location filename="../oscar/sharedialog.cpp" line="824"/>
         <source>Close</source>
         <translation type="unfinished">Κλείσε</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="742"/>
+        <location filename="../oscar/sharedialog.cpp" line="765"/>
         <source>Uploading...</source>
         <translation type="unfinished">Μεταφόρτωση...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="755"/>
-        <location filename="../oscar/sharedialog.cpp" line="814"/>
+        <location filename="../oscar/sharedialog.cpp" line="778"/>
+        <location filename="../oscar/sharedialog.cpp" line="837"/>
         <source>Share cancelled.</source>
         <translation type="unfinished">Η κοινοποίηση ακυρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="757"/>
+        <location filename="../oscar/sharedialog.cpp" line="780"/>
         <source>Failed to create file.</source>
         <translation type="unfinished">Αποτυχία δημιουργίας αρχείου.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="758"/>
+        <location filename="../oscar/sharedialog.cpp" line="781"/>
         <source>Share Failed</source>
         <translation type="unfinished">Αποτυχία Κοινοποίησης</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="759"/>
+        <location filename="../oscar/sharedialog.cpp" line="782"/>
         <source>Could not create the sharing file.
 
 %1</source>
@@ -19990,37 +21176,37 @@ Make sure you trust the recipient before sharing this data.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="780"/>
+        <location filename="../oscar/sharedialog.cpp" line="803"/>
         <source>Uploading... (%1 / %2)</source>
         <translation type="unfinished">Μεταφόρτωση... (%1 / %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="793"/>
+        <location filename="../oscar/sharedialog.cpp" line="816"/>
         <source>Upload complete. Link copied to clipboard.</source>
         <translation type="unfinished">Η μεταφόρτωση ολοκληρώθηκε. Ο σύνδεσμος αντιγράφηκε στο πρόχειρο.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="816"/>
+        <location filename="../oscar/sharedialog.cpp" line="839"/>
         <source>Upload failed.</source>
         <translation type="unfinished">Η μεταφόρτωση απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="817"/>
+        <location filename="../oscar/sharedialog.cpp" line="840"/>
         <source>Upload Failed</source>
         <translation type="unfinished">Αποτυχία Μεταφόρτωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="827"/>
+        <location filename="../oscar/sharedialog.cpp" line="850"/>
         <source>Link copied to clipboard.</source>
         <translation type="unfinished">Ο σύνδεσμος αντιγράφηκε στο πρόχειρο.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="856"/>
+        <location filename="../oscar/sharedialog.cpp" line="879"/>
         <source>Google Drive sign in failed.</source>
         <translation type="unfinished">Η σύνδεση στο Google Drive απέτυχε.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="879"/>
+        <location filename="../oscar/sharedialog.cpp" line="902"/>
         <source>OneDrive sign in failed.</source>
         <translation type="unfinished">Η σύνδεση στο OneDrive απέτυχε.</translation>
     </message>
@@ -20046,270 +21232,271 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>Statistics</name>
     <message>
-        <location filename="../oscar/statistics.cpp" line="761"/>
+        <location filename="../oscar/statistics.cpp" line="774"/>
         <source>CPAP Statistics</source>
         <translation>Στατιστικά CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="776"/>
-        <location filename="../oscar/statistics.cpp" line="1958"/>
+        <location filename="../oscar/statistics.cpp" line="789"/>
+        <location filename="../oscar/statistics.cpp" line="2031"/>
         <source>CPAP Usage</source>
         <translation>Χρήση CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="778"/>
-        <location filename="../oscar/statistics.cpp" line="885"/>
+        <location filename="../oscar/statistics.cpp" line="791"/>
+        <location filename="../oscar/statistics.cpp" line="898"/>
         <source>Total Days</source>
         <translation type="unfinished">Συνολικές Ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="779"/>
-        <location filename="../oscar/statistics.cpp" line="886"/>
+        <location filename="../oscar/statistics.cpp" line="792"/>
+        <location filename="../oscar/statistics.cpp" line="899"/>
         <source>Used Days</source>
         <translation type="unfinished">Ημέρες Χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="781"/>
-        <location filename="../oscar/statistics.cpp" line="887"/>
+        <location filename="../oscar/statistics.cpp" line="794"/>
+        <location filename="../oscar/statistics.cpp" line="900"/>
         <source>Days Not Used</source>
         <translation type="unfinished">Ημέρες Μη Χρήσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="782"/>
-        <location filename="../oscar/statistics.cpp" line="783"/>
+        <location filename="../oscar/statistics.cpp" line="795"/>
+        <location filename="../oscar/statistics.cpp" line="796"/>
         <source>Used Days %1%2 hrs/day</source>
         <translation type="unfinished">Ημέρες Χρήσης %1%2 ώρες/ημέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="785"/>
+        <location filename="../oscar/statistics.cpp" line="798"/>
         <source>Percent Total Days %1%2 hrs/day</source>
         <translation type="unfinished">Ποσοστό Συνολικών Ημερών %1%2 ώρες/ημέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="786"/>
+        <location filename="../oscar/statistics.cpp" line="799"/>
         <source>Percent Used Days %1%2 hrs/day</source>
         <translation type="unfinished">Ποσοστό Ημερών Χρήσης %1%2 ώρες/ημέρα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="788"/>
+        <location filename="../oscar/statistics.cpp" line="801"/>
         <source>Average Hours per Night</source>
         <translation>Μέσες ώρες ανά νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="789"/>
+        <location filename="../oscar/statistics.cpp" line="802"/>
         <source>Median Hours per Night</source>
         <translation type="unfinished">Διάμεσες Ώρες ανά Νύχτα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="791"/>
+        <location filename="../oscar/statistics.cpp" line="804"/>
         <source>Therapy Efficacy</source>
         <translation>Αποτελεσματικότητα θεραπείας</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="798"/>
+        <location filename="../oscar/statistics.cpp" line="811"/>
         <source>AHI Median</source>
         <translation type="unfinished">Διάμεσος AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="838"/>
+        <location filename="../oscar/statistics.cpp" line="851"/>
         <source>Other Statistics</source>
         <translation type="unfinished">Άλλες Στατιστικές</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="850"/>
+        <location filename="../oscar/statistics.cpp" line="863"/>
         <source>Leak Statistics</source>
         <translation>Στατιστικά διαρροών</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="855"/>
+        <location filename="../oscar/statistics.cpp" line="868"/>
         <source>Pressure Statistics</source>
         <translation>Στατιστικές πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="880"/>
+        <location filename="../oscar/statistics.cpp" line="893"/>
         <source>Oximeter Statistics</source>
         <translation>Στατιστικά Οξύμετρο</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="884"/>
+        <location filename="../oscar/statistics.cpp" line="897"/>
         <source>Oximeter Usage</source>
         <translation type="unfinished">Χρήση Οξύμετρου</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="888"/>
+        <location filename="../oscar/statistics.cpp" line="901"/>
         <source>Blood Oxygen Saturation</source>
         <translation>Κορεσμός οξυγόνου αίματος</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="893"/>
+        <location filename="../oscar/statistics.cpp" line="906"/>
         <source>Pulse Rate</source>
         <translation>Καρδιακός σφυγμός</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="904"/>
+        <location filename="../oscar/statistics.cpp" line="917"/>
         <source>%1 Median</source>
         <translation>%1 διάμεσος</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="905"/>
-        <location filename="../oscar/statistics.cpp" line="906"/>
+        <location filename="../oscar/statistics.cpp" line="918"/>
+        <location filename="../oscar/statistics.cpp" line="919"/>
         <source>Average %1</source>
         <translation>Μέσο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="908"/>
+        <location filename="../oscar/statistics.cpp" line="921"/>
         <source>Min %1</source>
         <translation>Ελάχιστο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="909"/>
+        <location filename="../oscar/statistics.cpp" line="922"/>
         <source>Max %1</source>
         <translation>Μέγιστο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="910"/>
+        <location filename="../oscar/statistics.cpp" line="923"/>
         <source>%1 Index</source>
         <translation>%1 Ευρετήριο</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="911"/>
+        <location filename="../oscar/statistics.cpp" line="924"/>
         <source>% of time in %1</source>
         <translation>% του χρόνου στο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="912"/>
+        <location filename="../oscar/statistics.cpp" line="925"/>
         <source>% of time above %1 threshold</source>
         <translation>% του χρόνου πάνω από το %1 όριο</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="913"/>
+        <location filename="../oscar/statistics.cpp" line="926"/>
         <source>% of time below %1 threshold</source>
         <translation>% του χρόνου κάτω από το %1 όριο</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="935"/>
+        <location filename="../oscar/statistics.cpp" line="948"/>
         <source>Name: %1, %2</source>
         <translation>Ονομα: %1, %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="937"/>
+        <location filename="../oscar/statistics.cpp" line="950"/>
         <source>DOB: %1</source>
         <translation>Ημερομηνια γεννησης: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="940"/>
+        <location filename="../oscar/statistics.cpp" line="953"/>
         <source>Phone: %1</source>
         <translation>Τηλέφωνο: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="943"/>
+        <location filename="../oscar/statistics.cpp" line="956"/>
         <source>Email: %1</source>
         <translation>ΗΛΕΚΤΡΟΝΙΚΗ ΔΙΕΥΘΥΝΣΗ: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="946"/>
+        <location filename="../oscar/statistics.cpp" line="959"/>
         <source>Address:</source>
         <translation>Διεύθυνση:</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1035"/>
+        <location filename="../oscar/statistics.cpp" line="1048"/>
         <source>This report was prepared on %1 by OSCAR %2</source>
         <translation>Αυτή η αναφορά ετοιμάστηκε για %1 από OSCAR %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1312"/>
+        <location filename="../oscar/statistics.cpp" line="1324"/>
+        <location filename="../oscar/tests/summarystatisticstests.cpp" line="407"/>
         <source>Device Information</source>
         <translation type="unfinished">Πληροφορίες Συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1373"/>
+        <location filename="../oscar/statistics.cpp" line="1386"/>
         <source>Changes to Device Settings</source>
         <translation type="unfinished">Αλλαγές στις Ρυθμίσεις Συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1629"/>
+        <location filename="../oscar/statistics.cpp" line="1662"/>
         <source>Last 60 Days</source>
         <translation type="unfinished">Τελευταίες 60 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1630"/>
+        <location filename="../oscar/statistics.cpp" line="1663"/>
         <source>Last 90 Days</source>
         <translation type="unfinished">Τελευταίες 90 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1642"/>
+        <location filename="../oscar/statistics.cpp" line="1675"/>
         <source>Everything</source>
         <translation type="unfinished">Τα παντα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1732"/>
+        <location filename="../oscar/statistics.cpp" line="1765"/>
         <source>Database has No %1 data available.</source>
         <translation type="unfinished">Η Βάση Δεδομένων δεν έχει διαθέσιμα δεδομένα %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1735"/>
+        <location filename="../oscar/statistics.cpp" line="1768"/>
         <source>Database has %1 day of %2 Data on %3</source>
         <translation type="unfinished">Η Βάση Δεδομένων έχει %1 ημέρα δεδομένων %2 στις %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1741"/>
+        <location filename="../oscar/statistics.cpp" line="1774"/>
         <source>Database has %1 days of %2 Data, between %3 and %4</source>
         <translation type="unfinished">Η Βάση Δεδομένων έχει %1 ημέρες δεδομένων %2, μεταξύ %3 και %4</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1961"/>
+        <location filename="../oscar/statistics.cpp" line="2034"/>
         <source>Total Days: %1</source>
         <translation type="unfinished">Σύνολο Ημερών: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1962"/>
+        <location filename="../oscar/statistics.cpp" line="2035"/>
         <source>Days Not Used: %1</source>
         <translation type="unfinished">Ημέρες Χωρίς Χρήση: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1964"/>
+        <location filename="../oscar/statistics.cpp" line="2037"/>
         <source>Days Used: %1</source>
         <translation>Ημέρες που χρησιμοποιήθηκαν: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1965"/>
+        <location filename="../oscar/statistics.cpp" line="2038"/>
         <source>Days %1 %2 %3%</source>
         <translation type="unfinished">Ημέρες %1 %2 %3%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1966"/>
-        <location filename="../oscar/statistics.cpp" line="1967"/>
+        <location filename="../oscar/statistics.cpp" line="2039"/>
+        <location filename="../oscar/statistics.cpp" line="2040"/>
         <source>Days %1 %2 Hours: %3</source>
         <translation type="unfinished">Ημέρες %1 %2 Ώρες: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1990"/>
+        <location filename="../oscar/statistics.cpp" line="2063"/>
         <source>Days %1 of 5 or greater: %2</source>
         <translation type="unfinished">Ημέρες %1 από 5 ή περισσότερο: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1997"/>
+        <location filename="../oscar/statistics.cpp" line="2070"/>
         <source>Best %1</source>
         <translation type="unfinished">Καλύτερο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2001"/>
-        <location filename="../oscar/statistics.cpp" line="2014"/>
+        <location filename="../oscar/statistics.cpp" line="2074"/>
+        <location filename="../oscar/statistics.cpp" line="2087"/>
         <source>Date: %1 %2: %3</source>
         <translation type="unfinished">Ημερομηνία: %1 %2: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2007"/>
+        <location filename="../oscar/statistics.cpp" line="2080"/>
         <source>Worst %1</source>
         <translation type="unfinished">Χειρότερο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2197"/>
+        <location filename="../oscar/statistics.cpp" line="2270"/>
         <source>Best Device Setting</source>
         <translation type="unfinished">Καλύτερη Ρύθμιση Συσκευής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2209"/>
+        <location filename="../oscar/statistics.cpp" line="2282"/>
         <source>Worst Device Setting</source>
         <translation type="unfinished">Χειρότερη Ρύθμιση Συσκευής</translation>
     </message>
@@ -20330,89 +21517,89 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="vanished">Χειρότερη AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2045"/>
+        <location filename="../oscar/statistics.cpp" line="2118"/>
         <source>Best Flow Limitation</source>
         <translation>Καλύτερος περιορισμός ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2049"/>
-        <location filename="../oscar/statistics.cpp" line="2062"/>
+        <location filename="../oscar/statistics.cpp" line="2122"/>
+        <location filename="../oscar/statistics.cpp" line="2135"/>
         <source>Date: %1 FL: %2</source>
         <translation>Ημερομηνία: %1 FL: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2055"/>
+        <location filename="../oscar/statistics.cpp" line="2128"/>
         <source>Worst Flow Limitation</source>
         <translation>Περιορισμός χειρότερης ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2067"/>
+        <location filename="../oscar/statistics.cpp" line="2140"/>
         <source>No Flow Limitation on record</source>
         <translation>Δεν υπάρχει Περιορισμός ροής</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2088"/>
+        <location filename="../oscar/statistics.cpp" line="2161"/>
         <source>Worst Large Leaks</source>
         <translation>Χειρότερες μεγάλες διαρροές</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2096"/>
+        <location filename="../oscar/statistics.cpp" line="2169"/>
         <source>Date: %1 Leak: %2%</source>
         <translation>Ημερομηνία: %1 Διαρροή: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2102"/>
+        <location filename="../oscar/statistics.cpp" line="2175"/>
         <source>No Large Leaks on record</source>
         <translation>Δεν υπάρχουν μεγάλες διαρροές στο αρχείο</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2125"/>
+        <location filename="../oscar/statistics.cpp" line="2198"/>
         <source>Worst CSR</source>
         <translation>Χειρότερη CSR</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2133"/>
+        <location filename="../oscar/statistics.cpp" line="2206"/>
         <source>Date: %1 CSR: %2%</source>
         <translation>Ημερομηνία: %1 CSR: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2138"/>
+        <location filename="../oscar/statistics.cpp" line="2211"/>
         <source>No CSR on record</source>
         <translation>Δεν υπάρχει CSR στην εγγραφή</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2155"/>
+        <location filename="../oscar/statistics.cpp" line="2228"/>
         <source>Worst PB</source>
         <translation>Χειρότερη PB</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2163"/>
+        <location filename="../oscar/statistics.cpp" line="2236"/>
         <source>Date: %1 PB: %2%</source>
         <translation>Ημερομηνία: %1 PB: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2168"/>
+        <location filename="../oscar/statistics.cpp" line="2241"/>
         <source>No PB on record</source>
         <translation>Δεν υπάρχει αρχείο PB</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2176"/>
+        <location filename="../oscar/statistics.cpp" line="2249"/>
         <source>Want more information?</source>
         <translation>Θέλετε περισσότερες πληροφορίες;</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2177"/>
+        <location filename="../oscar/statistics.cpp" line="2250"/>
         <source>OSCAR needs all summary data loaded to calculate best/worst data for individual days.</source>
         <translation>Το OSCAR χρειάζεται όλα τα συγκεντρωτικά δεδομένα που έχουν φορτωθεί για να υπολογίσουν τα καλύτερα / χειρότερα δεδομένα για μεμονωμένες ημέρες.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2178"/>
+        <location filename="../oscar/statistics.cpp" line="2251"/>
         <source>Please enable Pre-Load Summaries checkbox in preferences to make sure this data is available.</source>
         <translation>Ενεργοποιήστε το πλαίσιο ελέγχου Pre-Load Summaries στις προτιμήσεις για να βεβαιωθείτε ότι τα δεδομένα αυτά είναι διαθέσιμα.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2200"/>
-        <location filename="../oscar/statistics.cpp" line="2212"/>
+        <location filename="../oscar/statistics.cpp" line="2273"/>
+        <location filename="../oscar/statistics.cpp" line="2285"/>
         <source>Date: %1 - %2</source>
         <translation>Ημερομηνία: %1 - %2</translation>
     </message>
@@ -20421,84 +21608,84 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="vanished">AHI: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2204"/>
-        <location filename="../oscar/statistics.cpp" line="2216"/>
+        <location filename="../oscar/statistics.cpp" line="2277"/>
+        <location filename="../oscar/statistics.cpp" line="2289"/>
         <source>Total Hours: %1</source>
         <translation>Συνολικές ώρες: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1635"/>
+        <location filename="../oscar/statistics.cpp" line="1668"/>
         <source>Most Recent</source>
         <translation>Πρόσφατα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1038"/>
+        <location filename="../oscar/statistics.cpp" line="1051"/>
         <source>OSCAR is free open-source CPAP report software</source>
         <translation>Το OSCAR είναι δωρεάν λογισμικό αναφορών CPAP ανοιχτού κώδικα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1458"/>
+        <location filename="../oscar/statistics.cpp" line="1491"/>
         <source>No data found?!?</source>
         <translation>Δε βρέθηκαν δεδομένα?!?</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1460"/>
+        <location filename="../oscar/statistics.cpp" line="1493"/>
         <source>Oscar has no data to report :(</source>
         <translation>Το Όσκαρ δεν έχει δεδομένα για να αναφέρει :(</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1636"/>
+        <location filename="../oscar/statistics.cpp" line="1669"/>
         <source>Last Week</source>
         <translation>Την προηγούμενη εβδομάδα</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1628"/>
-        <location filename="../oscar/statistics.cpp" line="1637"/>
+        <location filename="../oscar/statistics.cpp" line="1661"/>
+        <location filename="../oscar/statistics.cpp" line="1670"/>
         <source>Last 30 Days</source>
         <translation>Τελευταίες 30 ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1638"/>
+        <location filename="../oscar/statistics.cpp" line="1671"/>
         <source>Last 6 Months</source>
         <translation>Τελευταίοι 6 μήνες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1640"/>
+        <location filename="../oscar/statistics.cpp" line="1673"/>
         <source>Last Year</source>
         <translation>Πέρυσι</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1607"/>
+        <location filename="../oscar/statistics.cpp" line="1640"/>
         <source>Last Session</source>
         <translation>Τελευταία σύνοδος</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1706"/>
+        <location filename="../oscar/statistics.cpp" line="1739"/>
         <source>Details</source>
         <translation>Λεπτομέριες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1381"/>
+        <location filename="../oscar/statistics.cpp" line="1394"/>
         <source>Days</source>
         <translation>Ημέρες</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1385"/>
+        <location filename="../oscar/statistics.cpp" line="1398"/>
         <source>Pressure Relief</source>
         <translation>Ανακούφιση πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1387"/>
+        <location filename="../oscar/statistics.cpp" line="1400"/>
         <source>Pressure Settings</source>
         <translation>Ρυθμίσεις πίεσης</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1318"/>
+        <location filename="../oscar/statistics.cpp" line="1330"/>
         <source>First Use</source>
         <translation>Πρώτη χρήση</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1319"/>
+        <location filename="../oscar/statistics.cpp" line="1331"/>
         <source>Last Use</source>
         <translation>Τελευταία χρήση</translation>
     </message>
@@ -20607,23 +21794,59 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="59"/>
-        <source>Individual sessions, one row per session, no aggregation</source>
-        <translation type="unfinished">Μεμονωμένες συνεδρίες, μία γραμμή ανά συνεδρία, χωρίς συγκέντρωση</translation>
+        <source>Individual sessions, one row per session, no aggregation. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Μεμονωμένες συνεδρίες, μία γραμμή ανά συνεδρία, χωρίς συγκέντρωση. Οι ημέρες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια ενδέχεται να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="60"/>
-        <source>Daily aggregation of session summaries</source>
-        <translation type="unfinished">Ημερήσια συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
+        <source>Daily aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Ημερήσια συγκέντρωση των συνόψεων των συνεδριών. Οι ημέρες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια ενδέχεται να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="61"/>
-        <source>Weekly aggregation of session summaries</source>
-        <translation type="unfinished">Εβδομαδιαία συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
+        <source>Weekly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Εβδομαδιαία συγκέντρωση των συνόψεων των συνεδριών. Οι ημέρες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια ενδέχεται να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="62"/>
+        <source>Monthly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Μηνιαία συγκέντρωση των συνόψεων των συνεδριών. Οι ημέρες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια ενδέχεται να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
+        <source>Machine configuration settings for all sessions. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Ρυθμίσεις διαμόρφωσης της συσκευής για όλες τις συνεδρίες. Οι ημερομηνίες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια μπορεί να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
+        <source>Profiles that have imported CPAP data with date ranges. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Προφίλ που έχουν εισαγάγει δεδομένα CPAP, με εύρη ημερομηνιών. Οι ημερομηνίες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια μπορεί να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
+        <source>Individual respiratory events with timestamps (AHI-contributing only). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Μεμονωμένα αναπνευστικά συμβάντα με χρονοσημάνσεις (μόνο όσα συμβάλλουν στον AHI). Οι ημερομηνίες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια μπορεί να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
+        <source>Detailed per-session channel statistics (selected respiratory channels). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">Λεπτομερή στατιστικά καναλιών ανά συνεδρία (επιλεγμένα αναπνευστικά κανάλια). Οι ημερομηνίες χωρίζονται στο μεσημέρι. Με αλλαγμένο διαχωρισμό ημέρας, συνδυασμένες συνεδρίες ή διόρθωση ώρας, η προβολή Ημερήσια μπορεί να εμφανίζει μια συνεδρία σε άλλη ημέρα.</translation>
+    </message>
+    <message>
+        <source>Individual sessions, one row per session, no aggregation</source>
+        <translation type="obsolete">Μεμονωμένες συνεδρίες, μία γραμμή ανά συνεδρία, χωρίς συγκέντρωση</translation>
+    </message>
+    <message>
+        <source>Daily aggregation of session summaries</source>
+        <translation type="obsolete">Ημερήσια συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
+    </message>
+    <message>
+        <source>Weekly aggregation of session summaries</source>
+        <translation type="obsolete">Εβδομαδιαία συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
+    </message>
+    <message>
         <source>Monthly aggregation of session summaries</source>
-        <translation type="unfinished">Μηνιαία συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
+        <translation type="obsolete">Μηνιαία συγκέντρωση συνοπτικών στοιχείων συνεδριών</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="63"/>
@@ -20631,9 +21854,8 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">Κανάλια που χρησιμοποιούνται από το προφίλ αυτού του χρήστη</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
         <source>Machine configuration settings for all sessions</source>
-        <translation type="unfinished">Ρυθμίσεις διαμόρφωσης μηχανήματος για όλες τις συνεδρίες</translation>
+        <translation type="obsolete">Ρυθμίσεις διαμόρφωσης μηχανήματος για όλες τις συνεδρίες</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="65"/>
@@ -20641,14 +21863,12 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">Όλα τα προφίλ στη βάση δεδομένων</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
         <source>Profiles that have imported CPAP data with date ranges</source>
-        <translation type="unfinished">Προφίλ που έχουν εισαγάγει δεδομένα CPAP με εύρη ημερομηνιών</translation>
+        <translation type="obsolete">Προφίλ που έχουν εισαγάγει δεδομένα CPAP με εύρη ημερομηνιών</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
         <source>Individual respiratory events with timestamps (AHI-contributing only)</source>
-        <translation type="unfinished">Μεμονωμένα αναπνευστικά συμβάντα με χρονικές σημάνσεις (μόνο αυτά που συμβάλλουν στο AHI)</translation>
+        <translation type="obsolete">Μεμονωμένα αναπνευστικά συμβάντα με χρονικές σημάνσεις (μόνο αυτά που συμβάλλουν στο AHI)</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="68"/>
@@ -20656,9 +21876,8 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">Μηνιαία σύνοψη που αντιστοιχεί στη σελίδα Στατιστικών — μία γραμμή ανά μήνα</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
         <source>Detailed per-session channel statistics (selected respiratory channels)</source>
-        <translation type="unfinished">Λεπτομερής στατιστική καναλιών ανά συνεδρία (επιλεγμένα αναπνευστικά κανάλια)</translation>
+        <translation type="obsolete">Λεπτομερής στατιστική καναλιών ανά συνεδρία (επιλεγμένα αναπνευστικά κανάλια)</translation>
     </message>
 </context>
 <context>
@@ -20763,6 +21982,67 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="85"/>
         <source>The device did not answer over USB. Check that the cable is plugged in firmly and that the oximeter is switched on.</source>
         <translation type="unfinished">Η συσκευή δεν απάντησε μέσω USB. Ελέγξτε ότι το καλώδιο είναι καλά συνδεδεμένο και ότι το οξύμετρο είναι ενεργοποιημένο.</translation>
+    </message>
+</context>
+<context>
+    <name>ViatomBle::ContecDownloader</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="807"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="822"/>
+        <source>the oximeter refused</source>
+        <translation type="unfinished">το οξύμετρο αρνήθηκε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="824"/>
+        <source>The oximeter refused the request (step %1).</source>
+        <translation type="unfinished">Το οξύμετρο απέρριψε το αίτημα (βήμα %1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="941"/>
+        <source>The oximeter stores its recordings in a form OSCAR doesn&apos;t know (%1).</source>
+        <translation type="unfinished">Το οξύμετρο αποθηκεύει τις καταγραφές του σε μορφή που το OSCAR δεν γνωρίζει (%1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1076"/>
+        <source>the oximeter didn&apos;t answer</source>
+        <translation type="unfinished">το οξύμετρο δεν απάντησε</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1058"/>
+        <source>the oximeter stopped sending</source>
+        <translation type="unfinished">το οξύμετρο σταμάτησε να στέλνει</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1088"/>
+        <source>The oximeter didn&apos;t answer (step %1). Check that it is switched on and close to the computer, and that its phone app isn&apos;t connected to it.</source>
+        <translation type="unfinished">Το οξύμετρο δεν απάντησε (βήμα %1). Βεβαιωθείτε ότι είναι ενεργοποιημένο και κοντά στον υπολογιστή και ότι η εφαρμογή του στο τηλέφωνο δεν είναι συνδεδεμένη σε αυτό.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1134"/>
+        <source>not on the oximeter</source>
+        <translation type="unfinished">δεν υπάρχει στο οξύμετρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1229"/>
+        <source>the data did not arrive intact</source>
+        <translation type="unfinished">τα δεδομένα δεν έφτασαν ακέραια</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1286"/>
+        <source>the recording is empty</source>
+        <translation type="unfinished">η καταγραφή είναι κενή</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1294"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1301"/>
+        <source>could not write %1</source>
+        <translation type="unfinished">δεν ήταν δυνατή η εγγραφή του %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1336"/>
+        <source>cancelled</source>
+        <translation type="unfinished">ακυρώθηκε</translation>
     </message>
 </context>
 <context>
@@ -20984,10 +22264,33 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
 </context>
 <context>
+    <name>ViatomBle::Probe</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="23"/>
+        <source>The oximeter took too long to answer.</source>
+        <translation type="unfinished">Το οξύμετρο άργησε πολύ να απαντήσει.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="58"/>
+        <source>Bluetooth error: %1</source>
+        <translation type="unfinished">Σφάλμα Bluetooth: %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="61"/>
+        <source>The oximeter disconnected.</source>
+        <translation type="unfinished">Το οξύμετρο αποσυνδέθηκε.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="123"/>
+        <source>One of its services could not be read (error %1).</source>
+        <translation type="unfinished">Δεν ήταν δυνατή η ανάγνωση μίας από τις υπηρεσίες του (σφάλμα %1).</translation>
+    </message>
+</context>
+<context>
     <name>ViatomBle::Scanner</name>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="174"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="180"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="175"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="181"/>
         <source>OSCAR is not allowed to use Bluetooth. You can allow it in the system&apos;s privacy settings.</source>
         <translation type="unfinished">Δεν επιτρέπεται στο OSCAR η χρήση Bluetooth. Μπορείτε να το επιτρέψετε στις ρυθμίσεις απορρήτου του συστήματος.</translation>
     </message>
@@ -20995,79 +22298,79 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>ViatomBle::UsbLink</name>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="441"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="508"/>
         <source>Could not open %1: %2</source>
         <translation type="unfinished">Δεν ήταν δυνατό να ανοίξει το %1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="462"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="530"/>
         <source>The USB cable is in use by another program, or by a virtual machine.</source>
         <translation type="unfinished">Το καλώδιο USB χρησιμοποιείται από άλλο πρόγραμμα ή από εικονική μηχανή.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="463"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="531"/>
         <source>Could not claim the USB cable: %1</source>
         <translation type="unfinished">Δεν ήταν δυνατή η δέσμευση του καλωδίου USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="485"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="651"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="908"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="553"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="720"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="978"/>
         <source>The USB cable did not accept its setup: %1</source>
         <translation type="unfinished">Το καλώδιο USB δεν αποδέχτηκε τη ρύθμισή του: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="508"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="527"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="671"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="683"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="863"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="576"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="595"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="740"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="752"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>The USB cable stopped working: %1</source>
         <translation type="unfinished">Το καλώδιο USB σταμάτησε να λειτουργεί: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="509"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="863"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="577"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>unplugged</source>
         <translation type="unfinished">αποσυνδέθηκε</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="550"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="561"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="736"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="618"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="629"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="805"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1015"/>
         <source>Could not send to the USB cable: %1</source>
         <translation type="unfinished">Δεν ήταν δυνατή η αποστολή στο καλώδιο USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="622"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="690"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="959"/>
         <source>The USB cable is in use by another program, such as O2 Insight Pro. Close it and try again.</source>
         <translation type="unfinished">Το καλώδιο USB χρησιμοποιείται από άλλο πρόγραμμα, όπως το O2 Insight Pro. Κλείστε το και δοκιμάστε ξανά.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="623"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="891"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="691"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="960"/>
         <source>Could not open the USB cable: %1</source>
         <translation type="unfinished">Δεν ήταν δυνατό να ανοίξει το καλώδιο USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="726"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="795"/>
         <source>timed out</source>
         <translation type="unfinished">λήξη χρονικού ορίου</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="877"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="946"/>
         <source>The USB cable is no longer connected.</source>
         <translation type="unfinished">Το καλώδιο USB δεν είναι πλέον συνδεδεμένο.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="883"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="952"/>
         <source>Could not open the USB cable.</source>
         <translation type="unfinished">Δεν ήταν δυνατό να ανοίξει το καλώδιο USB.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="975"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1045"/>
         <source>This version of OSCAR can&apos;t use the USB cable.</source>
         <translation type="unfinished">Αυτή η έκδοση του OSCAR δεν μπορεί να χρησιμοποιήσει το καλώδιο USB.</translation>
     </message>
@@ -21075,312 +22378,356 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>ViatomImportPanel</name>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="120"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="130"/>
         <source>Bluetooth search failed: %1</source>
         <translation type="unfinished">Η αναζήτηση Bluetooth απέτυχε: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="136"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="146"/>
         <source>&lt;h3&gt;Choose your oximeter&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Επιλέξτε το οξύμετρό σας&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="141"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="250"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="151"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="260"/>
         <source>Search again</source>
         <translation type="unfinished">Νέα αναζήτηση</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="143"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="282"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="153"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
         <source>Connect</source>
         <translation type="unfinished">Σύνδεση</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="149"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="159"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
         <translation type="unfinished">Ρύθμιση του ρολογιού του οξυμέτρου στην ώρα αυτού του υπολογιστή κατά τη σύνδεση</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="157"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="167"/>
         <source>Allow OSCAR to use the cable...</source>
         <translation type="unfinished">Να επιτραπεί στο OSCAR να χρησιμοποιεί το καλώδιο...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="158"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="168"/>
         <source>Installs a rule that lets you use the oximeter&apos;s USB cable (%1). You are asked for your password once.</source>
         <translation type="unfinished">Εγκαθιστά έναν κανόνα που σας επιτρέπει να χρησιμοποιείτε το καλώδιο USB του οξυμέτρου (%1). Ο κωδικός πρόσβασής σας ζητείται μία φορά.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="181"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="191"/>
         <source>&lt;h3&gt;Choose recordings to download&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Επιλέξτε καταγραφές για λήψη&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="189"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="199"/>
         <source>Download again recordings already downloaded</source>
         <translation type="unfinished">Νέα λήψη καταγραφών που έχουν ήδη ληφθεί</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="199"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="209"/>
         <source>Import into OSCAR as files arrive</source>
         <translation type="unfinished">Εισαγωγή στο OSCAR καθώς φτάνουν τα αρχεία</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="207"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="284"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="217"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="294"/>
         <source>Download</source>
         <translation type="unfinished">Λήψη</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="229"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="239"/>
         <source>&lt;h3&gt;Downloading&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Λήψη&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="236"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="246"/>
         <source>Cancel download</source>
         <translation type="unfinished">Ακύρωση λήψης</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="240"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="250"/>
         <source>Stopping after the current block...</source>
         <translation type="unfinished">Διακοπή μετά το τρέχον μπλοκ...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="246"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="256"/>
         <source>Choose more recordings</source>
         <translation type="unfinished">Επιλογή περισσότερων καταγραφών</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="263"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="273"/>
         <source>This recording:</source>
         <translation type="unfinished">Αυτή η καταγραφή:</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="265"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="275"/>
         <source>All selected recordings:</source>
         <translation type="unfinished">Όλες οι επιλεγμένες καταγραφές:</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="286"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
+        <source>Read details</source>
+        <translation type="unfinished">Ανάγνωση λεπτομερειών</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="296"/>
         <source>Next</source>
         <translation type="unfinished">Επόμενο</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="345"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="355"/>
         <source>(unnamed)</source>
         <translation type="unfinished">(χωρίς όνομα)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="347"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="357"/>
         <source>   signal %1 dBm</source>
         <translation type="unfinished">   σήμα %1 dBm</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="368"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="378"/>
         <source>No oximeter on a USB cable, and Bluetooth can&apos;t be used: %1</source>
         <translation type="unfinished">Δεν υπάρχει οξύμετρο σε καλώδιο USB και το Bluetooth δεν μπορεί να χρησιμοποιηθεί: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="369"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="379"/>
         <source>Choose your oximeter and click Connect. (Bluetooth can&apos;t be used: %1)</source>
         <translation type="unfinished">Επιλέξτε το οξύμετρό σας και κάντε κλικ στο Σύνδεση. (Το Bluetooth δεν μπορεί να χρησιμοποιηθεί: %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="374"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="384"/>
         <source>Searching for oximeters...</source>
         <translation type="unfinished">Αναζήτηση οξυμέτρων...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="392"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="406"/>
+        <source>Contec oximeter on the USB cable   %1</source>
+        <translation type="unfinished">Οξύμετρο Contec στο καλώδιο USB   %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="408"/>
         <source>Checkme O2 on the USB cable   %1</source>
         <translation type="unfinished">Checkme O2 στο καλώδιο USB   %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="393"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="409"/>
         <source>Viatom/Wellue oximeter on the USB cable   %1</source>
         <translation type="unfinished">Οξύμετρο Viatom/Wellue στο καλώδιο USB   %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="396"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="412"/>
         <source>   (no permission)</source>
         <translation type="unfinished">   (χωρίς άδεια)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="415"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="431"/>
         <source>Waiting for your password...</source>
         <translation type="unfinished">Αναμονή για τον κωδικό πρόσβασής σας...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="422"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="438"/>
         <source>Done: OSCAR can now use the cable.</source>
         <translation type="unfinished">Έγινε: το OSCAR μπορεί πλέον να χρησιμοποιεί το καλώδιο.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="429"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="445"/>
         <source>Not changed: the password prompt was cancelled.</source>
         <translation type="unfinished">Χωρίς αλλαγή: το αίτημα κωδικού πρόσβασης ακυρώθηκε.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="431"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="447"/>
         <source>The permission could not be set up (%1). %2</source>
         <translation type="unfinished">Δεν ήταν δυνατή η ρύθμιση της άδειας (%1). %2</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="432"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="448"/>
         <source>exit code %1</source>
         <translation type="unfinished">κωδικός εξόδου %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="453"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="469"/>
         <source>Waiting for the oximeter on its USB cable. Plug in the cable; if the oximeter is already on it, take it off the cable and put it back.</source>
         <translation type="unfinished">Αναμονή για το οξύμετρο στο καλώδιο USB του. Συνδέστε το καλώδιο· αν το οξύμετρο είναι ήδη σε αυτό, βγάλτε το από το καλώδιο και βάλτε το ξανά.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="466"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="482"/>
         <source>OSCAR needs your permission to use the oximeter&apos;s USB cable. Click &quot;Allow OSCAR to use the cable&quot;; you are asked for your password once.</source>
         <translation type="unfinished">Το OSCAR χρειάζεται την άδειά σας για να χρησιμοποιήσει το καλώδιο USB του οξυμέτρου. Κάντε κλικ στο «Να επιτραπεί στο OSCAR να χρησιμοποιεί το καλώδιο»· ο κωδικός πρόσβασής σας ζητείται μία φορά.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="470"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="570"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="486"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="596"/>
         <source>Choose your oximeter and click Connect.</source>
         <translation type="unfinished">Επιλέξτε το οξύμετρό σας και κάντε κλικ στο Σύνδεση.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="489"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="506"/>
         <source>: not supported yet</source>
         <translation type="unfinished">: δεν υποστηρίζεται ακόμη</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="494"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="511"/>
         <source>   (used last time)</source>
         <translation type="unfinished">   (χρησιμοποιήθηκε την τελευταία φορά)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="524"/>
         <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet.</source>
-        <translation type="unfinished">Αυτό το οξύμετρο χρησιμοποιεί το πρωτόκολλο Bluetooth της Contec, από το οποίο το OSCAR δεν μπορεί ακόμη να κάνει λήψη.</translation>
+        <translation type="obsolete">Αυτό το οξύμετρο χρησιμοποιεί το πρωτόκολλο Bluetooth της Contec, από το οποίο το OSCAR δεν μπορεί ακόμη να κάνει λήψη.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="557"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="544"/>
+        <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet. Choose it and click &quot;Read details&quot; to record what it offers in OSCAR&apos;s log, which helps the developers add it. Nothing is changed on the oximeter.</source>
+        <translation type="unfinished">Αυτό το οξύμετρο χρησιμοποιεί το πρωτόκολλο Bluetooth της Contec, από το οποίο το OSCAR δεν μπορεί ακόμη να κάνει λήψη. Επιλέξτε το και κάντε κλικ στο «Ανάγνωση λεπτομερειών» για να καταγραφούν όσα προσφέρει στο αρχείο καταγραφής του OSCAR, κάτι που βοηθά τους προγραμματιστές να το προσθέσουν. Δεν αλλάζει τίποτα στο οξύμετρο.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="579"/>
         <source>Still searching for oximeters...</source>
         <translation type="unfinished">Η αναζήτηση οξυμέτρων συνεχίζεται...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="567"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="589"/>
         <source>No oximeter found. Check that it is switched on or in standby, close to the computer, and not connected to a phone app, then search again.</source>
         <translation type="unfinished">Δεν βρέθηκε οξύμετρο. Ελέγξτε ότι είναι ενεργοποιημένο ή σε αναμονή, κοντά στον υπολογιστή και όχι συνδεδεμένο με εφαρμογή τηλεφώνου, και αναζητήστε ξανά.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="638"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="645"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="593"/>
+        <source>No oximeter OSCAR can download from was found. To help the developers add one marked &quot;not supported yet&quot;, select it and click &quot;Read details&quot;.</source>
+        <translation type="unfinished">Δεν βρέθηκε κανένα οξύμετρο από το οποίο μπορεί να κάνει λήψη το OSCAR. Για να βοηθήσετε τους προγραμματιστές να προσθέσουν ένα που επισημαίνεται ως «δεν υποστηρίζεται ακόμη», επιλέξτε το και κάντε κλικ στο «Ανάγνωση λεπτομερειών».</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="680"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="687"/>
         <source>The device disconnected: %1</source>
         <translation type="unfinished">Η συσκευή αποσυνδέθηκε: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="659"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="701"/>
         <source>Another program seems to be using the oximeter&apos;s USB cable, such as O2 Insight Pro. Close it for a reliable download.</source>
         <translation type="unfinished">Φαίνεται ότι άλλο πρόγραμμα χρησιμοποιεί το καλώδιο USB του οξυμέτρου, όπως το O2 Insight Pro. Κλείστε το για αξιόπιστη λήψη.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="671"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="713"/>
         <source>Connecting to the USB cable...</source>
         <translation type="unfinished">Σύνδεση με το καλώδιο USB...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="677"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="719"/>
         <source>Connecting to %1...</source>
         <translation type="unfinished">Σύνδεση με %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="690"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="733"/>
         <source>Connected. Reading the list of recordings...</source>
         <translation type="unfinished">Συνδέθηκε. Ανάγνωση της λίστας καταγραφών...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="701"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="744"/>
         <source>Could not connect: %1</source>
         <translation type="unfinished">Δεν ήταν δυνατή η σύνδεση: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="765"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="773"/>
+        <source>This oximeter</source>
+        <translation type="unfinished">Αυτό το οξύμετρο</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="780"/>
+        <source>To help the developers add it, send them OSCAR&apos;s log: Help &gt; Troubleshooting &gt; Create zip of OSCAR diagnostic logs.</source>
+        <translation type="unfinished">Για να βοηθήσετε τους προγραμματιστές να το προσθέσουν, στείλτε τους το αρχείο καταγραφής του OSCAR: Βοήθεια &gt; Αντιμετώπιση προβλημάτων &gt; Δημιουργία zip των διαγνωστικών αρχείων καταγραφής του OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
+        <source>%1 can&apos;t be downloaded from yet. OSCAR has recorded what it offers (%2 services, %3 characteristics) in its log.</source>
+        <translation type="unfinished">%1: δεν είναι ακόμη δυνατή η λήψη δεδομένων. Το OSCAR κατέγραψε στο αρχείο καταγραφής του όσα προσφέρει (%2 υπηρεσίες, %3 χαρακτηριστικά).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="789"/>
+        <source>%1 can&apos;t be downloaded from yet, and its details could not be read: %2 Check that it is switched on and not connected to a phone app, then try again.</source>
+        <translation type="unfinished">%1: δεν είναι ακόμη δυνατή η λήψη δεδομένων και δεν ήταν δυνατή η ανάγνωση των λεπτομερειών του: %2 Βεβαιωθείτε ότι είναι ενεργοποιημένο και δεν είναι συνδεδεμένο σε εφαρμογή τηλεφώνου και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="796"/>
+        <source>Reading the details of %1 for OSCAR&apos;s log...</source>
+        <translation type="unfinished">Ανάγνωση των λεπτομερειών του %1 για το αρχείο καταγραφής του OSCAR...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="849"/>
         <source>%1 h %2 min</source>
         <translation type="unfinished">%1 ώρ. %2 λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="766"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="850"/>
         <source>%1 min</source>
         <translation type="unfinished">%1 λεπτά</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="767"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 fast.</source>
         <translation type="unfinished">Το ρολόι του οξυμέτρου πήγαινε %1 μπροστά.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="767"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 slow.</source>
         <translation type="unfinished">Το ρολόι του οξυμέτρου πήγαινε %1 πίσω.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="770"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="854"/>
         <source>Recordings already on it are timed by the old clock; Data &gt; Time Corrections can shift them after import.</source>
         <translation type="unfinished">Οι καταγραφές που υπάρχουν ήδη σε αυτό έχουν χρονοσήμανση με το παλιό ρολόι· το Δεδομένα &gt; Διορθώσεις Ώρας μπορεί να τις μετατοπίσει μετά την εισαγωγή.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="774"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="858"/>
         <source>Setting the oximeter&apos;s clock...</source>
         <translation type="unfinished">Ρύθμιση του ρολογιού του οξυμέτρου...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="867"/>
         <source>Its clock has been set to this computer&apos;s time.</source>
         <translation type="unfinished">Το ρολόι του ρυθμίστηκε στην ώρα αυτού του υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="786"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="870"/>
         <source>Its clock could not be set: %1</source>
         <translation type="unfinished">Δεν ήταν δυνατή η ρύθμιση του ρολογιού του: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="797"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="881"/>
         <source>Model %1</source>
         <translation type="unfinished">Μοντέλο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="800"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="884"/>
         <source>serial number %1</source>
         <translation type="unfinished">σειριακός αριθμός %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="803"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="887"/>
         <source>battery %1</source>
         <translation type="unfinished">μπαταρία %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="806"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="890"/>
         <source>firmware %1</source>
         <translation type="unfinished">υλικολογισμικό %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="810"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="894"/>
         <source>Files are saved in %1</source>
         <translation type="unfinished">Τα αρχεία αποθηκεύονται στο %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="817"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="901"/>
         <source>   already downloaded</source>
         <translation type="unfinished">   έχει ήδη ληφθεί</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="829"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="913"/>
         <source>There are no recordings on this device.</source>
         <translation type="unfinished">Δεν υπάρχουν καταγραφές σε αυτή τη συσκευή.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="830"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="914"/>
         <source>%n recording(s) on the device.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21388,57 +22735,57 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="837"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="921"/>
         <source>Stopped: %1</source>
         <translation type="unfinished">Διακόπηκε: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="863"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="947"/>
         <source>Tick the recordings you want to download.</source>
         <translation type="unfinished">Επιλέξτε τις καταγραφές που θέλετε να λάβετε.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="882"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="966"/>
         <source>Downloading. Keep the oximeter close to the computer.</source>
         <translation type="unfinished">Λήψη σε εξέλιξη. Κρατήστε το οξύμετρο κοντά στον υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="905"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="989"/>
         <source>Downloaded %1</source>
         <translation type="unfinished">Λήφθηκε το %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="912"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="996"/>
         <source>    imported into OSCAR</source>
         <translation type="unfinished">    εισήχθη στο OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="915"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="999"/>
         <source>    could not be imported; the file is kept</source>
         <translation type="unfinished">    δεν ήταν δυνατή η εισαγωγή· το αρχείο διατηρείται</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="924"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1008"/>
         <source>Skipped %1: already downloaded</source>
         <translation type="unfinished">Παραλείφθηκε το %1: έχει ήδη ληφθεί</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="932"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1016"/>
         <source>    imported the saved copy into OSCAR (if it was already there, it is unchanged)</source>
         <translation type="unfinished">    το αποθηκευμένο αντίγραφο εισήχθη στο OSCAR (αν υπήρχε ήδη, παραμένει αμετάβλητο)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="935"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1019"/>
         <source>    the saved copy could not be imported</source>
         <translation type="unfinished">    δεν ήταν δυνατή η εισαγωγή του αποθηκευμένου αντιγράφου</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="944"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1028"/>
         <source>Failed %1: %2</source>
         <translation type="unfinished">Απέτυχε το %1: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="955"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1039"/>
         <source>%n downloaded</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21446,7 +22793,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="957"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1041"/>
         <source>%n already downloaded</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21454,7 +22801,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="960"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1044"/>
         <source>%n failed</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21462,7 +22809,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="963"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1047"/>
         <source>%n imported</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21470,7 +22817,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="965"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1049"/>
         <source>%n could not be imported</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21478,27 +22825,27 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="968"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Download cancelled: %1.</source>
         <translation type="unfinished">Η λήψη ακυρώθηκε: %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="968"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Finished: %1.</source>
         <translation type="unfinished">Ολοκληρώθηκε: %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="971"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1055"/>
         <source>Files are in %1.</source>
         <translation type="unfinished">Τα αρχεία βρίσκονται στο %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="977"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1061"/>
         <source>Oximeter Download</source>
         <translation type="unfinished">Λήψη από οξύμετρο</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="978"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1062"/>
         <source>A download is in progress. Stop it?</source>
         <translation type="unfinished">Μια λήψη βρίσκεται σε εξέλιξη. Να διακοπεί;</translation>
     </message>
@@ -22039,37 +23386,37 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>gGraph</name>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="718"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="728"/>
         <source>Double click Y-axis: Return to AUTO-FIT Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Επιστροφή στην κλιμάκωση ΑΥΤΟΜΑΤΗΣ ΠΡΟΣΑΡΜΟΓΗΣ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="720"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="730"/>
         <source>Double click Y-axis: Return to DEFAULT Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Επιστροφή στην ΠΡΟΕΠΙΛΕΓΜΕΝΗ κλιμάκωση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="722"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="732"/>
         <source>Double click Y-axis: Return to OVERRIDE Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Επιστροφή στην κλιμάκωση ΠΑΡΑΚΑΜΨΗΣ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="725"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="735"/>
         <source>Double click Y-axis: For Dynamic Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Για Δυναμική Κλιμάκωση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="729"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="739"/>
         <source>Double click Y-axis: Select DEFAULT Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Επιλογή ΠΡΟΕΠΙΛΕΓΜΕΝΗΣ κλιμάκωσης</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="731"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="741"/>
         <source>Double click Y-axis: Select AUTO-FIT Scaling</source>
         <translation type="unfinished">Διπλό κλικ στον άξονα Υ: Επιλογή κλιμάκωσης ΑΥΤΟΜΑΤΗΣ ΠΡΟΣΑΡΜΟΓΗΣ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="993"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="1003"/>
         <source>%1 days</source>
         <translation>%1 ημέρες</translation>
     </message>
@@ -22077,17 +23424,17 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>gGraphView</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="481"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="483"/>
         <source>100% zoom level</source>
         <translation>100% επίπεδο ζουμ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="483"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="485"/>
         <source>Restore X-axis zoom to 100% to view entire selected period.</source>
         <translation>Επαναφέρετε το ζουμ του άξονα Χ σε 100% για να δείτε ολόκληρη την επιλεγμένη περίοδο.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="485"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="487"/>
         <source>Restore X-axis zoom to 100% to view entire day&apos;s data.</source>
         <translation>Επαναφέρετε το ζουμ του άξονα Χ σε 100% για να δείτε τα δεδομένα ολόκληρης της ημέρας.</translation>
     </message>
@@ -22100,130 +23447,145 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="vanished">Επαναφέρει όλες τις γραφικές παραστάσεις σε ομοιόμορφο ύψος και προεπιλεγμένη σειρά.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="487"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="489"/>
         <source>Reset Graph Heights</source>
         <translation type="unfinished">Επαναφορά Ύψους Γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="488"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="490"/>
         <source>Resets all graphs to a uniform height.</source>
         <translation type="unfinished">Επαναφέρει όλα τα γραφήματα σε ομοιόμορφο ύψος.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="491"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="492"/>
+        <source>Show Settings Changes</source>
+        <translation type="unfinished">Εμφάνιση Αλλαγών Ρυθμίσεων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="494"/>
+        <source>Marks each change of device settings with a dashed line in the Overview graphs.</source>
+        <translation type="unfinished">Σημειώνει κάθε αλλαγή των ρυθμίσεων της συσκευής με μια διακεκομμένη γραμμή στα γραφήματα της Επισκόπησης.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="506"/>
         <source>Y-Axis</source>
         <translation>Άξονας Υ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="492"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="510"/>
         <source>Plots</source>
         <translation>σύρω</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="496"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="514"/>
         <source>CPAP Overlays</source>
         <translation>Επικάλυψη CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="499"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="518"/>
         <source>Oximeter Overlays</source>
         <translation>Επικάλυψη οξυμέτρου</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="502"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="522"/>
         <source>Dotted Lines</source>
         <translation>Γραμμωμένες Γραμμές</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="721"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="742"/>
         <source>Display</source>
         <translation type="unfinished">Εμφάνιση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="725"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="747"/>
         <source>Close</source>
         <translation type="unfinished">Κλείσε</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="729"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="751"/>
         <source>Y-axis</source>
         <translation type="unfinished">Άξονας Υ</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="730"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="752"/>
         <source>Auto scale</source>
         <translation type="unfinished">Αυτόματη κλίμακα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="732"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="754"/>
         <source>Default scale</source>
         <translation type="unfinished">Προεπιλεγμένη κλίμακα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="741"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="763"/>
         <source>Dynamic scale</source>
         <translation type="unfinished">Δυναμική κλίμακα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="749"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="771"/>
         <source>Override scale...</source>
         <translation type="unfinished">Παράκαμψη κλίμακας...</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="755"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="777"/>
         <source>Overlays</source>
         <translation type="unfinished">Επικαλύψεις</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="789"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="817"/>
+        <source>Show settings changes</source>
+        <translation type="unfinished">Εμφάνιση αλλαγών ρυθμίσεων</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="821"/>
         <source>Reset graph heights</source>
         <translation type="unfinished">Επαναφορά υψών γραφημάτων</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="791"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Unpin</source>
         <translation type="unfinished">Ξεκαρφίτσωμα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="791"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Pin</source>
         <translation type="unfinished">Καρφίτσωμα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="793"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="825"/>
         <source>Pop out</source>
         <translation type="unfinished">Σε ξεχωριστό παράθυρο</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="796"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Remove clone</source>
         <translation type="unfinished">Αφαιρέστε τον κλώνο</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="796"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Clone</source>
         <translation type="unfinished">Κλωνοποίηση</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="798"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="830"/>
         <source>100% zoom</source>
         <translation type="unfinished">Ζουμ 100%</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2163"/>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2216"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2205"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2258"/>
         <source>Double click title to pin / unpin
 Click and drag to reorder graphs</source>
         <translation>Κάντε διπλό κλικ στον τίτλο για να ενεργοποιήσετε / αποσυνδέσετε
 Κάντε κλικ και σύρετε για να αναδιατάξετε τα γραφήματα</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2529"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2571"/>
         <source>Remove Clone</source>
         <translation>Αφαιρέστε τον κλώνο</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2532"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2574"/>
         <source>Clone %1 Graph</source>
         <translation>Κλώνος %1 Γράφημα</translation>
     </message>
@@ -22231,7 +23593,7 @@ Click and drag to reorder graphs</source>
 <context>
     <name>gSummaryChart</name>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="381"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="382"/>
         <source>Details</source>
         <translation type="unfinished">Λεπτομέριες</translation>
     </message>

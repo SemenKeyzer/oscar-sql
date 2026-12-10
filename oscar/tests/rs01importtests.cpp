@@ -122,9 +122,13 @@ void RS01ImportTests::testImportBuildsSession()
     QCOMPARE(s->first(), QDateTime(QDate(2026, 10, 17), QTime(1, 50, 53)).toMSecsSinceEpoch());
     for (ChannelID c : { OXI_SPO2, OXI_Pulse, OXI_Plethy, OXI_NasalFlow }) QVERIFY2(s->channelExists(c), qPrintable(QString::number(c, 16)));
     QCOMPARE(s->Min(OXI_SPO2), EventDataType(95));
-    // the waveforms in their own units: 18 counts below the zero = 4.49 Pa breathing in; pleth 60 of 127 = 47.2 %
-    QVERIFY2(qAbs(s->Max(OXI_NasalFlow) - 18.0f * 1022.0f / 4095.0f) < 0.1f, qPrintable(QString::number(s->Max(OXI_NasalFlow))));
-    QVERIFY2(qAbs(s->Max(OXI_Plethy) - 60.0f * 100.0f / 127.0f) < 0.1f, qPrintable(QString::number(s->Max(OXI_Plethy))));
+    // the waveforms held exactly. Flow counts 2008 (three seconds in four, so the resting level)
+    // and 1990, in the header's step of 1022 Pa over 4095 counts: 0 Pa, and 18 counts lower is
+    // breathing in, 4.49 Pa up. Pleth 60 of 127 = 47.2 %
+    const float high = float(18 * 1022.0 / 4095.0), low = 0.0f;
+    QVERIFY2(qAbs(s->Max(OXI_NasalFlow) - high) < 0.001f, qPrintable(QString::number(s->Max(OXI_NasalFlow))));
+    QVERIFY2(qAbs(s->Min(OXI_NasalFlow) - low) < 0.001f, qPrintable(QString::number(s->Min(OXI_NasalFlow))));
+    QVERIFY2(qAbs(s->Max(OXI_Plethy) - 60.0f * 100.0f / 127.0f) < 0.001f, qPrintable(QString::number(s->Max(OXI_Plethy))));
 }
 
 // The device names its folders MMDDhhmm, without the year: a later recording with the same
@@ -194,6 +198,17 @@ void RS01ImportTests::testWritableWarningText()
     const QString w = RS01Page::writableWarning(QStringLiteral("/Volumes/SLEEP METER"), QStringLiteral("/dev/disk5s1"));
     QVERIFY2(w.contains(QStringLiteral("diskutil unmount")), qPrintable(w));
     QVERIFY(w.contains(QStringLiteral("diskutil mount readOnly /dev/disk5s1")));
+}
+
+// The clock line: the time it was set to, to the second, or why it was not.
+void RS01ImportTests::testClockLineText()
+{
+    const QDateTime when(QDate(2026, 12, 6), QTime(14, 5, 9));
+    const QString done = RS01Page::clockText(true, when, QString());
+    QVERIFY2(done.contains(QStringLiteral(":09")), qPrintable(done));
+    const QString failed = RS01Page::clockText(false, QDateTime(), QStringLiteral("the RS01 did not answer"));
+    QVERIFY2(failed.contains(QStringLiteral("the RS01 did not answer")), qPrintable(failed));
+    QVERIFY(failed != done);
 }
 
 // The page lists the recordings: new ones ticked, the one in OSCAR marked and not ticked.

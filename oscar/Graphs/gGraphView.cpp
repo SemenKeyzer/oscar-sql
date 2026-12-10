@@ -24,6 +24,7 @@
 #include <QTimer>
 #include <QFontMetrics>
 #include <QWidgetAction>
+#include "Graphs/stayopenmenu.h"
 #include <QGridLayout>
 #include <QVBoxLayout>
 #include <QDockWidget>
@@ -551,10 +552,12 @@ gGraphView::gGraphView(QWidget *parent, gGraphView *shared, QWidget *caller)
 
     context_menu->addSeparator();
     limits_menu = context_menu->addMenu(tr("Y-Axis"));
+
+    // The tick-box sub-menus stay open while rows are ticked (StayOpenMenu); their rows are
+    // wired with StayOpenMenu::reportClicks() in populateMenu()
     plots_menu = new StayOpenMenu(tr("Plots"), context_menu);
     context_menu->addMenu(plots_menu);
     connect(plots_menu, SIGNAL(triggered(QAction*)), this, SLOT(onPlotsClicked(QAction*)));
-
 
     cpap_menu = new StayOpenMenu(tr("CPAP Overlays"), context_menu);
     context_menu->addMenu(cpap_menu);
@@ -1879,7 +1882,9 @@ bool gGraphView::paintView(QPainter &painter)
         painter.drawText(rec, Qt::AlignCenter, txt);
     }
 
-    if (AppSetting->lineCursorMode()) {
+    // The page's status text: the line cursor's time, or the range shown while there is no line
+    // cursor (it is switched off, or the mouse is not over the graphs)
+    if (AppSetting->lineCursorMode() && hasCurrentTime()) {
        emit updateCurrentTime(graphs_drawn ? m_currenttime : 0.0F);
     } else {
        emit updateRange(graphs_drawn ? m_minx : 0.0F, m_maxx);
@@ -2041,6 +2046,14 @@ void gGraphView::leaveEvent(QEvent * event)
     // shown by whatever widget the mouse moves to next.
     if (m_tooltip->visible()) {
         m_tooltip->cancel();
+        timedRedraw(0);
+    }
+
+    // The line cursor goes with the mouse, whichever side it leaves by. Before, it went only at
+    // the left and right, where the time held for a position outside the plot is not drawn, and
+    // stayed when the mouse left at the top or bottom (GitLab #476).
+    if (hasCurrentTime()) {
+        clearCurrentTime();
         timedRedraw(0);
     }
 
@@ -3005,6 +3018,11 @@ void gGraphView::populateMenu(gGraph * graph)
             chbox->setIcon(QIcon(sample));
             chbox->setIconSize(sample.size());
             widget->setDefaultWidget(chbox);
+            // Checkable, so a click beside the box ticks it too and the menu stays open
+            // (StayOpenMenu); the box's toggled() below does the work, not onLinesClicked()
+            widget->setCheckable(true);
+            widget->setChecked(line.enabled);
+            connect(chbox, &QCheckBox::toggled, widget, &QAction::setChecked);
             const int id = line.id;
             connect(chbox, &QCheckBox::toggled, this, [this, stg, id](bool on) {
                 stg->setLineEnabled(id, on);

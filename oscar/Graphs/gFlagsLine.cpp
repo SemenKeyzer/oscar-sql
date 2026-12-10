@@ -17,6 +17,7 @@
 #include "SleepLib/profiles.h"
 #include "gFlagsLine.h"
 #include "gYAxis.h"
+#include "graphcard.h"
 #include "graphtheme.h"
 
 gLabelArea::gLabelArea(Layer * layer, bool unitsTooltip)
@@ -367,10 +368,20 @@ void gFlagsLine::paint(QPainter &painter, gGraph &w, const QRegion &region)
     double xmult = width / xx;
 
     schema::Channel & chan = schema::channel[m_code];
-    GetTextExtent(chan.label(), m_lx, m_ly);
+
+    // The label goes in the label area left of the bars (gLabelArea), which has a fixed width:
+    // gYAxis::Margin, scaled as gGraph::paint() scales it. A label can be longer than that (the
+    // user may change it in Preferences, and translations vary), so it is cut to fit with an
+    // ellipsis. The tooltip of the label area still gives the channel's full name.
+    const int labelGap = 10;    // between the label and the bars
+    const int labelRoom = int(gYAxis::Margin * w.printScaleX() * w.graphView()->devicePixelRatio()) - labelGap;
+    const QFontMetrics fm(*defaultfont);
+    const QString label = GraphCard::elideSummary(chan.label(),
+            [&fm](const QString &s) { return fm.boundingRect(s).width(); }, labelRoom);
+    GetTextExtent(label, m_lx, m_ly);
 
     // Draw text label
-    w.renderText(chan.label(), left - m_lx - 10, top + (height / 2) + (m_ly / 2));
+    w.renderText(label, left - m_lx - labelGap, top + (height / 2) + (m_ly / 2));
 
     float x1, x2;
 

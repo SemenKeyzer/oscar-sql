@@ -33,6 +33,7 @@
 #include <QScopedValueRollback>
 #include "ui_overview.h"
 #include "combocheckdelegate.h"
+#include "combostayopen.h"
 #include "common_gui.h"
 #include "Graphs/gXAxis.h"
 #include "Graphs/gLineChart.h"
@@ -223,6 +224,7 @@ Overview::Overview(QWidget *parent, gGraphView *shared) :
     icon_warning = new QIcon(":/icons/warning.png");
 
     ui->graphCombo->view()->setItemDelegate(new ComboCheckDelegate(this));
+    new ComboStayOpenFilter(ui->graphCombo);    // switching a row leaves the list open; the combo box owns it
 
     GraphView->resetLayout();
     GraphView->SaveDefaultSettings();
@@ -1452,7 +1454,9 @@ void Overview::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        // A click in the open list leaves it open (ComboStayOpenFilter). The wheel and arrow
+        // keys on the closed combo box also switch a row: open the list to show which.
+        if (!ui->graphCombo->view()->isVisible()) ui->graphCombo->showPopup();
     }
 
     ui->graphCombo->setCurrentIndex(0);

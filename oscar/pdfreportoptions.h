@@ -1,5 +1,7 @@
 /* PDF Report Options Header
  *
+ * The choices of the Combined PDF Report: its period, its sections and how much of each.
+ *
  * Copyright (c) 2026 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public

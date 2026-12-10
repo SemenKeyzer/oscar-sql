@@ -116,7 +116,8 @@ QByteArray bridgeSetupReport()
 const char *const UDEV_RULE =
     "SUBSYSTEM==\"usb\", ATTR{idVendor}==\"1a86\", ATTR{idProduct}==\"e010\", MODE=\"0660\", TAG+=\"uaccess\"\n"
     "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"1915\", ATTRS{idProduct}==\"f33d\", MODE=\"0660\", TAG+=\"uaccess\"\n"
-    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"28e9\", ATTRS{idProduct}==\"028a\", MODE=\"0660\", TAG+=\"uaccess\"";
+    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"28e9\", ATTRS{idProduct}==\"028a\", MODE=\"0660\", TAG+=\"uaccess\"\n"
+    "SUBSYSTEM==\"hidraw\", ATTRS{idVendor}==\"28e9\", ATTRS{idProduct}==\"01f3\", MODE=\"0660\", TAG+=\"uaccess\"";
 const char *const UDEV_RULE_FILE = "/etc/udev/rules.d/60-oscar-viatom-usb.rules";
 
 bool canInstallPermission()
@@ -165,14 +166,16 @@ static QString readSysfs(const QString &dir, const char *name)
     return QString::fromLatin1(file.readAll()).trimmed();
 }
 
-QList<Port> findPorts(bool *contecCable)
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
     QList<Port> ports;
     if (contecCable) {
         *contecCable = false;
     }
     const QString root = QStringLiteral("/sys/bus/usb/devices");
-    const QStringList entries = QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    // The RS01 is a HID device (below), never the WCH bridge.
+    const QStringList entries = rs01 ? QStringList()
+                                     : QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
     for (const QString &entry : entries) {
         const QString dir = root + QLatin1Char('/') + entry;
         bool okVendor = false, okProduct = false;
@@ -206,18 +209,23 @@ QList<Port> findPorts(bool *contecCable)
         const QString id = QStringLiteral("HID_ID=0003:%1:%2")
                                .arg(CHECKME_VENDOR_ID, 8, 16, QLatin1Char('0'))
                                .arg(CHECKME_PRODUCT_ID, 8, 16, QLatin1Char('0')).toUpper();
-        const bool contec = text.contains(QStringLiteral("HID_ID=0003:000028E9:0000028A"));
+        if (rs01) {
+            if (!text.contains(QStringLiteral("HID_ID=0003:000028E9:000001F3"))) {
+                continue;
+            }
+        }
+        const bool contec = !rs01 && text.contains(QStringLiteral("HID_ID=0003:000028E9:0000028A"));
         if (contec) {
             noteContecHidCable(entry);
             if (contecCable) {
                 *contecCable = true;
             }
         }
-        if (!contec && !text.contains(id)) {
+        if (!rs01 && !contec && !text.contains(id)) {
             continue;
         }
         Port port;
-        port.cable = contec ? Cable::ContecHid : Cable::Checkme;
+        port.cable = contec || rs01 ? Cable::ContecHid : Cable::Checkme;
         port.path = QStringLiteral("/dev/") + entry;
         port.location = QCoreApplication::translate(tr_context, "USB (%1)").arg(entry);
         port.accessible = ::access(QFile::encodeName(port.path).constData(), R_OK | W_OK) == 0;
@@ -233,7 +241,7 @@ bool supported()
     return true;
 }
 
-QList<Port> findPorts(bool *contecCable)
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
     QList<Port> ports;
     if (contecCable) {
@@ -276,15 +284,17 @@ QList<Port> findPorts(bool *contecCable)
         CloseHandle(h);
         const bool contec = ok && attributes.VendorID == CONTEC_HID_VENDOR_ID
                             && attributes.ProductID == CONTEC_HID_PRODUCT_ID;
-        if (contec) {
+        if (contec && !rs01) {
             noteContecHidCable(path);
             if (contecCable) {
                 *contecCable = true;
             }
         }
-        if (wch || checkme || contec) {
+        const bool rs01Device = ok && attributes.VendorID == CONTEC_HID_VENDOR_ID
+                                && attributes.ProductID == CONTEC_RS01_PRODUCT_ID;
+        if (rs01 ? rs01Device : (wch || checkme || contec)) {
             Port port;
-            port.cable = contec ? Cable::ContecHid : checkme ? Cable::Checkme : Cable::WchBridge;
+            port.cable = contec || rs01Device ? Cable::ContecHid : checkme ? Cable::Checkme : Cable::WchBridge;
             port.path = path;
             port.location = ports.isEmpty() ? QCoreApplication::translate(tr_context, "USB")
                                             : QCoreApplication::translate(tr_context, "USB %1").arg(ports.size() + 1);
@@ -326,7 +336,7 @@ static CFDictionaryRef matchingFor(int vendor, int product)
     return dict;
 }
 
-QList<Port> findPorts(bool *contecCable)
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
     QList<Port> ports;
     if (contecCable) {
@@ -336,9 +346,11 @@ QList<Port> findPorts(bool *contecCable)
     if (!manager) {
         return ports;
     }
-    CFDictionaryRef wanted[3] = { matchingFor(VENDOR_ID, PRODUCT_ID),
-                                  matchingFor(CHECKME_VENDOR_ID, CHECKME_PRODUCT_ID),
-                                  matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_HID_PRODUCT_ID) };
+    // The three cables, or the RS01 alone (three times over, to keep one code path).
+    CFDictionaryRef wanted[3] = {
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(VENDOR_ID, PRODUCT_ID),
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(CHECKME_VENDOR_ID, CHECKME_PRODUCT_ID),
+        rs01 ? matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_RS01_PRODUCT_ID) : matchingFor(CONTEC_HID_VENDOR_ID, CONTEC_HID_PRODUCT_ID) };
     CFArrayRef matching = CFArrayCreate(kCFAllocatorDefault, reinterpret_cast<const void **>(wanted), 3,
                                         &kCFTypeArrayCallBacks);
     IOHIDManagerSetDeviceMatchingMultiple(manager, matching);
@@ -355,7 +367,7 @@ QList<Port> findPorts(bool *contecCable)
         for (const void *ref : devices) {
             IOHIDDeviceRef device = static_cast<IOHIDDeviceRef>(const_cast<void *>(ref));
             const int vendor = intProperty(device, CFSTR(kIOHIDVendorIDKey));
-            if (vendor == CONTEC_HID_VENDOR_ID && contecCable) {
+            if (vendor == CONTEC_HID_VENDOR_ID && contecCable && !rs01) {
                 *contecCable = true;
             }
             uint64_t entryId = 0;
@@ -385,8 +397,9 @@ bool supported()
     return false;
 }
 
-QList<Port> findPorts(bool *contecCable)
+static QList<Port> findPortsImpl(bool *contecCable, bool rs01)
 {
+    Q_UNUSED(rs01)
     if (contecCable) {
         *contecCable = false;
     }
@@ -394,6 +407,17 @@ QList<Port> findPorts(bool *contecCable)
 }
 
 #endif
+
+QList<Port> findPorts(bool *contecCable)
+{
+    return findPortsImpl(contecCable, false);
+}
+
+QList<Port> findRs01Ports()
+{
+    return findPortsImpl(nullptr, true);
+}
+
 
 } // namespace Usb
 

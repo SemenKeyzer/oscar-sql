@@ -421,9 +421,33 @@ void ShareDialog::restoreSettings()
 //  Sharing warning
 // ---------------------------------------------------------------------------
 
+QString ShareDialog::sharingWarningText(bool journalIncluded, bool serialsReplaced)
+{
+    QStringList points;
+    points << tr("The file contains session data, events, and machine settings for the selected date range");
+    points << tr("Personal information (name, date of birth, contact and doctor details, folder paths) "
+                 "is removed, and the profile is given a neutral name");
+    points << (serialsReplaced ? tr("Device serial numbers are replaced with random values")
+                               : tr("Device serial numbers are included"));
+    if (journalIncluded) {
+        points << tr("Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as "
+                     "you wrote them");
+    }
+
+    QString text = tr("You are about to share a file containing your sleep therapy data.") + QStringLiteral("\n\n");
+    for (const QString& point : points) {
+        text += QChar(0x2022) + QLatin1Char(' ') + point + QLatin1Char('\n');
+    }
+    return text + QLatin1Char('\n') + tr("Make sure you trust the recipient before sharing this data.");
+}
+
 bool ShareDialog::showSharingWarning()
 {
-    if (m_warningAcknowledged) return true;
+    // The warning says what this package will hold; once accepted it is not asked again
+    // until a tick box changes what it says.
+    const QString text = sharingWarningText(!ui->excludeJournalCheck->isChecked(),
+                                            ui->replaceSerialsCheck->isChecked());
+    if (m_acknowledgedWarning == text) return true;
 
     QDialog warn(this);
     warn.setWindowTitle(tr("Sharing Medical Data"));
@@ -434,18 +458,7 @@ bool ShareDialog::showSharingWarning()
     QLabel* title = new QLabel(tr("<b>Important: You are sharing medical data</b>"), &warn);
     layout->addWidget(title);
 
-    QLabel* body = new QLabel(
-        tr("You are about to share a file containing your sleep therapy data.\n\n"
-           "\u2022 The file contains session data, events, and machine settings\n"
-           "  for the selected date range\n"
-           "\u2022 Personal information (name, date of birth, contact and doctor details,\n"
-           "  journal notes, the profile name and folder paths) will be removed; device\n"
-           "  serial numbers are replaced\n"
-           "\u2022 When you upload to a cloud service, anyone who has the link can download\n"
-           "  the file without signing in, and the link does not expire. To stop sharing,\n"
-           "  delete the file from your cloud storage.\n\n"
-           "Make sure you trust the recipient before sharing this data."),
-        &warn);
+    QLabel* body = new QLabel(text, &warn);
     body->setWordWrap(true);
     layout->addWidget(body);
 
@@ -466,7 +479,7 @@ bool ShareDialog::showSharingWarning()
 
     if (warn.exec() != QDialog::Accepted) return false;
 
-    m_warningAcknowledged = true;
+    m_acknowledgedWarning = text;
     return true;
 }
 
@@ -487,6 +500,8 @@ void ShareDialog::setUiLocked(bool locked)
     ui->destinationCombo->setEnabled(!locked);
     ui->shareButton->setEnabled(!locked);
     ui->browseButton->setEnabled(!locked);
+    ui->replaceSerialsCheck->setEnabled(!locked);
+    ui->excludeJournalCheck->setEnabled(!locked);
     ui->dropboxAuthButton->setEnabled(!locked);
     ui->googleDriveAuthButton->setEnabled(!locked);
     ui->oneDriveAuthButton->setEnabled(!locked);
@@ -509,7 +524,6 @@ void ShareDialog::cleanupTempFile()
         QFile::remove(m_tempFilePath);
         m_tempFilePath.clear();
     }
-    m_uploadDir.reset();   // removes the private folder
 }
 
 QDate ShareDialog::getLastDataDate() const
@@ -664,26 +678,20 @@ void ShareDialog::on_shareButton_clicked()
     } else {
         // Temporary file for cloud upload — use the same meaningful filename
         // as the File destination so the name in Dropbox etc. is readable.
-        // It goes into a fresh private folder rather than the shared temp folder,
-        // where another user could read it or plant a file of the same name.
         const QString filename = buildShareFilename();
-        m_uploadDir.reset(new QTemporaryDir(QDir::tempPath() + QStringLiteral("/oscar_share_XXXXXX")));
-        if (!m_uploadDir->isValid()) {
-            QMessageBox::critical(this, tr("Share Profile"),
-                                  tr("Could not create a temporary folder for the upload."));
-            m_uploadDir.reset();
-            setUiLocked(false);
-            ui->progressBar->setVisible(false);
-            return;
-        }
-        m_tempFilePath = m_uploadDir->filePath(filename);
+        m_tempFilePath = QDir::tempPath() + "/" + filename;
+        // Remove any leftover file at this path before writing.
+        QFile::remove(m_tempFilePath);
 
-        backup->setOutputPath(m_uploadDir->path());
+        backup->setOutputPath(QDir::tempPath());
         backup->setFilename(filename);
     }
 
     backup->setPackageType(QStringLiteral("share"));
     backup->setPrivacyMode(true);
+    backup->setNeutralProfileName(true);
+    backup->setReplaceSerials(ui->replaceSerialsCheck->isChecked());
+    backup->setExcludeJournal(ui->excludeJournalCheck->isChecked());
     backup->setIncludeSDData(false);
     backup->setDateRange(ui->fromDate->date(), ui->toDate->date());
 

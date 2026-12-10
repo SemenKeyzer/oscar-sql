@@ -177,6 +177,34 @@
      </item>
     </layout>
    </item>
+   <!-- What the user may choose to keep or leave out -->
+   <item>
+    <layout class="QHBoxLayout" name="choicesLayout">
+     <item>
+      <widget class="QCheckBox" name="replaceSerialsCheck">
+       <property name="toolTip">
+        <string>Each device's serial number is replaced with a random value. Untick this if the person helping you needs the real serial number, or will import your data card into the restored profile: with replaced numbers the card is imported as a second device.</string>
+       </property>
+       <property name="text">
+        <string>Replace device serial numbers</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="excludeJournalCheck">
+       <property name="toolTip">
+        <string>Leaves your journal (notes, bookmarks, weight) out of the file. Notes are shared exactly as you wrote them, so tick this if they hold anything the recipient does not need to see.</string>
+       </property>
+       <property name="text">
+        <string>Exclude the journal</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
    <!-- Destination group -->
    <item>
     <widget class="QGroupBox" name="destinationGroup">

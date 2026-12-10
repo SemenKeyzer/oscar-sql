@@ -60,7 +60,22 @@ QStringList recordingFiles(const QString &folder)
     return files;
 }
 
-struct ChannelMap { const char *label; ChannelID *code; double gain; };
+struct ChannelMap { const char *label; ChannelID *code; };
+
+// The step a signal's values are stored in. OSCAR keeps a waveform as whole numbers of a gain
+// (and reads them back without an offset), so the gain is chosen to hold every value the header's
+// scaling can give exactly: the device's own step when its scale starts at 0 (SpO2, pulse, pleth),
+// half of it when the scale is centred on 0 (the flow: -511 to 511 Pa over 0 to 4095; the reader
+// gives it from its resting level in whole steps, which half steps hold as well).
+double storageGain(const RS01Signal &sig)
+{
+    const double step = (sig.physMax - sig.physMin) / (sig.digMax - sig.digMin);
+    const double atZero = sig.physMin - sig.digMin * step;          // the value of a raw 0
+    if (qFuzzyIsNull(atZero)) return step;
+    const double span = sig.digMax + sig.digMin;                     // raw d is (2d - span) half steps
+    if (qFuzzyIsNull(sig.physMax + sig.physMin) && span <= 32767) return step / 2;
+    return qMin(step, 0.1);                                          // another layout: to the nearest 0.1 at most
+}
 
 } // namespace
 
@@ -111,22 +126,26 @@ RS01Importer::Result RS01Importer::import(const QString &recordingFolder, QStrin
 
     const RS01Recording rec = rs01ReadRecording(copy);
     if (!rec.valid) return fail(QObject::tr("%1: %2").arg(name, rec.error));
+    qDebug() << "RS01" << name << "flow resting level as recorded" << rec.flowRest << "Pa: shown from it, breathing in upwards";
 
     Machine *mach = p_profile->CreateMachine(rs01Info());
     const SessionID sid = sessionIdFor(h.start);
     Session *sess = new Session(mach, sid);
     sess->really_set_first(h.start.toMSecsSinceEpoch());
-    const ChannelMap maps[] = { { "SpO2", &OXI_SPO2, 1.0 }, { "PR", &OXI_Pulse, 1.0 },
-                                { "Pleth", &OXI_Plethy, 0.1 }, { "Flow", &OXI_NasalFlow, 0.1 } };
+    const ChannelMap maps[] = { { "SpO2", &OXI_SPO2 }, { "PR", &OXI_Pulse },
+                                { "Pleth", &OXI_Plethy }, { "Flow", &OXI_NasalFlow } };
     qint64 lastMs = h.start.toMSecsSinceEpoch();
     for (const ChannelMap &m : maps) {
-        for (const RS01Run &run : rec.runs.value(QLatin1String(m.label))) {
-            // stored as raw steps of the gain (qint16), as every waveform: 85.3 Pa at 0.1 is 853
+        const int index = h.indexOf(QLatin1String(m.label));
+        if (index < 0) continue;
+        const double gain = storageGain(h.channels[index]);
+        for (const RS01Run &run : rec.runs.value(h.channels[index].label)) {
+            // stored as whole steps of the gain (qint16), as every waveform
             QVector<qint16> raw(run.samples.size());
             for (int k = 0; k < run.samples.size(); ++k)
-                raw[k] = qint16(qBound(-32768, qRound(run.samples[k] / m.gain), 32767));
+                raw[k] = qint16(qBound(-32768, qRound(run.samples[k] / gain), 32767));
             const qint64 duration = qint64(run.samples.size() * run.intervalMs);
-            EventList *el = sess->AddEventList(*m.code, EVL_Waveform, EventDataType(m.gain), 0, 0, 0, run.intervalMs);
+            EventList *el = sess->AddEventList(*m.code, EVL_Waveform, EventDataType(gain), 0, 0, 0, run.intervalMs);
             el->AddWaveform(run.startMs, raw.data(), raw.size(), duration);
             lastMs = qMax(lastMs, run.startMs + duration);
         }

@@ -538,6 +538,9 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
     ////////////////////////////////////////////////////////////////////////
     // Display Line Cursor
     ////////////////////////////////////////////////////////////////////////
+    // No values while the line cursor has no time (the mouse is not over the graphs): they would
+    // be those of time 0, which is "0.00" for every channel
+    const bool cursorValues = linecursormode && w.graphView()->hasCurrentTime();
     if (linecursormode) {
         double time = w.currentTime();
 
@@ -551,7 +554,7 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
             getMetaString(time);
         }
 
-        if (m_codes[0] != CPAP_FlowRate) {
+        if (m_codes[0] != CPAP_FlowRate && cursorValues) {
             QString text = lasttext;
 
             if (cardHeader) {
@@ -1203,7 +1206,7 @@ void gLineChart::paint(QPainter &painter, gGraph &w, const QRegion &region)
         QString txt = QObject::tr("Duration %1:%2:%3").arg(h,2,10,QChar('0')).arg(m,2,10,QChar('0')).arg(s,2,10,QChar('0')) + " "+
         QObject::tr("AHI %1").arg(f,0,'f',2);// +" "
 
-        if (linecursormode) txt+=lasttext;
+        if (cursorValues) txt+=lasttext;
 
         if (cardHeader) {
             headerText = txt;

@@ -19,6 +19,8 @@
 #include <QPageLayout>
 
 #include "reports.h"
+#include "htmlpages.h"
+#include "pdfpaper.h"
 #include "mainwindow.h"
 #include "common_gui.h"
 #include "SleepLib/progressdialog.h"
@@ -77,6 +79,8 @@ void Report::PrintReport(gGraphView *gv, QString name, QDate date)
     QString filename = p_pref->Get("{home}/") + name + username + date.toString(Qt::ISODate) + ".pdf";
 
     printer->setOutputFileName(filename);
+    // this dialog writes a PDF file by default: start it on the paper chosen in Preferences
+    printer->setPageSize(PdfPaper::pageSize(PdfPaper::fromInt(AppSetting->pdfPageSize())));
 #endif
     printer->setPrintRange(QPrinter::AllPages);
     printer->setPageOrientation(QPageLayout::Portrait);
@@ -113,8 +117,13 @@ void Report::PrintReport(gGraphView *gv, QString name, QDate date)
 }
 
 bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const QString &name, const QDate &date,
-                   const PrintTarget &target)
+                   const PrintTarget &target, int *pagesDrawn)
 {
+    // measuring lays everything out with the same painter, and so the same font sizes, as drawing
+    const bool measure = target.measureOnly;
+    auto drawText = [&painter, measure](const QRectF &rect, const QString &text, const QTextOption &option) {
+        if (!measure) painter.drawText(rect, text, option);
+    };
     Session *journal = (name == STR_TR_Daily)
                      ? mainwin->getDaily()->GetJournalSession(date) : nullptr;
     bool aa_setting = AppSetting->antiAliasing();
@@ -154,7 +163,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
     int top = 0;
     QRectF bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), title,
                                          QTextOption(Qt::AlignHCenter | Qt::AlignTop));
-    painter.drawText(bounds, title, QTextOption(Qt::AlignHCenter | Qt::AlignTop));
+    drawText(bounds, title, QTextOption(Qt::AlignHCenter | Qt::AlignTop));
     top += bounds.height() + 90 / 2.0;
     painter.setFont(report_font);
 
@@ -181,7 +190,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
         QRectF bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), userinfo,
                                              QTextOption(Qt::AlignLeft | Qt::AlignTop));
-        painter.drawText(bounds, userinfo, QTextOption(Qt::AlignLeft | Qt::AlignTop));
+        drawText(bounds, userinfo, QTextOption(Qt::AlignLeft | Qt::AlignTop));
 
         if (bounds.height() > maxy) {
             maxy = bounds.height();
@@ -191,7 +200,8 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
     Machine *cpap = nullptr, *oxi = nullptr;
 
     int graph_slots = 0;
-    Day * day = p_profile->GetGoodDay(mainwin->getDaily()->getDate(), MT_CPAP);
+    // a Daily report is of the night asked for; the others name the device of the night on the Daily tab
+    Day * day = p_profile->GetGoodDay((name == STR_TR_Daily) ? date : mainwin->getDaily()->getDate(), MT_CPAP);
 
     if (day) cpap = day->machine(MT_CPAP);
 
@@ -268,31 +278,33 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
             }
 
             QRectF bounds = painter.boundingRect(QRectF(0, 0, virt_width, 0), stats, QTextOption(Qt::AlignRight));
-            painter.drawText(bounds, stats, QTextOption(Qt::AlignRight));
+            drawText(bounds, stats, QTextOption(Qt::AlignRight));
 
 
-            mainwin->getDaily()->eventBreakdownPie()->setShowTitle(false);
-            mainwin->getDaily()->eventBreakdownPie()->setMargins(0, 0, 0, 0);
-            QPixmap ebp;
+            if (!measure) {
+                mainwin->getDaily()->eventBreakdownPie()->setShowTitle(false);
+                mainwin->getDaily()->eventBreakdownPie()->setMargins(0, 0, 0, 0);
+                QPixmap ebp;
 
-            if (ahi > 0) {
-                ebp = mainwin->getDaily()->eventBreakdownPie()->renderPixmap(piesize, piesize, true);
-            } else {
-                ebp = QPixmap(":/icons/smileyface.png");
+                if (ahi > 0) {
+                    ebp = mainwin->getDaily()->eventBreakdownPie()->renderPixmap(piesize, piesize, true);
+                } else {
+                    ebp = QPixmap(":/icons/smileyface.png");
+                }
+
+                if (!ebp.isNull()) {
+                    painter.drawPixmap(virt_width - piesize, bounds.height(), piesize, piesize, ebp);
+                }
+
+                mainwin->getDaily()->eventBreakdownPie()->setShowTitle(true);
             }
-
-            if (!ebp.isNull()) {
-                painter.drawPixmap(virt_width - piesize, bounds.height(), piesize, piesize, ebp);
-            }
-
-            mainwin->getDaily()->eventBreakdownPie()->setShowTitle(true);
 
             cpapinfo += "\n\n";
 
             painter.setFont(report_font);
             bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), cpapinfo,
                                           QTextOption(Qt::AlignHCenter));
-            painter.drawText(bounds, cpapinfo, QTextOption(Qt::AlignHCenter));
+            drawText(bounds, cpapinfo, QTextOption(Qt::AlignHCenter));
 
             int ttop = bounds.height();
 
@@ -326,7 +338,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
             bounds = painter.boundingRect(QRectF(0, top + ttop, virt_width, 0), stats,
                                           QTextOption(Qt::AlignHCenter));
-            painter.drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
+            drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
             ttop += bounds.height();
 
             if (journal) {
@@ -356,7 +368,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
                     bounds = painter.boundingRect(QRectF(0, top + ttop, virt_width, 0), stats,
                                                   QTextOption(Qt::AlignHCenter));
 
-                    painter.drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
+                    drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
                     ttop += bounds.height();
                 }
 
@@ -375,12 +387,14 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
                     double textWidth = virt_width / 2.0 - 2.0 * padding;
                     bounds = painter.boundingRect(QRectF(boxLeft + padding, top + ttop + padding, textWidth, 0), stats,
                                                   QTextOption(Qt::AlignHCenter));
-                    painter.drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
+                    drawText(bounds, stats, QTextOption(Qt::AlignHCenter));
 
-                    QPen pen(Qt::black);
-                    pen.setWidth(4);
-                    painter.setPen(pen);
-                    painter.drawRect(bounds.adjusted(-padding, -padding, padding, padding));
+                    if (!measure) {
+                        QPen pen(Qt::black);
+                        pen.setWidth(4);
+                        painter.setPen(pen);
+                        painter.drawRect(bounds.adjusted(-padding, -padding, padding, padding));
+                    }
                     ttop += bounds.height() + 2.0 * padding + normal_height;
                 }
             }
@@ -390,7 +404,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
         } else {
             bounds = painter.boundingRect(QRectF(0, top + maxy, virt_width, 0), cpapinfo,
                                           QTextOption(Qt::AlignCenter));
-            painter.drawText(bounds, cpapinfo, QTextOption(Qt::AlignCenter));
+            drawText(bounds, cpapinfo, QTextOption(Qt::AlignCenter));
 
             if (maxy + bounds.height() > maxy) { maxy = maxy + bounds.height(); }
         }
@@ -402,14 +416,14 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
                 arg(last.date().toString(QLocale::system().dateFormat(QLocale::ShortFormat)));
         QRectF bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), ovinfo,
                                              QTextOption(Qt::AlignHCenter));
-        painter.drawText(bounds, ovinfo, QTextOption(Qt::AlignHCenter));
+        drawText(bounds, ovinfo, QTextOption(Qt::AlignHCenter));
 
         if (bounds.height() > maxy) { maxy = bounds.height(); }
     } /*else if (name == STR_TR_Oximetry) {
         QString ovinfo = QObject::tr("Reporting data goes here");
         QRectF bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), ovinfo,
                                              QTextOption(Qt::AlignHCenter));
-        painter.drawText(bounds, ovinfo, QTextOption(Qt::AlignHCenter));
+        drawText(bounds, ovinfo, QTextOption(Qt::AlignHCenter));
 
         if (bounds.height() > maxy) { maxy = bounds.height(); }
     }*/
@@ -556,6 +570,10 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
             if (!g->visible()) { continue; }
 
+            // An Overview graph holds every day of the profile, so it is hardly ever empty;
+            // leave it out when it has nothing in the period being printed
+            if (!g->hasDataBetween(st, et)) { continue; }
+
             start.push_back(st);
             end.push_back(et);
             graphs.push_back(g);
@@ -565,9 +583,12 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
     int pages = ceil(float(graphs.size() + graph_slots) / float(graphs_per_page));
 
-    if (target.progress) target.progress->setProgressMax(graphs.size());
+    if (target.progress && !measure) target.progress->setProgressMax(graphs.size());
 
     int page = 1;
+    // inside a longer document the pages carry that document's numbers
+    const int numberOffset = target.firstPage > 0 ? target.firstPage - 1 : 0;
+    const int numberTotal = target.firstPage > 0 ? target.totalPages : pages;
 
     for (int i = 0; i < graphs.size(); i++) {
 
@@ -579,7 +600,7 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
                 break;
             }
 
-            if (!printer.newPage()) {
+            if (!measure && !printer.newPage()) {
                 qWarning("failed in flushing page to disk, disk full?");
                 written = false;
                 break;
@@ -589,29 +610,28 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
         }
 
         if (first) {
-            QDateTime timestamp = QDateTime::currentDateTime();
-            QString footer = QString("%1 %2 %3").arg(QLocale().toString(timestamp, MedDateFormat+" hh:mm"))
-                                                           .arg(STR_TR_OSCAR)
-                                                           .arg(getVersion());
+            QString footer = target.footer.isEmpty() ? Report::footerText() : target.footer;
 
 
             QRectF bounds = painter.boundingRect(QRectF(0, virt_height, virt_width, normal_height), footer,
                                                  QTextOption(Qt::AlignHCenter));
-            painter.drawText(bounds, footer, QTextOption(Qt::AlignHCenter));
+            drawText(bounds, footer, QTextOption(Qt::AlignHCenter));
 
-            QString pagestr = QObject::tr("Page %1 of %2").arg(page).arg(pages);
+            QString pagestr = pageNumberText(page + numberOffset, numberTotal);
             QRectF pagebnds = painter.boundingRect(QRectF(0, virt_height, virt_width, normal_height), pagestr,
                                                    QTextOption(Qt::AlignRight));
-            painter.drawText(pagebnds, pagestr, QTextOption(Qt::AlignRight));
+            drawText(pagebnds, pagestr, QTextOption(Qt::AlignRight));
             first = false;
             page++;
         }
 
         gGraph *g = graphs[i];
-        if (!g->isSnapshot()) {
-            g->SetXBounds(start[i], end[i]);
+        if (!measure) {
+            if (!g->isSnapshot()) {
+                g->SetXBounds(start[i], end[i]);
+            }
+            g->deselect();
         }
-        g->deselect();
 
         QString label = labels[i];
 
@@ -619,9 +639,15 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
             top += normal_height / 3;
             QRectF bounds = painter.boundingRect(QRectF(0, top, virt_width, 0), label,
                                                  QTextOption(Qt::AlignHCenter));
-            painter.drawText(bounds, label, QTextOption(Qt::AlignHCenter));
+            drawText(bounds, label, QTextOption(Qt::AlignHCenter));
             top += bounds.height();
         } else { top += normal_height / 2; }
+
+        if (measure) {
+            // a measured graph takes the room a drawn one does
+            top += full_graph_height;
+            continue;
+        }
 
         AppSetting->setAntiAliasing(force_antialiasing);
         int tmb = g->m_marginbottom;
@@ -645,11 +671,24 @@ bool Report::paint(QPainter &painter, QPrinter &printer, gGraphView *gv, const Q
 
         if (target.progress) target.progress->setProgressValue(i);
         QApplication::processEvents();
+        if (target.cancelled && *target.cancelled) {
+            written = false;
+            break;
+        }
     }
 
-    gv->SetXBounds(savest, saveet);
+    // a report with no graph to show is still its header, on one page
+    if (pagesDrawn) *pagesDrawn = std::max(1, page - 1);
+    if (!measure) gv->SetXBounds(savest, saveet);
     AppSetting->setLineCursorMode(lineCursorMode);
     painter.restore();
     return written;
+}
+
+QString Report::footerText()
+{
+    return QString("%1 %2 %3").arg(QLocale().toString(QDateTime::currentDateTime(), MedDateFormat+" hh:mm"))
+                              .arg(STR_TR_OSCAR)
+                              .arg(getVersion());
 }
 

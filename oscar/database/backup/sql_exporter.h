@@ -169,8 +169,9 @@ public:
      *  3. If the QVariant type is QByteArray → returns \c "X'<hex>'"
      *  4. If the type is an integer type → returns the decimal integer
      *  5. If the type is a floating-point type → returns full-precision real
-     *  6. Otherwise → single-quoted text; backslashes, line breaks and
-     *     single-quotes escaped so every statement stays on one line
+     *  6. Otherwise → single-quoted text: backslashes, line breaks and single
+     *     quotes escaped, so every statement stays on one line and restore gets the
+     *     text back unchanged
      *
      * \param value       Column value from QSqlQuery::value().
      * \param isBlobColumn  True if this column is in the BLOB list.

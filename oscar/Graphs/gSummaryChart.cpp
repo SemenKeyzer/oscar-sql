@@ -317,8 +317,9 @@ void gSummaryChart::paintDayCursor(QPainter &painter, gGraph &graph, const QRect
 {
     if (graph.printing() || !AppSetting->lineCursorMode()) return;
     // From the view's cursor time, not the mouse position: as on the Daily page the line then
-    // stays where it was put when the mouse stops or leaves (the mouse position is forgotten
-    // when the tooltip times out), and a clone, which keeps its own dates, marks the same day
+    // stays where it was put when the mouse stops (the mouse position is forgotten when the
+    // tooltip times out) and goes when the mouse leaves the view, and a clone, which keeps its
+    // own dates, marks the same day
     const int slot = OverviewBars::daySlotAtTime(plot.left(), plot.width(), days, graph.min_x, graph.max_x,
                                                  graph.currentTime());
     if (slot < 0) return;
@@ -591,6 +592,39 @@ void gSummaryChart::afterDraw(QPainter &painter, gGraph &graph, QRectF rect)
 
 
 
+}
+
+bool gSummaryChart::hasDataBetween(qint64 start, qint64 end)
+{
+    if (daylist.isEmpty() || !firstday.isValid() || !lastday.isValid()) return false;
+
+    // the dates as paint() reads them from the graph's range
+    QDate from = QDateTime::fromMSecsSinceEpoch(start, QTimeZone::systemTimeZone()).date();
+    QDate to = QDateTime::fromMSecsSinceEpoch(end, QTimeZone::systemTimeZone()).date();
+    if (from < firstday) from = firstday;
+    if (to > lastday) to = lastday;
+
+    for (QDate date = from; date <= to; date = date.addDays(1)) {
+        const auto di = dayindex.constFind(date);
+        if (di == dayindex.constEnd()) continue;
+        const int idx = di.value();
+        Day *day = daylist.value(idx, nullptr);
+        if (day && dayHasData(day, idx)) return true;
+    }
+    return false;
+}
+
+bool gSummaryChart::dayHasData(Day *day, int idx)
+{
+    // As paint() does: a day that gives nothing gets no cache entry, so an empty cache goes on
+    // meaning an empty chart
+    auto cit = cache.constFind(idx);
+    if (cit == cache.constEnd()) {
+        day->OpenSummary();
+        populate(day, idx);
+        cit = cache.constFind(idx);
+    }
+    return cit != cache.constEnd() && !cit.value().isEmpty();
 }
 
 const QVector<SummaryChartSlice> &gSummaryChart::slicesFor(Day *day, int idx)

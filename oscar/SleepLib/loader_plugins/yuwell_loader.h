@@ -99,6 +99,7 @@ class YuwellFormatB : public YuwellFormat
     virtual int Open();
   private:
     int OpenMachine(Machine *mach, const QString & serial);
+    QMap<QString, QString> m_dataDirs;  // serial -> folder holding its YHSD-NEW.BYS, filled by GetModelSerials()
 };
 
 class YuwellFormatC : public YuwellFormat
@@ -171,6 +172,7 @@ class YuwellLoader : public CPAPLoader
                            QDateTime::currentDateTime(), yuwell_data_version);
     }
     virtual void finish();
+    virtual void initChannels() override;
 
   protected:
     bool rebuild_from_backups = false;

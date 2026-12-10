@@ -1,5 +1,7 @@
 /* PDF Report Dialog Header
  *
+ * File -> Combined PDF Report: picks the period and the sections and writes one PDF.
+ *
  * Copyright (c) 2026 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
@@ -31,10 +33,16 @@ class PdfReportDialog : public QDialog
 {
     Q_OBJECT
   public:
+    //! \a daily and \a overview are the tabs the report draws its sections with.
     PdfReportDialog(Daily *daily, Overview *overview, QWidget *parent = nullptr);
 
     //! What the window shows now.
     PdfReportOptions options() const;
+
+    /*! \brief The file name offered for a report of \a from to \a to: dates in ISO form so the
+        files sort, and \a userName only when it is not empty (personal data shown). Characters
+        a file name cannot hold are replaced. */
+    static QString suggestedFileName(const QDate &from, const QDate &to, const QString &userName);
 
   public slots:
     //! Esc and the close button do nothing while the report is being written.
@@ -46,6 +54,7 @@ class PdfReportDialog : public QDialog
 
   private:
     void setOptions(const PdfReportOptions &o);
+    //! The nights of \a range that have CPAP data.
     QList<QDate> cpapNights(const QPair<QDate, QDate> &range) const;
 
     Daily *m_daily;

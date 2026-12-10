@@ -95,10 +95,7 @@
 #include <QProgressDialog>
 #include "helppanel.h"
 #include "helptips.h"
-#include "SleepLib/analysis/analysis_service.h"
-#include <QProgressDialog>
 #include "pdfreportdialog.h"
-#include "quickaccessbar.h"
 #include "welcomepage.h"
 #include "insightspage.h"
 #include "statisticsstyle.h"
@@ -514,6 +511,8 @@ void MainWindow::changeEvent(QEvent *event)
         // change has been handled.
         QTimer::singleShot(0, this, [this] {
             ToolTipColors::apply(true);
+            // Qt has also dropped the progress bars' own palette (GitLab #490)
+            ColorScheme::applyProgressBarPalette();
             // Restyling resets the menus, labels and buttons to the system's own (smaller) fonts:
             // Qt reloads them from the platform theme when the application style changes. Put
             // OSCAR's font back before anything is drawn, or the menu bar shrinks for a moment.
@@ -730,12 +729,24 @@ bool MainWindow::OpenProfile(QString profileName)
     if (pit == Profiles::profiles.end()) {
         // The selector lists profiles straight from the database, so an entry can be
         // clicked that Profiles::Scan() declined to load - most often because its data
-        // folder could not be resolved or no longer exists. Without this the click
-        // simply does nothing and the log ends at "Opening profile".
-        qWarning() << "OpenProfile:" << profileName
-                   << "is listed but was not loaded by Profiles::Scan(); check earlier"
-                   << "log lines for a skipped profile directory";
-        return false;
+        // folder no longer exists. The folder only holds card backups, so the user is asked
+        // whether an empty one will do (GitLab #495). Nobody can answer in batch mode, and
+        // a folder is never created unasked.
+        if (m_batchMode || !profileSelector) {
+            qWarning() << "OpenProfile:" << profileName
+                       << "is listed but was not loaded by Profiles::Scan(); check earlier"
+                       << "log lines for a skipped profile directory";
+            return false;
+        }
+        if (!profileSelector->ensureProfileLoaded(profileName)) {
+            qDebug() << "OpenProfile:" << profileName << "is not loaded and was not opened";
+            return false;
+        }
+        pit = Profiles::profiles.find(profileName);
+        if (pit == Profiles::profiles.end()) {
+            qWarning() << "OpenProfile:" << profileName << "is still not loaded";
+            return false;
+        }
     }
 
     Profile * prof = pit.value();
@@ -1194,10 +1205,10 @@ QHash<Machine*, int> sessionsAddedBefore(Profile* profile)
     return counts;
 }
 
-// Stamp last_imported on the devices that accepted sessions since  before was taken,
+// Stamp last_imported on the devices that accepted sessions since \a before was taken,
 // and only those. Stamping every device the loader handles gave two devices of the same
 // brand the same time, so the Profiles screen showed whichever model sorted first
-// (GitLab #344). A device created by the import is missing from  before and counts
+// (GitLab #344). A device created by the import is missing from \a before and counts
 // from 0. Runs inside the import transaction so the stamp commits with the sessions.
 void stampImportedMachines(Profile* profile, const QHash<Machine*, int>& before)
 {
@@ -2893,15 +2904,35 @@ void MainWindow::DelayedScreenshot()
 
     QString default_filename = "/screenshot-" + QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss") + ".png";
 
+    // Where the screenshot goes is set in Preferences > General: the clipboard alone, a file
+    // the user names each time, or a file in the OSCAR Data folder or in a folder of the
+    // user's choice. A saved screenshot can be copied to the clipboard as well.
+    const ScreenshotSaveMode mode = AppSetting->screenshotSaveMode();
+    bool toClipboard = (mode == SSM_ClipboardOnly) || AppSetting->screenshotToClipboard();
+    bool askForFile = (mode == SSM_Ask);
+
     QString png_filepath;
-    if (AppSetting->dontAskWhenSavingScreenshots()) {
+    if (mode == SSM_DataFolder) {
         png_filepath = p_pref->Get("{home}/Screenshots");
         QDir dir(png_filepath);
         if (!dir.exists()) {
             dir.mkdir(png_filepath);
         }
         png_filepath += default_filename;
-    } else {
+    } else if (mode == SSM_CustomFolder) {
+        // The folder may be missing (a removable drive, say) or read-only, or none was ever
+        // picked. The user is then asked where to save, so the screenshot is not lost.
+        const QString folder = AppSetting->screenshotFolder();
+        if (!folder.isEmpty() && QDir().mkpath(folder) && QFileInfo(folder).isWritable()) {
+            png_filepath = QDir(folder).absolutePath() + default_filename;
+        } else {
+            if (!folder.isEmpty()) {
+                Notify(tr("The screenshot folder \"%1\" cannot be used. Choose where to save this screenshot.").arg(QDir::toNativeSeparators(folder)));
+            }
+            askForFile = true;
+        }
+    }
+    if (askForFile) {
         QString folder = profilePath(STR_PREF_LastScreenShotPath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
         if (folder.isEmpty() == true) {
             folder = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
@@ -2911,22 +2942,44 @@ void MainWindow::DelayedScreenshot()
         if (png_filepath.isEmpty() == false && png_filepath.toLower().endsWith(".png") == false) {
             png_filepath += ".png";
         }
+        // Canceling the dialog cancels the screenshot, the copy to the clipboard included.
+        if (png_filepath.isEmpty()) {
+            toClipboard = false;
+        }
     }
 
-    // png_filepath will be empty if the user canceled the file selection above.
-    if (png_filepath.isEmpty() == false) {
+    if (toClipboard || png_filepath.isEmpty() == false) {
         // Saved as an 8-bit indexed PNG (PNG/8) with a palette picked for this image, which
         // is much smaller than a full-colour PNG - screenshots are mostly posted to forums.
         // OSCAR's screens are flat colours, lines and text, so 256 colours are enough (#390).
         const QImage indexed = quantizeToIndexed8(pixmap.toImage());
-        qDebug() << "Saving screenshot to" << png_filepath
-                 << "with" << indexed.colorCount() << "palette entries";
-        if (!indexed.save(png_filepath, "PNG")) {
-            Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+
+        if (toClipboard) {
+            // The clipboard gets the same picture as the file, in a format every program
+            // takes (not all of them accept a palette image).
+            QApplication::clipboard()->setImage(indexed.convertToFormat(QImage::Format_RGB32));
+            qDebug() << "Screenshot copied to the clipboard";
+        }
+
+        // png_filepath is empty when the screenshot goes to the clipboard only.
+        if (png_filepath.isEmpty()) {
+            Notify(tr("Screenshot copied to the clipboard"));
         } else {
-            Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
-            QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
-            saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
+            qDebug() << "Saving screenshot to" << png_filepath
+                     << "with" << indexed.colorCount() << "palette entries";
+            if (!indexed.save(png_filepath, "PNG")) {
+                Notify(tr("There was an error saving screenshot to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+            } else {
+                if (toClipboard) {
+                    Notify(tr("Screenshot saved to file \"%1\" and copied to the clipboard").arg(QDir::toNativeSeparators(png_filepath)));
+                } else {
+                    Notify(tr("Screenshot saved to file \"%1\"").arg(QDir::toNativeSeparators(png_filepath)));
+                }
+                if (askForFile) {
+                    QFileInfo fileInfo(png_filepath);  // Added to store the last screenshot path =- Crimson Nape 26/02/05
+                    saveProfilePath(STR_PREF_LastScreenShotPath,fileInfo.absolutePath());
+                }
+            }
         }
     }
 
@@ -3012,7 +3065,14 @@ void MainWindow::on_actionImport_RS01_Data_triggered()
     auto *layout = new QVBoxLayout(&dialog);
     auto *page = new RS01Page(&dialog);
     layout->addWidget(page);
-    connect(page, &RS01Page::finished, &dialog, &QDialog::accept);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close, &dialog);
+    auto *import = buttons->addButton(tr("Import"), QDialogButtonBox::ActionRole);
+    layout->addWidget(buttons);
+    import->setEnabled(false);
+    connect(page, &RS01Page::selectionChanged, &dialog, [=]() { import->setEnabled(page->canImport()); });
+    connect(page, &RS01Page::busyChanged, buttons, [=](bool busy) { buttons->setDisabled(busy); });
+    connect(import, &QPushButton::clicked, page, &RS01Page::importChosen);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
     dialog.resize(780, 500);
     page->start();
     dialog.exec();
@@ -4477,7 +4537,7 @@ void MainWindow::on_actionDatabaseOpen_triggered()
     if (status == DataFolderStatus::Oscar1) {
         QMessageBox::warning(this, tr("Open Database"),
             tr("The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.") + "\n\n" +
-            tr("To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR..."));
+            tr("To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x..."));
         return;
     }
     if (status != DataFolderStatus::Oscar2) {
@@ -5258,16 +5318,10 @@ void MainWindow::on_actionPurgeCurrentDaysOximetry_triggered()
     QDate date = daily->getDate();
     Day * day = p_profile->GetDay(date, MT_OXIMETER);
     if (day) {
-        QLocale locale;
+        // Name the day that is deleted (the one Daily shows), not today.
         if (staticQMessageBox::question(this, STR_MessageBox_Warning,
             tr("Are you sure you want to delete oximetry data for %1").
-                arg(
-                    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        daily->getDate().toString(Qt::DefaultLocaleLongDate)
-                    #else
-                        locale.toString(QDate::currentDate(), QLocale::LongFormat)
-                    #endif
-                    ) +"<br/><br/>"
+                arg(QLocale().toString(date, QLocale::LongFormat)) +"<br/><br/>"
                 +
             tr("<b>Please be aware you can not undo this operation!</b>"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::No) {

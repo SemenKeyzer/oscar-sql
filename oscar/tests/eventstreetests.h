@@ -16,8 +16,9 @@ class QApplication;
 /*! \class EventsTreeTests
     \brief What the Daily page's Events tab lists for a night (Daily::UpdateEventsTree()):
     one node per event type with its events, the session start and end times after them,
-    the time each row jumps to (with the "post-context" preference), and the optional
-    list of all events in time order.
+    the time each row jumps to (with the "post-context" preference), the optional list of
+    all events in time order, and the range a click on a row zooms to
+    (Daily::eventJumpRange()), which shows a long span event whole.
 
     The nights are built in memory, so the tests need neither sample data nor a database.
     They replace EventsTabTests (GitLab #332), which needed an OSCAR 1.7 sample profile. */
@@ -37,6 +38,11 @@ private slots:
     void testPostContextMovesJumpTime();
     void testConsolidatedList();
     void testDisabledSessionEventsLeftOut();
+    void testSpanRowsCarryTheSpan();
+    void testJumpRangeAroundEvent();
+    void testJumpRangeAfterSessionStart();
+    void testJumpRangeShortSpanUnchanged();
+    void testJumpRangeLongSpanShownWhole();
 
 private:
     //! The tree is a widget, which needs a QApplication; each suite owns its own

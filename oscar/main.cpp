@@ -862,10 +862,14 @@ static bool handOverImportsOrWaitForLock(QLockFile &lockFile, const QString &pro
 class GraphicsCrashSentinelGuard
 {
   public:
-    explicit GraphicsCrashSentinelGuard(bool active = true) : m_active(active)
+    //! \param step, dataFolder Recorded with the sentinel, see armGraphicsCrashSentinel()
+    //! \param active           false = leave the sentinel alone
+    explicit GraphicsCrashSentinelGuard(const QString &step, const QString &dataFolder = QString(),
+                                        bool active = true)
+        : m_active(active)
     {
         if (m_active)
-            armGraphicsCrashSentinel();
+            armGraphicsCrashSentinel(step, dataFolder);
     }
     ~GraphicsCrashSentinelGuard()
     {
@@ -927,6 +931,8 @@ int main(int argc, char *argv[]) {
     ////////////////////////////////////////////////////////////////////////////////////////////
     // If shift key was held down when OSCAR was launched, toggle the graphics engine.
     QString forcedEngine = "";
+    // Why a leftover crash sentinel forced the Software engine; logged once the log is open.
+    QString crashSentinelReport;
 #ifndef Q_OS_LINUX
     // Shift key check is skipped on Linux due to a Qt bug, see comment at shiftKeyPressedAtLaunch().
     if (shiftKeyPressedAtLaunch(argc, argv)){
@@ -976,7 +982,18 @@ int main(int argc, char *argv[]) {
         }
         settings.setValue(GFXEngineSetting, (unsigned int)GFX_Software);
         forcedEngine = "Software Engine forced by previous crash";
+        // Name the run that left the sentinel: "crashed" can just as well mean it hung or
+        // was ended (Task Manager, debugger, Windows shutdown) during that step (#496).
+        const QString lastRun = settings.value(GFXCrashSentinelInfoSetting).toString();
+        if (lastRun.isEmpty()) {
+            crashSentinelReport = "Graphics crash sentinel was left set by a run that did not record"
+                                  " its details (a build older than this one)";
+        } else {
+            crashSentinelReport = "Graphics crash sentinel was left set by " + lastRun
+                                  + "; that run crashed, hung or was ended before it finished";
+        }
         settings.remove(GFXCrashSentinelSetting);
+        settings.remove(GFXCrashSentinelInfoSetting);
         settings.sync();
     }
 #endif
@@ -1226,7 +1243,8 @@ int main(int argc, char *argv[]) {
         // work in between are left out, so a crash or End Task there is not blamed on the
         // graphics driver (GitLab #362). A batch run does not arm it: see the note where
         // the sentinel is read.
-        GraphicsCrashSentinelGuard graphicsProbeSentinel(!batchMode);
+        GraphicsCrashSentinelGuard graphicsProbeSentinel("checking the OpenGL version", QString(),
+                                                         !batchMode);
 #endif
 
 // Moved buildInfo calls to after translation is available as makeBuildInfo includes tr() calls
@@ -1235,6 +1253,8 @@ int main(int argc, char *argv[]) {
         for (int i = 0; i < info.size(); ++i) {
             qDebug().noquote() << info.at(i);
         }
+        if (!crashSentinelReport.isEmpty())
+            qWarning().noquote() << crashSentinelReport;
 
         ////////////////////////////////////////////////////////////////////////////////////////
         // OpenGL Detection
@@ -1833,14 +1853,29 @@ int main(int argc, char *argv[]) {
         if (!load_profile.isEmpty()) {
             QString trimmed = load_profile.trimmed();
             if (trimmed.isEmpty() || !Profiles::profiles.contains(trimmed)) {
-                qCritical().noquote() << QString("Specified profile '%1' does not exist in OSCAR database.").arg(load_profile);
+                // A profile in the database whose folder is missing is not loaded, and a
+                // batch run has nobody to ask whether an empty folder will do (#495).
+                const QString folder = trimmed.isEmpty() ? QString() : Profiles::folderOf(trimmed);
+                if (!folder.isEmpty()) {
+                    qCritical().noquote() << QString("Profile '%1' cannot be opened: its folder is missing (%2).")
+                        .arg(trimmed, QDir::toNativeSeparators(folder));
+                } else {
+                    qCritical().noquote() << QString("Specified profile '%1' does not exist in OSCAR database.").arg(load_profile);
+                }
                 cleanupApp();
                 return 1;
             }
             profileToOpen = trimmed;
         } else {
             if (Profiles::profiles.isEmpty()) {
-                qCritical() << "No profiles found in OSCAR database.";
+                // Profiles whose folder is missing are in the database but not loaded (#495)
+                const int listed = ProfileRepository().count();
+                if (listed > 0) {
+                    qCritical().noquote() << QString("None of the %1 profile(s) in the OSCAR database can be opened: "
+                                                     "the profile folder is missing (see the warnings above).").arg(listed);
+                } else {
+                    qCritical() << "No profiles found in OSCAR database.";
+                }
                 cleanupApp();
                 return 1;
             } else if (Profiles::profiles.size() == 1) {
@@ -1891,7 +1926,8 @@ int main(int argc, char *argv[]) {
     // Second graphics step: prepOpenGL() in SetupGUI(), the window's first paint, and
     // TestWindowsOpenGL() at the top of MainWindow::Startup(), which disarms the sentinel
     // once the window has been drawn. See graphicsProbeSentinel above.
-    GraphicsCrashSentinelGuard graphicsWindowSentinel;
+    GraphicsCrashSentinelGuard graphicsWindowSentinel("building and drawing the main window",
+                                                      GetAppData());
 #endif
 
     sc.restart(400,"SetupGUI");

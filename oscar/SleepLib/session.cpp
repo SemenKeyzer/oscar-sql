@@ -1501,6 +1501,10 @@ qint64 Session::first(ChannelID id)
 
     int evec_size=evec.size();
     for (int i = 0; i < evec_size; ++i) {
+        // An empty list has no first time and reports 0, which would become the channel's
+        // first time. The ResMed loader leaves one after an out of range value that ends
+        // a session's data.
+        if (evec[i]->count() == 0) { continue; }
         t1 = evec[i]->first();
 
         if (first) {
@@ -1536,6 +1540,7 @@ qint64 Session::last(ChannelID id)
     int evec_size=evec.size();
 
     for (int i = 0; i < evec_size; ++i) {
+        if (evec[i]->count() == 0) { continue; }    // as in first(ChannelID)
         t1 = evec[i]->last();
 
         if (first) {
@@ -2175,10 +2180,21 @@ EventDataType Session::timeAboveThreshold(ChannelID id, EventDataType threshold)
         auto fc = m_firstchan.find(id);
         auto lc = m_lastchan.find(id);
 
+        // A channel has no readings outside its session, so its span is kept inside the
+        // session's own. Sessions saved before first(ChannelID) skipped empty event lists
+        // can have 0 as a channel's first time; scaling by the 50 years from there to the
+        // last reading put one night's "time over leak redline" at 6772 %.
+        qint64 from = (fc != m_firstchan.end()) ? qint64(fc.value()) : 0;
+        qint64 to = (lc != m_lastchan.end()) ? qint64(lc.value()) : 0;
+        if (s_last > s_first) {
+            from = qMax(from, s_first);
+            to = qMin(to, s_last);
+        }
+
         if ((total > 0) && (fc != m_firstchan.end()) && (lc != m_lastchan.end())
-                && (lc.value() > fc.value())) {
+                && (to > from)) {
             // Span is in milliseconds; the result is in decimal minutes.
-            double span = double(lc.value() - fc.value());
+            double span = double(to - from);
 
             // Seconds weights can't add up to more than the span in seconds (plus the
             // 1-second weight given to each single-event list), so a total above that

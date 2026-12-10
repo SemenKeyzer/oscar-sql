@@ -76,6 +76,12 @@ class Layer
     //! \brief returns true if this layer contains no data.
     virtual bool isEmpty();
 
+    /*! \brief Whether this layer has anything to show between \a start and \a end (ms since
+        the epoch). For the Overview's layers, which hold every day of the profile and so are
+        hardly ever empty; other layers answer as isEmpty() does. Used to leave graphs with
+        nothing in the period out of a printed report. */
+    virtual bool hasDataBetween(qint64 start, qint64 end) { Q_UNUSED(start) Q_UNUSED(end) return !isEmpty(); }
+
     //! \brief Override and returns true if there are any highlighted components
     virtual bool isSelected() { return false; }
 

@@ -55,8 +55,7 @@ present format.
 capture.
 
 **Size limit.** The saved file is checked against a size limit. The limit is a preference,
-1.2 MB unless changed, set in Preferences beside "Always save screenshots in the OSCAR Data
-folder".
+1.2 MB unless changed, set in Preferences beside "Save screenshots to:".
 
 ## My calls, to confirm
 
@@ -115,5 +114,5 @@ visibly, the format is to be reconsidered before release.
   colours: it maps to a fixed colour cube with dithering. The palette has to be built from the
   image (median cut or similar). This is pure code and can have unit tests.
 - `QPixmap::save` is called with the default quality; for PNG, quality 0 is the smallest file.
-- The existing screenshot preference is `AppSetting->dontAskWhenSavingScreenshots`
-  (`dontAskWhenSavingScreenshotsCheckbox` in `preferencesdialog.ui`); the limit goes with it.
+- The existing screenshot preference is `AppSetting->screenshotSaveMode()`
+  (`screenshotSaveMode` in `preferencesdialog.ui`); the limit goes with it.

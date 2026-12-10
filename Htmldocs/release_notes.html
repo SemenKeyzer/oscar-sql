@@ -17,17 +17,41 @@
     <br>Portions of OSCAR are &copy; 2019-2026 by
     <i>The OSCAR Team</i></p>
     <ul style="margin-top:0">
+      <li>[new] Support for the Contec CMS-RS01 oximeter</li>
       <li>[new] Contec CMS50 Version 2 oximeters: download recordings directly through the USB cable (Auto and Manual record modes)</li>
       <li>[new] Contec CMS50 current models and Contec-made EMAY oximeters: download over Bluetooth LE (experimental; not yet confirmed on a device)</li>
+      <li>[new] Preferences: search box finds a setting on any tab</li>
+      <li>[new] File: Combined PDF Report writes Statistics, Overview and Daily reports as one PDF</li>
+      <li>[update] Preferences: PDF page size (A4 or US Letter) for the PDF files OSCAR writes itself</li>
+      <li>[update] Share: options to replace device serial numbers and to exclude the journal</li>
+      <li>[update] Share: profile is named by number, not by its name</li>
+      <li>[update] Share and Backup: privacy option also leaves out folder paths</li>
       <li>[update] Oximetry Wizard: the Contec choices are now named "Current Models" and "Older/Obsolete Models", and show when the Version 2 USB cable is found</li>
       <li>[update] Insights: New graphs on Insights page</li>
       <li>[update] Overview: Optionally show when settings have been changed</li>
-      <li>[fix] Daily: Show tab bars as buttons</li>
+      <li>[update] Screenshots: choose where they are saved, or copy them to the clipboard (Preferences &gt; General)</li>
+      <li>[update] Daily: Show tab bars as buttons</li>
+      <li>[update] Graphs: right-click sub-menus stay open while ticking</li>
+      <li>[update] Daily Events: Click on event and graph shows entire event</li>
+      <li>[update] Daily, Overview: Reports omit graphs with no contents</li>
+      <li>[fix] Yuwell loader: corrected event counts, settings and leak, verified on sample cards</li>
       <li>[fix] Welcome: Some accent colors on Welcome and Overview pages were not distinct</li>
       <li>[fix] Overview: clearer bars in dark mode; date range kept when switching Modern/Classic</li>
       <li>[fix] Debug log: clean up unneeded messages</li>
       <li>[fix] BMC G3X: clean up loader to reduce risk of small data losses</li>
       <li>[fix] Crash: while importing (RXChanges problem)</li>
+      <li>[fix] Daily, Overview: Graphs and Event Types lists stay open while changing selections</li>
+      <li>[fix] Daily, Overview: Green line disappears when cursor moves off graph area</li>
+      <li>[fix] Translations: on some dialogs and tooltips were still in English, especially on Linux</li>
+      <li>[fix] Import: Improve messages when attempting to import a profile from wrong OSCAR version</li>
+      <li>[fix] BMC: a damaged or incomplete SD card no longer hangs the import</li>
+      <li>[fix] Backup and Share: a failed or cancelled backup deletes partial file; Cancel now works while the package is being written</li>
+      <li>[fix] Resvent, Hoffrichter: sessions recorded later on a day now import. Damaged files are skipped instead of stopping the import.</li>
+      <li>[fix] Backup, Share: Restoring checks the package more carefully</li>
+      <li>[fix] Progress bars stay visible when another window is active</li>
+      <li>[fix] Backup, Share: file could not be restored if CPAP notes had more than one line</li>
+      <li>[fix] Daily and Statistics: time over the leak redline no longer shows thousands of percent on some ResMed nights</li>
+      <li>[fix] Profiles: Present warning message and options if profile backup folder is missing</li>
     </ul>
     
 <p>

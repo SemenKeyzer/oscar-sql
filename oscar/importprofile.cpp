@@ -13,6 +13,7 @@
 #include "ui_importprofile.h"
 #include "translation.h"
 #include "common_gui.h"
+#include "profileimporter.h"
 #include "SleepLib/common.h"
 #include "SleepLib/preferences.h"
 #include "database/profile_repository.h"
@@ -100,8 +101,37 @@ void ImportProfile::on_sourcePathButton_clicked()
     );
     
     if (path.isEmpty()) return;
-    
-    // Show message box during validation and size calculation
+
+    // Only an OSCAR 1.x profile folder can be imported. For anything else, say what was
+    // picked and what to do instead (GitLab #479).
+    const ProfileImporter::SourceFolderKind kind = ProfileImporter::classifySourceFolder(path);
+    if (kind != ProfileImporter::SourceFolderKind::Oscar1Profile) {
+        const QString whereToLook =
+            tr("Select the folder named after the profile you want to import. "
+               "It is inside the Profiles folder of the OSCAR 1.x data folder (usually OSCAR_Data).");
+        QString text;
+        switch (kind) {
+        case ProfileImporter::SourceFolderKind::Oscar2Data:
+            text = tr("The selected folder is part of an OSCAR 2 data folder. This import reads OSCAR 1.x profiles only.") + "\n\n" +
+                   tr("To move a profile between OSCAR 2 data folders, open the data folder that has it and use "
+                      "File ▸ Profiles ▸ Backup Profile..., then use File ▸ Profiles ▸ Restore Profile... in this one.");
+            break;
+        case ProfileImporter::SourceFolderKind::AboveOscar1Profile: {
+            text = tr("The selected folder holds OSCAR 1.x profiles, but is not a profile itself.") + "\n\n" + whereToLook;
+            // Open the next Browse where the profile folders are.
+            const QString profilesPath = path + "/Profiles";
+            m_lastImportPath = QDir(profilesPath).exists() ? profilesPath : path;
+            break;
+        }
+        default:
+            text = tr("The selected folder is not an OSCAR 1.x profile.") + "\n\n" + whereToLook;
+            break;
+        }
+        QMessageBox::warning(this, tr("Import Profile from OSCAR 1.x"), text);
+        return;
+    }
+
+    // Show message box during size calculation
     QString folderName = QFileInfo(path).fileName();
     QMessageBox* examiningBox = new QMessageBox(this);
     examiningBox->setWindowTitle(tr("Examining Profile"));
@@ -110,17 +140,6 @@ void ImportProfile::on_sourcePathButton_clicked()
     examiningBox->setModal(true);
     examiningBox->show();
     QApplication::processEvents();  // Update UI immediately
-    
-    // Validate that this looks like a profile folder
-    QDir dir(path);
-    if (!dir.exists("machines.xml")) {
-        examiningBox->close();
-        delete examiningBox;
-        QMessageBox::warning(this, tr("Invalid Profile"),
-            tr("The selected folder does not appear to be a valid OSCAR profile.\n"
-               "Please select a folder that contains machines.xml"));
-        return;
-    }
     
     // Check profile size and warn if > 2GB
     qint64 sizeBytes = calculateProfileSize(path);

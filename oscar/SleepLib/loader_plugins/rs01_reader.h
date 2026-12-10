@@ -53,8 +53,10 @@ struct RS01Run {
 };
 
 //! A recording read from its folder: per signal label (Flow, PR, SpO2, Pleth) the runs of
-//! physical values. Flow is in Pa around the recording's own zero, inspiration positive;
-//! SpO2 and pulse readings of 0 (no signal) are gaps.
+//! physical values, each scaled as the header says. The flow is the cannula pressure in Pa,
+//! given as a CPAP gives its flow: from the recording's resting level (its median count, see
+//! flowRest) and with breathing in upwards, which is the reverse of the sensor's own sign; it is
+//! not smoothed. SpO2 and pulse readings of 0 (no signal) are gaps.
 struct RS01Recording {
     bool valid = false;
     QString error;
@@ -63,6 +65,7 @@ struct RS01Recording {
     QHash<QString, QVector<RS01Run>> runs;
     int seconds = 0;           //!< from the start to the last second read
     int missingSeconds = 0;    //!< records without the marker or with a wrong index
+    double flowRest = 0;       //!< the flow's resting level as the sensor read it, in Pa: recorded = flowRest - value
 };
 
 //! Reads the recording in \a folder (MMDDhhmm.HD and 001.SEG, 002.SEG ...). Only reads.

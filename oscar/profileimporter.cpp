@@ -20,6 +20,7 @@
 #include "database/profile_repository.h"
 #include "SleepLib/appsettings.h"
 #include "SleepLib/common.h"
+#include "datafolderdialog.h"
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -321,6 +322,37 @@ bool ProfileImporter::importProfile(const QString& sourcePath,
     p_profile = savedProfile;
 
     return true;
+}
+
+ProfileImporter::SourceFolderKind ProfileImporter::classifySourceFolder(const QString& path)
+{
+    const QDir dir(QDir(path).absolutePath());
+    if (dir.exists("machines.xml"))
+        return SourceFolderKind::Oscar1Profile;
+
+    // Nearest folder first: an OSCAR 1.x data folder kept inside an OSCAR 2 data folder is
+    // still OSCAR 1.x data.
+    QDir level(dir);
+    for (int up = 0; up <= 2; ++up) {
+        const DataFolderStatus status = classifyDataFolder(level.absolutePath());
+        if (status == DataFolderStatus::Oscar2)
+            return SourceFolderKind::Oscar2Data;
+        if (status == DataFolderStatus::Oscar1) {
+            // The data folder itself, or its Profiles folder.
+            if (up == 0 || (up == 1 && dir.dirName().compare("Profiles", Qt::CaseInsensitive) == 0))
+                return SourceFolderKind::AboveOscar1Profile;
+        }
+        if (!level.cdUp())
+            break;
+    }
+
+    // A Profiles folder that was copied without the rest of its data folder.
+    const QStringList children = dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString& child : children) {
+        if (QFileInfo::exists(dir.filePath(child + "/machines.xml")))
+            return SourceFolderKind::AboveOscar1Profile;
+    }
+    return SourceFolderKind::Other;
 }
 
 bool ProfileImporter::validateSourceProfile(const QString& path)

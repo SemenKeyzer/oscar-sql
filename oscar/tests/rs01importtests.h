@@ -29,6 +29,7 @@ private slots:
     void testHdWithoutSegmentsFails();
     void testSessionIdStable();
     void testWritableWarningText();
+    void testClockLineText();
     void testPageListsRecordings();
     void cleanupTestCase();
 private:

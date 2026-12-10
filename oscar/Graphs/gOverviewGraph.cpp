@@ -1188,6 +1188,22 @@ bool gOverviewGraph::keyPressEvent(QKeyEvent *event, gGraph *graph)
     return false;
 }
 
+bool gOverviewGraph::anyDayBetween(const QList<int> &dayNumbers, qint64 start, qint64 end)
+{
+    const QDate epoch(1970, 1, 1);
+    const qint64 from = epoch.daysTo(QDateTime::fromMSecsSinceEpoch(start, QTimeZone::systemTimeZone()).date());
+    const qint64 to = epoch.daysTo(QDateTime::fromMSecsSinceEpoch(end, QTimeZone::systemTimeZone()).date());
+    for (int day : dayNumbers) {
+        if (day >= from && day <= to) return true;
+    }
+    return false;
+}
+
+bool gOverviewGraph::hasDataBetween(qint64 start, qint64 end)
+{
+    return !m_empty && anyDayBetween(m_values.keys(), start, end);
+}
+
 #include "mainwindow.h"
 extern MainWindow *mainwin;
 bool gOverviewGraph::mouseReleaseEvent(QMouseEvent *event, gGraph *graph)

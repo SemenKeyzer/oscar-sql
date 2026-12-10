@@ -67,7 +67,6 @@ struct ChunkData {
     EventList* event_list;
     uint16_t samples_by_chunk;
     qint64 start_time;
-    int total_samples_by_chunk;
     float sample_rate;
 };
 
@@ -174,9 +173,11 @@ private:
     void UpdateEvents(EventType event_type, const QMap<EventType, QVector<EventData>>& events, Session* session);
     bool VerifyEvent(EventData& eventData);
     EventList* GetEventList(const QString& name, Session* session, float sample_rate = 0.0) ;
-    void ReadWaveFormsHeaders(QFile& f, QVector<ChunkData>& wave_forms, Session* session, const ResVentUsageData& usage);
-    void LoadOtherWaveForms(const QString& session_folder_path, Session* session, const ResVentUsageData& usage);
-    void LoadWaveForms(const QString& session_folder_path, Session* session, const ResVentUsageData& usage);
+    /*! \brief Imports one usage's W (\a as_waveform true: pressure and flow) or P files
+        \details Adds only the samples the files hold. A file whose header is unreadable, or
+        differs from the first readable one, is skipped in its place. */
+    void LoadWaveFiles(const QString& session_folder_path, const QString& prefix, Session* session,
+                       const ResVentUsageData& usage, bool as_waveform);
     void LoadStats(const ResVentUsageData& /*usage_data*/, Session* session );
     ResVentUsageData ReadUsage(const QString& session_folder_path, const QString& usage_number);
     QVector<ResVentUsageData> GetDifferentUsage(const QString& session_folder_path);

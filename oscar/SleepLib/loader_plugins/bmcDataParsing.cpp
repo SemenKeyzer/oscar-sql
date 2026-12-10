@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <limits>
 
 
@@ -205,25 +206,27 @@ void BmcUsrSession::ReadInProgressSession(QDataStream* strm)
                                    this->StartTimestamp.time(), this->StartTimestamp.timeSpec());
     strm->device()->seek(0x441);
 
-    while (!strm->atEnd() && strm->status() == QDataStream::Ok)
+    // The messages end at 0xFF.  A file cut off before it ends at the last complete
+    // message: reading on past the end would return zeros for ever.
+    while (true)
     {
         quint8 msgType;
         *strm >> msgType;
 
-        if (msgType == 0xff) break;
+        if (strm->status() != QDataStream::Ok || msgType == 0xff) break;
 
         quint8 datalen = 3;
 
         if (msgType != 0x02)
         {
             *strm >> datalen;
+            if (strm->status() != QDataStream::Ok) break;
         }
-
-        //char msgBytes[datalen];
 
         std::vector<char> msgBytes(datalen);
         if (strm->readRawData(msgBytes.data(), datalen) != datalen) break;
 
+        // An event needs three bytes: hours, minutes and duration.
         if (datalen >= 3 && (msgType == 0x07 || msgType == 0x08 || msgType == 0x09))
         {
             BmcRespiratoryEvent evt;
@@ -265,6 +268,7 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
     this->DurationMinutes = tmp16;
 
 
+    // The list ends at 0xFF; in a record cut off before it, at the end of the record.
     strm->device()->seek(0x45);
     while (true)
     {
@@ -279,13 +283,18 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
 
     tmp32 = strm->device()->pos();
 
-    while (strm->device()->pos() < strm->device()->size())
+    // Typed arrays follow until the end of the record.  In a record cut off inside an
+    // array, the items read completely before the cut are kept and the partial one is not.
+    while (strm->device()->pos() < strm->device()->size()
+           && strm->status() == QDataStream::Ok)
     {
         quint8 msgType;
         quint16 count;
         *strm >> msgType;
         *strm >> count;
         *strm >> tmp16; //Discard next byte
+        if (strm->status() != QDataStream::Ok)
+            break;
 
         switch (msgType)
         {
@@ -295,6 +304,8 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
             for (int i = 0; i < count; i++)
             {
                 *strm >> tmp32;
+                if (strm->status() != QDataStream::Ok)
+                    break;
                 MessageItem32 msg(msgType, tmp32);
                 this->DataMessages32.append(msg);
             }
@@ -311,6 +322,8 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
                 *strm >> b1;
                 *strm >> b2;
                 *strm >> b3;
+                if (strm->status() != QDataStream::Ok)
+                    break;
                 MessageItem24 msg(msgType, b1, b2, b3);
                 this->DataMessages24.append(msg);
             }
@@ -322,6 +335,8 @@ void BmcUsrSession::ReadHistoricSession(QDataStream* strm)
             for (int i = 0; i < count; i++)
             {
                 *strm >> tmp16;
+                if (strm->status() != QDataStream::Ok)
+                    break;
                 MessageItem16 msg(msgType, tmp16);
                 this->DataMessages16.append(msg);
             }
@@ -577,8 +592,11 @@ BmcWaveformPacket::BmcWaveformPacket(char* buffer)
     this->TidalVolume = packetStruct->TidalVolume;
     this->MinuteVentilation = packetStruct->MinuteVentilation / 10.0f;
     this->RespiratoryRate = packetStruct->RespiratoryRate;
-    const bool validIERatio = packetStruct->IERatio >= 0 && packetStruct->IERatio <= 100;
-    this->IERatio = validIERatio ? 100 - IERatioLookup[packetStruct->IERatio] : 0;
+    // The table covers raw values 0 to 99, all that the cards checked hold; any other
+    // value reads as 0 rather than past the table.
+    const bool ieInTable = packetStruct->IERatio >= 0
+                           && packetStruct->IERatio < static_cast<int>(std::size(IERatioLookup));
+    this->IERatio = ieInTable ? 100 - IERatioLookup[packetStruct->IERatio] : 0;
     this->Timestamp = QDateTime(QDate(packetStruct->Year, packetStruct->Month, packetStruct->Day), QTime(packetStruct->Hour, packetStruct->Minute, packetStruct->Second));
 
 
@@ -602,7 +620,7 @@ BmcWaveformPacket::BmcWaveformPacket(char* buffer)
     this->Raw.MinuteVentilation = packetStruct->MinuteVentilation;
     this->Raw.RespiratoryRate = packetStruct->RespiratoryRate;
     this->Raw.IERatioMapped = static_cast<qint16>(
-                validIERatio
+                ieInTable
                               ? 100 - IERatioLookup[packetStruct->IERatio]
                                   : 0);
     this->Raw.Timestamp = QDateTime(QDate(packetStruct->Year, packetStruct->Month, packetStruct->Day), QTime(packetStruct->Hour, packetStruct->Minute, packetStruct->Second));
@@ -692,17 +710,26 @@ BmcMachineInfo BmcData::ReadMachineInfo()
    BmcMachineInfo info;
 
    QFile usrFile(this->usrFilePath);
-   if (!usrFile.open(QIODevice::ReadOnly)) return info;
+   if (!usrFile.open(QIODevice::ReadOnly))
+       return info;
+
+   // Each field is 32 bytes, text up to the first NUL.  A field filled to the end has no
+   // NUL, so the text stops at the field's end; a file too short for the field gives none.
    const auto readField = [&usrFile](qint64 offset) {
-       if (!usrFile.seek(offset)) return QString();
+       if (!usrFile.seek(offset))
+           return QString();
        QByteArray field = usrFile.read(32);
-       if (field.size() != 32) return QString();
-       const qsizetype terminator = field.indexOf('\0');
-       if (terminator >= 0) field.truncate(terminator);
+       if (field.size() != 32)
+           return QString();
+       const qsizetype nul = field.indexOf('\0');
+       if (nul >= 0)
+           field.truncate(nul);
        return QString::fromLatin1(field).trimmed();
    };
+
    info.SerialNumber = readField(0x2d);
    info.Model = readField(0x2296);
+
    return info;
 }
 
@@ -948,7 +975,11 @@ void BmcData::ReadIdxFile()
     while (file.pos() < file.size())
     {
         auto arr = file.read(512);
-        if (arr.size() != 512) break;
+        // A file cut off inside a packet ends the index at the last whole packet.
+        if (arr.size() != 512) {
+            qDebug() << "ReadIdxFile: stopping at a short final packet of" << arr.size() << "bytes";
+            break;
+        }
         QBuffer buf(&arr);
         buf.open(QIODevice::ReadOnly);
         QDataStream strmPacket(&buf);
@@ -962,14 +993,16 @@ void BmcData::ReadIdxFile()
             break;
         }
 
-        //Go back to the start of the packet and read the machine settings in it
+        //Go back to the start of the packet and read the machine settings in it.  Entries
+        //and settings are kept in pairs, so an entry whose settings cannot be read ends
+        //the index too.
         buf.seek(0);
         try {
             BmcMachineSettings settings(&strmPacket);
             this->AllIdxEntries.append(entry);
             this->AllMachineSettings.append(settings);
-        } catch (const std::invalid_argument &error) {
-            qWarning() << "BmcData: invalid settings in index, stopping:" << error.what();
+        } catch (const std::invalid_argument &e) {
+            qDebug() << "ReadIdxFile: stopping at unreadable settings:" << e.what();
             break;
         }
     }

@@ -11,10 +11,11 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QObject>
 #include <QtEndian>
 #include <algorithm>
 
-// Format: the RS01 format notes (O2Rig, verified on the owner's device), §2.
+// Format: Notes/Formats/Oximeters/CONTEC_RS01.md.
 
 namespace {
 
@@ -42,6 +43,7 @@ double real(const QByteArray &b, int at, int len, bool *ok)
     return v;
 }
 
+// The reasons are shown to the user in the wizard's list, so they are translatable.
 RS01Header invalid(const QString &why)
 {
     RS01Header h;
@@ -95,10 +97,10 @@ int RS01Header::indexOf(const QString &label) const
 
 RS01Header rs01ParseHeader(const QByteArray &hd)
 {
-    if (hd.size() < kHeaderMin) return invalid(QStringLiteral("header too short (%1 bytes)").arg(hd.size()));
+    if (hd.size() < kHeaderMin) return invalid(QObject::tr("header too short (%1 bytes)").arg(hd.size()));
     RS01Header h;
     h.start = QDateTime::fromString(text(hd, 22, 14), QStringLiteral("yyyyMMddHHmmss"));
-    if (!h.start.isValid()) return invalid(QStringLiteral("no start time in the header"));
+    if (!h.start.isValid()) return invalid(QObject::tr("no start time in the header"));
     bool ok = true;
     h.segHeaderBytes = number(hd, 116, 4, &ok);
     h.recordsPerSeg = number(hd, 120, 4, &ok);
@@ -106,8 +108,8 @@ RS01Header rs01ParseHeader(const QByteArray &hd)
     h.prefixBytes = number(hd, 128, 4, &ok);
     h.suffixBytes = number(hd, 132, 4, &ok);
     const int ns = number(hd, 136, 2, &ok);
-    if (!ok || ns < 1 || ns > 16) return invalid(QStringLiteral("unreadable record layout in the header"));
-    if (hd.size() < kHeaderMin + ns * kPerSignalBytes) return invalid(QStringLiteral("header too short for %1 signals").arg(ns));
+    if (!ok || ns < 1 || ns > 16) return invalid(QObject::tr("unreadable record layout in the header"));
+    if (hd.size() < kHeaderMin + ns * kPerSignalBytes) return invalid(QObject::tr("header too short for %1 signals").arg(ns));
     const int base = kHeaderMin;
     for (int i = 0; i < ns; ++i) {
         RS01Signal s;
@@ -123,7 +125,7 @@ RS01Header rs01ParseHeader(const QByteArray &hd)
         h.channels << s;
     }
     if (!ok || h.segHeaderBytes < 3 || h.recordsPerSeg < 1 || h.recordSeconds < 1 || h.prefixBytes < 4 || h.recordBytes() <= 0)
-        return invalid(QStringLiteral("unreadable signal description in the header"));
+        return invalid(QObject::tr("unreadable signal description in the header"));
     h.valid = true;
     return h;
 }
@@ -135,7 +137,7 @@ RS01Recording rs01ReadRecording(const QString &folder)
     r.name = hdPath.isEmpty() ? QFileInfo(folder).fileName() : QFileInfo(hdPath).completeBaseName();
     QFile hdFile(hdPath);
     if (hdPath.isEmpty() || !hdFile.open(QIODevice::ReadOnly)) {
-        r.error = QStringLiteral("no header (.HD) in %1").arg(QFileInfo(folder).fileName());
+        r.error = QObject::tr("no header (.HD) in %1").arg(QFileInfo(folder).fileName());
         return r;
     }
     r.header = rs01ParseHeader(hdFile.readAll());
@@ -190,29 +192,35 @@ RS01Recording rs01ReadRecording(const QString &folder)
     }
     std::stable_sort(raw.begin(), raw.end(), [](const RawRecord &a, const RawRecord &b) { return a.second < b.second; });
     if (raw.isEmpty()) {
-        r.error = segs.isEmpty() ? QStringLiteral("no segments (.SEG)") : QStringLiteral("no readable records");
+        r.error = segs.isEmpty() ? QObject::tr("no segments (.SEG)") : QObject::tr("no readable records");
         return r;
-    }
-
-    // the flow's zero: the recording's median (not mid-scale)
-    const int flowIndex = h.indexOf(QStringLiteral("Flow"));
-    double flowZero = 0;
-    if (flowIndex >= 0) {
-        QVector<int> all;
-        for (const RawRecord &rec : raw) all << rec.values[flowIndex];
-        std::nth_element(all.begin(), all.begin() + all.size() / 2, all.end());
-        flowZero = all[all.size() / 2];
     }
 
     const qint64 start = h.start.toMSecsSinceEpoch();
     for (int s = 0; s < ns; ++s) {
         const RS01Signal &sig = h.channels[s];
         const double scale = (sig.physMax - sig.physMin) / (sig.digMax - sig.digMin);
-        const bool isFlow = s == flowIndex;
         // SpO2 or pulse at 0: no signal
         const bool zeroIsGap = sig.label.compare(QStringLiteral("SpO2"), Qt::CaseInsensitive) == 0
                             || sig.label.compare(QStringLiteral("PR"), Qt::CaseInsensitive) == 0;
         const double interval = 1000.0 * h.recordSeconds / sig.samplesPerRecord;
+        // The flow is the cannula's pressure as the sensor read it: its resting level is the
+        // sensor's own offset, not 0, and breathing in lowers it. It is given as a CPAP gives its
+        // flow: 0 at rest and breathing in upwards. The resting level is the recording's median
+        // count (one whole count for all of it, so each value stays a whole step of the header's
+        // scale and the recorded value is rest - value); nothing is smoothed.
+        const bool isFlow = sig.label.compare(QStringLiteral("Flow"), Qt::CaseInsensitive) == 0;
+        int rest = 0;
+        if (isFlow) {
+            QVector<int> all;
+            for (const RawRecord &rec : raw) all += rec.values[s];
+            if (!all.isEmpty()) {
+                auto mid = all.begin() + (all.size() - 1) / 2;
+                std::nth_element(all.begin(), mid, all.end());
+                rest = *mid;
+                r.flowRest = sig.physMin + (rest - sig.digMin) * scale;
+            }
+        }
         QVector<RS01Run> &runs = r.runs[sig.label];
         bool open = false;     // a run goes on while each sample comes when the last one said it would
         double expect = 0;
@@ -227,8 +235,8 @@ RS01Recording rs01ReadRecording(const QString &folder)
                 if (!open || qAbs(t - expect) > interval / 2) runs.append(RS01Run { qint64(t), interval, {} });
                 open = true;
                 expect = t + interval;
-                runs.last().samples << (isFlow ? float(-(d - flowZero) * scale)   // inspiration (lower values) positive
-                                               : float(sig.physMin + (d - sig.digMin) * scale));
+                // the header's own scaling; the flow from its resting level, breathing in upwards
+                runs.last().samples << (isFlow ? float((rest - d) * scale) : float(sig.physMin + (d - sig.digMin) * scale));
             }
         }
     }

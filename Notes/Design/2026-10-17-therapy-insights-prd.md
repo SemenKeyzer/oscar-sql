@@ -239,8 +239,8 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   - No comparison when either side has fewer nights than the minimum-days pref in §6.
 - **Gate:** CPAP days with event data.
 - **Surface:** Insights page, "Since the latest settings change": what changed, a bar chart
-  of each night's AHI on both sides of the change with each side's AHI as a line, the
-  label, the difference and its interval, and a link to Statistics for earlier changes.
+  of each night's AHI on both sides of the change with each side's AHI as a line (hovering a
+  bar shows its date and AHI; clicking it opens that night in Daily), the label, the difference and its interval, and a link to Statistics for earlier changes.
 - **Accept:** synthetic data with identical distributions → label is "within variation".
   Halving the rate across 30 + 30 nights → "lower". A period of 3 nights → no comparison.
   5 + 5 short nights at the same rate → "unclear".
@@ -281,7 +281,8 @@ are suggestions; the data-driven test in §8.1 replaces most of them.
   Keep the thresholds as named constants that could become preferences.
 - **Gate:** each flag only where its channel exists.
 - **Surface:** Insights page, "Nights to read with care": nights with each flag over the
-  page's 90 days.
+  page's 90 days. Each reason lists its nights, newest first, as links that open the night in
+  Daily; at most 6 are shown until "Show all".
 - **Accept:** each flag fires on its synthetic case and stays silent on a clean night.
 - **Test:** `testQualityFlags*`.
 

@@ -113,6 +113,11 @@ class Overview : public QWidget
     OverviewPresets::Preset currentPreset() const { return m_presets.preset(); }
     void showPreset(OverviewPresets::Preset preset);
 
+    //! First day of the date range the page shows (as last given to setRange())
+    QDate rangeStart() const { return uiStartDate; }
+    //! Last day of the date range the page shows (as last given to setRange())
+    QDate rangeEnd() const { return uiEndDate; }
+
     /*! \brief Create an overview graph, adding it to the overview gGraphView object
         \param QString name  The title of the graph
         \param QString units The units of measurements to show in the popup */

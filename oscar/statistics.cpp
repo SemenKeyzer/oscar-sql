@@ -38,6 +38,7 @@ server= red 30+
 #include "doctorreport.h"
 #include "SleepLib/analysis/analysis_service.h"
 #include "SleepLib/analysis/oxi_analyzer.h"
+#include "pdfpaper.h"
 #include <QScopedValueRollback>
 #include "cprogressbar.h"
 #include "SleepLib/common.h"
@@ -2294,6 +2295,8 @@ void Statistics::printReport(QWidget * parent) {
     QString filename = p_pref->Get("{home}/") + name + "_" + p_profile->user->userName() + "_" + datestr + ".pdf";
 
     printer.setOutputFileName(filename);
+    // this dialog writes a PDF file by default: start it on the paper chosen in Preferences
+    printer.setPageSize(PdfPaper::pageSize(PdfPaper::fromInt(AppSetting->pdfPageSize())));
 #endif
 
     printer.setPrintRange(QPrinter::AllPages);

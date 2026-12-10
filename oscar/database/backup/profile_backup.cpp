@@ -18,9 +18,8 @@
 #include "../database_schema.h"
 #include "../../version.h"
 #include "../../zip.h"
-#include "../../SleepLib/preferences.h"
-#include "../../SleepLib/profiles.h"
 #include "../../SleepLib/machine_common.h"
+#include "../../SleepLib/preferences.h"
 
 // p_pref is the global Preferences object (defined in SleepLib/profiles.cpp).
 // We need it to resolve the canonical Profiles directory path, using the same
@@ -33,18 +32,19 @@ extern Preferences *p_pref;
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QRandomGenerator>
+#include <QRegularExpression>
 #include <QSet>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QSqlRecord>
 #include <QStandardPaths>
-#include <QSaveFile>
 #include <QTemporaryDir>
 #include <QTextStream>
 #include <QDebug>
-#include <QRegularExpression>
 
 #include <functional>
 
@@ -94,106 +94,85 @@ static QString hashSqlDirectory(const QString& dirPath)
 }
 
 /*!
- * \brief Returns the value to export for one column of one row in privacy mode.
+ * \brief What an edited export does with one row.
  *
- * \param column  Column name.
- * \param value   Stored value.
- * \param row     The whole row (positioned), for transforms that need other columns.
- * \return The value to write; a null QVariant is written as NULL.
+ * \a row holds the row's values by column name and may be changed (QSqlRecord::setValue,
+ * QSqlRecord::setNull).  Return false to leave the row out of the export.
  */
-using PrivacyTransform = std::function<QVariant(const QString& column,
-                                                const QVariant& value,
-                                                const QSqlQuery& row)>;
+using RowEdit = std::function<bool(QSqlRecord& row)>;
 
 /*!
- * \brief Write a privacy-redacted SQL INSERT file for a single table.
+ * \brief Write a SQL INSERT file for a table, passing every row through \a edit first.
  *
- * Each value passes through \a transform before it is written.  \c profile_id
- * is always written as the \c @PROFILE_ID@ restore placeholder.  Values are
- * formatted by SqlExporter::escapeValue(), exactly like a normal export, so that
- * backslashes and line breaks survive the round trip through restore.
+ * The \c profile_id column (if present) is written as the \c @PROFILE_ID@ placeholder.
+ * Values are formatted by SqlExporter::escapeValue(), as an ordinary export formats them,
+ * so that a backslash or a line break in a value comes back unchanged from a restore and
+ * every statement stays on one line.
  *
  * \param db          Live database connection.
  * \param tableName   Table to read.
  * \param whereClause SQL WHERE body (no keyword).
- * \param transform   Per-value redaction.
+ * \param edit        Changes a row, or leaves it out.
  * \param outputFile  Destination .sql file path.
  * \return true on success.
  */
-static bool exportPrivacyTable(QSqlDatabase& db,
-                                const QString& tableName,
-                                const QString& whereClause,
-                                const PrivacyTransform& transform,
-                                const QString& outputFile)
+static bool exportEditedTable(QSqlDatabase& db,
+                              const QString& tableName,
+                              const QString& whereClause,
+                              const RowEdit& edit,
+                              const QString& outputFile)
 {
-    qDebug() << "profile_backup::exportPrivacyTable entered" << tableName;
     QSqlQuery query(db);
     if (!query.exec(QString("SELECT * FROM %1 WHERE %2").arg(tableName, whereClause))) {
-        qWarning() << "exportPrivacyTable:" << tableName << query.lastError().text();
+        qWarning() << "exportEditedTable:" << tableName << query.lastError().text();
         return false;
     }
 
     QFile file(outputFile);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        qWarning() << "exportPrivacyTable: cannot open" << outputFile;
+        qWarning() << "exportEditedTable: cannot open" << outputFile;
         return false;
     }
 
     QTextStream out(&file);
-    const QSqlRecord rec = query.record();
-    const int colCount = rec.count();
-
-    QStringList colNames;
-    for (int i = 0; i < colCount; ++i) {
-        colNames << rec.fieldName(i);
-    }
-
     const SqlExporter formatter;
     while (query.next()) {
-        QStringList vals;
-        for (int i = 0; i < colCount; ++i) {
-            const QString& col = colNames.at(i);
-            if (col == QLatin1String("profile_id")) {
-                // Restore placeholder — written without quotes, not as a SQL literal.
-                vals << QStringLiteral("@PROFILE_ID@");
-            } else {
-                vals << formatter.escapeValue(transform(col, query.value(i), query), false);
-            }
+        QSqlRecord row = query.record();
+        if (!edit(row)) {
+            continue;
+        }
+        QStringList names;
+        QStringList values;
+        for (int i = 0; i < row.count(); ++i) {
+            const QString name = row.fieldName(i);
+            names << name;
+            // The restore placeholder is written without quotes, not as a SQL literal.
+            values << (name == QLatin1String("profile_id")
+                           ? QStringLiteral("@PROFILE_ID@")
+                           : formatter.escapeValue(row.value(i), false));
         }
         out << "INSERT INTO " << tableName
-            << " (" << colNames.join(", ")
-            << ") VALUES (" << vals.join(", ") << ");\n";
+            << " (" << names.join(", ")
+            << ") VALUES (" << values.join(", ") << ");\n";
     }
     return true;
 }
 
-//! PrivacyTransform that blanks \a nullColumns and keeps everything else.
-static PrivacyTransform blankColumns(const QStringList& nullColumns)
+//! A RowEdit that writes the columns \a names as NULL and keeps every row.
+static RowEdit blankColumns(const QStringList& names)
 {
-    const QSet<QString> nullSet(nullColumns.begin(), nullColumns.end());
-    return [nullSet](const QString& col, const QVariant& value, const QSqlQuery&) {
-        return nullSet.contains(col) ? QVariant() : value;
+    return [names](QSqlRecord& row) {
+        for (const QString& name : names) {
+            if (row.contains(name)) {
+                row.setNull(name);
+            }
+        }
+        return true;
     };
 }
 
-//! True if \a value looks like a file-system path on this or another computer.
-static bool looksLikeLocalPath(const QString& value)
-{
-    static const QRegularExpression pathLike(
-        QStringLiteral("^(/|~|\\\\\\\\|[A-Za-z]:[\\\\/])"));
-    return pathLike.match(value).hasMatch();
-}
-
-/*!
- * \brief Write a privacy-redacted SQL INSERT file for the profile_preferences table.
- *
- * Blanks the value of rows that hold personal data: the user and doctor details,
- * the user name, and folder paths ("Last…Path" keys, or any value that looks
- * like a path — these contain the computer account name).
- */
-static bool exportPrivacyPreferences(QSqlDatabase& db,
-                                      const QString& whereClause,
-                                      const QString& outputFile)
+//! Preference keys whose value is personal information; privacy mode blanks the value.
+static bool isPersonalPreference(const QString& key)
 {
     static const QSet<QString> kPersonalKeys = {
         // UserInfo keys (STR_UI_*)
@@ -207,27 +186,53 @@ static bool exportPrivacyPreferences(QSqlDatabase& db,
         QStringLiteral("DoctorEmail"), QStringLiteral("DoctorPractice"),
         QStringLiteral("DoctorAddress"), QStringLiteral("DoctorPatientID")
     };
-
-    const PrivacyTransform transform =
-        [](const QString& col, const QVariant& value, const QSqlQuery& row) -> QVariant {
-            if (col != QLatin1String("value")) return value;
-            const QString key = row.value(QStringLiteral("key")).toString();
-            const bool personal = kPersonalKeys.contains(key)
-                || (key.startsWith(QLatin1String("Last")) && key.endsWith(QLatin1String("Path")))
-                || looksLikeLocalPath(value.toString());
-            return personal ? QVariant() : value;
-        };
-    return exportPrivacyTable(db, QStringLiteral("profile_preferences"), whereClause,
-                              transform, outputFile);
+    return kPersonalKeys.contains(key);
 }
 
-//! Stable stand-in for a device serial number in shared packages.
-static QString pseudonymSerial(const QString& serial)
+/*!
+ * \brief True if a preference holds a folder or file path on the user's computer.
+ *
+ * Such a path usually contains the computer account name.  The remembered folders are
+ * the "Last...Path" keys (STR_PREF_LastCPAPPath and the like); any other value that starts
+ * like an absolute path (a drive letter, a UNC share, "/" or "~/") counts as well, so a
+ * key added later is covered.
+ */
+static bool isPathPreference(const QString& key, const QString& value)
 {
-    if (serial.isEmpty()) return serial;
-    return QStringLiteral("anon-")
-         + QString::fromLatin1(QCryptographicHash::hash(serial.toUtf8(), QCryptographicHash::Sha256)
-                                   .toHex().left(10));
+    if (key.startsWith(QLatin1String("Last")) && key.endsWith(QLatin1String("Path"))) {
+        return true;
+    }
+    static const QRegularExpression pathLike(QStringLiteral(R"(^([A-Za-z]:[\\/]|\\\\|/|~/))"));
+    return pathLike.match(value).hasMatch();
+}
+
+/*!
+ * \brief The \c properties JSON of a device with its serial number replaced.
+ *
+ * Only an entry whose whole value is \a serial is changed; text that merely contains it
+ * (a model name, say, when the serial is short) is left alone.
+ *
+ * \param json     The stored JSON object, as text.
+ * \param serial   The device's serial number.
+ * \param standIn  What replaces it.
+ * \return The JSON to export: \a json itself if nothing matched; a null string if \a json
+ *         is not a JSON object, since it cannot then be shown to be free of the serial.
+ */
+static QString replaceSerialInProperties(const QString& json, const QString& serial, const QString& standIn)
+{
+    const QJsonDocument doc = QJsonDocument::fromJson(json.toUtf8());
+    if (!doc.isObject()) {
+        return QString();
+    }
+    QJsonObject properties = doc.object();
+    bool changed = false;
+    for (auto it = properties.begin(); it != properties.end(); ++it) {
+        if (it.value().isString() && it.value().toString().trimmed() == serial) {
+            it.value() = standIn;
+            changed = true;
+        }
+    }
+    return changed ? QString::fromUtf8(QJsonDocument(properties).toJson(QJsonDocument::Compact)) : json;
 }
 
 // ---------------------------------------------------------------------------
@@ -294,6 +299,21 @@ void ProfileBackup::setPrivacyMode(bool enable)
     m_privacyMode = enable;
 }
 
+void ProfileBackup::setNeutralProfileName(bool enable)
+{
+    m_neutralName = enable;
+}
+
+void ProfileBackup::setReplaceSerials(bool enable)
+{
+    m_replaceSerials = enable;
+}
+
+void ProfileBackup::setExcludeJournal(bool enable)
+{
+    m_excludeJournal = enable;
+}
+
 void ProfileBackup::setIncludeSDData(bool include)
 {
     m_includeSDData = include;
@@ -350,6 +370,7 @@ bool ProfileBackup::createBackup()
     m_backupSize       = 0;
     m_uncompressedSize = 0;
     m_cancelRequested.store(false);
+    m_serialStandIns.clear();
 
     emit progressChanged(5, QStringLiteral("Validating profile..."));
 
@@ -566,8 +587,10 @@ bool ProfileBackup::validateProfile()
  *
  * Exports: profiles, user_info, doctor_info, profile_preferences, graph_layouts,
  * profile_channel_overrides, channels_legacy, channel_options.
- * When privacy mode is active, personal fields in user_info and doctor_info
- * are replaced with NULL via exportPrivacyTable().
+ * When privacy mode is active, personal fields in user_info and doctor_info and the
+ * personal rows of profile_preferences are written as NULL, and the preferences that
+ * hold a folder path are left out (exportEditedTable()).  A neutral profile name
+ * replaces the real one in the profiles row.
  * All profile_id values are written as the @PROFILE_ID@ placeholder.
  */
 bool ProfileBackup::exportProfileMetadata(const QString& tempDir)
@@ -575,15 +598,14 @@ bool ProfileBackup::exportProfileMetadata(const QString& tempDir)
     const QString dbDir = tempDir + QStringLiteral("/database");
     qDebug() << "ProfileBackup::exportProfileMetadata for dir" << dbDir;
 
-    // profiles — keyed by id, no profile_id column.  In privacy mode the user
-    // name (often the person's real name) and the folder built from it are
-    // replaced by a neutral name; restore rebuilds the folder from the name.
+    // profiles — keyed by id, no profile_id column.  A share replaces the name (often the
+    // person's own) and the folder built from it; restore takes the name from the manifest.
     {
         SqlExporter exp;
-        if (m_privacyMode) {
+        if (m_neutralName) {
             exp.setColumnPlaceholders({
-                {"username",    "'" + privacyUsername() + "'"},
-                {"data_folder", "'%PROFDIR%/" + privacyUsername() + "'"}});
+                {"username",    QLatin1Char('\'') + neutralProfileName() + QLatin1Char('\'')},
+                {"data_folder", QStringLiteral("'%PROFDIR%/") + neutralProfileName() + QLatin1Char('\'')}});
         }
         const QString where = QString("id = %1").arg(m_profileId);
         if (!exp.exportTable("profiles", where, dbDir + "/profiles.sql")) {
@@ -600,9 +622,9 @@ bool ProfileBackup::exportProfileMetadata(const QString& tempDir)
         QSqlDatabase db = DatabaseManager::instance().database();
         const QStringList nullCols = {
             "dob", "first_name", "last_name", "address", "phone",
-            "email", "country", "height", "gender", "password_hash"
+            "email", "country", "height", "gender"
         };
-        if (!exportPrivacyTable(db, "user_info", pidWhere, blankColumns(nullCols),
+        if (!exportEditedTable(db, "user_info", pidWhere, blankColumns(nullCols),
                                 dbDir + "/user_info.sql")) {
             m_errorMessage = QStringLiteral("Failed to export user_info (privacy mode)");
             return false;
@@ -623,7 +645,7 @@ bool ProfileBackup::exportProfileMetadata(const QString& tempDir)
         const QStringList nullCols = {
             "name", "phone", "email", "practice_name", "address", "patient_id"
         };
-        if (!exportPrivacyTable(db, "doctor_info", pidWhere, blankColumns(nullCols),
+        if (!exportEditedTable(db, "doctor_info", pidWhere, blankColumns(nullCols),
                                 dbDir + "/doctor_info.sql")) {
             m_errorMessage = QStringLiteral("Failed to export doctor_info (privacy mode)");
             return false;
@@ -638,11 +660,30 @@ bool ProfileBackup::exportProfileMetadata(const QString& tempDir)
     }
     if (checkCancelled()) return false;
 
-    // profile_preferences — privacy mode blanks the value of personal key rows.
-    if (m_privacyMode) {
+    // profile_preferences — privacy mode blanks the value of personal key rows and leaves
+    // out the rows that hold a folder path (a blank path would still count as remembered,
+    // where a missing one falls back to the Documents folder).  With serials replaced, the
+    // serial of the last card imported is left out too.
+    if (m_privacyMode || m_replaceSerials) {
         QSqlDatabase db = DatabaseManager::instance().database();
-        if (!exportPrivacyPreferences(db, pidWhere,
-                                      dbDir + "/profile_preferences.sql")) {
+        const bool privacy = m_privacyMode;
+        const bool replaceSerials = m_replaceSerials;
+        const RowEdit edit = [privacy, replaceSerials](QSqlRecord& row) {
+            const QString key = row.value(QStringLiteral("key")).toString();
+            if (replaceSerials && key == QLatin1String("LastSDCardSerial")) {
+                return false;
+            }
+            if (privacy) {
+                if (isPersonalPreference(key)) {
+                    row.setNull(QStringLiteral("value"));
+                } else if (isPathPreference(key, row.value(QStringLiteral("value")).toString())) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        if (!exportEditedTable(db, "profile_preferences", pidWhere, edit,
+                               dbDir + "/profile_preferences.sql")) {
             m_errorMessage = QStringLiteral("Failed to export profile_preferences (privacy mode)");
             return false;
         }
@@ -730,28 +771,30 @@ bool ProfileBackup::exportMachinesAndSessions(const QString& tempDir)
     const QString dbDir = tempDir + QStringLiteral("/database");
 
     // ---- machines ---------------------------------------------------------
-    // Without SD card data the package has no use for real serial numbers, so a
-    // privacy package replaces them (and any copy inside the properties JSON)
-    // with stable stand-ins.  With SD card data they must stay: the card folders
-    // are named after them, and the card files carry the serial number anyway.
-    if (m_privacyMode && !m_includeSDData) {
+    if (m_replaceSerials) {
+        // Each serial number gets a stand-in, in its own column and in the property that
+        // repeats it.
         QSqlDatabase db = DatabaseManager::instance().database();
-        const PrivacyTransform transform =
-            [](const QString& col, const QVariant& value, const QSqlQuery& row) -> QVariant {
-                const QString serial = row.value(QStringLiteral("serial_number")).toString();
-                if (col == QLatin1String("serial_number")) {
-                    return value.isNull() ? value : QVariant(pseudonymSerial(serial));
+        const RowEdit edit = [this](QSqlRecord& row) {
+            const QString serial = row.value(QStringLiteral("serial_number")).toString();
+            if (serial.isEmpty()) {
+                return true;
+            }
+            const QString standIn = serialStandIn(serial);
+            row.setValue(QStringLiteral("serial_number"), standIn);
+            const QString properties = row.value(QStringLiteral("properties")).toString();
+            if (!properties.isEmpty()) {
+                const QString replaced = replaceSerialInProperties(properties, serial, standIn);
+                if (replaced.isNull()) {
+                    row.setNull(QStringLiteral("properties"));
+                } else {
+                    row.setValue(QStringLiteral("properties"), replaced);
                 }
-                if (col == QLatin1String("properties") && !value.isNull() && !serial.isEmpty()) {
-                    QString props = value.toString();
-                    props.replace(serial, pseudonymSerial(serial));
-                    return props;
-                }
-                return value;
-            };
-        if (!exportPrivacyTable(db, "machines", machineWhereClause(), transform,
-                                dbDir + "/machines.sql")) {
-            m_errorMessage = QStringLiteral("Failed to export machines (privacy mode)");
+            }
+            return true;
+        };
+        if (!exportEditedTable(db, "machines", machineWhereClause(), edit, dbDir + "/machines.sql")) {
+            m_errorMessage = QStringLiteral("Failed to export machines (serial numbers replaced)");
             return false;
         }
     } else {
@@ -939,8 +982,8 @@ bool ProfileBackup::createManifest(const QString& tempDir, QJsonObject& manifest
                              .arg(profileQ.lastError().text());
         return false;
     }
-    const QString username   = m_privacyMode ? privacyUsername() : profileQ.value(0).toString();
-    const QString dataFolder = m_privacyMode ? QStringLiteral("%PROFDIR%/") + privacyUsername()
+    const QString username   = m_neutralName ? neutralProfileName() : profileQ.value(0).toString();
+    const QString dataFolder = m_neutralName ? QStringLiteral("%PROFDIR%/") + neutralProfileName()
                                              : profileQ.value(1).toString();
     const QString status     = profileQ.value(2).toString();
 
@@ -1035,76 +1078,76 @@ bool ProfileBackup::createManifest(const QString& tempDir, QJsonObject& manifest
  *   database/machines.sql
  *   ... (one .sql per exported table)
  *
- * Writes to m_backupPath which must already be set by createBackup().
+ * Writes to m_backupPath which must already be set by createBackup().  The package is
+ * written to "<m_backupPath>.part" beside it and renamed only when complete, so a failed
+ * or cancelled backup never leaves a partial file under the backup's name, and a file
+ * already there keeps its contents until the new package is whole.
+ *
+ * Cancel is checked between the parts of the package and, through ZipFile's progress
+ * reports, after each file and every few MB of a large one.
  */
 bool ProfileBackup::createPackage(const QString& tempDir)
 {
-    // Write to a side file and move it into place only when the archive is
-    // complete.  Writing straight to m_backupPath would truncate an existing
-    // backup of the same name at once, and a cancelled or failed run (a full
-    // disk while adding SD card data) would leave a partial package behind that
-    // still looks valid.
-    const QString partPath = QDir(tempDir).filePath(QStringLiteral("package.part"));
+    const QString partPath = m_backupPath + QStringLiteral(".part");
+    QFile::remove(partPath);   // left by a backup that was interrupted
 
     ZipFile zip;
-    if (!zip.Open(partPath)) {
-        m_errorMessage = QString("Cannot create backup package: %1").arg(m_backupPath);
-        return false;
-    }
-    auto fail = [&](const QString& message) {
+    connect(&zip, &ZipFile::setProgressValue, this, [this, &zip](int) {
+        if (m_cancelRequested.load()) {
+            zip.abort();
+        }
+    });
+
+    // Ends a failed or cancelled package: the partial file is removed.
+    auto fail = [this, &zip, &partPath](const QString& message) {
         zip.Close();
         QFile::remove(partPath);
-        m_errorMessage = message;
+        m_errorMessage = m_cancelRequested.load() ? QStringLiteral("Operation cancelled.") : message;
         return false;
     };
 
+    if (!zip.Open(partPath)) {
+        return fail(QString("Cannot create backup package: %1").arg(partPath));
+    }
+
     const QString manifestPath = tempDir + QStringLiteral("/manifest.json");
-    if (!zip.AddFile(manifestPath, QStringLiteral("manifest.json"))) {
+    if (!zip.AddFile(manifestPath, QStringLiteral("manifest.json")) || checkCancelled()) {
         return fail(QStringLiteral("Failed to add manifest.json to package"));
     }
 
     const QString dbPath = tempDir + QStringLiteral("/database");
-    if (!zip.AddDirectory(dbPath, QStringLiteral("database"))) {
+    if (!zip.AddDirectory(dbPath, QStringLiteral("database")) || zip.aborted() || checkCancelled()) {
         return fail(QStringLiteral("Failed to add database directory to package"));
     }
 
     // Add the profile's on-disk SD card data (only for "Everything" backups).
     if (m_includeSDData && !m_profileDataDir.isEmpty() && QDir(m_profileDataDir).exists()) {
         emit progressChanged(92, QStringLiteral("Adding SD card data (may take several minutes)..."));
-        if (!zip.AddDirectory(m_profileDataDir, QStringLiteral("sddata"))) {
+        if (!zip.AddDirectory(m_profileDataDir, QStringLiteral("sddata")) || zip.aborted()
+            || checkCancelled()) {
             return fail(QStringLiteral("Failed to add SD card data to package"));
         }
-    }
-    if (checkCancelled()) {
-        return fail(m_errorMessage);
     }
 
     zip.Close();
 
-    UnzipFile validation;
-    if (!validation.Open(partPath)) {
-        m_errorMessage = QStringLiteral("Could not verify the completed package.");
+    if (!QFile::exists(partPath)) {
+        m_errorMessage = QString("Package file was not created: %1").arg(partPath);
         return false;
     }
-    validation.Close();
 
-    QFile source(partPath);
-    QSaveFile destination(m_backupPath);
-    if (!source.open(QIODevice::ReadOnly) || !destination.open(QIODevice::WriteOnly)) {
-        m_errorMessage = QStringLiteral("Could not write the package file %1").arg(m_backupPath);
+    // Put the finished package in place of any file of the same name.
+    if (QFile::exists(m_backupPath) && !QFile::remove(m_backupPath)) {
+        QFile::remove(partPath);
+        m_errorMessage = QString("Cannot replace the existing file: %1").arg(m_backupPath);
         return false;
     }
-    while (!source.atEnd()) {
-        if (checkCancelled()) return false;
-        const QByteArray block = source.read(1024 * 1024);
-        if (block.isEmpty() || destination.write(block) != block.size()) {
-            m_errorMessage = QStringLiteral("Could not write the package file %1").arg(m_backupPath);
-            return false;
-        }
+    if (!QFile::rename(partPath, m_backupPath)) {
+        // The .part file is the complete backup; it is kept so that nothing is lost.
+        m_errorMessage = QString("Cannot rename the finished backup %1 to %2").arg(partPath, m_backupPath);
+        return false;
     }
-    if (destination.commit()) return true;
-    m_errorMessage = QStringLiteral("Could not publish the package file %1").arg(m_backupPath);
-    return false;
+    return true;
 }
 
 /*!
@@ -1195,22 +1238,15 @@ QString ProfileBackup::buildSessionDateFilter() const
         return QString();
     }
 
-    // An OSCAR day starts at the profile's day-split time (noon unless changed in
-    // Preferences).  The open profile's setting is used when it is the one being
-    // exported; otherwise the default applies.
-    QTime split(12, 0, 0);
-    if (p_profile && p_profile->session && p_profile->getDatabaseId() == m_profileId) {
-        split = p_profile->session->daySplitTime();
-    }
-
     QStringList parts;
     if (m_startDate.isValid()) {
-        const qint64 epoch = QDateTime(m_startDate, split, Qt::LocalTime).toMSecsSinceEpoch();
+        // OSCAR day startDate begins at noon local time on that calendar date.
+        const qint64 epoch = QDateTime(m_startDate, QTime(12, 0, 0), Qt::LocalTime).toMSecsSinceEpoch();
         parts << QString("start_time >= %1").arg(epoch);
     }
     if (m_endDate.isValid()) {
-        // The last day ends at the split time on the following calendar day.
-        const qint64 epoch = QDateTime(m_endDate.addDays(1), split, Qt::LocalTime).toMSecsSinceEpoch();
+        // OSCAR day endDate ends at noon local time the following calendar day.
+        const qint64 epoch = QDateTime(m_endDate.addDays(1), QTime(12, 0, 0), Qt::LocalTime).toMSecsSinceEpoch();
         parts << QString("start_time < %1").arg(epoch);
     }
     return parts.join(QStringLiteral(" AND "));
@@ -1219,9 +1255,7 @@ QString ProfileBackup::buildSessionDateFilter() const
 QString ProfileBackup::machineWhereClause() const
 {
     QString where = QString("profile_id = %1").arg(m_profileId);
-    if (m_privacyMode) {
-        // The journal holds free-text notes, bookmarks, weight and the like:
-        // personal, and never needed to look at someone's therapy data.
+    if (m_excludeJournal) {
         where += QString(" AND machine_type <> %1").arg(int(MT_JOURNAL));
     }
     return where;
@@ -1229,8 +1263,7 @@ QString ProfileBackup::machineWhereClause() const
 
 QString ProfileBackup::sessionWhereClause() const
 {
-    QString where = QString("machine_id IN (SELECT id FROM machines WHERE %1)")
-                        .arg(machineWhereClause());
+    QString where = QString("machine_id IN (SELECT id FROM machines WHERE %1)").arg(machineWhereClause());
     const QString dateFilter = buildSessionDateFilter();
     if (!dateFilter.isEmpty()) {
         where += QStringLiteral(" AND ") + dateFilter;
@@ -1241,10 +1274,25 @@ QString ProfileBackup::sessionWhereClause() const
     return where;
 }
 
-QString ProfileBackup::privacyUsername() const
+QString ProfileBackup::neutralProfileName() const
 {
-    // Matches the "p<id>" used in share file names.
+    // The same "p<id>" the Share dialog puts in the file name.
     return QStringLiteral("p%1").arg(m_profileId);
+}
+
+QString ProfileBackup::serialStandIn(const QString& serial)
+{
+    auto it = m_serialStandIns.constFind(serial);
+    if (it != m_serialStandIns.constEnd()) {
+        return it.value();
+    }
+    // Random, so it cannot be worked back to the serial and differs from package to package.
+    QString standIn;
+    do {
+        standIn = QStringLiteral("anon-%1").arg(QRandomGenerator::system()->generate(), 8, 16, QLatin1Char('0'));
+    } while (m_serialStandIns.values().contains(standIn));
+    m_serialStandIns.insert(serial, standIn);
+    return standIn;
 }
 
 /*!

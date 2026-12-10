@@ -1,5 +1,7 @@
 /* PDF Report Dialog
  *
+ * File -> Combined PDF Report: picks the period and the sections and writes one PDF.
+ *
  * Copyright (c) 2026 The OSCAR Team
  *
  * This file is subject to the terms and conditions of the GNU General Public
@@ -23,11 +25,13 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrl>
 #include <QVBoxLayout>
 
 #include "Graphs/gGraphView.h"
+#include "SleepLib/appsettings.h"
 #include "SleepLib/profiles.h"
 #include "SleepLib/progressdialog.h"
 #include "daily.h"
@@ -43,6 +47,16 @@ QWidget *indented(QLayout *layout)
     layout->setContentsMargins(24, 0, 0, 0);
     w->setLayout(layout);
     return w;
+}
+
+// The graphs of gv a printed report shows: those visible and with data.
+int printedGraphs(gGraphView *gv)
+{
+    int count = 0;
+    for (int i = 0; gv && i < gv->size(); ++i) {
+        if ((*gv)[i]->visible() && !(*gv)[i]->isEmpty()) ++count;
+    }
+    return count;
 }
 
 } // namespace
@@ -240,6 +254,7 @@ void PdfReportDialog::update()
     const PdfReportOptions o = options();
     for (auto it = m_presetButtons.cbegin(); it != m_presetButtons.cend(); ++it) it.value()->setChecked(o.matches(it.key()));
     const bool custom = o.period == PdfReportOptions::Custom;
+    m_personal->setEnabled(AppSetting->showPersonalData());
     m_from->setEnabled(custom);
     m_to->setEnabled(custom);
     for (QAbstractButton *b : m_nights->buttons()) b->setEnabled(o.daily);
@@ -274,16 +289,25 @@ void PdfReportDialog::reject()
     if (!m_writing) QDialog::reject();
 }
 
+QString PdfReportDialog::suggestedFileName(const QDate &from, const QDate &to, const QString &userName)
+{
+    const QString dates = from == to ? from.toString(Qt::ISODate)
+                                     : tr("%1 to %2").arg(from.toString(Qt::ISODate), to.toString(Qt::ISODate));
+    QString name = userName.trimmed().isEmpty() ? tr("OSCAR report %1").arg(dates)
+                                                : tr("OSCAR report %1 %2").arg(userName.trimmed(), dates);
+    // what Windows, the strictest of the three, refuses in a file name
+    name.replace(QRegularExpression(QStringLiteral("[\\\\/:*?\"<>|\\x00-\\x1f]")), QStringLiteral("_"));
+    return name + QStringLiteral(".pdf");
+}
+
 void PdfReportDialog::create()
 {
     if (m_writing) return;
     const PdfReportOptions o = options();
     const QPair<QDate, QDate> range = o.range(m_lastNight);
     // no name in the file name when the report leaves it out
-    const QString from = range.first.toString(QStringLiteral("dd.MM"));
-    const QString to = range.second.toString(QStringLiteral("dd.MM.yyyy"));
-    const QString name = o.personalData ? tr("CPAP report %1 %2–%3.pdf").arg(p_profile->user->userName(), from, to)
-                                        : tr("CPAP report %1–%2.pdf").arg(from, to);
+    const QString name = suggestedFileName(range.first, range.second,
+        o.personalData && AppSetting->showPersonalData() ? p_profile->user->userName() : QString());
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
     const QString path = QFileDialog::getSaveFileName(this, tr("Save PDF Report"), folder + QLatin1Char('/') + name,
                                                       tr("PDF files (*.pdf)"));
@@ -304,6 +328,7 @@ void PdfReportDialog::create()
     const bool written = writer.write(o, m_lastNight, path, &progress, &error);
     for (QWidget *w : controls) if (!w->isWindow()) w->setEnabled(true);
     m_writing = false;
+    update();   // the enabling the choices call for, not everything
     progress.allowClose();
     progress.close();
     if (!written) {

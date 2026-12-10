@@ -46,6 +46,10 @@ public:
     //! \brief Renders the graph to the QPainter object
     virtual void paint(QPainter &painter, gGraph &graph, const QRegion &region);
 
+    //! \brief This chart makes a day's bars in paint(), not populate(): the day has data
+    //! when it has a session paint() would draw
+    bool dayHasData(Day *day, int idx) override;
+
     virtual Layer * Clone() {
         gSessionTimesChart * sc = new gSessionTimesChart();
         gSummaryChart::CloneInto(sc);

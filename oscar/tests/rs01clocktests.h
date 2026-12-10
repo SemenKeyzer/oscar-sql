@@ -11,20 +11,27 @@
 
 #include "tests/AutoTest.h"
 
-//! \brief Tests for the RS01's HID commands (identify, set clock) and its replies.
+//! \brief Tests for the RS01's HID commands (identify, set clock), its replies, and the exchange.
 class RS01ClockTests : public QObject
 {
     Q_OBJECT
 
 private slots:
+    void initTestCase();
+    void cleanupTestCase();
     void testChecksum();
     void testIdentifyCommand();
     void testClockCommand();
     void testClockYearRange();
     void testReplies();
+    void testAwaitReplyWithinDeadline();
     void testErrorTexts();
     void testClockTimeRounded();
-    void testAwaitReplyWithinDeadline();
+    void testSetterSetsClock();
+    void testSetterOnlyAnRS01();
+    void testSetterNoReplyAndBadReply();
+private:
+    class QCoreApplication *m_app = nullptr;
 };
 DECLARE_TEST(RS01ClockTests)
 

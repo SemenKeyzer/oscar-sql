@@ -12,7 +12,7 @@ We recommend leaving OSCAR 1.x installed until you are satisfied that OSCAR 2.0 
 
 When you start OSCAR 2.0 for the first time, it will offer to convert your existing `OSCAR_Data` folder into the new `OSCAR20_Data` format. This is the easiest way to get started — all your OSCAR 1.x data will be preserved and converted.
 
-If you prefer to migrate selectively, you can import individual OSCAR 1.x profiles at any time using *File / Profiles / Import from OSCAR...*.
+If you prefer to migrate selectively, you can import individual OSCAR 1.x profiles at any time using *File / Profiles / Import from OSCAR 1.x...*.
 
 After migration, the overall structure you are familiar with is preserved: there is still a Profiles directory with a subdirectory for each profile, machine subdirectories within each profile, and SD card backups in the Backup directory.
 

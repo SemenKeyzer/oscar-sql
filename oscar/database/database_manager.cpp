@@ -117,7 +117,7 @@ bool DatabaseManager::initialize(const QString& databasePath)
     // Configure database settings
     if (!configureConnection(m_database)) {
         qCritical() << "DatabaseManager::initialize: Failed to configure database settings";
-        close();
+        closeLocked();
         return false;
     }
 
@@ -126,7 +126,7 @@ bool DatabaseManager::initialize(const QString& databasePath)
         qDebug() << "DatabaseManager::initialize: Creating new database schema";
         if (!DatabaseSchema::createSchema(m_database)) {
             qCritical() << "DatabaseManager::initialize: Failed to create database schema";
-            close();
+            closeLocked();
             return false;
         }
     } else {
@@ -153,7 +153,7 @@ bool DatabaseManager::initialize(const QString& databasePath)
                 "OSCAR will now close.")
                 .arg(currentVersion)
                 .arg(DatabaseSchema::CURRENT_SCHEMA_VERSION));
-            close();
+            closeLocked();
             return false;
         }
 
@@ -350,7 +350,17 @@ bool DatabaseManager::finishInitialization()
 void DatabaseManager::close()
 {
     QMutexLocker locker(&m_mutex);
+    closeLocked();
+}
 
+/*
+ * Body of close(), for callers that already hold m_mutex
+ *
+ * initialize() needs this on its failure paths: m_mutex is not recursive, so
+ * calling close() there would deadlock the calling thread (GitLab #496).
+ */
+void DatabaseManager::closeLocked()
+{
     if (m_database.isOpen()) {
         // Update query-planner statistics before closing. PRAGMA optimize is
         // lightweight (analyses only tables with stale stats) and takes effect

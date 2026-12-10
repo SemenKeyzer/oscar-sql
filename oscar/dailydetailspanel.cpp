@@ -381,7 +381,8 @@ QWidget *DailyDetailsPanel::statisticsCard(const DailyDetails::Statistics &stati
     grid->setVerticalSpacing(1);
     const QStringList headings = { STR_TR_Channel, STR_TR_Min, statistics.midName, statistics.percName, statistics.maxName };
     for (int c = 0; c < headings.size(); ++c) {
-        QLabel *l = label(headings[c], Theme::Role::Ink2, table, true);
+        // Full-strength ink: bold in the dimmer Ink2 reads as lighter than the rows in dark mode
+        QLabel *l = label(headings[c], Theme::Role::Ink, table, true);
         if (c > 0) l->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         grid->addWidget(l, 0, c);
     }
@@ -407,9 +408,13 @@ QWidget *DailyDetailsPanel::statisticsCard(const DailyDetails::Statistics &stati
         eg->setContentsMargins(0, 6, 0, 0);
         eg->setVerticalSpacing(1);
         int er = 0;
+        // As on the Classic page: time in apnea and over the leak redline are headed in bold,
+        // the ramp times not, and the values are plain
+        const QStringList plain = { classic(QT_TRANSLATE_NOOP("Daily", "Total ramp time")),
+                                    classic(QT_TRANSLATE_NOOP("Daily", "Time outside of ramp")) };
         for (const auto &extra : statistics.extras) {
-            eg->addWidget(label(extra.first, Theme::Role::Ink, extras, false, true), er, 0);
-            QLabel *value = label(extra.second, Theme::Role::Ink, extras, true);
+            eg->addWidget(label(extra.first, Theme::Role::Ink, extras, !plain.contains(extra.first), true), er, 0);
+            QLabel *value = label(extra.second, Theme::Role::Ink, extras);
             value->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
             eg->addWidget(value, er, 1);
             ++er;

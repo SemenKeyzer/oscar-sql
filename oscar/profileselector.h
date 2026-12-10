@@ -80,6 +80,9 @@ class MySortFilterProxyModel2:public QSortFilterProxyModel
 class ProfileSelector : public QWidget
 {
     Q_OBJECT
+#ifdef UNITTEST_MODE
+    friend class ProfileSelectorTests;
+#endif
 
 public:
     explicit ProfileSelector(QWidget *parent = 0);
@@ -97,6 +100,20 @@ public:
     /// Returns the username of the currently highlighted (single-clicked) profile,
     /// or an empty string if nothing is selected.
     QString selectedProfileName() const;
+
+    /*! @brief Makes sure the named profile is loaded, so that it can be opened or edited.
+
+        A profile that is in the database but whose folder is missing is not loaded when
+        OSCAR starts (Profiles::Load()). The folder only holds the backup copies of SD cards
+        made during import, so OSCAR can carry on with an empty one, but the user may still
+        have the old folder somewhere. This looks for the folder again and, if it is still
+        missing, asks whether to create an empty one. It shows the question and any error
+        message itself. Never call it in batch mode.
+
+        @param name The profile's name, as listed.
+        @return true if the profile is in Profiles::profiles on return; false if the user
+                cancelled or the profile could not be loaded. */
+    bool ensureProfileLoaded(const QString &name);
 
 protected:
     //! @brief Re-applies the theme when the system's light/dark palette changes.
@@ -131,7 +148,13 @@ private:
     //!        application palette, if they changed since the last call.
     void applyTheme();
 
-    QString getProfileDiskInfo(Profile *profile);
+    //! @brief Builds the disk usage table of the named profile: the size of its card backups
+    //!        ("missing" when its folder does not exist) and the size of the database, which
+    //!        is always given. Works for a profile that is not loaded.
+    QString getProfileDiskInfo(const QString &name);
+    //! @brief Sets the disk usage label for the named profile from the current show/hide
+    //!        state: the "show" link alone, or the "hide" link followed by the usage table.
+    void updateDiskSpaceInfo(const QString &name);
     QString formatSize(qint64 size);
     //! @brief Returns the user's full name formatted according to the current locale's conventions.
     //! Translators may override the format string "%1, %2" (last, first) to "%2 %1" (first last).
@@ -158,6 +181,9 @@ private:
     bool restoringSort = false;
 
     bool showDiskUsage;
+    //! Name of the profile the information panel shows; empty when it shows none. Not
+    //! always the current row: updateProfileHighlight() fills the panel for the open profile.
+    QString m_panelProfile;
 
     //! Palette colours the current stylesheet was built from (see applyTheme()).
     QString m_themeKey;

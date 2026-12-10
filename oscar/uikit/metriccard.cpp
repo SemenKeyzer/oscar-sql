@@ -180,6 +180,7 @@ MetricCard::MetricCard(QWidget *parent)
     layout->addWidget(m_value);
 
     m_sub = makeLabel(QString(), Theme::font(1.0), Theme::Role::Ink2, this, true);
+    m_sub->hide();      // an empty label would still take a line; setSubtitle() shows it
     layout->addWidget(m_sub);
 
     m_extra = new QVBoxLayout();

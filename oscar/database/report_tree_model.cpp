@@ -81,23 +81,66 @@ void ReportTreeModel::loadChildren(qint64 parentId, QStandardItem* parentItem)
 }
 
 /*
+ * Text of the "SystemReports" context in the user's language. The English texts are
+ * listed for lupdate in exports/system_report_strings.cpp.
+ */
+static QString systemReportText(const QString& text)
+{
+    if (text.isEmpty()) {
+        return text;
+    }
+    return QCoreApplication::translate("SystemReports", text.toUtf8().constData());
+}
+
+/*
+ * Name to show: translated for OSCAR's own nodes, as stored for the user's
+ */
+QString ReportTreeModel::displayName(const ReportTreeNode& node)
+{
+    // The User root has source "user", but its name is OSCAR's, not the user's.
+    if (node.source == "system" || node.nodeType == "root") {
+        return systemReportText(node.name);
+    }
+    return node.name;
+}
+
+/*
+ * Description to show: translated for system nodes, as stored for the user's
+ */
+QString ReportTreeModel::displayDescription(const ReportTreeNode& node)
+{
+    if (node.source == "system") {
+        return systemReportText(node.description);
+    }
+    return node.description;
+}
+
+/*
+ * Node to store for a copy. A copy that leaves the System branch keeps the texts the user
+ * saw, since user nodes are shown as stored.
+ */
+ReportTreeNode ReportTreeModel::nodeForCopy(const ReportTreeNode& sourceNode, qint64 newParentId,
+                                            const QString& newSource)
+{
+    ReportTreeNode newNode = sourceNode;
+    newNode.id = 0;  // Will be assigned by database
+    newNode.parentId = newParentId;
+    newNode.source = newSource;
+    if (sourceNode.source == "system" && newSource != "system") {
+        newNode.name = displayName(sourceNode);
+        newNode.description = displayDescription(sourceNode);
+    }
+    return newNode;
+}
+
+/*
  * Create a QStandardItem for a tree node
  */
 QStandardItem* ReportTreeModel::createNodeItem(const ReportTreeNode& node)
 {
-    // Translate names and descriptions for system nodes; show user nodes as-is
-    QString displayName = node.name;
-    QString displayDesc = node.description;
-    if (node.source == "system") {
-        displayName = QCoreApplication::translate("SystemReports",
-                          node.name.toUtf8().constData());
-        if (!node.description.isEmpty()) {
-            displayDesc = QCoreApplication::translate("SystemReports",
-                              node.description.toUtf8().constData());
-        }
-    }
+    const QString displayDesc = displayDescription(node);
 
-    QStandardItem* item = new QStandardItem(displayName);
+    QStandardItem* item = new QStandardItem(displayName(node));
 
     // Set icon based on node type
     item->setIcon(iconForNode(node.nodeType, node.source));
@@ -356,11 +399,8 @@ qint64 ReportTreeModel::copyNodeRecursive(QStandardItem* sourceItem, qint64 newP
     }
     
     // Create copy in database
-    ReportTreeNode newNode = sourceNode;
-    newNode.id = 0;  // Will be assigned by database
-    newNode.parentId = newParentId;
-    newNode.source = newSource;
-    
+    ReportTreeNode newNode = nodeForCopy(sourceNode, newParentId, newSource);
+
     qint64 newId = m_repository.create(newNode);
     if (newId == 0) {
         return 0;

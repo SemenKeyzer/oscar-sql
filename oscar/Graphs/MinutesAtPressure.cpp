@@ -187,21 +187,21 @@ QString timeString(EventDataType milliSeconds) {
     s = 60*modf(s/60000,&m);
     m = 60*modf(m/60,&h );
 
-   // These string are existing translations
-    static const char* TR_TIME_FMT_S        =" (%3 sec)"  ;
-    static const char* TR_TIME_FMT_MS       =" (%2 min, %3 sec)"  ;
-    static const char* TR_TIME_FMT_HMS      ="%1 hours, %2 minutes and %3 seconds" ;
-
+    // The strings are written out here, not held in variables, so that lupdate finds them.
+    // The two short ones are also used by the event flag tooltips (gFlagsLine.cpp), in the
+    // same context, so they share a translation. The long one is a string of its own here:
+    // the Welcome page has the same text, but in its own context.
     if (m>0) {
         if (h<=0) {
-            return QObject::tr(TR_TIME_FMT_MS).arg(m,0,'f',0).arg(s,0,'f',0);
+            return QObject::tr(" (%2 min, %3 sec)").arg(m,0,'f',0).arg(s,0,'f',0);
         } else {
-            return QString(" (%1)").arg(QObject::tr(TR_TIME_FMT_HMS).arg(h,0,'f',0).arg(m,0,'f',0).arg(s,2,'f',0));
+            return QString(" (%1)").arg(QObject::tr("%1 hours, %2 minutes and %3 seconds")
+                                        .arg(h,0,'f',0).arg(m,0,'f',0).arg(s,2,'f',0));
         }
     } else if (s<3 && s>0.01) {
-        return QObject::tr(TR_TIME_FMT_S).arg(s,1,'f',1);
+        return QObject::tr(" (%3 sec)").arg(s,1,'f',1);
     }
-    return QObject::tr(TR_TIME_FMT_S).arg(s,0,'f',0);
+    return QObject::tr(" (%3 sec)").arg(s,0,'f',0);
 }
 
 

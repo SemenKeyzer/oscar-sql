@@ -8,11 +8,17 @@
 
 #include "rs01clocktests.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
-#include <QElapsedTimer>
+#include <QSet>
+#include <functional>
+#include <QSignalSpy>
+#include <QTimer>
 #include <QThread>
+#include <QElapsedTimer>
 #include "SleepLib/loader_plugins/rs01_clock.h"
-#include "SleepLib/loader_plugins/rs01_hid.h"
+#include "SleepLib/loader_plugins/rs01_clocksetter.h"
+#include "SleepLib/viatomble/viatomble_link.h"
 
 namespace {
 
@@ -28,7 +34,44 @@ QByteArray padded(const QByteArray &b)
     return b + QByteArray(64 - b.size(), '\0');
 }
 
+// A device on the other end: answers each command it is sent with what answer() gives (nothing
+// for an empty answer), as the USB link does, a little later.
+class FakeRS01 : public ViatomBle::Link
+{
+  public:
+    std::function<QList<QByteArray>(const QByteArray &)> answer;
+    QList<QByteArray> sent;
+    void send(const QByteArray &frame) override
+    {
+        sent << frame;
+        const QList<QByteArray> replies = answer ? answer(frame) : QList<QByteArray>();
+        QTimer::singleShot(1, this, [this, replies]() {
+            for (const QByteArray &r : replies) emit dataReceived(r);
+        });
+    }
+};
+
+const QByteArray kIdentifyReply = QByteArray("\xF1", 1) + QByteArray("RS01    ") + QByteArray("\x77", 1);
+
 } // namespace
+
+// The exchange runs on timers and signals: an application for them, if no test made one yet.
+void RS01ClockTests::initTestCase()
+{
+    if (QCoreApplication::instance() == nullptr) {
+        static int argc = 1;
+        static char name[] = "test";
+        static char *argv[] = { name, nullptr };
+        m_app = new QCoreApplication(argc, argv);
+    }
+    qRegisterMetaType<RS01ClockSetter::Error>();
+}
+
+void RS01ClockTests::cleanupTestCase()
+{
+    delete m_app;
+    m_app = nullptr;
+}
 
 // The checksum the device uses (and checks): command and parameters, 7 bits.
 void RS01ClockTests::testChecksum()
@@ -79,22 +122,17 @@ void RS01ClockTests::testReplies()
 // Each way setting the clock can fail has its own words; "not found" says how to connect it.
 void RS01ClockTests::testErrorTexts()
 {
+    using E = RS01ClockSetter::Error;
     QSet<QString> texts;
-    for (RS01Hid::Error e : { RS01Hid::Error::NotAvailable, RS01Hid::Error::NotFound, RS01Hid::Error::CannotOpen,
-                              RS01Hid::Error::NotRS01, RS01Hid::Error::NoReply, RS01Hid::Error::BadReply,
-                              RS01Hid::Error::BadTime }) {
-        const QString t = RS01Hid::errorText(e);
+    for (E e : { E::NotAvailable, E::NotFound, E::NoPermission, E::CannotOpen, E::NotRS01, E::NoReply, E::BadReply, E::BadTime }) {
+        const QString t = RS01ClockSetter::errorText(e);
         QVERIFY(!t.isEmpty());
         texts.insert(t);
     }
-    QCOMPARE(texts.size(), 7);
-    QVERIFY(RS01Hid::errorText(RS01Hid::Error::BadTime).contains(QStringLiteral("2127")));   // the computer's date, not the device
-    QVERIFY(RS01Hid::errorText(RS01Hid::Error::NotFound).contains(QStringLiteral("before")));
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-    QVERIFY(RS01Hid::available());
-#else
-    QVERIFY(!RS01Hid::available());
-#endif
+    QCOMPARE(texts.size(), 8);
+    QVERIFY(RS01ClockSetter::errorText(E::BadTime).contains(QStringLiteral("2127")));   // the computer's date, not the device
+    QVERIFY(RS01ClockSetter::errorText(E::NotFound).contains(QStringLiteral("before")));
+    QVERIFY(RS01ClockSetter::errorText(E::None).isEmpty());
 }
 
 // The device keeps whole seconds and starts the one it is given: the time sent is the nearest
@@ -107,8 +145,86 @@ void RS01ClockTests::testClockTimeRounded()
     QCOMPARE(rs01ClockTime(base), base);
 }
 
-// Waiting for a reply: one deadline for the whole exchange, unrelated reports let pass, and when no
-// accepted reply comes the last unrelated one is what the device said (not "no reply").
+// The whole exchange: asked what it is, an RS01 is given the time of that moment and confirms it.
+void RS01ClockTests::testSetterSetsClock()
+{
+    FakeRS01 dev;
+    dev.answer = [](const QByteArray &cmd) {
+        // something unrelated first: it is let pass
+        if (quint8(cmd.at(0)) == 0x81) return QList<QByteArray> { padded(bytes({ 0xF4, 0x00, 0x74 })), padded(kIdentifyReply) };
+        return QList<QByteArray> { padded(bytes({ 0xF3, 0x00, 0x73 })) };
+    };
+    RS01ClockSetter setter(&dev, nullptr);
+    QSignalSpy done(&setter, &RS01ClockSetter::finished);
+    const QDateTime before = QDateTime::currentDateTime();
+    setter.start();
+    QVERIFY(setter.isBusy());
+    QVERIFY(done.wait(2000));
+    QVERIFY(!setter.isBusy());
+    QCOMPARE(done.first().at(0).toBool(), true);
+    const QDateTime setTo = done.first().at(1).toDateTime();
+    QVERIFY(qAbs(before.msecsTo(setTo)) < 2000);
+    QCOMPARE(setTo.time().msec(), 0);
+    QCOMPARE(dev.sent.size(), 2);
+    QCOMPARE(dev.sent[0], rs01IdentifyCommand());
+    QCOMPARE(dev.sent[1], rs01ClockCommand(setTo));   // the time it reports is the time it sent
+    QCOMPARE(dev.sent[1].size(), 64);
+}
+
+// A device that is not an RS01 (another Contec model on the same commands) is never given the time.
+void RS01ClockTests::testSetterOnlyAnRS01()
+{
+    FakeRS01 dev;
+    dev.answer = [](const QByteArray &) {
+        return QList<QByteArray> { padded(bytes({ 0xF1 }) + QByteArray("50F     ") + bytes({ 0x00 })) };
+    };
+    RS01ClockSetter setter(&dev, nullptr);
+    setter.setReplyTimeout(100);
+    QSignalSpy done(&setter, &RS01ClockSetter::finished);
+    setter.start();
+    QVERIFY(done.wait(2000));
+    QCOMPARE(done.first().at(0).toBool(), false);
+    QCOMPARE(done.first().at(2).value<RS01ClockSetter::Error>(), RS01ClockSetter::Error::NotRS01);
+    QCOMPARE(dev.sent.size(), 1);   // the clock command was not sent
+}
+
+// Silence, and a reply that is not the confirmation, each say so.
+void RS01ClockTests::testSetterNoReplyAndBadReply()
+{
+    {
+        FakeRS01 dev;
+        RS01ClockSetter setter(&dev, nullptr);
+        setter.setReplyTimeout(100);
+        QSignalSpy done(&setter, &RS01ClockSetter::finished);
+        setter.start();
+        QVERIFY(done.wait(2000));
+        QCOMPARE(done.first().at(2).value<RS01ClockSetter::Error>(), RS01ClockSetter::Error::NoReply);
+    }
+    {
+        FakeRS01 dev;
+        dev.answer = [](const QByteArray &cmd) {
+            if (quint8(cmd.at(0)) == 0x81) return QList<QByteArray> { padded(kIdentifyReply) };
+            return QList<QByteArray> { padded(bytes({ 0xF0, 0x70 })) };   // "unknown command"
+        };
+        RS01ClockSetter setter(&dev, nullptr);
+        setter.setReplyTimeout(100);
+        QSignalSpy done(&setter, &RS01ClockSetter::finished);
+        setter.start();
+        QVERIFY(done.wait(2000));
+        QCOMPARE(done.first().at(0).toBool(), false);
+        QCOMPARE(done.first().at(2).value<RS01ClockSetter::Error>(), RS01ClockSetter::Error::BadReply);
+        // and it can be tried again
+        dev.answer = [](const QByteArray &cmd) {
+            if (quint8(cmd.at(0)) == 0x81) return QList<QByteArray> { padded(kIdentifyReply) };
+            return QList<QByteArray> { padded(bytes({ 0xF3, 0x00, 0x73 })) };
+        };
+        done.clear();
+        setter.start();
+        QVERIFY(done.wait(2000));
+        QCOMPARE(done.first().at(0).toBool(), true);
+    }
+}
+
 void RS01ClockTests::testAwaitReplyWithinDeadline()
 {
     const QByteArray other = padded(bytes({ 0xF4, 0x00, 0x74 }));

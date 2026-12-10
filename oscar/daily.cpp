@@ -206,6 +206,7 @@ void Daily::setSidebarVisible(bool visible)
 }
 
 #include "combocheckdelegate.h"
+#include "combostayopen.h"
 
 Daily::Daily(QWidget *parent,gGraphView * shared)
     :QWidget(parent), ui(new Ui::Daily)
@@ -694,6 +695,9 @@ Daily::Daily(QWidget *parent,gGraphView * shared)
     auto *comboDelegate = new ComboCheckDelegate(this);
     ui->graphCombo->view()->setItemDelegate(comboDelegate);
     ui->eventsCombo->view()->setItemDelegate(new ComboCheckDelegate(this));
+    // Switching a row leaves the list open; each combo box owns its filter
+    new ComboStayOpenFilter(ui->graphCombo);
+    new ComboStayOpenFilter(ui->eventsCombo);
 
     ui->splitter->setVisible(false);
 
@@ -1371,6 +1375,8 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
 
             // number of digits required for count depends on total for day
             int numDigits = ceil(log10(day->count(code)+1));
+            // A span is stored at its end with its length in seconds
+            const bool isSpan = schema::channel[code].type() == schema::SPAN;
 
             // Now we go through the event list for the *session* (not for the day)
             for (int z=0;z<m.value().size();z++) {
@@ -1378,6 +1384,8 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
 
                 for (quint32 o=0;o<ev.count();o++) {
                     qint64 t=ev.time(o)+drift;
+                    const qint64 spanEnd = t;
+                    const qint64 spanStart = t - qint64(ev.raw(o)) * 1000;
 
                     if ((code == CPAP_CSR) || (code == CPAP_PB)) { // center it in the middle of span
                         t -= float(ev.raw(o) / 2.0) * 1000.0;
@@ -1400,6 +1408,10 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
                     a.append(s);
                     QTreeWidgetItem *item=new QTreeWidgetItem(a);
                     item->setData(0,Qt::UserRole,t_post_context);
+                    if (isSpan && spanEnd > spanStart) {
+                        item->setData(0, spanStartRole, spanStart);
+                        item->setData(0, spanEndRole, spanEnd);
+                    }
                     mcr->addChild(item);
 
                     // Similarly add entry for consolidated node
@@ -1408,6 +1420,10 @@ void Daily::UpdateEventsTree(QTreeWidget *tree,Day *day)
                         a_all.append(s_all);
                         EventTreeWidgetItem item_all=EventTreeWidgetItem(a_all);
                         item_all.setData(0,Qt::UserRole,t_post_context);
+                        if (isSpan && spanEnd > spanStart) {
+                            item_all.setData(0, spanStartRole, spanStart);
+                            item_all.setData(0, spanEndRole, spanEnd);
+                        }
                         all_events.append(item_all);
                     }
                 }
@@ -3181,27 +3197,34 @@ void Daily::on_treeWidget_itemClicked(QTreeWidgetItem *item, int )
     if (!g) return;
     QDateTime d;
     if (!item->data(0,Qt::UserRole).isNull()) {
-        int eventType = parent->type();
         qint64 time = item->data(0,Qt::UserRole).toLongLong();
-
-        // for events display 3 minutes before and 20 seconds after
-        // for start time skip abit before graph
-        // for end   time skip abut after graph
-
         qint64 period = qint64(p_profile->general->eventWindowSize())*60000L;  // eventwindowsize units  minutes
-        qint64 small  = period/10;
-
-        qint64 start,end;
-        if (eventType == eventTypeStart ) {
-            start = time - small;
-            end = time + period;
-        } else {
-            start = time - period;
-            end   = time + small;
-        }
-
-        GraphView->SetXBounds(start,end);
+        // Rows of span events carry the span, so that a long one is shown whole
+        const QPair<qint64, qint64> range = eventJumpRange(time, parent->type() == eventTypeStart,
+                                                           item->data(0, spanStartRole).toLongLong(),
+                                                           item->data(0, spanEndRole).toLongLong(), period);
+        GraphView->SetXBounds(range.first, range.second);
     }
+}
+
+QPair<qint64, qint64> Daily::eventJumpRange(qint64 time, bool afterTime,
+                                            qint64 spanStart, qint64 spanEnd, qint64 periodMs)
+{
+    const qint64 small = periodMs / 10;
+    qint64 start, end;
+    if (afterTime) {            // session start: a little before, the window after
+        start = time - small;
+        end   = time + periodMs;
+    } else {                    // events and session ends: the window before, a little after
+        start = time - periodMs;
+        end   = time + small;
+    }
+    if (spanEnd > spanStart) {
+        const qint64 margin = qMax(small, (spanEnd - spanStart) / 10);
+        start = qMin(start, spanStart - margin);
+        end   = qMax(end, spanEnd + margin);
+    }
+    return { start, end };
 }
 
 void Daily::on_treeWidget_itemSelectionChanged()
@@ -3774,7 +3797,9 @@ void Daily::on_graphCombo_activated(int index)
         } else {
             showGraph(index,nextOn,true);
         }
-        ui->graphCombo->showPopup();
+        // A click in the open list leaves it open (ComboStayOpenFilter). The wheel and arrow
+        // keys on the closed combo box also switch a row: open the list to show which.
+        if (!ui->graphCombo->view()->isVisible()) ui->graphCombo->showPopup();
     }
     ui->graphCombo->setCurrentIndex(0);
     setGraphText();
@@ -3907,7 +3932,8 @@ void Daily::on_eventsCombo_activated(int index)
                 ui->eventsCombo->model()->index(index, 0),
                 b ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
         }
-        ui->eventsCombo->showPopup();
+        // As for the Graphs list: only open the list when the row was switched with it closed
+        if (!ui->eventsCombo->view()->isVisible()) ui->eventsCombo->showPopup();
     }
 
     ui->eventsCombo->setCurrentIndex(0);

@@ -364,6 +364,8 @@ SOURCES += \
     sidebarstyle.cpp \
     rawdata.cpp \
     reports.cpp \
+    pdfpaper.cpp \
+    pdfreportcontents.cpp \
     pdfreportdialog.cpp \
     pdfreportoptions.cpp \
     pdfreportwriter.cpp \
@@ -496,6 +498,7 @@ SOURCES += \
     SleepLib/loader_plugins/rs01_clock.cpp \
     SleepLib/loader_plugins/rs01_hid.cpp \
     SleepLib/loader_plugins/rs01_reader.cpp \
+    SleepLib/loader_plugins/rs01_clocksetter.cpp \
     SleepLib/loader_plugins/mseries_loader.cpp \
     SleepLib/loader_plugins/prisma_loader.cpp \
     SleepLib/loader_plugins/prismavent_loader.cpp \
@@ -620,6 +623,7 @@ HEADERS  += \
     daily.h \
     scoringmenus.h \
     combocheckdelegate.h \
+    combostayopen.h \
     saveGraphLayoutSettings.h \
     overview.h \
     overviewpresets.h \
@@ -656,6 +660,8 @@ HEADERS  += \
     helpstrip.h \
 #    psettings.h \
     reports.h \
+    pdfpaper.h \
+    pdfreportcontents.h \
     pdfreportdialog.h \
     pdfreportoptions.h \
     pdfreportwriter.h \
@@ -814,6 +820,7 @@ HEADERS  += \
     SleepLib/loader_plugins/rs01_clock.h \
     SleepLib/loader_plugins/rs01_hid.h \
     SleepLib/loader_plugins/rs01_reader.h \
+    SleepLib/loader_plugins/rs01_clocksetter.h \
     SleepLib/loader_plugins/csvoximetry.h \
     importhandover.h \
     logger.h \
@@ -1136,6 +1143,8 @@ test {
         tests/channelconversiontests.cpp \
         tests/channelbackuptests.cpp \
         tests/profilerenametests.cpp \
+        tests/profileloadtests.cpp \
+        tests/profileselectortests.cpp \
         tests/machinepropertiestests.cpp \
         tests/portablemodetests.cpp \
         tests/sessionsplittests.cpp \
@@ -1148,25 +1157,36 @@ test {
         tests/summarystatisticstests.cpp \
         tests/doctorreporttests.cpp \
         tests/settingscomparisontests.cpp \
+        tests/htmlpagestests.cpp \
+        tests/pdfpapertests.cpp \
+        tests/pdfreportcontentstests.cpp \
+        tests/pdfreportoptionstests.cpp \
         tests/bmcsessionendstests.cpp \
         tests/clockdriftmigrationtests.cpp \
         tests/profilescantests.cpp \
         tests/bmcusrsessionstests.cpp \
+        tests/bmclegacyreadtests.cpp \
+        tests/edfreadertests.cpp \
+        tests/backuppackagetests.cpp \
+        tests/sharepackagetests.cpp \
+        tests/resventloadertests.cpp \
+        tests/restoresafetytests.cpp \
         tests/bmcpressurewavetests.cpp \
         tests/steadybreathingsettingstests.cpp \
         tests/oximetryeventstests.cpp \
         tests/oximetryrecalctests.cpp \
         tests/themetests.cpp \
+        tests/colorschemetests.cpp \
         tests/comparisontests.cpp \
         tests/welcomecardstests.cpp \
         tests/imagetrimtests.cpp \
         tests/profilepagetests.cpp \
         tests/profileimporttests.cpp \
-        tests/sharepackagetests.cpp \
-        tests/restoresafetytests.cpp \
         tests/statisticsstyletests.cpp \
         tests/sidebarstyletests.cpp \
         tests/buttontabstests.cpp \
+        tests/combostayopentests.cpp \
+        tests/stayopenmenutests.cpp \
         tests/overviewbarstests.cpp \
         tests/settingschangelinestests.cpp \
         tests/graphcardtests.cpp \
@@ -1174,7 +1194,9 @@ test {
         tests/summarylinestests.cpp \
         tests/overviewstatstests.cpp \
         tests/daylabelstests.cpp \
+        tests/reporttreenametests.cpp \
         tests/sessiongaptests.cpp \
+        tests/thresholdtimetests.cpp \
         tests/dailydetailstests.cpp \
         tests/bmcg3xsettingstests.cpp \
         tests/dv6eventtimetests.cpp \
@@ -1206,8 +1228,6 @@ test {
         tests/helppaneltests.cpp \
         tests/loaderrobustnesstests.cpp \
         tests/overviewpresetstests.cpp \
-        tests/htmlpagestests.cpp \
-        tests/pdfreportoptionstests.cpp \
         tests/analysischarttests.cpp \
         tests/quickaccesstests.cpp \
         tests/daytests.cpp
@@ -1243,6 +1263,8 @@ test {
         tests/channelconversiontests.h \
         tests/channelbackuptests.h \
         tests/profilerenametests.h \
+        tests/profileloadtests.h \
+        tests/profileselectortests.h \
         tests/machinepropertiestests.h \
         tests/portablemodetests.h \
         tests/sessionsplittests.h \
@@ -1255,25 +1277,36 @@ test {
         tests/summarystatisticstests.h \
         tests/doctorreporttests.h \
         tests/settingscomparisontests.h \
+        tests/htmlpagestests.h \
+        tests/pdfpapertests.h \
+        tests/pdfreportcontentstests.h \
+        tests/pdfreportoptionstests.h \
         tests/bmcsessionendstests.h \
         tests/clockdriftmigrationtests.h \
         tests/profilescantests.h \
         tests/bmcusrsessionstests.h \
+        tests/bmclegacyreadtests.h \
+        tests/edfreadertests.h \
+        tests/backuppackagetests.h \
+        tests/sharepackagetests.h \
+        tests/resventloadertests.h \
+        tests/restoresafetytests.h \
         tests/bmcpressurewavetests.h \
         tests/steadybreathingsettingstests.h \
         tests/oximetryeventstests.h \
         tests/oximetryrecalctests.h \
         tests/themetests.h \
+        tests/colorschemetests.h \
         tests/comparisontests.h \
         tests/welcomecardstests.h \
         tests/imagetrimtests.h \
         tests/profilepagetests.h \
         tests/profileimporttests.h \
-        tests/sharepackagetests.h \
-        tests/restoresafetytests.h \
         tests/statisticsstyletests.h \
         tests/sidebarstyletests.h \
         tests/buttontabstests.h \
+        tests/combostayopentests.h \
+        tests/stayopenmenutests.h \
         tests/overviewbarstests.h \
         tests/settingschangelinestests.h \
         tests/graphcardtests.h \
@@ -1281,7 +1314,9 @@ test {
         tests/summarylinestests.h \
         tests/overviewstatstests.h \
         tests/daylabelstests.h \
+        tests/reporttreenametests.h \
         tests/sessiongaptests.h \
+        tests/thresholdtimetests.h \
         tests/dailydetailstests.h \
         tests/bmcg3xsettingstests.h \
         tests/dv6eventtimetests.h \
@@ -1314,8 +1349,6 @@ test {
         tests/helppaneltests.h \
         tests/loaderrobustnesstests.h \
         tests/overviewpresetstests.h \
-        tests/htmlpagestests.h \
-        tests/pdfreportoptionstests.h \
         tests/analysischarttests.h \
         tests/quickaccesstests.h \
         tests/daytests.h

@@ -4,6 +4,7 @@
 #include <QDebug>
 #include <QMessageBox>
 #include <QCoreApplication>
+#include <initializer_list>
 
 #include "SleepLib/day.h"
 #include "SleepLib/loader_plugins/yuwell_loader.h"
@@ -67,8 +68,48 @@
  * Do not reject data based on model number (yet)
  */
 
-ChannelID Yuwell_Ramp;
-ChannelID Yuwell_Humidity;
+// Humidifier level. OSCAR's generic CPAP_HumidSetting is an empty channel (nothing
+// registers "HumidSet"), so, like the other loaders, this one has its own. It is
+// registered in YuwellLoader::initChannels(). Ramp time uses CPAP_RampTime.
+ChannelID Yuwell_Humidity = 0;
+
+// In the *s.bys settings records a level of 0xA5 means "automatic": there is no
+// number to report, so the setting is left out.
+static const int kYuwellAutoLevel = 0xA5;
+
+/*
+ * Per-minute event counts (formats B, C, D and E).
+ *
+ * The minute records hold how many events of each kind the device scored in that
+ * minute, not a flag: values of 2 and 3 occur, and on the cards with *s.bys
+ * summaries the session's OAI/CAI/HI totals equal the sums of the minute values in
+ * every session. So every counted event is added, each at the minute's timestamp,
+ * which is the finest resolution the device records.
+ *
+ * An apnea or hypopnea lasts at least 10 seconds, so no more than 6 of a kind fit
+ * in one minute. A record that claims more is not a minute record and is skipped
+ * whole. No such record occurs on the cards seen so far, now that the YH-580's
+ * minute log is read as the ring it is (reading straight on used to run into the
+ * file's "BBBB" footer); the check stays as a guard against damaged cards.
+ */
+static const int kYuwellMaxEventsPerMinute = 6;
+
+static bool yuwellPlausibleMinute(std::initializer_list<int> counts)
+{
+    for (int c : counts) {
+        if (c > kYuwellMaxEventsPerMinute) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static void yuwellAddMinuteEvents(EventList *list, qint64 time, int count)
+{
+    for (int k = 0; k < count; k++) {
+        list->AddEvent(time, 0);
+    }
+}
 
 
 bool YuwellFormatA::Detect() {
@@ -296,7 +337,7 @@ bool YuwellFormatA::OpenSession(Machine *mach, const QString & filename)
         }
 
         sess->settings[Yuwell_Humidity] = humidity_settings;
-        sess->settings[Yuwell_Ramp] = ramp_up_time;
+        sess->settings[CPAP_RampTime] = ramp_up_time;
 
         EventList *LK = sess->AddEventList(CPAP_LeakTotal, EVL_Event, 1);
         EventList *PR = sess->AddEventList(CPAP_Pressure, EVL_Event, 0.1F);
@@ -402,10 +443,9 @@ bool YuwellFormatB::Detect() {
     // Resolve where the data file actually is: directly in m_filePath, or in a
     // model-serial subfolder. This lets detection work from the parent folder too,
     // like every other Yuwell model - not only when pointed inside the .BYS folder.
-    QString dataFile = m_filePath + "/YHSD-NEW.BYS";
-    if (!QFile::exists(dataFile)) {
-        dataFile = m_filePath + "/" + model_serials.first() + "/YHSD-NEW.BYS";
-    }
+    // The subfolder need not be named after the serial (a card copied to a folder
+    // called "Yuwell 580", say), so use the folder the serial was actually read from.
+    QString dataFile = m_dataDirs.value(model_serials.first(), m_filePath) + "/YHSD-NEW.BYS";
     QFileInfo fi = QFileInfo(dataFile);
     if (fi.size() != 0x10000) { // Needs to be 64Kb in size
         return false;
@@ -422,6 +462,7 @@ QStringList YuwellFormatB::GetModelSerials() {
      * instead of a directory name. Much more source-of-truth
      */
     QStringList model_serials;
+    m_dataDirs.clear();
 
     // The .BYS files can be directly in m_filePath (SD root, or a model-serial
     // folder selected directly) or inside a model-serial subfolder when the user
@@ -463,6 +504,7 @@ QStringList YuwellFormatB::GetModelSerials() {
         if (model_serial.startsWith("YH")) {
             if (!model_serials.contains(model_serial)) {
                 model_serials << model_serial;
+                m_dataDirs[model_serial] = dirs.at(di);
             }
         } else {
             // Some models (e.g. the YH-560) store this serial field obfuscated,
@@ -471,6 +513,7 @@ QStringList YuwellFormatB::GetModelSerials() {
             QString dirName = QDir(dirs.at(di)).dirName();
             if (dirName.toUpper().startsWith("YH") && !model_serials.contains(dirName)) {
                 model_serials << dirName;
+                m_dataDirs[dirName] = dirs.at(di);
             }
         }
     }
@@ -516,10 +559,8 @@ int YuwellFormatB::OpenMachine(Machine *mach, const QString & serial) {
     // The .BYS may be directly in m_filePath (SD root / model-serial folder
     // selected directly) or inside a model-serial subfolder when the user selects
     // the parent folder. Resolve the actual data directory for this serial.
-    QString dataDir = m_filePath;
-    if (!QFile::exists(dataDir + "/YHSD-NEW.BYS")) {
-        dataDir = m_filePath + "/" + serial;
-    }
+    // GetModelSerials() recorded the folder this serial's file was found in.
+    QString dataDir = m_dataDirs.value(serial, m_filePath);
     QDir dir(dataDir);
 
     if (!dir.exists() || (!dir.isReadable())) {
@@ -711,7 +752,20 @@ int YuwellFormatB::OpenMachine(Machine *mach, const QString & serial) {
     int counter = 0;
     for (FormatBSessionSummary summary : sessionSummaries) {
         emit m_loader->setProgressValue(counter++);
-        QDataStream in(cpap_data.mid(summary.offset, summary.session_minutes * 7));
+        // The minute log is a ring. It runs from 0x7600 up to the "BBBB" footer in
+        // the last five bytes of the file and then carries on from 0x7600 again, so
+        // a session that reaches the end continues at the start. Read that way, its
+        // event counts and average pressure equal the ones in its own summary.
+        const int kRingStart = 0x7600;
+        const int kRingSize = cpap_data.size() - 5 - kRingStart;
+        QByteArray detail;
+        if (summary.offset >= kRingStart && summary.offset < kRingStart + kRingSize) {
+            detail.resize(qMin(summary.session_minutes * 7, kRingSize));
+            for (int k = 0; k < detail.size(); k++) {
+                detail[k] = cpap_data.at(kRingStart + (summary.offset - kRingStart + k) % kRingSize);
+            }
+        }
+        QDataStream in(detail);
         quint32 ts;
         ts = summary.start.toSecsSinceEpoch();  // Create timestamp from session start
         if (!mach->SessionExists(ts)) {
@@ -727,7 +781,7 @@ int YuwellFormatB::OpenMachine(Machine *mach, const QString & serial) {
                 sess->settings[CPAP_PressureMax] = summary.maximum_pressure / 10.0;
             }
             sess->settings[Yuwell_Humidity] = summary.humidity;
-            sess->settings[Yuwell_Ramp] = summary.ramp;
+            sess->settings[CPAP_RampTime] = summary.ramp;
 
             EventList *LK = sess->AddEventList(CPAP_LeakTotal, EVL_Event, 1);
             EventList *PR = sess->AddEventList(CPAP_Pressure, EVL_Event, 0.1F);
@@ -762,21 +816,24 @@ int YuwellFormatB::OpenMachine(Machine *mach, const QString & serial) {
                     }
                     if (in.status() != QDataStream::Ok) break;
                     logDecoded = true;
+                    if (!yuwellPlausibleMinute({oai, hi, cai})) {
+                        qWarning() << "Yuwell skipped a corrupt minute record" << i
+                                   << "in session" << summary.start;
+                        continue;
+                    }
                     PR->AddEvent(ti + (i * 60000), pressure); // Samples are every 60 seconds
                     // Pulse 249 and above, SpO2 0 or above 100: no reading, left as a gap
                     AddOximeterReading(sess, P, lastPulse, OXI_Pulse, ti + (i * 60000), pulse, 25, 248);
                     AddOximeterReading(sess, O, lastSpO2, OXI_SPO2, ti + (i * 60000), spo2, 1, 100);
 
-                    if (oai > 0) {
-                        OA->AddEvent(ti + (i * 60000), 0);
-                    }
-                    if (hi > 0) {
-                        H->AddEvent(ti + (i * 60000), 0);
-                    }
-                    if (cai > 0) {
-                        CA->AddEvent(ti + (i * 60000), 0);
-                    }
-                    if (leakage > 0 && leakage < 249) { // First record always pulls high, ignore
+                    yuwellAddMinuteEvents(OA, ti + (i * 60000), oai);
+                    yuwellAddMinuteEvents(H, ti + (i * 60000), hi);
+                    yuwellAddMinuteEvents(CA, ti + (i * 60000), cai);
+                    // A minute with no leak is a measurement too: the session's own
+                    // average leak (summary byte 25) only matches the minutes when
+                    // the zeros are counted. The first record's byte is the 0xF9
+                    // start marker, not a leak.
+                    if (leakage < 249) {
                         LK->AddEvent(ti + (i * 60000), leakage);
                     }
                 }
@@ -1089,8 +1146,9 @@ bool YuwellFormatC::OpenSession(Machine *mach, const QString & filename)
             in.setVersion(QDataStream::Qt_4_8);
             in.setByteOrder(QDataStream::LittleEndian);
 
-            unsigned char mode, pressure, initial_pressure, ramp, leak_volume, minute_volume, inspiratory_ratio, respiratory_rate;
+            unsigned char mode, pressure, initial_pressure, ramp, minute_volume, inspiratory_ratio, respiratory_rate;
             short int tidal_volume;
+            unsigned short int leak_volume;  // LE u16, L/min * 10. Reaches 99.9, so one byte is not enough
             unsigned short int ipap_raw, epap_raw;  // LE u16, scale /10 to cmH2O; populated on BiPAP records, zero on CPAP/APAP
             unsigned char oai, hi, cai;
             in.skipRawData(1); // Always 0xF9
@@ -1105,7 +1163,6 @@ bool YuwellFormatC::OpenSession(Machine *mach, const QString & filename)
             in.skipRawData(2);
             in >> tidal_volume;
             in >> leak_volume;
-            in.skipRawData(1);
             in >> minute_volume;
             in.skipRawData(5);
             in >> inspiratory_ratio;
@@ -1117,9 +1174,14 @@ bool YuwellFormatC::OpenSession(Machine *mach, const QString & filename)
             in >> cai;
             in.skipRawData(1);
 
+            if (!yuwellPlausibleMinute({oai, hi, cai})) {
+                qWarning() << "Yuwell skipped a corrupt minute record" << i << "in" << filename;
+                continue;
+            }
+
             // For some odd reason, these settings are the line items not the header
             if (sess->settings[CPAP_Mode] == -1) {
-                sess->settings[Yuwell_Ramp] = ramp;
+                sess->settings[CPAP_RampTime] = ramp;
                 if (mode == YUWELL_FORMATC_CPAP) {
                     sess->settings[CPAP_Mode] = (int)MODE_CPAP;
                     sess->settings[CPAP_Pressure] = initial_pressure / 10.0;
@@ -1155,18 +1217,11 @@ bool YuwellFormatC::OpenSession(Machine *mach, const QString & filename)
             TV->AddEvent(ti + (i * 60000), tidal_volume);
             RR->AddEvent(ti + (i * 60000), respiratory_rate);
 
-            if (oai > 0) {
-                OA->AddEvent(ti + (i * 60000), 0);
-            }
-            if (hi > 0) {
-                H->AddEvent(ti + (i * 60000), 0);
-            }
-            if (cai > 0) {
-                CA->AddEvent(ti + (i * 60000), 0);
-            }
-            if (leak_volume > 0) {
-                LK->AddEvent(ti + (i * 60000), leak_volume);
-            }
+            yuwellAddMinuteEvents(OA, ti + (i * 60000), oai);
+            yuwellAddMinuteEvents(H, ti + (i * 60000), hi);
+            yuwellAddMinuteEvents(CA, ti + (i * 60000), cai);
+            // Zero-leak minutes are measurements too, as in the other formats.
+            LK->AddEvent(ti + (i * 60000), leak_volume);
         }
         sess->SetChanged(true);
         Sessions[ts] = sess;
@@ -1398,9 +1453,11 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
     Session *sess = nullptr;
 
     if (bysFile.open(QFile::ReadOnly)) {
-        QByteArray header = bysFile.read(0x4D);
+        // 50 byte table 1, then one 27 byte settings record, plus one more for each
+        // change of settings during the session.
+        QByteArray header = bysFile.read(0x10000);
 
-        if (header.size() != 0x4D) {
+        if (header.size() < 0x4D) {
             return false;
         }
 
@@ -1446,16 +1503,35 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
             sess->really_set_first(qint64(ts) * 1000L);
             sess->really_set_last(qint64(finish.toSecsSinceEpoch()) * 1000L);
 
+            // The settings in force when the session ended are in the last settings
+            // record: +6 mode, +8 set pressure, +9 maximum, +10 minimum, +23
+            // humidifier level, +26 ramp time. Pressures are in units of 0.5 cmH2O
+            // on storage version 0x01 and of 0.1 cmH2O on 0x02. (The YH-690F's
+            // CPAP 8.0 with a 30 minute ramp and the YH-680's APAP 5.0-15.0 read
+            // back this way; the pressure of the first minute, used here before,
+            // is the ramp, not the setting.)
+            const int records = qMax(1, (int(header.size()) - 50) / 27);
+            const int set = 50 + (records - 1) * 27;
+            auto sbyte = [&header, set](int rel) { return static_cast<unsigned char>(header.at(set + rel)); };
+            const double pressureUnit = (static_cast<unsigned char>(header.at(0)) == 0x01) ? 0.5 : 0.1;
+
+            mode = sbyte(6);
             if (mode == YUWELL_CPAP) {
                 sess->settings[CPAP_Mode] = (int)MODE_CPAP;
-                sess->settings[CPAP_Pressure] = -1; // Sentinel value to fill in later
+                sess->settings[CPAP_Pressure] = sbyte(8) * pressureUnit;
             } else {
                 sess->settings[CPAP_Mode] = (int)MODE_APAP;
-                sess->settings[CPAP_PressureMin] = -1;
-                sess->settings[CPAP_PressureMax] = -1;
+                sess->settings[CPAP_PressureMin] = sbyte(10) * pressureUnit;
+                sess->settings[CPAP_PressureMax] = sbyte(9) * pressureUnit;
             }
 
-            sess->settings[Yuwell_Ramp] = ramp;
+            if (sbyte(26) != kYuwellAutoLevel) {
+                sess->settings[CPAP_RampTime] = sbyte(26);
+            }
+            if (sbyte(23) != kYuwellAutoLevel) {
+                sess->settings[Yuwell_Humidity] = sbyte(23);
+            }
+            Q_UNUSED(ramp)
         }
         bysFile.close();
     }
@@ -1469,7 +1545,7 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
     EventList *OA = sess->AddEventList(CPAP_Obstructive, EVL_Event);
     EventList *CA = sess->AddEventList(CPAP_ClearAirway, EVL_Event);
     EventList *H =  sess->AddEventList(CPAP_Hypopnea, EVL_Event);
-    EventList *FR =  sess->AddEventList(CPAP_FlowRate, EVL_Event, 1);
+    EventList *RE = sess->AddEventList(CPAP_RERA, EVL_Event);
     // Oximeter lists are created on the first valid reading and end at each dropout.
     EventList *P = nullptr;
     EventList *O = nullptr;
@@ -1505,8 +1581,6 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
         qint64 ti;
         ti = qint64(ts) * 1000L;
 
-        unsigned char max_pressure = 0;
-
         // Records start here at 18 bytes each
         for (int i = 0; i < record_count; i++) {
             QCoreApplication::processEvents();
@@ -1523,54 +1597,38 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
             in.setVersion(QDataStream::Qt_4_8);
             in.setByteOrder(QDataStream::LittleEndian);
 
-            unsigned char pressure, oai, cai, hi, leakage, spo2, pulse;
+            unsigned char pressure, oai, cai, hi, rera, leakage, spo2, pulse;
             in >> pressure;
             in.skipRawData(1);
             in >> oai;
             in >> cai;
             in >> hi;
-            in.skipRawData(4);
+            in.skipRawData(2);   // bytes 5-6: SI, FL
+            in >> rera;          // byte 7: RERA count
+            in.skipRawData(1);   // byte 8: CSR
             in >> leakage;
             in.skipRawData(5);
             in >> spo2;
             in >> pulse;
             in.skipRawData(2);
 
-            if (sess->settings[CPAP_Mode] == (int)MODE_CPAP) {
-                if (sess->settings[CPAP_Pressure] == -1) {
-                    sess->settings[CPAP_Pressure] = pressure / 10.0;
-                }
-            } else {
-                if (sess->settings[CPAP_PressureMin] == -1) {
-                    sess->settings[CPAP_PressureMin] = pressure / 10.0;
-                }
-            }
-
-            if (pressure > max_pressure) {
-                max_pressure = pressure;
+            if (!yuwellPlausibleMinute({oai, cai, hi, rera})) {
+                qWarning() << "Yuwell skipped a corrupt minute record" << i << "in" << minutes.fileName();
+                continue;
             }
 
             PR->AddEvent(ti + (i * 60000), pressure);
 
-            if (oai > 0) {
-                OA->AddEvent(ti + (i * 60000), 0);
-            }
-            if (hi > 0) {
-                H->AddEvent(ti + (i * 60000), 0);
-            }
-            if (cai > 0) {
-                CA->AddEvent(ti + (i * 60000), 0);
-            }
-            if (leakage > 0) {
-                LK->AddEvent(ti + (i * 60000), leakage);
-            }
+            yuwellAddMinuteEvents(OA, ti + (i * 60000), oai);
+            yuwellAddMinuteEvents(H, ti + (i * 60000), hi);
+            yuwellAddMinuteEvents(CA, ti + (i * 60000), cai);
+            yuwellAddMinuteEvents(RE, ti + (i * 60000), rera);
+            // A minute with no leak is a measurement too: the session's own average
+            // leak (summary byte 22) only matches the minutes when the zeros are counted.
+            LK->AddEvent(ti + (i * 60000), leakage);
             // Pulse 249 and above, SpO2 0 or above 100: no reading, left as a gap
             AddOximeterReading(sess, P, lastPulse, OXI_Pulse, ti + (i * 60000), pulse, 25, 248);
             AddOximeterReading(sess, O, lastSpO2, OXI_SPO2, ti + (i * 60000), spo2, 1, 100);
-        }
-
-        if (sess->settings[CPAP_Mode] == (int)MODE_APAP) {
-            sess->settings[CPAP_PressureMax] = max_pressure / 10.0;
         }
 
         bysMFile.close();
@@ -1604,32 +1662,50 @@ bool YuwellFormatD::OpenSession(Machine *mach, const QString & filename)
             qint64 ti;
             ti = qint64(ts) * 1000L;
 
-            // Records start here at 1200 bytes each
-            // For 1 minute of flow rate data. Two datasets in each minute
-            // 10 flow rate samples per second. 600 samples for each dataset
-            // Actual flow rate is in the second dataset.
+            // One 1201 byte block per minute: 600 mask pressure samples (cmH2O x10),
+            // 600 flow rate samples (L/min + 70), then an 0xFE terminator. Both are
+            // sampled every 100 ms. Reading 1200 byte blocks, as this used to, let the
+            // flow slip one byte further every minute and pulled the terminators in.
+            const int kBlock = 1201;
+            const int kSamples = 600;
+            const double kRateMs = 100.0;
+            EventList *MP = sess->AddEventList(CPAP_MaskPressure, EVL_Waveform, 0.1F, 0.0, 0.0, 0.0, kRateMs);
+            EventList *FR = sess->AddEventList(CPAP_FlowRate, EVL_Waveform, 1.0, 0.0, 0.0, 0.0, kRateMs);
+
+            QList<QByteArray> blocks;
             for (int i = 0; i < record_count; i++) {
                 QCoreApplication::processEvents();
-                QByteArray record;
+                const QByteArray record = bysDFile.read(kBlock);
 
-                record = bysDFile.read(1200);
-
-                if (record.size() != 1200) {
+                if (record.size() < 2 * kSamples) {
                     qWarning() << "Yuwell Session Record Short " << minutes.fileName();
                     break;
                 }
+                blocks << record;
+            }
 
-                QDataStream in(record);
-                in.setVersion(QDataStream::Qt_4_8);
-                in.setByteOrder(QDataStream::LittleEndian);
+            // The flow channel carries the mask's vent flow as well as breathing, so
+            // even after the stored 70 L/min lift is removed it rests about 20 L/min
+            // above zero. OSCAR finds breaths by zero crossings, so, as for other
+            // flow sources, the recording is moved once by its own mean to rest at
+            // zero: one fixed offset for the whole session, no smoothing, the breaths
+            // themselves untouched.
+            qint64 flowSum = 0;
+            for (const QByteArray & record : blocks) {
+                for (int j = 0; j < kSamples; j++) {
+                    flowSum += static_cast<unsigned char>(record.at(kSamples + j));
+                }
+            }
+            const qint64 flowSamples = qint64(blocks.size()) * kSamples;
+            const int flowRest = flowSamples ? int(qRound64(double(flowSum) / flowSamples)) : 70;
 
-                in.skipRawData(600); // Unsure what the first 600 byte dataset is in each minute
-                for (int j = 0; j < 600; j++) {
-                    unsigned char flow_rate;
-                    in >> flow_rate;
-
-                    // Flow rate events are every 1/10th of a second plus the minute offset
-                    FR->AddEvent(ti + (i * 60000) + (j * 100), (signed int)-70 + flow_rate);
+            for (int i = 0; i < blocks.size(); i++) {
+                const QByteArray & record = blocks.at(i);
+                const qint64 blockStart = ti + (i * 60000);
+                for (int j = 0; j < kSamples; j++) {
+                    const qint64 t = blockStart + (j * 100);
+                    MP->AddEvent(t, static_cast<unsigned char>(record.at(j)));
+                    FR->AddEvent(t, static_cast<unsigned char>(record.at(kSamples + j)) - flowRest);
                 }
             }
             bysDFile.close();
@@ -1671,6 +1747,55 @@ int YuwellFormatD::Open() {
     }
 
     return c;
+}
+
+/*
+ * Storage protocol versions that share the 98 byte *s.bys summary and the 22 byte
+ * *m.bys minute record read by YuwellFormatE. The version is the first byte of
+ * *s.bys. 0x03 is the YH-920E's. The others come from the submitted Yuwell protocol
+ * tables and have not been seen on a card yet:
+ *
+ *   0x31  ET series. Minute byte 4 is the central hypopnea count, byte 7 the
+ *         obstructive one.
+ *   0x32  As 0x31; minute byte 17 is the inspiratory time (x0.1 s), not the I:E share.
+ *   0x42  Same summary as 0x03, minute record as 0x32.
+ *   0x04  Serial at 0x2E, not 0x2C. Minute pressures in cmH2O x100.
+ *
+ * Returns the offset of the 16 byte serial, or -1 for a version this reader does
+ * not know.
+ */
+static int formatESerialOffset(quint8 version)
+{
+    switch (version) {
+    case 0x03:
+    case 0x31:
+    case 0x32:
+    case 0x42:
+        return 0x2C;
+    case 0x04:
+        return 0x2E;
+    default:
+        return -1;
+    }
+}
+
+//! The serial in a format E summary, or an empty string when it holds none.
+static QString formatESerial(const QByteArray & header)
+{
+    if (header.isEmpty()) {
+        return QString();
+    }
+    const int offset = formatESerialOffset(static_cast<quint8>(header.at(0)));
+    if (offset < 0 || header.size() < offset + 16) {
+        return QString();
+    }
+    const QByteArray raw = header.mid(offset, 16);
+    const int end = raw.indexOf('\0');
+    const QString serial = QString::fromLatin1(raw.constData(), end < 0 ? raw.size() : end).trimmed();
+    if (!serial.startsWith("YH") && !serial.startsWith("ET")) {
+        return QString();
+    }
+    return serial;
 }
 
 bool YuwellFormatE::Detect() {
@@ -1746,9 +1871,8 @@ QStringList YuwellFormatE::GetModelSerials()
                 bysFile.close();
 
                 if (header.size() == 0x62) {
-                    QByteArray raw_model_serial = header.mid(0x2C, 16);
-                    QString model_serial(raw_model_serial);
-                    if (model_serial.startsWith("YH") && !model_serials.contains(model_serial)) {
+                    const QString model_serial = formatESerial(header);
+                    if (!model_serial.isEmpty() && !model_serials.contains(model_serial)) {
                         model_serials << model_serial;
                     }
                 }
@@ -1801,8 +1925,7 @@ QString YuwellFormatE::FindDataDir(const QString & serial)
                 bysFile.close();
 
                 if (header.size() == 0x62) {
-                    QString model_serial(header.mid(0x2C, 16));
-                    if (model_serial == serial) {
+                    if (formatESerial(header) == serial) {
                         return candidate;
                     }
                 }
@@ -1879,98 +2002,71 @@ bool YuwellFormatE::OpenSession(Machine *mach, const QString & sessionDirPath)
         return false;
     }
 
-    // The 98-byte s.bys header. The first 0x3C (60) bytes carry per-session data. Bytes
-    // 0x3C-0x47 just repeat the start date and an unconfirmed byte pair, but 0x48-0x53
-    // hold the device's configured Auto-S pressure limits and pressure support (see
-    // below) - identical across every session on a given device (they're settings, not
-    // per-session data), but still needed since nothing in the first 0x3C carries them.
-    // The remainder up to 0x62 is other fixed, non-session device configuration and
-    // isn't read here.
-    QByteArray header = sFile.read(0x54);
+    // The *s.bys summary: a 62 byte table 1 (times, session statistics, serial),
+    // then one 36 byte settings record, plus one more for every change of settings
+    // during the session. A few kilobytes at most, so it is read whole.
+    const QByteArray header = sFile.read(0x10000);
     sFile.close();
 
-    if (header.size() != 0x54) {
+    const int kSettingsOffset = 62;
+    const int kSettingsSize = 36;
+
+    if (header.size() < kSettingsOffset + kSettingsSize) {
         qWarning() << "Yuwell Session Short file " << slist.at(0).absoluteFilePath();
         return false;
     }
 
-    QDataStream in(header);
-    in.setVersion(QDataStream::Qt_4_8);
-    in.setByteOrder(QDataStream::LittleEndian);
+    const quint8 version = static_cast<quint8>(header.at(0));
+    if (formatESerialOffset(version) < 0) {
+        qWarning() << "Yuwell unsupported storage version" << version
+                   << "in" << slist.at(0).absoluteFilePath();
+        return false;
+    }
 
-    unsigned char start_year, start_month, start_day, start_hour, start_minute, start_second;
-    unsigned char finish_year, finish_month, finish_day, finish_hour, finish_minute, finish_second;
+    auto u8 = [&header](int off) -> int {
+        return (off >= 0 && off < header.size()) ? static_cast<quint8>(header.at(off)) : 0;
+    };
+    auto u16 = [&header](int off) -> int {
+        if (off < 0 || off + 1 >= header.size()) {
+            return 0;
+        }
+        return static_cast<quint8>(header.at(off)) | (static_cast<quint8>(header.at(off + 1)) << 8);
+    };
+    auto stamp = [&u8](int off) -> QDateTime {
+        return QDateTime(QDate(2000 + u8(off), u8(off + 1), u8(off + 2)),
+                         QTime(u8(off + 3), u8(off + 4), u8(off + 5)),
+                         QTimeZone::systemTimeZone());
+    };
 
-    in.skipRawData(2);
-    in >> start_year;
-    in >> start_month;
-    in >> start_day;
-    in >> start_hour;
-    in >> start_minute;
-    in >> start_second;
+    // Bytes 0-1: storage version and device level (1 single level, 2 bilevel).
+    const QDateTime start = stamp(0x02);
+    const QDateTime finish = stamp(0x08);
+    if (!start.isValid() || !finish.isValid()) {
+        qWarning() << "Yuwell Session invalid start or finish in" << slist.at(0).absoluteFilePath();
+        return false;
+    }
 
-    in >> finish_year;
-    in >> finish_month;
-    in >> finish_day;
-    in >> finish_hour;
-    in >> finish_minute;
-    in >> finish_second;
+    // Bytes 0x0E-0x2B are the session's own statistics, as u16: 0x0E events in all,
+    // 0x10 obstructive apneas, 0x12 central apneas, 0x14 hypopneas, 0x1E average
+    // leak (x10), 0x20 average IPAP (x10), 0x22 average EPAP (x10), 0x28 and 0x2A
+    // minutes. They equal what the minute records add up to, so they are not read.
+    // (0x14 and 0x1E were once taken for the humidity and ramp settings.)
 
-    QDateTime start = QDateTime(QDate((int)start_year + 2000, start_month, start_day), QTime(start_hour, start_minute, start_second), QTimeZone::systemTimeZone());
-    QDateTime finish = QDateTime(QDate((int)finish_year + 2000, finish_month, finish_day), QTime(finish_hour, finish_minute, finish_second), QTimeZone::systemTimeZone());
+    mach->setModel(formatESerial(header));
 
-    // Bytes 0x0E-0x1F hold several small settings-like u16 values whose exact meaning
-    // isn't confirmed against the official app yet (candidates include ramp time, FPS
-    // level and a mode code). humidity/ramp below are the best-guess picks - the ones
-    // that vary between sessions on the same device the way a user setting would.
-    unsigned short int unknown_0e, unknown_10, unknown_12, humidity_guess;
-    unsigned short int ramp_guess;
+    // The settings record in force at the end of the session is the last one. The
+    // number of records follows from the file size, which also works for 0x04,
+    // whose table 1 has no record count.
+    const int records = qMax(1, (header.size() - kSettingsOffset) / kSettingsSize);
+    const int set = kSettingsOffset + (records - 1) * kSettingsSize;
 
-    in >> unknown_0e;
-    in >> unknown_10;
-    in >> unknown_12;
-    in >> humidity_guess;
-    in.skipRawData(8); // Always zero in the data seen so far
-    in >> ramp_guess;
-    // Bytes 0x20-0x23: this session's AVERAGE IPAP/EPAP (confirmed against the official
-    // app's "Average IPAP"/"Average EPAP"). Despite looking like a min/max pressure pair,
-    // these are per-session statistics, not the configured pressure limits - IPAP here
-    // minus EPAP here is always exactly the pressure support read at 0x53 below. The
-    // real configured Auto-S limits are read separately further down (0x48/0x4A).
-    in.skipRawData(4);
-    in.skipRawData(4); // Unknown, not consistently zero
-    in.skipRawData(4); // Two more duration-like u16 fields, redundant with finish above
-
-    QByteArray raw_model_serial(16, Qt::Uninitialized);
-    in.readRawData(raw_model_serial.data(), 16);
-    QString model_serial(raw_model_serial);
-    mach->setModel(model_serial);
-
-    in.skipRawData(2); // 0x3C-0x3D: unknown
-    in.skipRawData(6); // 0x3E-0x43: repeats the start datetime, already known above
-
-    unsigned char mode_code;
-    in >> mode_code;   // 0x44: device mode code. The only value seen so far is 6, on every
-                       // session from this YH-920E (a BiPAP-only device) - always "Auto S".
-                       // No sample data with a different code has been seen for Format E,
-                       // so only mode 6 is handled below.
-    in.skipRawData(3); // 0x45-0x47: unknown
-
-    // 0x48-0x4B: the device's CONFIGURED Auto-S pressure limits, confirmed against the
-    // official app's "Maximum IPAP"/"Minimum EPAP". Unlike every other multi-byte field
-    // in this header, these two are big-endian.
-    in.setByteOrder(QDataStream::BigEndian);
-    unsigned short int max_ipap_setting, min_epap_setting;
-    in >> max_ipap_setting;
-    in >> min_epap_setting;
-    in.setByteOrder(QDataStream::LittleEndian);
-
-    in.skipRawData(4); // 0x4C-0x4F: unknown, not consistently zero
-    in.skipRawData(3); // 0x50-0x52: unknown
-
-    unsigned char pressure_support;
-    in >> pressure_support; // 0x53: configured Pressure Support * 10, confirmed against
-                             // the official app's "Pressure Support".
+    // Settings record fields: +6 mode, then u16 pressures in cmH2O x10: +9 set
+    // pressure, +11 maximum, +13 minimum, +15 IPAP, +17 EPAP, +21 pressure support,
+    // +28 maximum PS, +30 minimum PS. On the YH-920E these give the Maximum IPAP,
+    // Minimum EPAP and Pressure Support the official app shows. Then single bytes:
+    // +32 humidifier level, +33 heated tube level, +35 ramp time (minutes).
+    const int mode = u8(set + 6);
+    auto setting = [&u16, set](int rel) { return u16(set + rel) / 10.0; };
 
     quint32 ts;
     ts = start.toSecsSinceEpoch();
@@ -1982,32 +2078,83 @@ bool YuwellFormatE::OpenSession(Machine *mach, const QString & sessionDirPath)
     sess->really_set_first(qint64(ts) * 1000L);
     sess->really_set_last(qint64(finish.toSecsSinceEpoch()) * 1000L);
 
-    // Every session seen so far is bilevel Auto-S: EPAP auto-titrates down to
-    // min_epap_setting while IPAP tracks EPAP plus the fixed pressure_support, up to
-    // max_ipap_setting. This mirrors how OSCAR's BMC loader reports the same mode
-    // (MODE_BILEVEL_AUTO_FIXED_PS, CPAP_EPAPLo/CPAP_IPAPHi for the auto range, CPAP_PS
-    // for the fixed support) - previously this was misdetected as plain CPAP/APAP using
-    // the session's average IPAP/EPAP (0x20-0x23 above) in place of real settings.
-    sess->settings[CPAP_Mode] = (int)MODE_BILEVEL_AUTO_FIXED_PS;
-    sess->settings[CPAP_EPAPLo] = min_epap_setting / 10.0;
-    sess->settings[CPAP_IPAPHi] = max_ipap_setting / 10.0;
-    sess->settings[CPAP_PS] = pressure_support / 10.0;
-    Q_UNUSED(mode_code)
+    // Mode codes: 0 CPAP, 1 APAP, 2 S, 3 T, 4 ST, 5 VGPS, 6 Auto S, 7 ASV, 8 PCV,
+    // 9 APAP for Her, 10 Auto ASV. The YH-920E only records 6.
+    bool bilevel = true;
+    switch (mode) {
+    case 0:
+        sess->settings[CPAP_Mode] = (int)MODE_CPAP;
+        sess->settings[CPAP_Pressure] = setting(9);
+        bilevel = false;
+        break;
+    case 1:
+    case 9:
+        sess->settings[CPAP_Mode] = (int)MODE_APAP;
+        sess->settings[CPAP_PressureMin] = setting(13);
+        sess->settings[CPAP_PressureMax] = setting(11);
+        bilevel = false;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 8:
+        sess->settings[CPAP_Mode] = (int)MODE_BILEVEL_FIXED;
+        sess->settings[CPAP_IPAP] = setting(15);
+        sess->settings[CPAP_EPAP] = setting(17);
+        break;
+    case 5:
+        sess->settings[CPAP_Mode] = (int)MODE_AVAPS;
+        sess->settings[CPAP_IPAPHi] = setting(11);
+        sess->settings[CPAP_IPAPLo] = setting(13);
+        sess->settings[CPAP_EPAP] = setting(17);
+        break;
+    case 6:
+        // EPAP auto-titrates down to the minimum while IPAP tracks EPAP plus the
+        // fixed pressure support, up to the maximum. Reported the way OSCAR's BMC
+        // loader reports the same mode.
+        sess->settings[CPAP_Mode] = (int)MODE_BILEVEL_AUTO_FIXED_PS;
+        sess->settings[CPAP_EPAPLo] = setting(13);
+        sess->settings[CPAP_IPAPHi] = setting(11);
+        sess->settings[CPAP_PS] = setting(21);
+        break;
+    case 7:
+    case 10:
+        sess->settings[CPAP_Mode] = (int)(mode == 7 ? MODE_ASV : MODE_ASV_VARIABLE_EPAP);
+        sess->settings[CPAP_EPAP] = setting(17);
+        sess->settings[CPAP_PSMin] = setting(30);
+        sess->settings[CPAP_PSMax] = setting(28);
+        break;
+    default:
+        sess->settings[CPAP_Mode] = (int)MODE_UNKNOWN;
+        break;
+    }
 
-    sess->settings[Yuwell_Humidity] = humidity_guess;
-    sess->settings[Yuwell_Ramp] = ramp_guess;
-    Q_UNUSED(unknown_0e)
-    Q_UNUSED(unknown_10)
-    Q_UNUSED(unknown_12)
+    if (u8(set + 32) != kYuwellAutoLevel) {
+        sess->settings[Yuwell_Humidity] = u8(set + 32);
+    }
+    if (u8(set + 35) != kYuwellAutoLevel) {
+        sess->settings[CPAP_RampTime] = u8(set + 35);
+    }
+
+    // RERA count: minute byte 10, or byte 9 on 0x04, whose record has no SI column.
+    const int reraOffset = (version == 0x04) ? 9 : 10;
+
+    // Minute pressures are cmH2O x10, except on 0x04 where they are x100.
+    const int pressureDivisor = (version == 0x04) ? 10 : 1;
 
     EventList *LK = sess->AddEventList(CPAP_LeakTotal, EVL_Event, 0.1F);
-    EventList *IPAP = sess->AddEventList(CPAP_IPAP, EVL_Event, 0.1F);
-    EventList *EPAP = sess->AddEventList(CPAP_EPAP, EVL_Event, 0.1F);
+    EventList *PR = bilevel ? nullptr : sess->AddEventList(CPAP_Pressure, EVL_Event, 0.1F);
+    EventList *IPAP = bilevel ? sess->AddEventList(CPAP_IPAP, EVL_Event, 0.1F) : nullptr;
+    EventList *EPAP = bilevel ? sess->AddEventList(CPAP_EPAP, EVL_Event, 0.1F) : nullptr;
     EventList *MV = sess->AddEventList(CPAP_MinuteVent, EVL_Event, 1);
-    EventList *IE = sess->AddEventList(CPAP_IE, EVL_Event, 1);
+    // Minute byte 17: the I:E share (%) on 0x03 and 0x31, the inspiratory time
+    // (x0.1 s) on 0x32 and 0x42. Unknown on 0x04, so not read there.
+    EventList *IE = (version == 0x03 || version == 0x31) ? sess->AddEventList(CPAP_IE, EVL_Event, 1) : nullptr;
+    EventList *TI = (version == 0x32 || version == 0x42) ? sess->AddEventList(CPAP_Ti, EVL_Event, 0.1F) : nullptr;
     EventList *OA = sess->AddEventList(CPAP_Obstructive, EVL_Event);
     EventList *CA = sess->AddEventList(CPAP_ClearAirway, EVL_Event);
     EventList *H =  sess->AddEventList(CPAP_Hypopnea, EVL_Event);
+    EventList *RE = sess->AddEventList(CPAP_RERA, EVL_Event);
     EventList *TV = sess->AddEventList(CPAP_TidalVolume, EVL_Event, 1);
     EventList *RR = sess->AddEventList(CPAP_RespRate, EVL_Event, 1);
     // Oximeter lists are created on the first valid reading and end at each dropout.
@@ -2030,20 +2177,8 @@ bool YuwellFormatE::OpenSession(Machine *mach, const QString & sessionDirPath)
             QByteArray mHeader = mFile.read(0x08);
 
             if (mHeader.size() == 0x08) {
-                QDataStream min(mHeader);
-                min.setVersion(QDataStream::Qt_4_8);
-                min.setByteOrder(QDataStream::LittleEndian);
-
-                min.skipRawData(6); // Start datetime, already known from the s.bys file
-                short int record_count;
-                min >> record_count;
-
-                // A real apnea/hypopnea event commonly spans more than one logged minute,
-                // and every minute it covers carries the same flag. Track the previous
-                // minute's flag per event type so only the rising edge of a run adds an
-                // OSCAR event, matching the official app's per-night OAI/HI/CAI counts
-                // instead of over-counting one event per flagged minute.
-                bool oai_prev = false, hi_prev = false, cai_prev = false;
+                const int record_count = static_cast<quint8>(mHeader.at(6))
+                                       | (static_cast<quint8>(mHeader.at(7)) << 8);
 
                 for (int i = 0; i < record_count; i++) {
                     QCoreApplication::processEvents();
@@ -2054,63 +2189,65 @@ bool YuwellFormatE::OpenSession(Machine *mach, const QString & sessionDirPath)
                         break;
                     }
 
-                    QDataStream rin(record);
-                    rin.setVersion(QDataStream::Qt_4_8);
-                    rin.setByteOrder(QDataStream::LittleEndian);
+                    auto r8 = [&record](int off) { return static_cast<quint8>(record.at(off)); };
+                    auto r16 = [&record](int off) {
+                        return static_cast<quint8>(record.at(off)) | (static_cast<quint8>(record.at(off + 1)) << 8);
+                    };
 
-                    unsigned short int ipap, epap, leak;
-                    unsigned char oai, cai, hi, tidal_volume_lo, tidal_volume_hi, minute_vent, ie_ratio, resp_rate, spo2, pulse;
+                    const int ipap = r16(0) / pressureDivisor;  // bytes 0-1: IPAP (the pressure, single level)
+                    const int epap = r16(2) / pressureDivisor;  // bytes 2-3: EPAP
+                                                                // byte 4: unconfirmed on 0x03, central hypopnea count from 0x31
+                    const int oai = r8(5);                      // byte 5: obstructive apneas in this minute
+                    const int cai = r8(6);                      // byte 6: clear airway (central) apneas - confirmed
+                                                                // against the app's per-night CAI
+                    const int hi = r8(7);                       // byte 7: hypopneas - confirmed against the app's per-night HI
+                                                                // bytes 8-11: SI, FL, RERA, CSR counts
+                    const int rera = r8(reraOffset);
+                    const int leak = r16(12);                   // bytes 12-13: leak * 10, L/min - confirmed against the
+                                                                // app's "Leak" average/max
+                    const int tidal_volume = r16(14);           // bytes 14-15: tidal volume in mL
+                    const int minute_vent = r8(16);             // byte 16: minute ventilation, L - confirmed against the
+                                                                // app's "Volume per Minute"
+                    const int insp = r8(17);                    // byte 17: I/E ratio %, or inspiratory time (see above)
+                    const int resp_rate = r8(18);               // byte 18: respiratory rate, breaths/min
+                    const int spo2 = r8(19);                    // byte 19
+                    const int pulse = r8(20);                   // byte 20
+                                                                // byte 21: constant 0xFE marker, not read
 
-                    rin >> ipap;             // bytes 0-1: IPAP * 10 (auto-titrates within the Auto-S range)
-                    rin >> epap;             // bytes 2-3: EPAP * 10 (IPAP minus the fixed pressure support)
-                    rin.skipRawData(1);      // byte 4: unconfirmed, not SpO2 (goes above 100)
-                    rin >> oai;              // byte 5: obstructive apnea flag
-                    rin >> cai;              // byte 6: clear airway (central) apnea flag - confirmed against
-                                             // the app's per-night CAI count; previously read (and labelled) as HI
-                    rin >> hi;               // byte 7: hypopnea flag - confirmed against the app's per-night HI
-                                             // count; previously read (and labelled) as CAI
-                    rin.skipRawData(4);      // bytes 8-11: always zero in data seen so far
-                    rin >> leak;             // bytes 12-13: leak * 10, L/min - confirmed against the app's
-                                             // "Leak" average/max; previously skipped as unconfirmed
-                    rin >> tidal_volume_lo;  // bytes 14-15: tidal volume in mL
-                    rin >> tidal_volume_hi;
-                    rin >> minute_vent;      // byte 16: minute ventilation, L - confirmed against the app's
-                                             // "Volume per Minute"; previously misread as leak with the wrong
-                                             // gain, which is what made OSCAR's Leak stats disagree with the app
-                    rin >> ie_ratio;         // byte 17: I/E ratio, % - confirmed against the app's "I/E (%)";
-                                             // previously skipped as unconfirmed
-                    rin >> resp_rate;        // byte 18: respiratory rate, breaths/min
-                    rin >> spo2;             // byte 19
-                    rin >> pulse;            // byte 20
-                    // byte 21: constant 0xFE marker, not read
+                    if (!yuwellPlausibleMinute({oai, cai, hi, rera})) {
+                        qWarning() << "Yuwell skipped a corrupt minute record" << i << "in" << mlist.at(0).absoluteFilePath();
+                        continue;
+                    }
 
-                    unsigned short int tidal_volume = tidal_volume_lo + (tidal_volume_hi << 8);
-
-                    IPAP->AddEvent(ti + (i * 60000), ipap);
-                    EPAP->AddEvent(ti + (i * 60000), epap);
-                    TV->AddEvent(ti + (i * 60000), tidal_volume);
-                    RR->AddEvent(ti + (i * 60000), resp_rate);
-                    MV->AddEvent(ti + (i * 60000), minute_vent);
-                    IE->AddEvent(ti + (i * 60000), ie_ratio);
+                    const qint64 t = ti + (i * 60000);
+                    if (bilevel) {
+                        IPAP->AddEvent(t, ipap);
+                        EPAP->AddEvent(t, epap);
+                    } else {
+                        PR->AddEvent(t, ipap);
+                    }
+                    TV->AddEvent(t, tidal_volume);
+                    RR->AddEvent(t, resp_rate);
+                    MV->AddEvent(t, minute_vent);
+                    if (IE) {
+                        IE->AddEvent(t, insp);
+                    }
+                    if (TI) {
+                        TI->AddEvent(t, insp);
+                    }
 
                     // Pulse 249 and above, SpO2 0 or above 100: no reading, left as a gap
-                    AddOximeterReading(sess, P, lastPulse, OXI_Pulse, ti + (i * 60000), pulse, 25, 248);
-                    AddOximeterReading(sess, O, lastSpO2, OXI_SPO2, ti + (i * 60000), spo2, 1, 100);
-                    if (oai > 0 && !oai_prev) {
-                        OA->AddEvent(ti + (i * 60000), 0);
-                    }
-                    if (hi > 0 && !hi_prev) {
-                        H->AddEvent(ti + (i * 60000), 0);
-                    }
-                    if (cai > 0 && !cai_prev) {
-                        CA->AddEvent(ti + (i * 60000), 0);
-                    }
-                    oai_prev = oai > 0;
-                    hi_prev = hi > 0;
-                    cai_prev = cai > 0;
+                    AddOximeterReading(sess, P, lastPulse, OXI_Pulse, t, pulse, 25, 248);
+                    AddOximeterReading(sess, O, lastSpO2, OXI_SPO2, t, spo2, 1, 100);
+
+                    yuwellAddMinuteEvents(OA, t, oai);
+                    yuwellAddMinuteEvents(H, t, hi);
+                    yuwellAddMinuteEvents(CA, t, cai);
+                    yuwellAddMinuteEvents(RE, t, rera);
+
                     // Zero-leak minutes are real samples: the device's own leak average and
                     // minimum include them, so they must be recorded too (not skipped).
-                    LK->AddEvent(ti + (i * 60000), leak);
+                    LK->AddEvent(t, leak);
                 }
             }
             mFile.close();
@@ -2471,7 +2608,7 @@ bool YuwellFormatF::OpenSession(Machine *mach, const QString & filename)
         }
 
         sess->settings[Yuwell_Humidity] = humidity_settings;
-        sess->settings[Yuwell_Ramp] = ramp_up_time;
+        sess->settings[CPAP_RampTime] = ramp_up_time;
         Q_UNUSED(avg_pressure) // OSCAR computes its own average from the per-minute
                                // pressure events below; nothing needs this separately.
 
@@ -2612,6 +2749,24 @@ YuwellLoader::YuwellLoader() {
 }
 
 YuwellLoader::~YuwellLoader() {}
+
+/*! \brief Register the Yuwell-specific settings channel.
+
+    No run-once guard: schema::resetChannels() destroys every channel and
+    re-invokes initChannels() on each loader, and ChannelList::add() already
+    rejects duplicate ids. */
+void YuwellLoader::initChannels()
+{
+    using namespace schema;
+
+    // 0xe7xx is unused by every other loader - see the "Ensure your channel ID
+    // is unique" note in schema.cpp. The displayed strings are the ones the
+    // other loaders use for this setting.
+    channel.add(GRP_CPAP, new Channel(Yuwell_Humidity = 0xe700, SETTING, MT_CPAP, SESSION,
+                                      "Yuwell_Humidity", QObject::tr("Humidifier"),
+                                      QObject::tr("Humidifier setting"),
+                                      QObject::tr("Humidity Level"), "", INTEGER, Qt::black));
+}
 
 bool yuwell_initialized = false;
 void YuwellLoader::Register() {

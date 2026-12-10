@@ -670,8 +670,16 @@ public:
     //! \brief Used internally by graph mousehandler to set modifier state
     void setMetaSelect(bool b) { m_metaselect = b; }
 
-    //! \brief The current time the mouse pointer is hovering over
+    /*! \brief The time the mouse pointer is hovering over, where the graphs draw the line
+        cursor; 0 while there is none (see hasCurrentTime()) */
     inline double currentTime() { return m_currenttime; }
+
+    /*! \brief Whether the line cursor has a time. It has none until the mouse has been over a
+        graph, and none again once the mouse has left the view (see leaveEvent()). */
+    inline bool hasCurrentTime() const { return m_currenttime > 1; }
+
+    //! \brief Forgets the line cursor's time, so that no graph draws the line
+    inline void clearCurrentTime() { m_currenttime = 0; }
 
     //! \brief Returns a context formatted text string with the currently selected time range in days
     QString getRangeInDaysString();
@@ -974,7 +982,10 @@ public:
     void scoringResized(const ScoringResize::Target &target, qint64 startMs, qint64 endMs);
     //! \brief The user switched a summary chart's dotted line on or off
     void summaryLinesChanged();
+    //! \brief Sent on each paint while the line cursor has a time: that time, or 0 with no graphs drawn
     void updateCurrentTime(double);
+    /*! \brief Sent on each paint while there is no line cursor (it is switched off, or the mouse
+        is not over the graphs): the time range shown, the start 0 with no graphs drawn */
     void updateRange(double,double);
     void GraphsChanged();
     void eventTypesChanged();

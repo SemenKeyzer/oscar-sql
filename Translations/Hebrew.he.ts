@@ -372,7 +372,7 @@ Size: %2</source>
 <context>
     <name>CheckUpdates</name>
     <message>
-        <location filename="../oscar/checkupdates.cpp" line="259"/>
+        <location filename="../oscar/checkupdates.cpp" line="262"/>
         <source>Checking for newer OSCAR versions</source>
         <translation>בודק האם גירסה חדשה זמינה</translation>
     </message>
@@ -590,7 +590,7 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>אל היום האחרון שיש בו נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="276"/>
+        <location filename="../oscar/daily.cpp" line="283"/>
         <source>Details</source>
         <translation>פרטים</translation>
     </message>
@@ -763,198 +763,203 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>הסר סימניה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="425"/>
+        <location filename="../oscar/daily.cpp" line="432"/>
         <source>Breakdown</source>
         <translation>סיווג</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="425"/>
+        <location filename="../oscar/daily.cpp" line="432"/>
         <source>events</source>
         <translation>אירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="726"/>
+        <location filename="../oscar/daily.cpp" line="509"/>
+        <source>Time spent at each pressure during the part of the day shown in the graphs</source>
+        <translation type="unfinished">הזמן בכל לחץ במהלך חלק היום המוצג בגרפים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/daily.cpp" line="742"/>
         <source>Clinical Mode</source>
         <translation type="unfinished">מצב קליני</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="807"/>
+        <location filename="../oscar/daily.cpp" line="823"/>
         <source>No %1 events are recorded on this day</source>
         <translation>אין אירוע %1 שהוקלטו היום</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1174"/>
+        <location filename="../oscar/daily.cpp" line="1190"/>
         <source>%1 event</source>
         <translation>אירוע %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1175"/>
+        <location filename="../oscar/daily.cpp" line="1191"/>
         <source>%1 events</source>
         <translation>אירועי %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1313"/>
+        <location filename="../oscar/daily.cpp" line="1341"/>
         <source>%L1 min</source>
         <translation type="unfinished">%L1 דק׳</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1314"/>
+        <location filename="../oscar/daily.cpp" line="1342"/>
         <source>%L1 h %L2 min</source>
         <translation type="unfinished">%L1 שע׳ %L2 דק׳</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1328"/>
-        <location filename="../oscar/daily.cpp" line="1399"/>
+        <location filename="../oscar/daily.cpp" line="1356"/>
+        <location filename="../oscar/daily.cpp" line="1427"/>
         <source>%1: %2</source>
         <extracomment>A calendar tooltip line: a label, then what belongs to it (device and time, a count)</extracomment>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1355"/>
+        <location filename="../oscar/daily.cpp" line="1383"/>
         <source>Sleep position</source>
         <translation type="unfinished">תנוחת שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1362"/>
+        <location filename="../oscar/daily.cpp" line="1390"/>
         <source>No data for this day</source>
         <translation type="unfinished">אין נתונים ליום זה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1369"/>
+        <location filename="../oscar/daily.cpp" line="1397"/>
         <source>Legend: %1</source>
         <translation type="unfinished">מקרא: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1382"/>
+        <location filename="../oscar/daily.cpp" line="1410"/>
         <source>weight %1</source>
         <translation type="unfinished">משקל %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1388"/>
+        <location filename="../oscar/daily.cpp" line="1416"/>
         <source>feeling %1/100</source>
         <translation type="unfinished">הרגשה %1/100</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1389"/>
+        <location filename="../oscar/daily.cpp" line="1417"/>
         <source>feeling %1/10</source>
         <translation type="unfinished">הרגשה %1/10</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1395"/>
+        <location filename="../oscar/daily.cpp" line="1423"/>
         <source>notes</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal has notes</extracomment>
         <translation type="unfinished">הערות</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1402"/>
+        <location filename="../oscar/daily.cpp" line="1430"/>
         <source>empty</source>
         <extracomment>In a calendar tooltip: the day&apos;s journal entry holds nothing</extracomment>
         <translation type="unfinished">ריק</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1403"/>
+        <location filename="../oscar/daily.cpp" line="1431"/>
         <source>Journal: %1</source>
         <translation type="unfinished">יומן: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1444"/>
+        <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and oximetry</source>
         <translation type="unfinished">אדום = CPAP ואוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1444"/>
+        <location filename="../oscar/daily.cpp" line="1472"/>
         <source>red = CPAP and movement data</source>
         <translation type="unfinished">אדום = CPAP ונתוני תנועה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1447"/>
+        <location filename="../oscar/daily.cpp" line="1475"/>
         <source>blue = CPAP</source>
         <translation type="unfinished">כחול = CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1453"/>
+        <location filename="../oscar/daily.cpp" line="1481"/>
         <source>green = oximetry</source>
         <translation type="unfinished">ירוק = אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1458"/>
+        <location filename="../oscar/daily.cpp" line="1486"/>
         <source>underlined = journal entry</source>
         <translation type="unfinished">קו תחתון = רשומת יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1463"/>
+        <location filename="../oscar/daily.cpp" line="1491"/>
         <source>italic = bookmarks</source>
         <translation type="unfinished">נטוי = סימניות</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1468"/>
+        <location filename="../oscar/daily.cpp" line="1496"/>
         <source>shaded background = sleep stages</source>
         <translation type="unfinished">רקע מוצלל = שלבי שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1473"/>
+        <location filename="../oscar/daily.cpp" line="1501"/>
         <source>line above = sleep position</source>
         <translation type="unfinished">קו מעל = תנוחת שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1733"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="490"/>
+        <location filename="../oscar/daily.cpp" line="1770"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="495"/>
         <source>&lt;b&gt;Please Note:&lt;/b&gt; All settings shown below are based on assumptions that nothing has changed since previous days.</source>
         <translation type="unfinished">&lt;b&gt;שים לב:&lt;/b&gt; כל ההגדרות המוצגות להלן מבוססות על הנחות שלא השתנה דבר מאז הימים הקודמים.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2076"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="433"/>
+        <location filename="../oscar/daily.cpp" line="2113"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="438"/>
         <source>Event Breakdown</source>
         <translation>סיווג האירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2107"/>
+        <location filename="../oscar/daily.cpp" line="2144"/>
         <source>Unable to display Pie Chart on this system</source>
         <translation>אין אפשרות להציג גרף עוגה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1940"/>
+        <location filename="../oscar/daily.cpp" line="1977"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="171"/>
         <source>This CPAP device does NOT record detailed data</source>
         <translation>המכשיר לא רושם נתונים מפורטים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2383"/>
+        <location filename="../oscar/daily.cpp" line="2420"/>
         <source>Sessions all off!</source>
         <translation>כל השימושים מכובים!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2385"/>
+        <location filename="../oscar/daily.cpp" line="2422"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="183"/>
         <source>Sessions exist for this day but are switched off.</source>
         <translation>קיימים שימושים ליום זה אבל הם כובו.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2388"/>
+        <location filename="../oscar/daily.cpp" line="2425"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="189"/>
         <source>Impossibly short session</source>
         <translation>שימוש קצר מדי</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2389"/>
+        <location filename="../oscar/daily.cpp" line="2426"/>
         <source>Zero hours??</source>
         <translation>אפס שעות??</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2394"/>
+        <location filename="../oscar/daily.cpp" line="2431"/>
         <source>Complain to your Equipment Provider!</source>
         <translation>התלונן לספק הציוד שלך!</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1825"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="417"/>
+        <location filename="../oscar/daily.cpp" line="1862"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="422"/>
         <source>Statistics</source>
         <translation>סטטיסטיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1758"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="475"/>
+        <location filename="../oscar/daily.cpp" line="1795"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="480"/>
         <source>Oximeter Information</source>
         <translation>מידע אוקסימטר</translation>
     </message>
@@ -974,45 +979,45 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>נתון בסיס ריווי חמצן</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="439"/>
+        <location filename="../oscar/daily.cpp" line="446"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="440"/>
+        <location filename="../oscar/daily.cpp" line="447"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="499"/>
-        <location filename="../oscar/daily.cpp" line="499"/>
+        <location filename="../oscar/daily.cpp" line="508"/>
+        <location filename="../oscar/daily.cpp" line="511"/>
         <source>Time at Pressure</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>זמן בלחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="726"/>
+        <location filename="../oscar/daily.cpp" line="742"/>
         <source> Disabling Sessions requires Permissive Mode be set in OSCAR Preferences in the Clinical tab.</source>
         <translation type="unfinished"> השבתת סשנים דורשת שמצב מתירני יוגדר בהעדפות OSCAR בלשונית הקלינית.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1241"/>
+        <location filename="../oscar/daily.cpp" line="1269"/>
         <source>Session Start Times</source>
         <translation>זמני התחלת שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1242"/>
+        <location filename="../oscar/daily.cpp" line="1270"/>
         <source>Session End Times</source>
         <translation>זמני סיום שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1273"/>
+        <location filename="../oscar/daily.cpp" line="1299"/>
         <source>All</source>
         <translation type="unfinished">הכל</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1650"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="559"/>
+        <location filename="../oscar/daily.cpp" line="1687"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="564"/>
         <source>Session Information</source>
         <translation>נתוני שימוש</translation>
     </message>
@@ -1027,26 +1032,26 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>שימוש כללי</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1676"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="527"/>
+        <location filename="../oscar/daily.cpp" line="1713"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="532"/>
         <source>Duration</source>
         <translation>משך</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>Click to %1 this session.</source>
         <translation>ללחוץ כדי %1 שימוש זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>disable</source>
         <translation>להסתיר</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1679"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="542"/>
+        <location filename="../oscar/daily.cpp" line="1716"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="547"/>
         <source>enable</source>
         <translation>לכלול</translation>
     </message>
@@ -1061,14 +1066,14 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>%1ש %2ד %3ש</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1724"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="485"/>
+        <location filename="../oscar/daily.cpp" line="1761"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="490"/>
         <source>DEVICE SETTINGS ERROR</source>
         <translation type="unfinished">שגיאת הגדרות מכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1727"/>
-        <location filename="../oscar/dailydetailspanel.cpp" line="509"/>
+        <location filename="../oscar/daily.cpp" line="1764"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="514"/>
         <source>Device Settings</source>
         <translation>הגדרות המכשיר</translation>
     </message>
@@ -1123,17 +1128,17 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="unfinished">צעדים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1807"/>
+        <location filename="../oscar/daily.cpp" line="1844"/>
         <source>(Mode and Pressure settings missing; yesterday&apos;s shown.)</source>
         <translation>(חסרות הגדרות מצב ולחץ: מראה של אתמול)</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1896"/>
+        <location filename="../oscar/daily.cpp" line="1933"/>
         <source>General</source>
         <translation type="unfinished">כללי</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1952"/>
+        <location filename="../oscar/daily.cpp" line="1989"/>
         <source>Obstructive and Central shares of the %1</source>
         <translation type="unfinished">חלקי חסימתי ומרכזי של ה-%1</translation>
     </message>
@@ -1158,12 +1163,12 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation type="unfinished">שינה ללא מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2415"/>
+        <location filename="../oscar/daily.cpp" line="2452"/>
         <source>No CPAP data is available for this day</source>
         <translation type="unfinished">אין נתוני CPAP זמינים עבור יום זה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3149"/>
+        <location filename="../oscar/daily.cpp" line="3193"/>
         <source>This bookmark is in a currently disabled area..</source>
         <translation>סימניה באזור שכרגע מוסתר.</translation>
     </message>
@@ -1173,13 +1178,13 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>מודל %1 - %2</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1803"/>
+        <location filename="../oscar/daily.cpp" line="1840"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="339"/>
         <source>PAP Mode: %1</source>
         <translation>מצב פאפ: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1853"/>
+        <location filename="../oscar/daily.cpp" line="1890"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="205"/>
         <source>This day just contains summary data, only limited information is available.</source>
         <translation>עבור יום זה קיימים רק נתוני סיכום.</translation>
@@ -1195,29 +1200,31 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>משך חריגה מרמת דליפה תקינה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1858"/>
+        <location filename="../oscar/daily.cpp" line="1895"/>
         <location filename="../oscar/dailydetails.cpp" line="382"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="410"/>
         <source>Total ramp time</source>
         <translation>סה&quot;כ זמן ראמפ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1858"/>
+        <location filename="../oscar/daily.cpp" line="1895"/>
         <location filename="../oscar/dailydetails.cpp" line="386"/>
+        <location filename="../oscar/dailydetailspanel.cpp" line="411"/>
         <source>Time outside of ramp</source>
         <translation>זמן מחוץ לראמפ</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1905"/>
+        <location filename="../oscar/daily.cpp" line="1942"/>
         <source>Start</source>
         <translation>התחלה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="1905"/>
+        <location filename="../oscar/daily.cpp" line="1942"/>
         <source>End</source>
         <translation>סוף</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2431"/>
+        <location filename="../oscar/daily.cpp" line="2468"/>
         <source>&quot;Nothing&apos;s here!&quot;</source>
         <translation>לא קיימים נתונים</translation>
     </message>
@@ -1237,49 +1244,49 @@ Supported services: Dropbox, Google Drive, OneDrive, Box, 0x0.st, or any direct 
         <translation>שימושי שלב שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2392"/>
+        <location filename="../oscar/daily.cpp" line="2429"/>
         <source>no data :(</source>
         <translation>חסרים נתונים :(</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2393"/>
+        <location filename="../oscar/daily.cpp" line="2430"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="172"/>
         <source>Sorry, this device only provides compliance data.</source>
         <translation>המכשיר לא רושם נתונים מפורטים.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2434"/>
+        <location filename="../oscar/daily.cpp" line="2471"/>
         <location filename="../oscar/dailydetailspanel.cpp" line="168"/>
         <source>No data is available for this day.</source>
         <translation>אין נתונים ליום זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="2807"/>
+        <location filename="../oscar/daily.cpp" line="2844"/>
         <source>Pick a Color</source>
         <translation>בחר צבע</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3100"/>
+        <location filename="../oscar/daily.cpp" line="3144"/>
         <source>Bookmark at %1</source>
         <translation>סימניה ב %1</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="219"/>
+        <location filename="../oscar/daily.h" line="224"/>
         <source>Hide All Events</source>
         <translation type="unfinished">הסתר את כל האירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="220"/>
+        <location filename="../oscar/daily.h" line="225"/>
         <source>Show All Events</source>
         <translation type="unfinished">הצג את כל האירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="221"/>
+        <location filename="../oscar/daily.h" line="226"/>
         <source>Hide All Graphs</source>
         <translation type="unfinished">הסתר את כל הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.h" line="222"/>
+        <location filename="../oscar/daily.h" line="227"/>
         <source>Show All Graphs</source>
         <translation type="unfinished">הצג את כל הגרפים</translation>
     </message>
@@ -2073,7 +2080,7 @@ Some files may still be present.</source>
         <translation type="unfinished">אין מספיק שטח פנוי: ההעתקה דורשת כ-%1 MB אך רק %2 MB זמינים.</translation>
     </message>
     <message>
-        <location filename="../oscar/database/database_manager.cpp" line="576"/>
+        <location filename="../oscar/database/database_manager.cpp" line="586"/>
         <source>A database corruption or I/O error was detected in %1.
 
 Error: %2
@@ -2093,35 +2100,35 @@ Recommended actions:
 <context>
     <name>DateErrorDisplay</name>
     <message>
-        <location filename="../oscar/overview.cpp" line="1216"/>
+        <location filename="../oscar/overview.cpp" line="1262"/>
         <source>ERROR
 The start date MUST be before the end date</source>
         <translation>תאריך התחלה חייבת להיות לפני תאריך סיום</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1219"/>
+        <location filename="../oscar/overview.cpp" line="1265"/>
         <source>The entered start date %1 is after the end date %2</source>
         <translation>תאריך התחלה %1 הוא אחרי תאריך סיום %2</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1220"/>
+        <location filename="../oscar/overview.cpp" line="1266"/>
         <source>
 Hint: Change the end date first</source>
         <translation>
 כדאי קודם לשנות את תאריך הסיום</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1222"/>
+        <location filename="../oscar/overview.cpp" line="1268"/>
         <source>The entered end date %1 </source>
         <translation>תאריך סיום %1 </translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1223"/>
+        <location filename="../oscar/overview.cpp" line="1269"/>
         <source>is before the start date %1</source>
         <translation>לפני תאריך התחלה %1</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1224"/>
+        <location filename="../oscar/overview.cpp" line="1270"/>
         <source>
 Hint: Change the start date first</source>
         <translation>
@@ -3386,12 +3393,13 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
 <context>
     <name>ImportProfile</name>
     <message>
-        <location filename="../oscar/importprofile.ui" line="14"/>
         <source>Import Profile from OSCAR 1.0</source>
-        <translation type="unfinished">ייבוא פרופיל מ-OSCAR 1.0</translation>
+        <translation type="obsolete">ייבוא פרופיל מ-OSCAR 1.0</translation>
     </message>
     <message>
+        <location filename="../oscar/importprofile.ui" line="14"/>
         <location filename="../oscar/importprofile.ui" line="41"/>
+        <location filename="../oscar/importprofile.cpp" line="130"/>
         <source>Import Profile from OSCAR 1.x</source>
         <translation type="unfinished">ייבוא פרופיל מ-OSCAR 1.x</translation>
     </message>
@@ -3436,17 +3444,42 @@ Note: Macro substitution (#PROFILE_ID, #START_DATE, #END_DATE) has already been 
         <translation type="unfinished">יבוא</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="97"/>
+        <location filename="../oscar/importprofile.cpp" line="98"/>
         <source>Select Profile Folder from OSCAR 1.x</source>
         <translation type="unfinished">בחר תיקיית פרופיל מ-OSCAR 1.x</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="107"/>
+        <location filename="../oscar/importprofile.cpp" line="110"/>
+        <source>Select the folder named after the profile you want to import. It is inside the Profiles folder of the OSCAR 1.x data folder (usually OSCAR_Data).</source>
+        <translation type="unfinished">בחר את התיקייה הנקראת על שם הפרופיל שברצונך לייבא. היא נמצאת בתוך התיקייה Profiles שבתיקיית הנתונים של OSCAR 1.x (בדרך כלל OSCAR_Data).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="115"/>
+        <source>The selected folder is part of an OSCAR 2 data folder. This import reads OSCAR 1.x profiles only.</source>
+        <translation type="unfinished">התיקייה שנבחרה היא חלק מתיקיית נתונים של OSCAR 2. ייבוא זה קורא פרופילים של OSCAR 1.x בלבד.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="116"/>
+        <source>To move a profile between OSCAR 2 data folders, open the data folder that has it and use File ▸ Profiles ▸ Backup Profile..., then use File ▸ Profiles ▸ Restore Profile... in this one.</source>
+        <translation type="unfinished">כדי להעביר פרופיל בין תיקיות נתונים של OSCAR 2, פתח את תיקיית הנתונים שמכילה אותו והשתמש ב־קובץ ▸ פרופילים ▸ גיבוי פרופיל..., ולאחר מכן השתמש ב־קובץ ▸ פרופילים ▸ שחזור פרופיל... בתיקייה זו.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="120"/>
+        <source>The selected folder holds OSCAR 1.x profiles, but is not a profile itself.</source>
+        <translation type="unfinished">התיקייה שנבחרה מכילה פרופילים של OSCAR 1.x, אך אינה פרופיל בעצמה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="127"/>
+        <source>The selected folder is not an OSCAR 1.x profile.</source>
+        <translation type="unfinished">התיקייה שנבחרה אינה פרופיל של OSCAR 1.x.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/importprofile.cpp" line="137"/>
         <source>Examining Profile</source>
         <translation type="unfinished">בודק פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="108"/>
+        <location filename="../oscar/importprofile.cpp" line="138"/>
         <source>Examining %1...
 
 Please wait...</source>
@@ -3455,24 +3488,22 @@ Please wait...</source>
 אנא המתן...</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="119"/>
         <source>Invalid Profile</source>
-        <translation type="unfinished">פרופיל לא תקין</translation>
+        <translation type="obsolete">פרופיל לא תקין</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="120"/>
         <source>The selected folder does not appear to be a valid OSCAR profile.
 Please select a folder that contains machines.xml</source>
-        <translation type="unfinished">התיקייה שנבחרה אינה נראית כפרופיל OSCAR תקין.
+        <translation type="obsolete">התיקייה שנבחרה אינה נראית כפרופיל OSCAR תקין.
 אנא בחר תיקייה המכילה את הקובץ machines.xml</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="133"/>
+        <location filename="../oscar/importprofile.cpp" line="152"/>
         <source>Large Profile</source>
         <translation type="unfinished">פרופיל גדול</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="134"/>
+        <location filename="../oscar/importprofile.cpp" line="153"/>
         <source>This profile is %1 GB in size.
 Import may take a significant amount of time.
 
@@ -3483,32 +3514,32 @@ Do you want to continue?</source>
 האם ברצונך להמשיך?</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="148"/>
+        <location filename="../oscar/importprofile.cpp" line="167"/>
         <source>Source: %1</source>
         <translation type="unfinished">מקור: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="149"/>
+        <location filename="../oscar/importprofile.cpp" line="168"/>
         <source>Ready to import. Enter a name for the new profile.</source>
         <translation type="unfinished">מוכן לייבוא. הזן שם לפרופיל החדש.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="183"/>
+        <location filename="../oscar/importprofile.cpp" line="202"/>
         <source>Please select a source profile folder.</source>
         <translation type="unfinished">אנא בחר תיקיית פרופיל מקור.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="188"/>
+        <location filename="../oscar/importprofile.cpp" line="207"/>
         <source>Please enter a profile name.</source>
         <translation type="unfinished">אנא הזן שם פרופיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="208"/>
+        <location filename="../oscar/importprofile.cpp" line="227"/>
         <source>Profile name exists. Using: %1</source>
         <translation type="unfinished">שם הפרופיל קיים. משתמש ב: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/importprofile.cpp" line="212"/>
+        <location filename="../oscar/importprofile.cpp" line="231"/>
         <source>Ready to import.</source>
         <translation type="unfinished">מוכן לייבוא.</translation>
     </message>
@@ -3516,285 +3547,446 @@ Do you want to continue?</source>
 <context>
     <name>InsightsPage</name>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="87"/>
+        <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>1 night</source>
         <translation type="unfinished">לילה אחד</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="87"/>
+        <location filename="../oscar/insightspage.cpp" line="102"/>
         <source>%1 nights</source>
         <translation type="unfinished">%1 לילות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="147"/>
+        <location filename="../oscar/insightspage.cpp" line="154"/>
         <source>Insights</source>
         <translation type="unfinished">תובנות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="149"/>
+        <location filename="../oscar/insightspage.cpp" line="156"/>
         <source>Patterns across many nights. For one night, use Daily.</source>
         <translation type="unfinished">דפוסים לאורך לילות רבים. ללילה אחד, השתמש ביומי.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="153"/>
+        <location filename="../oscar/insightspage.cpp" line="160"/>
         <source>Last %1 days: %2 – %3</source>
         <translation type="unfinished">%1 הימים האחרונים: %2 – %3</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="163"/>
+        <location filename="../oscar/insightspage.cpp" line="170"/>
         <source>EXPERIMENTAL FEATURE</source>
         <translation type="unfinished">תכונה ניסיונית</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="164"/>
+        <location filename="../oscar/insightspage.cpp" line="171"/>
         <source>Insights is new and still being tested. What it shows and how it is worked out may change in later versions. Check anything that matters against Daily and Statistics.</source>
         <translation type="unfinished">תובנות הוא דף חדש שעדיין נמצא בבדיקה. מה שהוא מציג ואופן החישוב עשויים להשתנות בגרסאות הבאות. בדוק כל דבר חשוב מול יומי וסטטיסטיקה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="172"/>
         <source>Settings changes</source>
-        <translation type="unfinished">שינויי הגדרות</translation>
+        <translation type="obsolete">שינויי הגדרות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="173"/>
         <source>Each row is a period with the same settings, newest first. Its %1 is compared with the row below, allowing for normal night-to-night variation. Earlier periods of fewer than %2 nights are left out.</source>
-        <translation type="unfinished">כל שורה היא תקופה עם אותן הגדרות, מהחדשה לישנה. ה-%1 שלה מושווה לשורה שמתחתיה, בהתחשב בשונות הרגילה מלילה ללילה. תקופות מוקדמות יותר של פחות מ-%2 לילות אינן נכללות.</translation>
+        <translation type="obsolete">כל שורה היא תקופה עם אותן הגדרות, מהחדשה לישנה. ה-%1 שלה מושווה לשורה שמתחתיה, בהתחשב בשונות הרגילה מלילה ללילה. תקופות מוקדמות יותר של פחות מ-%2 לילות אינן נכללות.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Period</source>
-        <translation type="unfinished">תקופה</translation>
+        <translation type="obsolete">תקופה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="184"/>
         <source>Nights</source>
-        <translation type="unfinished">לילות</translation>
+        <translation type="obsolete">לילות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="185"/>
+        <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Mode</source>
         <translation type="unfinished">מצב</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="185"/>
-        <location filename="../oscar/insightspage.cpp" line="330"/>
+        <location filename="../oscar/insightspage.cpp" line="367"/>
         <source>Pressure</source>
         <translation type="unfinished">לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="186"/>
+        <location filename="../oscar/insightspage.cpp" line="368"/>
         <source>Relief</source>
         <translation type="unfinished">הפחתת לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="216"/>
         <source>Different from the row below</source>
-        <translation type="unfinished">שונה מהשורה שמתחת</translation>
+        <translation type="obsolete">שונה מהשורה שמתחת</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="226"/>
         <source>First period: nothing to compare with.</source>
-        <translation type="unfinished">תקופה ראשונה: אין למה להשוות.</translation>
+        <translation type="obsolete">תקופה ראשונה: אין למה להשוות.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="229"/>
         <source>Device changed</source>
-        <translation type="unfinished">המכשיר הוחלף</translation>
+        <translation type="obsolete">המכשיר הוחלף</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="231"/>
         <source>New device: %1. Not compared with the previous device, which may score events differently.</source>
-        <translation type="unfinished">מכשיר חדש: %1. לא מושווה למכשיר הקודם, שעשוי לספור אירועים באופן שונה.</translation>
+        <translation type="obsolete">מכשיר חדש: %1. לא מושווה למכשיר הקודם, שעשוי לספור אירועים באופן שונה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="234"/>
         <source>Too few nights</source>
-        <translation type="unfinished">מעט מדי לילות</translation>
+        <translation type="obsolete">מעט מדי לילות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="236"/>
         <source>This period has %1. A comparison needs at least %2.</source>
-        <translation type="unfinished">בתקופה זו יש %1. להשוואה נדרשים לפחות %2.</translation>
+        <translation type="obsolete">בתקופה זו יש %1. להשוואה נדרשים לפחות %2.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="245"/>
+        <location filename="../oscar/insightspage.cpp" line="429"/>
         <source>Lower</source>
         <translation type="unfinished">נמוך יותר</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="247"/>
         <source>%1 fell from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">%1 ירד מ-%2 ל-%3, יותר מהשונות הרגילה מלילה ללילה.</translation>
+        <translation type="obsolete">%1 ירד מ-%2 ל-%3, יותר מהשונות הרגילה מלילה ללילה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="251"/>
+        <location filename="../oscar/insightspage.cpp" line="435"/>
         <source>Higher</source>
         <translation type="unfinished">גבוה יותר</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="253"/>
         <source>%1 rose from %2 to %3, more than normal night-to-night variation.</source>
-        <translation type="unfinished">%1 עלה מ-%2 ל-%3, יותר מהשונות הרגילה מלילה ללילה.</translation>
+        <translation type="obsolete">%1 עלה מ-%2 ל-%3, יותר מהשונות הרגילה מלילה ללילה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="260"/>
         <source>Small change</source>
-        <translation type="unfinished">שינוי קטן</translation>
+        <translation type="obsolete">שינוי קטן</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="261"/>
         <source>%1 %2 then %3: a change of less than %4 events/h.</source>
-        <translation type="unfinished">%1 %2 ואחר כך %3: שינוי של פחות מ-%4 אירועים/שעה.</translation>
+        <translation type="obsolete">%1 %2 ואחר כך %3: שינוי של פחות מ-%4 אירועים/שעה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="264"/>
         <source>No real change</source>
-        <translation type="unfinished">אין שינוי של ממש</translation>
+        <translation type="obsolete">אין שינוי של ממש</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="265"/>
         <source>%1 %2 then %3: within normal night-to-night variation.</source>
-        <translation type="unfinished">%1 %2 ואחר כך %3: בתחום השונות הרגילה מלילה ללילה.</translation>
+        <translation type="obsolete">%1 %2 ואחר כך %3: בתחום השונות הרגילה מלילה ללילה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="271"/>
         <source>Change %1 events/h; 95% range %2 to %3</source>
-        <translation type="unfinished">שינוי %1 אירועים/שעה; טווח 95% בין %2 ל-%3</translation>
+        <translation type="obsolete">שינוי %1 אירועים/שעה; טווח 95% בין %2 ל-%3</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="286"/>
         <source>The range comes from redrawing the nights of both periods 1,000 times. If it includes 0, the change is within normal variation.</source>
-        <translation type="unfinished">הטווח מתקבל מהגרלה חוזרת של לילות שתי התקופות 1,000 פעמים. אם הוא כולל את 0, השינוי הוא בתחום השונות הרגילה.</translation>
+        <translation type="obsolete">הטווח מתקבל מהגרלה חוזרת של לילות שתי התקופות 1,000 פעמים. אם הוא כולל את 0, השינוי הוא בתחום השונות הרגילה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="305"/>
+        <location filename="../oscar/insightspage.cpp" line="508"/>
         <source>Time at maximum pressure</source>
         <translation type="unfinished">זמן בלחץ המקסימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="308"/>
+        <location filename="../oscar/insightspage.cpp" line="511"/>
         <source>of mask-on time</source>
         <translation type="unfinished">מזמן חבישת המסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="310"/>
+        <location filename="../oscar/insightspage.cpp" line="513"/>
         <source>Time within %1 %2 of the maximum pressure setting (IPAP for automatic bilevel).</source>
         <translation type="unfinished">זמן בטווח של %1 %2 מהגדרת הלחץ המקסימלי (IPAP ב-Bi-Level אוטומטי).</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="318"/>
+        <location filename="../oscar/insightspage.cpp" line="520"/>
         <source>Events by pressure</source>
         <translation type="unfinished">אירועים לפי לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="319"/>
         <source>Obstructive apneas and hypopneas per hour, by the pressure when each began (EPAP for automatic bilevel). The highest:</source>
-        <translation type="unfinished">דומי נשימה חסימתיים ותת-נשימות לשעה, לפי הלחץ בתחילת כל אירוע (EPAP ב-Bi-Level אוטומטי). הגבוהים ביותר:</translation>
+        <translation type="obsolete">דומי נשימה חסימתיים ותת-נשימות לשעה, לפי הלחץ בתחילת כל אירוע (EPAP ב-Bi-Level אוטומטי). הגבוהים ביותר:</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="323"/>
+        <location filename="../oscar/insightspage.cpp" line="544"/>
         <source>Not enough time at any one pressure yet.</source>
         <translation type="unfinished">עדיין אין מספיק זמן באף לחץ.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="330"/>
         <source>Time</source>
-        <translation type="unfinished">משך</translation>
+        <translation type="obsolete">משך</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="331"/>
         <source>Events/h</source>
-        <translation type="unfinished">אירועים/שעה</translation>
+        <translation type="obsolete">אירועים/שעה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="340"/>
         <source>%1 h</source>
-        <translation type="unfinished">%1 שע׳</translation>
+        <translation type="obsolete">%1 שע׳</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="351"/>
+        <location filename="../oscar/insightspage.cpp" line="236"/>
+        <source>%1: %2 %3</source>
+        <extracomment>Hover text of a night&apos;s bar: its date, the value&apos;s name (AHI or RDI) and the value</extracomment>
+        <translation type="unfinished">%1: %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="350"/>
+        <source>Since the latest settings change</source>
+        <translation type="unfinished">מאז שינוי ההגדרות האחרון</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="355"/>
+        <source>The settings have not changed on the %1. Nights on other devices are not compared with it, since devices may score events differently.</source>
+        <translation type="unfinished">ההגדרות לא השתנו ב־%1. לילות במכשירים אחרים אינם מושווים אליו, מכיוון שמכשירים עשויים לזהות אירועים באופן שונה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="358"/>
+        <source>The settings have not changed in the data OSCAR holds.</source>
+        <translation type="unfinished">ההגדרות לא השתנו בנתונים ש־OSCAR מחזיק.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="366"/>
+        <source>Changed on %1</source>
+        <translation type="unfinished">השתנה ב־%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="373"/>
+        <source>%1: %2 → %3</source>
+        <extracomment>A setting&apos;s name, its old value and its new value, e.g. &quot;Pressure: 7-12 → 8-14&quot;</extracomment>
+        <translation type="unfinished">%1: %2 → %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="403"/>
+        <source>%1 of a night before the change</source>
+        <translation type="unfinished">%1 של לילה לפני השינוי</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="404"/>
+        <source>after it</source>
+        <translation type="unfinished">אחריו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="406"/>
+        <source>%1 of all the nights on that side</source>
+        <translation type="unfinished">%1 מכלל הלילות באותו צד</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="417"/>
+        <source>Too early</source>
+        <translation type="unfinished">מוקדם מדי</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="418"/>
+        <source>%1 since the change. A comparison needs at least %2.</source>
+        <translation type="unfinished">%1 מאז השינוי. השוואה דורשת לפחות %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="421"/>
+        <source>No comparison</source>
+        <translation type="unfinished">אין השוואה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="422"/>
+        <source>The settings before the change were used for only %1. A comparison needs at least %2.</source>
+        <translation type="unfinished">ההגדרות שלפני השינוי היו בשימוש במשך %1 בלבד. השוואה דורשת לפחות %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="431"/>
+        <source>%1 was lower after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation type="unfinished">%1 נמוך יותר לאחר השינוי: %2 לפני, %3 אחרי. ההבדל גדול מהשונות בין הלילות עצמם.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="437"/>
+        <source>%1 was higher after the change: %2 before, %3 after. The difference is more than the nights vary among themselves.</source>
+        <translation type="unfinished">%1 היה גבוה יותר אחרי השינוי: %2 לפני, %3 אחרי. ההפרש גדול מהשונות בין הלילות עצמם.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="441"/>
+        <source>Little or no change</source>
+        <translation type="unfinished">שינוי קטן או ללא שינוי</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="443"/>
+        <source>%1 was %2 before and %3 after: a difference of less than %4 events/h either way.</source>
+        <translation type="unfinished">%1 היה %2 לפני ו-%3 אחרי: הפרש של פחות מ-%4 אירועים/שעה לכל כיוון.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="448"/>
+        <source>Can&apos;t say yet</source>
+        <translation type="unfinished">עדיין אי אפשר לקבוע</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="449"/>
+        <source>%1 was %2 before and %3 after, but the nights vary too much to say whether that is a real difference.</source>
+        <translation type="unfinished">%1 היה %2 לפני ו-%3 אחרי, אבל הלילות משתנים מדי כדי לקבוע אם זהו הפרש אמיתי.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="452"/>
+        <source>More nights on these settings may settle it.</source>
+        <translation type="unfinished">לילות נוספים בהגדרות האלה עשויים להכריע.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="456"/>
+        <source>Difference %1 events/h, likely between %2 and %3 (95% range). %4 before, %5 after.</source>
+        <translation type="unfinished">הפרש של %1 אירועים/שעה, ככל הנראה בין %2 ל-%3 (טווח 95%). %4 לפני, %5 אחרי.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="469"/>
+        <source>The range allows for how much the nights on each side differ from each other. If it includes 0, the difference could be normal variation.</source>
+        <translation type="unfinished">הטווח מביא בחשבון עד כמה הלילות בכל צד שונים זה מזה. אם הוא כולל 0, ייתכן שההפרש הוא שונות רגילה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="478"/>
+        <source>Only the first %1 after the change are used, up to %2, so that both sides are close to the change.</source>
+        <translation type="unfinished">נעשה שימוש רק ב-%1 הראשונים שאחרי השינוי, עד %2, כדי ששני הצדדים יהיו קרובים לשינוי.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="483"/>
+        <source>%1 of each night before and after the change</source>
+        <translation type="unfinished">%1 של כל לילה לפני השינוי ואחריו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="486"/>
+        <source>Up to %1 nights on each side of the change.</source>
+        <translation type="unfinished">עד %1 לילות בכל צד של השינוי.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="488"/>
+        <source>Only nights on the %1 are used, since devices may score events differently.</source>
+        <translation type="unfinished">נעשה שימוש רק בלילות מ-%1, מכיוון שמכשירים עשויים לסמן אירועים באופן שונה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="491"/>
+        <source>Other things may have changed at the same time (mask, weight, sleeping position, illness), so this shows what happened after the change, not what caused it. Earlier changes are listed in &lt;a href=&apos;#&apos;&gt;Statistics&lt;/a&gt;.</source>
+        <translation type="unfinished">ייתכן שדברים אחרים השתנו באותו הזמן (מסכה, משקל, תנוחת שינה, מחלה), ולכן מוצג כאן מה שקרה אחרי השינוי, ולא מה שגרם לו. שינויים קודמים מפורטים ב&lt;a href=&apos;#&apos;&gt;סטטיסטיקה&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="521"/>
+        <source>Obstructive apneas and hypopneas per hour at each pressure (%1), by the pressure when each began (EPAP for automatic bilevel). Under each pressure: the hours spent at it.</source>
+        <translation type="unfinished">דום נשימה חסימתי והיפופניאות לשעה בכל לחץ (%1), לפי הלחץ שבו כל אירוע החל (EPAP עבור bilevel אוטומטי). מתחת לכל לחץ: השעות שהושהו בו.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="534"/>
+        <source>%1
+%2 h</source>
+        <extracomment>Under a bar: a pressure, and below it the hours spent at that pressure</extracomment>
+        <translation type="unfinished">%1
+%2 שעות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="539"/>
+        <source>%1 %2: %3 events/h in %4 h</source>
+        <translation type="unfinished">%1 %2: %3 אירועים/שעה ב-%4 שעות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="546"/>
+        <source>Events per hour at each pressure</source>
+        <translation type="unfinished">אירועים לשעה בכל לחץ</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="552"/>
+        <source>Fewer than %1 events: too few to rely on</source>
+        <translation type="unfinished">פחות מ-%1 אירועים: מעט מדי כדי להסתמך עליהם</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="558"/>
         <source>Pressures used for less than %1 hours are left out.</source>
         <translation type="unfinished">לחצים שהיו בשימוש פחות מ-%1 שעות אינם נכללים.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="370"/>
+        <location filename="../oscar/insightspage.cpp" line="579"/>
         <source>Nights to read with care</source>
         <translation type="unfinished">לילות שיש לקרוא בזהירות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="371"/>
+        <location filename="../oscar/insightspage.cpp" line="580"/>
         <source>%1 of %2 nights have a reason their %3 may be less reliable than it looks.</source>
         <translation type="unfinished">ב-%1 מתוך %2 לילות יש סיבה לכך שה-%3 עשוי להיות אמין פחות מכפי שנראה.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="379"/>
+        <location filename="../oscar/insightspage.cpp" line="582"/>
+        <source>Click a date to open that night in Daily.</source>
+        <translation type="unfinished">לחץ על תאריך כדי לפתוח את הלילה הזה בתצוגה היומית.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="589"/>
         <source>Large leak over %1% of the night</source>
         <translation type="unfinished">דליפה גדולה במשך יותר מ-%1% מהלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="380"/>
+        <location filename="../oscar/insightspage.cpp" line="590"/>
         <source>Used less than %1 hours</source>
         <translation type="unfinished">שימוש של פחות מ-%1 שעות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="382"/>
+        <location filename="../oscar/insightspage.cpp" line="592"/>
         <source>More than %1 sessions</source>
         <translation type="unfinished">יותר מ-%1 סשנים</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="383"/>
+        <location filename="../oscar/insightspage.cpp" line="593"/>
         <source>Summary data only</source>
         <translation type="unfinished">נתוני סיכום בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="404"/>
+        <location filename="../oscar/insightspage.cpp" line="614"/>
+        <source>Show fewer</source>
+        <translation type="unfinished">הצג פחות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="615"/>
+        <source>Show all %1</source>
+        <translation type="unfinished">הצג את כל %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="645"/>
         <source>Usage pattern</source>
         <translation type="unfinished">דפוס שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="408"/>
+        <location filename="../oscar/insightspage.cpp" line="649"/>
         <source>Mask usually comes off</source>
         <translation type="unfinished">המסכה מוסרת בדרך כלל בשעה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="410"/>
+        <location filename="../oscar/insightspage.cpp" line="651"/>
         <source>Spread, middle half of nights</source>
         <translation type="unfinished">פיזור, החצי האמצעי של הלילות</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="411"/>
+        <location filename="../oscar/insightspage.cpp" line="652"/>
         <source>%1 min</source>
         <translation type="unfinished">%1 דק׳</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="412"/>
+        <location filename="../oscar/insightspage.cpp" line="653"/>
         <source>Sessions a night</source>
         <translation type="unfinished">סשנים בלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="491"/>
+        <location filename="../oscar/insightspage.cpp" line="732"/>
         <source>Insights needs CPAP data. Import a night to see it here.</source>
         <translation type="unfinished">תובנות זקוק לנתוני CPAP. ייבא לילה כדי לראות אותו כאן.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="504"/>
+        <location filename="../oscar/insightspage.cpp" line="745"/>
         <source>Insights describes what happened. It doesn&apos;t tell you what to change: talk to your clinician before changing settings.</source>
         <translation type="unfinished">תובנות מתאר את מה שקרה. הוא אינו אומר לך מה לשנות: שוחח עם הקלינאי שלך לפני שינוי הגדרות.</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="507"/>
+        <location filename="../oscar/insightspage.cpp" line="750"/>
+        <source>Settings</source>
+        <translation type="unfinished">הגדרות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/insightspage.cpp" line="754"/>
         <source>Pressure (automatic modes), last %1 days</source>
         <translation type="unfinished">לחץ (מצבים אוטומטיים), %1 הימים האחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="511"/>
+        <location filename="../oscar/insightspage.cpp" line="758"/>
         <source>Data and habits, last %1 days</source>
         <translation type="unfinished">נתונים והרגלים, %1 הימים האחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/insightspage.cpp" line="516"/>
         <source>Settings, whole history</source>
-        <translation type="unfinished">הגדרות, כל ההיסטוריה</translation>
+        <translation type="obsolete">הגדרות, כל ההיסטוריה</translation>
     </message>
 </context>
 <context>
@@ -4044,7 +4236,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <location filename="../oscar/mainwindow.ui" line="473"/>
-        <location filename="../oscar/mainwindow.ui" line="686"/>
+        <location filename="../oscar/mainwindow.ui" line="687"/>
         <source>Profiles</source>
         <translation>פרופילים</translation>
     </message>
@@ -4074,17 +4266,17 @@ Do you want to continue?</source>
         <translation type="unfinished">אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="519"/>
+        <location filename="../oscar/mainwindow.ui" line="520"/>
         <source>View</source>
         <translation type="unfinished">תצוגה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="523"/>
+        <location filename="../oscar/mainwindow.ui" line="524"/>
         <source>Reset Graphs</source>
         <translation type="unfinished">אפס גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="649"/>
+        <location filename="../oscar/mainwindow.ui" line="650"/>
         <source>Time Corrections...</source>
         <translation type="unfinished">תיקוני זמן...</translation>
     </message>
@@ -4093,67 +4285,66 @@ Do you want to continue?</source>
         <translation type="obsolete">התאם שגיאות שעון מכשיר (אזור זמן, נסיעה, שעון קיץ, איפוס)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="657"/>
+        <location filename="../oscar/mainwindow.ui" line="658"/>
         <source>Drift Analysis...</source>
         <translation type="unfinished">ניתוח סחיפה...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="660"/>
+        <location filename="../oscar/mainwindow.ui" line="661"/>
         <source>Analyze and model clock drift over time</source>
         <translation type="unfinished">נתח ודגם סחיפת שעון לאורך זמן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="673"/>
         <source>Import from OSCAR...</source>
-        <translation type="unfinished">ייבוא מ-OSCAR...</translation>
+        <translation type="obsolete">ייבוא מ-OSCAR...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="676"/>
+        <location filename="../oscar/mainwindow.ui" line="677"/>
         <source>Import profile from file-based OSCAR</source>
         <translation type="unfinished">ייבוא פרופיל מ-OSCAR מבוסס קבצים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="718"/>
+        <location filename="../oscar/mainwindow.ui" line="719"/>
         <source>View Welcome</source>
         <translation type="unfinished">הצג מסך פתיחה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="743"/>
+        <location filename="../oscar/mainwindow.ui" line="744"/>
         <source>Use AntiAliasing</source>
         <translation type="unfinished">השתמש ב-AntiAliasing</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="748"/>
+        <location filename="../oscar/mainwindow.ui" line="749"/>
         <source>About OSCAR</source>
         <translation type="unfinished">אודות OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="756"/>
+        <location filename="../oscar/mainwindow.ui" line="757"/>
         <source>Maximize Toggle</source>
         <translation type="unfinished">החלף מצב מסך מלא</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="778"/>
+        <location filename="../oscar/mainwindow.ui" line="779"/>
         <source>Reset Graph Heights</source>
         <translation type="unfinished">אפס גבהי גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="786"/>
+        <location filename="../oscar/mainwindow.ui" line="787"/>
         <source>Take Screenshot</source>
         <translation type="unfinished">צלם צילום מסך</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="794"/>
+        <location filename="../oscar/mainwindow.ui" line="795"/>
         <source>Oximetry Wizard</source>
         <translation>אשף אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="802"/>
+        <location filename="../oscar/mainwindow.ui" line="808"/>
         <source>Print Report</source>
         <translation type="unfinished">הדפס דוח</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="807"/>
+        <location filename="../oscar/mainwindow.ui" line="813"/>
         <source>Edit Profile</source>
         <translation type="unfinished">ערוך פרופיל</translation>
     </message>
@@ -4162,143 +4353,143 @@ Do you want to continue?</source>
         <translation type="obsolete">מדריך משתמש מקוון</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="822"/>
+        <location filename="../oscar/mainwindow.ui" line="828"/>
         <source>Frequently Asked Questions</source>
         <translation type="unfinished">שאלות נפוצות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="827"/>
+        <location filename="../oscar/mainwindow.ui" line="833"/>
         <source>Automatic Oximetry Cleanup</source>
         <translation type="unfinished">ניקוי אוקסימטריה אוטומטי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="832"/>
+        <location filename="../oscar/mainwindow.ui" line="838"/>
         <source>Change User</source>
         <translation type="unfinished">שנה משתמש</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="843"/>
+        <location filename="../oscar/mainwindow.ui" line="849"/>
         <source>Right Sidebar</source>
         <translation type="unfinished">סרגל צד ימני</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="868"/>
+        <location filename="../oscar/mainwindow.ui" line="874"/>
         <source>View Insights</source>
         <translation type="unfinished">הצג תובנות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="871"/>
+        <location filename="../oscar/mainwindow.ui" line="877"/>
         <source>Show Insights view</source>
         <translation type="unfinished">הצג את תצוגת תובנות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="876"/>
+        <location filename="../oscar/mainwindow.ui" line="882"/>
         <source>Import ZEO Data</source>
         <translation type="unfinished">ייבא נתוני ZEO</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="881"/>
+        <location filename="../oscar/mainwindow.ui" line="887"/>
         <source>Import Dreem Data</source>
         <translation type="unfinished">ייבא נתוני Dreem</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="886"/>
+        <location filename="../oscar/mainwindow.ui" line="892"/>
         <source>Import Apple Health Data</source>
         <translation type="unfinished">ייבוא נתוני Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="891"/>
+        <location filename="../oscar/mainwindow.ui" line="897"/>
         <source>Import RemStar MSeries Data</source>
         <translation type="unfinished">ייבא נתוני RemStar MSeries</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="896"/>
+        <location filename="../oscar/mainwindow.ui" line="902"/>
         <source>Sleep Disorder Terms Glossary</source>
         <translation type="unfinished">מילון מונחים להפרעות שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="901"/>
+        <location filename="../oscar/mainwindow.ui" line="907"/>
         <source>Change Language</source>
         <translation type="unfinished">שנה שפה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="930"/>
+        <location filename="../oscar/mainwindow.ui" line="936"/>
         <source>Import Somnopose Data</source>
         <translation type="unfinished">ייבא נתוני Somnopose</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="935"/>
+        <location filename="../oscar/mainwindow.ui" line="941"/>
         <source>Import Viatom/Wellue Data</source>
         <translation type="unfinished">ייבא נתוני Viatom/Wellue</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="953"/>
+        <location filename="../oscar/mainwindow.ui" line="959"/>
         <source>Show Line Cursor</source>
         <translation type="unfinished">הצג סמן קו</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1005"/>
-        <location filename="../oscar/mainwindow.cpp" line="5163"/>
+        <location filename="../oscar/mainwindow.ui" line="1011"/>
+        <location filename="../oscar/mainwindow.cpp" line="5244"/>
         <source>Import Journal</source>
         <translation type="unfinished">ייבא יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1042"/>
+        <location filename="../oscar/mainwindow.ui" line="1048"/>
         <source>Check database integrity</source>
         <translation type="unfinished">בדוק את שלמות מסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1075"/>
+        <location filename="../oscar/mainwindow.ui" line="1081"/>
         <source>Version 1 CSV Reports...</source>
         <translation type="unfinished">דוחות CSV גרסה 1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1078"/>
+        <location filename="../oscar/mainwindow.ui" line="1084"/>
         <source>Export data in OSCAR 1.7.x CSV format</source>
         <translation type="unfinished">ייצוא נתונים בפורמט CSV של OSCAR 1.7.x</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1120"/>
+        <location filename="../oscar/mainwindow.ui" line="1126"/>
         <source>Show Pie Chart</source>
         <translation type="unfinished">הצג תרשים עוגה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1161"/>
+        <location filename="../oscar/mainwindow.ui" line="1167"/>
         <source>Check For Updates</source>
         <translation type="unfinished">בדוק עדכונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1174"/>
+        <location filename="../oscar/mainwindow.ui" line="1180"/>
         <source>Purge Range of Days...</source>
         <translation type="unfinished">מחק טווח ימים...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1179"/>
-        <location filename="../oscar/mainwindow.cpp" line="3345"/>
+        <location filename="../oscar/mainwindow.ui" line="1185"/>
+        <location filename="../oscar/mainwindow.cpp" line="3432"/>
         <source>CPAP</source>
         <translation type="unfinished">CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1189"/>
-        <location filename="../oscar/mainwindow.cpp" line="3347"/>
+        <location filename="../oscar/mainwindow.ui" line="1195"/>
+        <location filename="../oscar/mainwindow.cpp" line="3434"/>
         <source>Sleep Stage</source>
         <translation type="unfinished">שלב שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1194"/>
-        <location filename="../oscar/mainwindow.cpp" line="3348"/>
+        <location filename="../oscar/mainwindow.ui" line="1200"/>
+        <location filename="../oscar/mainwindow.cpp" line="3435"/>
         <source>Position</source>
         <translation type="unfinished">מיקום</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1199"/>
-        <location filename="../oscar/mainwindow.cpp" line="3349"/>
+        <location filename="../oscar/mainwindow.ui" line="1205"/>
+        <location filename="../oscar/mainwindow.cpp" line="3436"/>
         <source>All except Notes</source>
         <translation type="unfinished">הכל למעט הערות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1204"/>
-        <location filename="../oscar/mainwindow.cpp" line="3350"/>
+        <location filename="../oscar/mainwindow.ui" line="1210"/>
+        <location filename="../oscar/mainwindow.cpp" line="3437"/>
         <source>All including Notes</source>
         <translation type="unfinished">הכל כולל הערות</translation>
     </message>
@@ -4316,20 +4507,20 @@ Do you want to continue?</source>
         <translation type="vanished">מבט על</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1184"/>
-        <location filename="../oscar/mainwindow.cpp" line="3346"/>
+        <location filename="../oscar/mainwindow.ui" line="1190"/>
+        <location filename="../oscar/mainwindow.cpp" line="3433"/>
         <source>Oximetry</source>
         <translation>אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1594"/>
-        <location filename="../oscar/mainwindow.cpp" line="4384"/>
-        <location filename="../oscar/mainwindow.cpp" line="4416"/>
+        <location filename="../oscar/mainwindow.cpp" line="1609"/>
+        <location filename="../oscar/mainwindow.cpp" line="4471"/>
+        <location filename="../oscar/mainwindow.cpp" line="4503"/>
         <source>Import</source>
         <translation>יבוא</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="549"/>
+        <location filename="../oscar/mainwindow.ui" line="550"/>
         <source>Help</source>
         <translation>עזרה</translation>
     </message>
@@ -4349,89 +4540,99 @@ Do you want to continue?</source>
         <translation type="unfinished">90 יום</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="553"/>
+        <location filename="../oscar/mainwindow.ui" line="554"/>
         <source>Troubleshooting</source>
         <translation>פתרונות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="583"/>
+        <location filename="../oscar/mainwindow.ui" line="584"/>
         <source>Data</source>
         <translation type="unfinished">נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="587"/>
+        <location filename="../oscar/mainwindow.ui" line="588"/>
         <source>Advanced</source>
         <translation type="unfinished">מתקדם</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="591"/>
+        <location filename="../oscar/mainwindow.ui" line="592"/>
         <source>Purge Oximetry Data</source>
         <translation type="unfinished">מחק נתוני אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="597"/>
+        <location filename="../oscar/mainwindow.ui" line="598"/>
         <source>Purge ALL Device Data</source>
         <translation type="unfinished">מחק את כל נתוני המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="622"/>
+        <location filename="../oscar/mainwindow.ui" line="623"/>
         <source>Rebuild CPAP Data</source>
         <translation type="unfinished">בנה מחדש נתוני CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="652"/>
+        <location filename="../oscar/mainwindow.ui" line="653"/>
         <source>Correct device clock errors (timezone, travel, DST, reset)</source>
         <translation type="unfinished">תיקון שגיאות שעון של מכשירים (אזור זמן, נסיעה, שעון קיץ, איפוס)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="665"/>
+        <location filename="../oscar/mainwindow.ui" line="666"/>
         <source>Import CPAP Card Data</source>
         <translation type="unfinished">ייבא נתוני כרטיס CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="681"/>
-        <location filename="../oscar/mainwindow.cpp" line="2315"/>
+        <location filename="../oscar/mainwindow.ui" line="674"/>
+        <source>Import from OSCAR 1.x...</source>
+        <translation type="unfinished">ייבוא מ-OSCAR 1.x...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.ui" line="682"/>
+        <location filename="../oscar/mainwindow.cpp" line="2350"/>
         <source>Preferences</source>
         <translation>העדפות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="691"/>
-        <location filename="../oscar/mainwindow.cpp" line="235"/>
+        <location filename="../oscar/mainwindow.ui" line="692"/>
+        <location filename="../oscar/mainwindow.cpp" line="237"/>
         <source>Exit</source>
         <translation>יציאה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="696"/>
+        <location filename="../oscar/mainwindow.ui" line="697"/>
         <source>View Daily</source>
         <translation type="unfinished">הצג יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="699"/>
+        <location filename="../oscar/mainwindow.ui" line="700"/>
         <source>Show Daily view</source>
         <translation>מבט יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="707"/>
+        <location filename="../oscar/mainwindow.ui" line="708"/>
         <source>View Overview</source>
         <translation type="unfinished">הצג סקירה כללית</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="710"/>
+        <location filename="../oscar/mainwindow.ui" line="711"/>
         <source>Show Overview view</source>
         <translation>מבט על</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="759"/>
+        <location filename="../oscar/mainwindow.ui" line="760"/>
         <source>Maximize window</source>
         <translation type="unfinished">הגדל חלון למסך מלא</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="781"/>
+        <location filename="../oscar/mainwindow.ui" line="782"/>
         <source>Reset sizes of graphs</source>
         <translation>איפוס גודל הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="812"/>
+        <location filename="../oscar/mainwindow.ui" line="803"/>
+        <source>Combined PDF Report...</source>
+        <translation type="unfinished">דוח PDF משולב...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.ui" line="818"/>
         <source>Online How-To Guide</source>
         <translation type="unfinished">מדריך שימוש מקוון</translation>
     </message>
@@ -4440,220 +4641,220 @@ Do you want to continue?</source>
         <translation type="obsolete">מדריך עיון ל-OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="906"/>
+        <location filename="../oscar/mainwindow.ui" line="912"/>
         <source>New...</source>
         <translation type="unfinished">חדש...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="909"/>
+        <location filename="../oscar/mainwindow.ui" line="915"/>
         <source>Create a new OSCAR database in a chosen folder</source>
         <translation type="unfinished">צור מסד נתונים חדש של OSCAR בתיקייה שנבחרה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="914"/>
+        <location filename="../oscar/mainwindow.ui" line="920"/>
         <source>Open...</source>
         <translation type="unfinished">פתח...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="917"/>
+        <location filename="../oscar/mainwindow.ui" line="923"/>
         <source>Open an existing OSCAR database folder</source>
         <translation type="unfinished">פתח תיקיית מסד נתונים קיימת של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="922"/>
+        <location filename="../oscar/mainwindow.ui" line="928"/>
         <source>Delete...</source>
         <translation type="unfinished">מחק...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="925"/>
+        <location filename="../oscar/mainwindow.ui" line="931"/>
         <source>Permanently delete a non-active OSCAR database</source>
         <translation type="unfinished">מחק לצמיתות מסד נתונים לא פעיל של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="945"/>
-        <location filename="../oscar/mainwindow.cpp" line="2436"/>
+        <location filename="../oscar/mainwindow.ui" line="951"/>
+        <location filename="../oscar/mainwindow.cpp" line="2473"/>
         <source>Purge All Time Corrections</source>
         <translation type="unfinished">מחק את כל תיקוני הזמן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1000"/>
+        <location filename="../oscar/mainwindow.ui" line="1006"/>
         <source>Export Journal...</source>
         <translation type="unfinished">ייצא יומן...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1010"/>
+        <location filename="../oscar/mainwindow.ui" line="1016"/>
         <source>Backup Profile...</source>
         <translation type="unfinished">גבה פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1013"/>
+        <location filename="../oscar/mainwindow.ui" line="1019"/>
         <source>Back up the current profile to a .oscar file</source>
         <translation type="unfinished">גבה את הפרופיל הנוכחי לקובץ .oscar</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1018"/>
+        <location filename="../oscar/mainwindow.ui" line="1024"/>
         <source>Restore Profile...</source>
         <translation type="unfinished">שחזר פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1021"/>
+        <location filename="../oscar/mainwindow.ui" line="1027"/>
         <source>Restore a profile from a .oscar backup file</source>
         <translation type="unfinished">שחזר פרופיל מקובץ גיבוי .oscar</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1026"/>
+        <location filename="../oscar/mainwindow.ui" line="1032"/>
         <source>Share Profile...</source>
         <translation type="unfinished">שתף פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1029"/>
+        <location filename="../oscar/mainwindow.ui" line="1035"/>
         <source>Prepare profile data for sharing with another OSCAR user</source>
         <translation type="unfinished">הכן נתוני פרופיל לשיתוף עם משתמש OSCAR אחר</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1047"/>
+        <location filename="../oscar/mainwindow.ui" line="1053"/>
         <source>Compress database (rarely needed)</source>
         <translation type="unfinished">דחוס מסד נתונים (נדרש לעיתים רחוקות)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1062"/>
+        <location filename="../oscar/mainwindow.ui" line="1068"/>
         <source>Create zip of OSCAR database</source>
         <translation type="unfinished">צור קובץ zip של מסד נתוני OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1083"/>
+        <location filename="../oscar/mainwindow.ui" line="1089"/>
         <source>Manage Reports...</source>
         <translation type="unfinished">נהל דוחות...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1086"/>
+        <location filename="../oscar/mainwindow.ui" line="1092"/>
         <source>Manage CSV export report definitions</source>
         <translation type="unfinished">נהל הגדרות דוח ייצוא CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1091"/>
+        <location filename="../oscar/mainwindow.ui" line="1097"/>
         <source>Journal Notes...</source>
         <translation type="unfinished">הערות יומן...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1094"/>
+        <location filename="../oscar/mainwindow.ui" line="1100"/>
         <source>Export journal notes for a date range to HTML or Markdown</source>
         <translation type="unfinished">ייצא הערות יומן עבור טווח תאריכים ל-HTML או Markdown</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1131"/>
+        <location filename="../oscar/mainwindow.ui" line="1137"/>
         <source>Standard - CPAP, APAP</source>
         <translation type="unfinished">רגיל - CPAP, APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1134"/>
+        <location filename="../oscar/mainwindow.ui" line="1140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Standard graph order, good for CPAP, APAP,  Basic BPAP&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סדר גרפים רגיל, מתאים ל-CPAP, APAP, BPAP בסיסי&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1139"/>
+        <location filename="../oscar/mainwindow.ui" line="1145"/>
         <source>Advanced - BPAP, ASV</source>
         <translation type="unfinished">מתקדם - BPAP, ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1142"/>
+        <location filename="../oscar/mainwindow.ui" line="1148"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Advanced graph order, good for BPAP w/BU, ASV, AVAPS, IVAPS&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;סדר גרפים מתקדם, מתאים ל-BPAP עם BU, ASV, AVAPS, IVAPS&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="602"/>
-        <location filename="../oscar/mainwindow.ui" line="1169"/>
+        <location filename="../oscar/mainwindow.ui" line="603"/>
+        <location filename="../oscar/mainwindow.ui" line="1175"/>
         <source>Purge Current Selected Day</source>
         <translation type="unfinished">מחק את היום הנוכחי שנבחר</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="817"/>
+        <location filename="../oscar/mainwindow.ui" line="823"/>
         <source>OSCAR 2 Reference Guide</source>
         <translation type="unfinished">מדריך עיון ל-OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="846"/>
+        <location filename="../oscar/mainwindow.ui" line="852"/>
         <source>Show Right Sidebar</source>
         <translation>הצג סרגל ימני</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="854"/>
-        <location filename="../oscar/mainwindow.ui" line="857"/>
+        <location filename="../oscar/mainwindow.ui" line="860"/>
+        <location filename="../oscar/mainwindow.ui" line="863"/>
         <source>View Statistics</source>
         <translation>סטטיסטיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="860"/>
+        <location filename="../oscar/mainwindow.ui" line="866"/>
         <source>Show Statistics view</source>
         <translation>הצג סטטיסטיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="940"/>
+        <location filename="../oscar/mainwindow.ui" line="946"/>
         <source>Current Days</source>
         <translation type="unfinished">ימים נוכחיים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1052"/>
+        <location filename="../oscar/mainwindow.ui" line="1058"/>
         <source>Create zip of CPAP data card</source>
         <translation type="unfinished">צור קובץ zip של כרטיס נתוני CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1057"/>
+        <location filename="../oscar/mainwindow.ui" line="1063"/>
         <source>Create zip of OSCAR diagnostic logs</source>
         <translation type="unfinished">צור קובץ zip של יומני אבחון OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1109"/>
+        <location filename="../oscar/mainwindow.ui" line="1115"/>
         <source>System Information</source>
         <translation type="unfinished">מידע על המערכת</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1123"/>
+        <location filename="../oscar/mainwindow.ui" line="1129"/>
         <source>Show Pie Chart on Daily page</source>
         <translation>הצג גרף עוגה במסך היומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1153"/>
+        <location filename="../oscar/mainwindow.ui" line="1159"/>
         <source>Show Personal Data</source>
         <translation>הצג נתונים אישיים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="972"/>
+        <location filename="../oscar/mainwindow.ui" line="978"/>
         <source>Daily Sidebar</source>
         <translation>סרגל צד יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="975"/>
+        <location filename="../oscar/mainwindow.ui" line="981"/>
         <source>Show Daily Left Sidebar</source>
         <translation>הצג סרגל יומי שמאלי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="989"/>
+        <location filename="../oscar/mainwindow.ui" line="995"/>
         <source>Daily Calendar</source>
         <translation>לוח יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="992"/>
+        <location filename="../oscar/mainwindow.ui" line="998"/>
         <source>Show Daily Calendar</source>
         <translation>הצג לוח יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1037"/>
+        <location filename="../oscar/mainwindow.ui" line="1043"/>
         <source>Show Performance Information</source>
         <translation type="unfinished">הצג מידע על ביצועים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1070"/>
+        <location filename="../oscar/mainwindow.ui" line="1076"/>
         <source>CSV Export Wizard</source>
         <translation>אשף יצוא CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1099"/>
+        <location filename="../oscar/mainwindow.ui" line="1105"/>
         <source>Export for Review</source>
         <translation>יצוא לבדיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="1104"/>
+        <location filename="../oscar/mainwindow.ui" line="1110"/>
         <source>Report an Issue</source>
         <translation>דווח על בעיה</translation>
     </message>
@@ -4662,19 +4863,19 @@ Do you want to continue?</source>
         <translation type="vanished">&amp;יציאה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.ui" line="770"/>
+        <location filename="../oscar/mainwindow.ui" line="771"/>
         <source>Show Debug Pane</source>
         <translation>הצג חלונית ניפוי שגיאות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1885"/>
+        <location filename="../oscar/mainwindow.cpp" line="1900"/>
         <source>Importing Data</source>
         <translation>מייבא נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="884"/>
-        <location filename="../oscar/mainwindow.cpp" line="2255"/>
-        <location filename="../oscar/mainwindow.cpp" line="3985"/>
+        <location filename="../oscar/mainwindow.cpp" line="902"/>
+        <location filename="../oscar/mainwindow.cpp" line="2283"/>
+        <location filename="../oscar/mainwindow.cpp" line="4072"/>
         <source>Welcome</source>
         <translation>כניסה</translation>
     </message>
@@ -4691,7 +4892,7 @@ Do you want to continue?</source>
         <translation type="vanished">גישה להגדרות נחסמה עד אשר החישוב מחדש יסתיים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="432"/>
+        <location filename="../oscar/mainwindow.cpp" line="435"/>
         <source>Help Browser</source>
         <translation>הצג עזרה</translation>
     </message>
@@ -4704,7 +4905,7 @@ Do you want to continue?</source>
         <translation type="vanished">%1 (פרופיל: %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1305"/>
+        <location filename="../oscar/mainwindow.cpp" line="1323"/>
         <source>Imported %1 CPAP session(s) from
 
 %2</source>
@@ -4713,12 +4914,12 @@ Do you want to continue?</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1305"/>
+        <location filename="../oscar/mainwindow.cpp" line="1323"/>
         <source>Import Success</source>
         <translation>הייבוא הצליח</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1307"/>
+        <location filename="../oscar/mainwindow.cpp" line="1325"/>
         <source>Already up to date with CPAP data at
 
 %1</source>
@@ -4727,28 +4928,28 @@ Do you want to continue?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1307"/>
+        <location filename="../oscar/mainwindow.cpp" line="1325"/>
         <source>Up to date</source>
         <translation>מעודכן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1309"/>
+        <location filename="../oscar/mainwindow.cpp" line="1327"/>
         <source>Import Problem</source>
         <translation>בעיה בייבוא נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1392"/>
-        <location filename="../oscar/mainwindow.cpp" line="3537"/>
+        <location filename="../oscar/mainwindow.cpp" line="1410"/>
+        <location filename="../oscar/mainwindow.cpp" line="3624"/>
         <source>Please wait, importing from backup folder(s)...</source>
         <translation>רק רגע, מייבא מחיצות גיבוי...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1506"/>
+        <location filename="../oscar/mainwindow.cpp" line="1523"/>
         <source>Please insert your CPAP data card...</source>
         <translation>להכניס את כרטיס הנתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1513"/>
+        <location filename="../oscar/mainwindow.cpp" line="1530"/>
         <source>Choose a folder</source>
         <translation>לבחור מחיצה</translation>
     </message>
@@ -4757,81 +4958,86 @@ Do you want to continue?</source>
         <translation type="vanished">אף פרופיל לא נבחר.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1598"/>
+        <location filename="../oscar/mainwindow.cpp" line="1613"/>
         <source>Import is already running in the background.</source>
         <translation>ייבוא כבר רץ ברקע.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1711"/>
+        <location filename="../oscar/mainwindow.cpp" line="1726"/>
         <source>A %1 file structure for a %2 was located at:</source>
         <translation>נתונים מתאימים ל-%1 %2 נמצאו ב:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1713"/>
+        <location filename="../oscar/mainwindow.cpp" line="1728"/>
         <source>A %1 file structure was located at:</source>
         <translation>נתונים מתאימים ל-%1 נמצאו ב:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1777"/>
+        <location filename="../oscar/mainwindow.cpp" line="1792"/>
         <source>CPAP Data Located</source>
         <translation>נמצאו נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2972"/>
+        <location filename="../oscar/mainwindow.cpp" line="3059"/>
         <source>The OSCAR 2 Reference Guide will open in your default browser</source>
         <translation type="unfinished">מדריך העיון ל-OSCAR 2 ייפתח בדפדפן ברירת המחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3676"/>
+        <location filename="../oscar/mainwindow.cpp" line="3763"/>
         <source>Purging data for %1 %2...</source>
         <translation type="unfinished">מוחק נתונים עבור %1 %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3737"/>
+        <location filename="../oscar/mainwindow.cpp" line="3824"/>
         <source>A file permission error caused the purge process to fail; you will have to delete the following folder manually:</source>
         <translation type="unfinished">שגיאת הרשאת קובץ גרמה לכישלון תהליך הניקוי; יהיה עליך למחוק את התיקייה הבאה ידנית:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4537"/>
+        <location filename="../oscar/mainwindow.cpp" line="4376"/>
+        <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR 1.x...</source>
+        <translation type="unfinished">כדי להעביר את הנתונים האלה ל-OSCAR 2, השתמש בקובץ ▸ פרופילים ▸ ייבוא מ-OSCAR 1.x...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="4624"/>
         <source>There was a problem parsing %1 
 Data File: %2</source>
         <translation type="unfinished">הייתה בעיה בניתוח %1 
 קובץ נתונים: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4541"/>
-        <location filename="../oscar/mainwindow.cpp" line="4544"/>
+        <location filename="../oscar/mainwindow.cpp" line="4628"/>
+        <location filename="../oscar/mainwindow.cpp" line="4631"/>
         <source>There was a problem opening %1 Data File: %2</source>
         <translation>כשל בפתיחת קובץ %1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4543"/>
+        <location filename="../oscar/mainwindow.cpp" line="4630"/>
         <source>%1 Data Import of %2 file(s) complete</source>
         <translation>%1 ייבוא של קבצים %2 הצליח</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4533"/>
-        <location filename="../oscar/mainwindow.cpp" line="4545"/>
+        <location filename="../oscar/mainwindow.cpp" line="4620"/>
+        <location filename="../oscar/mainwindow.cpp" line="4632"/>
         <source>%1 Import Partial Success</source>
         <translation>%1 הצלחה חלקית בייבוא הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4547"/>
+        <location filename="../oscar/mainwindow.cpp" line="4634"/>
         <source>%1 Data Import complete</source>
         <translation>%1 הסתיים ייבוא הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1607"/>
+        <location filename="../oscar/mainwindow.cpp" line="1622"/>
         <source>Would you like to import from this location?</source>
         <translation>לייבא נתונים מפה?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1782"/>
+        <location filename="../oscar/mainwindow.cpp" line="1797"/>
         <source>Specify</source>
         <translation>בחירה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1812"/>
+        <location filename="../oscar/mainwindow.cpp" line="1827"/>
         <source>Import Reminder</source>
         <translation>תזכורת לייבא נתונים</translation>
     </message>
@@ -4840,27 +5046,27 @@ Data File: %2</source>
         <translation type="vanished">קודם לבחור פרופיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2830"/>
+        <location filename="../oscar/mainwindow.cpp" line="2902"/>
         <source>There was an error saving screenshot to file &quot;%1&quot;</source>
         <translation>כשל בשמירת צילום מסך לקובץ &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2832"/>
+        <location filename="../oscar/mainwindow.cpp" line="2907"/>
         <source>Screenshot saved to file &quot;%1&quot;</source>
         <translation>צילום מסך נשמר לקובץ &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4164"/>
+        <location filename="../oscar/mainwindow.cpp" line="4251"/>
         <source>The Glossary will open in your default browser</source>
         <translation type="unfinished">המילון יפתח בדפדפן ברירת המחדל שלך</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3515"/>
+        <location filename="../oscar/mainwindow.cpp" line="3602"/>
         <source>Please note, that this could result in loss of data if OSCAR&apos;s backups have been disabled.</source>
         <translation type="unfinished">שים לב, שהדבר עלול לגרום לאובדן נתונים אם הגיבויים של OSCAR הושבתו.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2979"/>
+        <location filename="../oscar/mainwindow.cpp" line="3066"/>
         <source>The FAQ is not yet implemented</source>
         <translation type="unfinished">השאלות הנפוצות טרם יושמו</translation>
     </message>
@@ -4869,97 +5075,97 @@ Data File: %2</source>
         <translation type="obsolete">מדריך המשתמש יפתח בדפדפן ברירת המחדל שלך</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1811"/>
+        <location filename="../oscar/mainwindow.cpp" line="1826"/>
         <source>Please remember to select the root folder or drive letter of your data card, and not a folder inside it.</source>
         <translation type="unfinished">אנא זכור לבחור את תיקיית השורש או אות הכונן של כרטיס הנתונים שלך, ולא תיקייה בתוכו.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1828"/>
+        <location filename="../oscar/mainwindow.cpp" line="1843"/>
         <source>Find your CPAP data card</source>
         <translation>לבחור את כרטיס הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2815"/>
+        <location filename="../oscar/mainwindow.cpp" line="2872"/>
         <source>Choose where to save screenshot</source>
         <translation>איפה לשמור את צילום המסך</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2815"/>
+        <location filename="../oscar/mainwindow.cpp" line="2872"/>
         <source>Image files (*.png)</source>
         <translation type="unfinished">קבצי תמונה (*.png)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3150"/>
-        <location filename="../oscar/mainwindow.cpp" line="3170"/>
+        <location filename="../oscar/mainwindow.cpp" line="3237"/>
+        <location filename="../oscar/mainwindow.cpp" line="3257"/>
         <source>If you can read this, the restart command didn&apos;t work. You will have to do it yourself manually.</source>
         <translation type="unfinished">אם אתה יכול לקרוא זאת, פקודת ההפעלה מחדש לא עבדה. יהיה עליך לעשות זאת בעצמך ידנית.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3525"/>
+        <location filename="../oscar/mainwindow.cpp" line="3612"/>
         <source>Provided you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your CPAP data&lt;/i&gt;, you can still complete this operation, but you will have to restore from your backups manually.</source>
         <translation type="unfinished">בתנאי שביצעת &lt;i&gt;גיבויים &lt;b&gt;משלך&lt;/b&gt; עבור כל נתוני ה-CPAP שלך&lt;/i&gt;, תוכל עדיין להשלים פעולה זו, אך יהיה עליך לשחזר מהגיבויים שלך ידנית.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3500"/>
-        <location filename="../oscar/mainwindow.cpp" line="3526"/>
+        <location filename="../oscar/mainwindow.cpp" line="3587"/>
+        <location filename="../oscar/mainwindow.cpp" line="3613"/>
         <source>Are you really sure you want to do this?</source>
         <translation type="unfinished">האם אתה באמת בטוח שברצונך לעשות זאת?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3540"/>
+        <location filename="../oscar/mainwindow.cpp" line="3627"/>
         <source>Because there are no internal backups to rebuild from, you will have to restore from your own.</source>
         <translation type="unfinished">מכיוון שאין גיבויים פנימיים לשחזור מהם, יהיה עליך לשחזר מהגיבויים שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3653"/>
+        <location filename="../oscar/mainwindow.cpp" line="3740"/>
         <source>Note as a precaution, the backup folder will be left in place.</source>
         <translation type="unfinished">שים לב, כאמצעי זהירות, תיקיית הגיבוי תישאר במקומה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2491"/>
+        <location filename="../oscar/mainwindow.cpp" line="2528"/>
         <source>Check for updates not implemented</source>
         <translation type="unfinished">בדיקת עדכונים לא יושמה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="233"/>
+        <location filename="../oscar/mainwindow.cpp" line="235"/>
         <source>About</source>
         <translation type="unfinished">אודות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="422"/>
+        <location filename="../oscar/mainwindow.cpp" line="425"/>
         <source>CSV Export Wizard...</source>
         <translation type="unfinished">אשף ייצוא CSV...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="870"/>
+        <location filename="../oscar/mainwindow.cpp" line="888"/>
         <source>Finishing profile &quot;%1&quot;</source>
         <translation type="unfinished">מסיים פרופיל &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1214"/>
-        <location filename="../oscar/mainwindow.cpp" line="4608"/>
+        <location filename="../oscar/mainwindow.cpp" line="1232"/>
+        <location filename="../oscar/mainwindow.cpp" line="4695"/>
         <source>Importing CPAP data</source>
         <translation type="unfinished">מייבא נתוני CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1309"/>
+        <location filename="../oscar/mainwindow.cpp" line="1327"/>
         <source>Couldn&apos;t find any valid Device Data at
 
 %1</source>
         <translation>אין נתונים תקינים ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1629"/>
+        <location filename="../oscar/mainwindow.cpp" line="1644"/>
         <source>Importing Profile </source>
         <translation type="unfinished">מייבא פרופיל </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1666"/>
+        <location filename="../oscar/mainwindow.cpp" line="1681"/>
         <source>Import Complete</source>
         <translation type="unfinished">הייבוא הושלם</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1667"/>
+        <location filename="../oscar/mainwindow.cpp" line="1682"/>
         <source>Profile &apos;%1&apos; has been successfully imported.
 
 You can now select it from the profile selector.</source>
@@ -4968,67 +5174,67 @@ You can now select it from the profile selector.</source>
 כעת תוכל לבחור אותו מבורר הפרופילים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1333"/>
-        <location filename="../oscar/mainwindow.cpp" line="1680"/>
-        <location filename="../oscar/mainwindow.cpp" line="4511"/>
+        <location filename="../oscar/mainwindow.cpp" line="1351"/>
+        <location filename="../oscar/mainwindow.cpp" line="1695"/>
+        <location filename="../oscar/mainwindow.cpp" line="4598"/>
         <source>Import Failed</source>
         <translation type="unfinished">הייבוא נכשל</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="162"/>
+        <location filename="../oscar/mainwindow.cpp" line="164"/>
         <source>Filter bookmarks</source>
         <translation type="unfinished">סנן סימניות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="163"/>
+        <location filename="../oscar/mainwindow.cpp" line="165"/>
         <source>Clear the filter</source>
         <translation type="unfinished">נקה את המסנן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="358"/>
+        <location filename="../oscar/mainwindow.cpp" line="360"/>
         <source>Insights</source>
         <translation type="unfinished">תובנות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="808"/>
+        <location filename="../oscar/mainwindow.cpp" line="826"/>
         <source>Opening %1</source>
         <translation type="unfinished">פותח את %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="933"/>
-        <location filename="../oscar/mainwindow.cpp" line="4373"/>
+        <location filename="../oscar/mainwindow.cpp" line="951"/>
+        <location filename="../oscar/mainwindow.cpp" line="4460"/>
         <source>%1 (Profile: %2)%3</source>
         <translation type="unfinished">%1 (פרופיל: %2)%3</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1070"/>
+        <location filename="../oscar/mainwindow.cpp" line="1088"/>
         <source>OSCAR cannot draw its window with either of its graphics engines on this computer.</source>
         <translation type="unfinished">OSCAR אינו יכול לצייר את חלונו באף אחד ממנועי הגרפיקה שלו במחשב זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1071"/>
+        <location filename="../oscar/mainwindow.cpp" line="1089"/>
         <source>Please update your graphics driver, then start OSCAR while holding down the Shift key.</source>
         <translation type="unfinished">עדכן את מנהל ההתקן של הגרפיקה, ולאחר מכן הפעל את OSCAR תוך החזקת מקש Shift.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1084"/>
+        <location filename="../oscar/mainwindow.cpp" line="1102"/>
         <source>OSCAR could not draw its window using the software graphics engine.</source>
         <translation type="unfinished">OSCAR לא הצליח לצייר את חלונו באמצעות מנוע הגרפיקה התוכנתי.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1085"/>
+        <location filename="../oscar/mainwindow.cpp" line="1103"/>
         <source>OSCAR will restart using your graphics card&apos;s OpenGL driver.</source>
         <translation type="unfinished">OSCAR יופעל מחדש עם מנהל ההתקן OpenGL של כרטיס הגרפיקה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1245"/>
-        <location filename="../oscar/mainwindow.cpp" line="4468"/>
+        <location filename="../oscar/mainwindow.cpp" line="1263"/>
+        <location filename="../oscar/mainwindow.cpp" line="4555"/>
         <source>Database Locked</source>
         <translation type="unfinished">מסד הנתונים נעול</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1246"/>
-        <location filename="../oscar/mainwindow.cpp" line="4469"/>
+        <location filename="../oscar/mainwindow.cpp" line="1264"/>
+        <location filename="../oscar/mainwindow.cpp" line="4556"/>
         <source>Cannot import data: the OSCAR database is locked by another application.
 
 If you have the database open in a SQLite viewer or editor, please close it and try again.
@@ -5041,8 +5247,8 @@ Error: %1</source>
 שגיאה: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1334"/>
-        <location filename="../oscar/mainwindow.cpp" line="4512"/>
+        <location filename="../oscar/mainwindow.cpp" line="1352"/>
+        <location filename="../oscar/mainwindow.cpp" line="4599"/>
         <source>The imported data could not be saved to the database. No data was stored.
 
 If you have the OSCAR database open in another application (e.g., a SQLite viewer or editor), please close it and try again.
@@ -5055,36 +5261,36 @@ Error: %1</source>
 שגיאה: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1594"/>
-        <location filename="../oscar/mainwindow.cpp" line="4384"/>
-        <location filename="../oscar/mainwindow.cpp" line="4416"/>
+        <location filename="../oscar/mainwindow.cpp" line="1609"/>
+        <location filename="../oscar/mainwindow.cpp" line="4471"/>
+        <location filename="../oscar/mainwindow.cpp" line="4503"/>
         <source>Please open or create a profile before importing data.</source>
         <translation type="unfinished">אנא פתח או צור פרופיל לפני ייבוא נתונים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1646"/>
+        <location filename="../oscar/mainwindow.cpp" line="1661"/>
         <source>Import Cancelled</source>
         <translation type="unfinished">הייבוא בוטל</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1647"/>
+        <location filename="../oscar/mainwindow.cpp" line="1662"/>
         <source>Profile import was cancelled. Any partial data has been removed.</source>
         <translation type="unfinished">ייבוא הפרופיל בוטל. כל נתון חלקי הוסר.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1681"/>
+        <location filename="../oscar/mainwindow.cpp" line="1696"/>
         <source>Failed to import profile:
 %1</source>
         <translation type="unfinished">ייבוא הפרופיל נכשל:
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1757"/>
+        <location filename="../oscar/mainwindow.cpp" line="1772"/>
         <source>Different CPAP Machine Detected</source>
         <translation type="unfinished">זוהה מכשיר CPAP שונה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1758"/>
+        <location filename="../oscar/mainwindow.cpp" line="1773"/>
         <source>This SD card is from a different machine than the last one imported into this profile.
 
 Last imported: %1
@@ -5099,64 +5305,64 @@ Are you sure you want to import from this card into this profile?</source>
 האם אתה בטוח שברצונך לייבא מכרטיס זה לפרופיל זה?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1763"/>
+        <location filename="../oscar/mainwindow.cpp" line="1778"/>
         <source>Continue</source>
         <translation type="unfinished">המשך</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1862"/>
+        <location filename="../oscar/mainwindow.cpp" line="1877"/>
         <source>No supported data was found</source>
         <translation type="unfinished">לא נמצאו נתונים נתמכים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2055"/>
+        <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Classic pages</source>
         <translation type="unfinished">עבור לדפים הקלאסיים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2055"/>
+        <location filename="../oscar/mainwindow.cpp" line="2082"/>
         <source>Switch to the Modern pages</source>
         <translation type="unfinished">עבור לדפים המודרניים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2076"/>
+        <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to light mode</source>
         <translation type="unfinished">עבור למצב בהיר</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2076"/>
+        <location filename="../oscar/mainwindow.cpp" line="2104"/>
         <source>Switch to dark mode</source>
         <translation type="unfinished">עבור למצב כהה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2172"/>
+        <location filename="../oscar/mainwindow.cpp" line="2200"/>
         <source>No bookmarks yet. Add them on the Daily page.</source>
         <translation type="unfinished">אין עדיין סימניות. הוסף אותן בדף היומי.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2173"/>
+        <location filename="../oscar/mainwindow.cpp" line="2201"/>
         <source>No bookmarks match the filter.</source>
         <translation type="unfinished">אין סימניות התואמות את המסנן.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2315"/>
-        <location filename="../oscar/mainwindow.cpp" line="2377"/>
-        <location filename="../oscar/mainwindow.cpp" line="2412"/>
+        <location filename="../oscar/mainwindow.cpp" line="2350"/>
+        <location filename="../oscar/mainwindow.cpp" line="2414"/>
+        <location filename="../oscar/mainwindow.cpp" line="2449"/>
         <source>Please open or create a profile first.</source>
         <translation type="unfinished">אנא פתח או צור פרופיל תחילה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2377"/>
+        <location filename="../oscar/mainwindow.cpp" line="2414"/>
         <source>Time Corrections</source>
         <translation type="unfinished">תיקוני זמן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2412"/>
+        <location filename="../oscar/mainwindow.cpp" line="2449"/>
         <source>Drift Analysis</source>
         <translation type="unfinished">ניתוח סטייה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2437"/>
+        <location filename="../oscar/mainwindow.cpp" line="2474"/>
         <source>This will permanently delete all time corrections for every device in this profile.
 
 Are you sure?</source>
@@ -5165,7 +5371,22 @@ Are you sure?</source>
 האם אתה בטוח?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="2965"/>
+        <location filename="../oscar/mainwindow.cpp" line="2861"/>
+        <source>The screenshot folder &quot;%1&quot; cannot be used. Choose where to save this screenshot.</source>
+        <translation type="unfinished">לא ניתן להשתמש בתיקיית צילומי המסך &quot;%1&quot;. בחר היכן לשמור את צילום המסך הזה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2897"/>
+        <source>Screenshot copied to the clipboard</source>
+        <translation type="unfinished">צילום המסך הועתק ללוח</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="2905"/>
+        <source>Screenshot saved to file &quot;%1&quot; and copied to the clipboard</source>
+        <translation type="unfinished">צילום המסך נשמר לקובץ &quot;%1&quot; והועתק ללוח</translation>
+    </message>
+    <message>
+        <location filename="../oscar/mainwindow.cpp" line="3052"/>
         <source>The How-To Guide will open in your default browser</source>
         <translation type="unfinished">מדריך השימוש ייפתח בדפדפן ברירת המחדל</translation>
     </message>
@@ -5174,74 +5395,74 @@ Are you sure?</source>
         <translation type="obsolete">מדריך העיון ל-OSCAR 2 ייפתח בדפדפן ברירת המחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3222"/>
+        <location filename="../oscar/mainwindow.cpp" line="3309"/>
         <source>Purging Data</source>
         <translation type="unfinished">מוחק נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3292"/>
+        <location filename="../oscar/mainwindow.cpp" line="3379"/>
         <source>Purging data for %1...</source>
         <translation type="unfinished">מוחק נתונים עבור %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3351"/>
+        <location filename="../oscar/mainwindow.cpp" line="3438"/>
         <source>Unknown</source>
         <translation type="unfinished">לא ידוע</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3356"/>
+        <location filename="../oscar/mainwindow.cpp" line="3443"/>
         <source>Confirm Purge</source>
         <translation type="unfinished">אישור מחיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3357"/>
+        <location filename="../oscar/mainwindow.cpp" line="3444"/>
         <source>&lt;p&gt;Purge &lt;b&gt;%1&lt;/b&gt; data from &lt;b&gt;%2&lt;/b&gt; to &lt;b&gt;%3&lt;/b&gt; (%4 day(s)).&lt;/p&gt;&lt;p&gt;Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;מחיקת נתוני &lt;b&gt;%1&lt;/b&gt; מתאריך &lt;b&gt;%2&lt;/b&gt; עד &lt;b&gt;%3&lt;/b&gt; (&lt;b&gt;%4&lt;/b&gt; יום/ימים).&lt;/p&gt;&lt;p&gt;האם אתה &lt;b&gt;בהחלט בטוח&lt;/b&gt; שברצונך להמשיך?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3375"/>
+        <location filename="../oscar/mainwindow.cpp" line="3462"/>
         <source>Purging data...</source>
         <translation type="unfinished">מוחק נתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3387"/>
+        <location filename="../oscar/mainwindow.cpp" line="3474"/>
         <source>Purging %1...</source>
         <translation type="unfinished">מוחק את %1...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3401"/>
+        <location filename="../oscar/mainwindow.cpp" line="3488"/>
         <source>Purge Range of Days</source>
         <translation type="unfinished">טווח ימים למחיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3402"/>
+        <location filename="../oscar/mainwindow.cpp" line="3489"/>
         <source>No data was found in the selected date range.</source>
         <translation type="unfinished">לא נמצאו נתונים בטווח התאריכים שנבחר.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3409"/>
-        <location filename="../oscar/mainwindow.cpp" line="3693"/>
+        <location filename="../oscar/mainwindow.cpp" line="3496"/>
+        <location filename="../oscar/mainwindow.cpp" line="3780"/>
         <source>Updating daily summaries...</source>
         <translation type="unfinished">מעדכן סיכומים יומיים...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3429"/>
-        <location filename="../oscar/mainwindow.cpp" line="3732"/>
+        <location filename="../oscar/mainwindow.cpp" line="3516"/>
+        <location filename="../oscar/mainwindow.cpp" line="3819"/>
         <source>Refreshing the display...</source>
         <translation type="unfinished">מרענן את התצוגה...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3497"/>
+        <location filename="../oscar/mainwindow.cpp" line="3584"/>
         <source>OSCAR does not recognize the backup data for the following device:</source>
         <translation type="unfinished">OSCAR אינו מזהה את נתוני הגיבוי של המכשיר הבא:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3499"/>
+        <location filename="../oscar/mainwindow.cpp" line="3586"/>
         <source>Rebuilding will delete all of this device&apos;s data, and OSCAR may not be able to restore it from the backup. You would then have to import it again from the SD card or your own backups.</source>
         <translation type="unfinished">בנייה מחדש תמחק את כל הנתונים של מכשיר זה, וייתכן ש-OSCAR לא יוכל לשחזר אותם מהגיבוי. במקרה כזה תצטרכו לייבא אותם שוב מכרטיס ה-SD או מהגיבויים שלכם.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3512"/>
+        <location filename="../oscar/mainwindow.cpp" line="3599"/>
         <source>Are you sure you want to rebuild all CPAP data for the following device:
 
 </source>
@@ -5250,62 +5471,62 @@ Are you sure?</source>
 </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3523"/>
+        <location filename="../oscar/mainwindow.cpp" line="3610"/>
         <source>For some reason, OSCAR does not have any backups for the following device:</source>
         <translation type="unfinished">מסיבה כלשהי, ל-OSCAR אין גיבויים עבור המכשיר הבא:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3541"/>
+        <location filename="../oscar/mainwindow.cpp" line="3628"/>
         <source>Would you like to import from your own backups now? (you will have no data visible for this device until you do)</source>
         <translation type="unfinished">האם ברצונך לייבא מהגיבויים שלך עכשיו? (לא יהיו נתונים גלויים עבור מכשיר זה עד שתעשה זאת)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3600"/>
+        <location filename="../oscar/mainwindow.cpp" line="3687"/>
         <source>ResMed Oximetry Data</source>
         <translation type="unfinished">נתוני אוקסימטריה של ResMed</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3601"/>
+        <location filename="../oscar/mainwindow.cpp" line="3688"/>
         <source>OSCAR now shows the times your ResMed device recorded no SpO2 or pulse reading, such as with the finger out of the sensor, as gaps. Data imported by earlier versions filled those times with the last reading, which can show long SpO2 drops that did not happen.</source>
         <translation type="unfinished">OSCAR מציג כעת כפערים את הזמנים שבהם מכשיר ה-ResMed שלכם לא רשם מדידת SpO2 או דופק, למשל כשהאצבע הייתה מחוץ לחיישן. נתונים שיובאו בגרסאות קודמות מילאו זמנים אלה במדידה האחרונה, מה שעלול להציג ירידות SpO2 ארוכות שלא התרחשו.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3604"/>
+        <location filename="../oscar/mainwindow.cpp" line="3691"/>
         <source>To correct it, rebuild the data of these devices from OSCAR&apos;s backup, or purge it and import it again from the SD card:</source>
         <translation type="unfinished">כדי לתקן זאת, בנו מחדש את הנתונים של מכשירים אלה מהגיבוי של OSCAR, או מחקו אותם וייבאו אותם שוב מכרטיס ה-SD:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3607"/>
+        <location filename="../oscar/mainwindow.cpp" line="3694"/>
         <source>Rebuild Now</source>
         <translation type="unfinished">בנה מחדש עכשיו</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3608"/>
+        <location filename="../oscar/mainwindow.cpp" line="3695"/>
         <source>Remind Me Later</source>
         <translation type="unfinished">הזכר לי מאוחר יותר</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3609"/>
+        <location filename="../oscar/mainwindow.cpp" line="3696"/>
         <source>Don&apos;t Remind Me</source>
         <translation type="unfinished">אל תזכיר לי</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3655"/>
+        <location filename="../oscar/mainwindow.cpp" line="3742"/>
         <source>OSCAR does not have any backups for this device!</source>
         <translation type="unfinished">ל-OSCAR אין גיבויים עבור מכשיר זה!</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3656"/>
+        <location filename="../oscar/mainwindow.cpp" line="3743"/>
         <source>Unless you have made &lt;i&gt;your &lt;b&gt;own&lt;/b&gt; backups for ALL of your data for this device&lt;/i&gt;, &lt;font size=+2&gt;you will lose this device&apos;s data &lt;b&gt;permanently&lt;/b&gt;!&lt;/font&gt;</source>
         <translation type="unfinished">אלא אם כן יצרת &lt;i&gt;גיבויים &lt;b&gt;משלך&lt;/b&gt; עבור כל הנתונים שלך למכשיר זה&lt;/i&gt;, &lt;font size=+2&gt;תאבד את נתוני המכשיר &lt;b&gt;לצמיתות&lt;/b&gt;!&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3662"/>
+        <location filename="../oscar/mainwindow.cpp" line="3749"/>
         <source>You are about to &lt;font size=+2&gt;obliterate&lt;/font&gt; OSCAR&apos;s device database for the following device:&lt;/p&gt;</source>
         <translation type="unfinished">אתה עומד &lt;font size=+2&gt;למחוק לחלוטין&lt;/font&gt; את מסד הנתונים של OSCAR עבור המכשיר הבא:&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3665"/>
+        <location filename="../oscar/mainwindow.cpp" line="3752"/>
         <source>Are you &lt;b&gt;absolutely sure&lt;/b&gt; you want to proceed?</source>
         <translation type="unfinished">האם אתה &lt;b&gt;בטוח לחלוטין&lt;/b&gt; שברצונך להמשיך?</translation>
     </message>
@@ -5314,58 +5535,58 @@ Are you sure?</source>
         <translation type="obsolete">אין עזרה זמינה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3907"/>
+        <location filename="../oscar/mainwindow.cpp" line="3994"/>
         <source>Recalculating summaries</source>
         <translation type="unfinished">מחשב מחדש סיכומים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4023"/>
+        <location filename="../oscar/mainwindow.cpp" line="4110"/>
         <source>Apple Health Import</source>
         <translation type="unfinished">ייבוא מ-Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4024"/>
+        <location filename="../oscar/mainwindow.cpp" line="4111"/>
         <source>How much of your Apple Health history should be imported?</source>
         <translation type="unfinished">כמה מההיסטוריה של Apple Health יש לייבא?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4027"/>
+        <location filename="../oscar/mainwindow.cpp" line="4114"/>
         <source>Overlapping CPAP history (recommended)</source>
         <translation type="unfinished">היסטוריית CPAP חופפת (מומלץ)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4029"/>
+        <location filename="../oscar/mainwindow.cpp" line="4116"/>
         <source>Full history</source>
         <translation type="unfinished">היסטוריה מלאה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4051"/>
-        <location filename="../oscar/mainwindow.cpp" line="4120"/>
+        <location filename="../oscar/mainwindow.cpp" line="4138"/>
+        <location filename="../oscar/mainwindow.cpp" line="4207"/>
         <source>%1 (%2 records)</source>
         <translation type="unfinished">%1 (%2 רשומות)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4061"/>
+        <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Apple Health Sleep Source</source>
         <translation type="unfinished">מקור נתוני שינה של Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4061"/>
+        <location filename="../oscar/mainwindow.cpp" line="4148"/>
         <source>Choose the source for sleep stages:</source>
         <translation type="unfinished">בחר את המקור לשלבי השינה:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4071"/>
+        <location filename="../oscar/mainwindow.cpp" line="4158"/>
         <source>Reading Apple Health export...</source>
         <translation type="unfinished">קורא ייצוא של Apple Health...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4102"/>
+        <location filename="../oscar/mainwindow.cpp" line="4189"/>
         <source>No matching Apple Watch source</source>
         <translation type="unfinished">לא נמצא מקור Apple Watch תואם</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4104"/>
+        <location filename="../oscar/mainwindow.cpp" line="4191"/>
         <source>Imported %1 sleep session(s) and %2 vitals session(s).
 Skipped %3 already-imported night(s).
 Sleep source: %4</source>
@@ -5374,52 +5595,52 @@ Sleep source: %4</source>
 מקור השינה: %4</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4113"/>
+        <location filename="../oscar/mainwindow.cpp" line="4200"/>
         <source>Vitals sources: %1</source>
         <translation type="unfinished">מקורות נתוני חיוניות: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4114"/>
+        <location filename="../oscar/mainwindow.cpp" line="4201"/>
         <source>none</source>
         <translation type="unfinished">‏אין</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4125"/>
+        <location filename="../oscar/mainwindow.cpp" line="4212"/>
         <source>Ignored vitals from: %1</source>
         <translation type="unfinished">‏נתונים חיוניים שהתעלמו מהם מ: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4129"/>
+        <location filename="../oscar/mainwindow.cpp" line="4216"/>
         <source>Imported weight for %1 day(s).</source>
         <translation type="unfinished">יובא משקל עבור %1 ימים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4132"/>
+        <location filename="../oscar/mainwindow.cpp" line="4219"/>
         <source>Apple Health Import Summary</source>
         <translation type="unfinished">סיכום ייבוא Apple Health</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4151"/>
+        <location filename="../oscar/mainwindow.cpp" line="4238"/>
         <source>There was a problem opening MSeries block File: </source>
         <translation>הייתה שגיאה בפתיחת קובץ הבלוק של MSeries: </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4155"/>
+        <location filename="../oscar/mainwindow.cpp" line="4242"/>
         <source>MSeries Import complete</source>
         <translation>יבוא MSeries הושלם</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4223"/>
+        <location filename="../oscar/mainwindow.cpp" line="4310"/>
         <source>Failed to restart OSCAR. Please restart it manually.</source>
         <translation type="unfinished">הפעלה מחדש של OSCAR נכשלה. אנא הפעל אותו מחדש באופן ידני.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4247"/>
+        <location filename="../oscar/mainwindow.cpp" line="4334"/>
         <source> (active)</source>
         <translation type="unfinished"> (פעיל)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4257"/>
+        <location filename="../oscar/mainwindow.cpp" line="4344"/>
         <source>(none)</source>
         <translation type="unfinished">(ללא)</translation>
     </message>
@@ -5438,40 +5659,39 @@ Use File ▸ Database ▸ Open to open an existing database.</source>
 השתמש ב-File ▸ Database ▸ Open כדי לפתוח מסד נתונים קיים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4279"/>
+        <location filename="../oscar/mainwindow.cpp" line="4366"/>
         <source>Select OSCAR Database Folder</source>
         <translation type="unfinished">בחר תיקיית מסד נתונים של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4287"/>
-        <location filename="../oscar/mainwindow.cpp" line="4293"/>
+        <location filename="../oscar/mainwindow.cpp" line="4374"/>
+        <location filename="../oscar/mainwindow.cpp" line="4380"/>
         <source>Open Database</source>
         <translation type="unfinished">פתח מסד נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4288"/>
+        <location filename="../oscar/mainwindow.cpp" line="4375"/>
         <source>The selected folder contains OSCAR 1.x data, which OSCAR 2 cannot open directly.</source>
         <translation type="unfinished">‏התיקייה שנבחרה מכילה נתוני OSCAR 1.x, ש-OSCAR 2 אינו יכול לפתוח ישירות.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4289"/>
         <source>To bring that data into OSCAR 2, use File ▸ Profiles ▸ Import from OSCAR...</source>
-        <translation type="unfinished">‏כדי להעביר את הנתונים האלה ל-OSCAR 2, השתמש בקובץ ▸ פרופילים ▸ ייבוא מ-OSCAR...</translation>
+        <translation type="obsolete">‏כדי להעביר את הנתונים האלה ל-OSCAR 2, השתמש בקובץ ▸ פרופילים ▸ ייבוא מ-OSCAR...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4294"/>
+        <location filename="../oscar/mainwindow.cpp" line="4381"/>
         <source>The selected folder does not contain an OSCAR database.
 Please select a folder that contains an oscar.db file.</source>
         <translation type="unfinished">התיקייה שנבחרה אינה מכילה מסד נתונים של OSCAR.
 אנא בחר תיקייה המכילה קובץ oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4317"/>
+        <location filename="../oscar/mainwindow.cpp" line="4404"/>
         <source>Delete Database</source>
         <translation type="unfinished">מחק מסד נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4318"/>
+        <location filename="../oscar/mainwindow.cpp" line="4405"/>
         <source>There are no inactive databases in the recent list to delete.
 
 Open databases with File ▸ Database ▸ Open first to add them to the recent list.</source>
@@ -5480,83 +5700,83 @@ Open databases with File ▸ Database ▸ Open first to add them to the recent l
 פתח מסדי נתונים עם קובץ ▸ מסד נתונים ▸ פתח תחילה כדי להוסיפם לרשימה האחרונה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4532"/>
+        <location filename="../oscar/mainwindow.cpp" line="4619"/>
         <source>Import aborted: %1 file(s) already imported were kept</source>
         <translation type="unfinished">הייבוא בוטל: %1 קבצים שכבר יובאו נשמרו</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4675"/>
+        <location filename="../oscar/mainwindow.cpp" line="4762"/>
         <source>Importing %1 data</source>
         <translation type="unfinished">מייבא נתוני %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4788"/>
+        <location filename="../oscar/mainwindow.cpp" line="4875"/>
         <source>Importing data</source>
         <translation type="unfinished">מייבא נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4789"/>
+        <location filename="../oscar/mainwindow.cpp" line="4876"/>
         <source>Importing data, as requested on the command line...</source>
         <translation type="unfinished">מייבא נתונים, כפי שהתבקש בשורת הפקודה...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="4802"/>
+        <location filename="../oscar/mainwindow.cpp" line="4889"/>
         <source>Importing %1 data, as requested on the command line...</source>
         <translation type="unfinished">מייבא נתוני %1, כפי שהתבקש בשורת הפקודה...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5067"/>
+        <location filename="../oscar/mainwindow.cpp" line="5154"/>
         <source>Are you sure you want to delete oximetry data for %1</source>
         <translation type="unfinished">האם אתה בטוח שברצונך למחוק נתוני אוקסימטריה עבור %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5076"/>
+        <location filename="../oscar/mainwindow.cpp" line="5157"/>
         <source>&lt;b&gt;Please be aware you can not undo this operation!&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;שים לב שלא ניתן לבטל פעולה זו!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5082"/>
+        <location filename="../oscar/mainwindow.cpp" line="5163"/>
         <source>Purging oximetry data...</source>
         <translation type="unfinished">מוחק נתוני אוקסימטריה...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5113"/>
+        <location filename="../oscar/mainwindow.cpp" line="5194"/>
         <source>Select the day with valid oximetry data in daily view first.</source>
         <translation type="unfinished">בחר תחילה את היום עם נתוני אוקסימטריה תקינים בתצוגה היומית.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5154"/>
+        <location filename="../oscar/mainwindow.cpp" line="5235"/>
         <source>You must select and open the profile you wish to modify</source>
         <translation type="unfinished">עליך לבחור ולפתוח את הפרופיל שברצונך לשנות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5163"/>
-        <location filename="../oscar/mainwindow.cpp" line="5183"/>
+        <location filename="../oscar/mainwindow.cpp" line="5244"/>
+        <location filename="../oscar/mainwindow.cpp" line="5264"/>
         <source>No profile is currently open.</source>
         <translation type="unfinished">אין פרופיל פתוח כרגע.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5168"/>
+        <location filename="../oscar/mainwindow.cpp" line="5249"/>
         <source>Choose where to read journal</source>
         <translation type="unfinished">בחר מהיכן לקרוא יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5183"/>
+        <location filename="../oscar/mainwindow.cpp" line="5264"/>
         <source>Export Journal</source>
         <translation type="unfinished">ייצא יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5195"/>
+        <location filename="../oscar/mainwindow.cpp" line="5276"/>
         <source>%1&apos;s Journal</source>
         <translation>היומן של %1</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5197"/>
+        <location filename="../oscar/mainwindow.cpp" line="5278"/>
         <source>Choose where to save the journal</source>
         <translation>איפה לשמור את היומן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5486"/>
+        <location filename="../oscar/mainwindow.cpp" line="5567"/>
         <source>This will compact the database to reclaim unused disk space. It is most useful after deleting profiles.
 
 Current database size: %1
@@ -5573,7 +5793,7 @@ Continue?</source>
 להמשיך?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5532"/>
+        <location filename="../oscar/mainwindow.cpp" line="5613"/>
         <source>The database integrity check failed. Compression cannot proceed on a damaged database.
 
 Recommended actions:
@@ -5592,7 +5812,7 @@ For advanced recovery options, see the OSCAR documentation.</source>
 לאפשרויות שחזור מתקדמות, עיין בתיעוד של OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5552"/>
+        <location filename="../oscar/mainwindow.cpp" line="5633"/>
         <source>Compressing database, please wait...
 
 This may take several minutes for large databases.</source>
@@ -5601,7 +5821,7 @@ This may take several minutes for large databases.</source>
 פעולה זו עשויה לקחת מספר דקות עבור מסדי נתונים גדולים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5624"/>
+        <location filename="../oscar/mainwindow.cpp" line="5705"/>
         <source>Compression succeeded but the database file could not be replaced.
 
 The original database is unchanged.</source>
@@ -5610,22 +5830,22 @@ The original database is unchanged.</source>
 מסד הנתונים המקורי לא השתנה.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5640"/>
+        <location filename="../oscar/mainwindow.cpp" line="5721"/>
         <source>The compressed database could not be put in place, and OSCAR could not put the original database back.</source>
         <translation type="unfinished">לא ניתן היה להציב את מסד הנתונים הדחוס במקומו, ו-OSCAR לא הצליח להחזיר את מסד הנתונים המקורי.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5642"/>
+        <location filename="../oscar/mainwindow.cpp" line="5723"/>
         <source>Your data is safe in this file:</source>
         <translation type="unfinished">הנתונים שלכם בטוחים בקובץ זה:</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5643"/>
+        <location filename="../oscar/mainwindow.cpp" line="5724"/>
         <source>OSCAR will now close. Before starting OSCAR again, rename that file to oscar.db.</source>
         <translation type="unfinished">OSCAR ייסגר כעת. לפני שתפעילו את OSCAR שוב, שנו את שם הקובץ ל-oscar.db.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5651"/>
+        <location filename="../oscar/mainwindow.cpp" line="5732"/>
         <source>Compression succeeded but the new file could not be put in place.
 
 The original database has been restored.</source>
@@ -5634,7 +5854,7 @@ The original database has been restored.</source>
 מסד הנתונים המקורי שוחזר.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5663"/>
+        <location filename="../oscar/mainwindow.cpp" line="5744"/>
         <source>Database compressed successfully.
 
 Before:    %1
@@ -5651,7 +5871,7 @@ OSCAR will restart when you press OK.</source>
 OSCAR יופעל מחדש כאשר תלחץ אישור.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5672"/>
+        <location filename="../oscar/mainwindow.cpp" line="5753"/>
         <source>Database compressed successfully.
 
 Size: %1
@@ -5668,71 +5888,71 @@ OSCAR will restart when you press OK.</source>
 OSCAR יופעל מחדש כאשר תלחץ אישור.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5795"/>
+        <location filename="../oscar/mainwindow.cpp" line="5876"/>
         <source>Copy to Clipboard</source>
         <translation type="unfinished">העתק ללוח</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5170"/>
-        <location filename="../oscar/mainwindow.cpp" line="5197"/>
+        <location filename="../oscar/mainwindow.cpp" line="5251"/>
+        <location filename="../oscar/mainwindow.cpp" line="5278"/>
         <source>XML Files (*.xml)</source>
         <translation type="unfinished">קבצי XML‏ (*.xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5278"/>
+        <location filename="../oscar/mainwindow.cpp" line="5359"/>
         <source>Export review is not yet implemented</source>
         <translation type="unfinished">תצוגת ייצוא טרם יושמה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5288"/>
+        <location filename="../oscar/mainwindow.cpp" line="5369"/>
         <source>Would you like to zip this card?</source>
         <translation type="unfinished">האם ברצונך לדחוס כרטיס זה לקובץ zip?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5310"/>
-        <location filename="../oscar/mainwindow.cpp" line="5383"/>
-        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5391"/>
+        <location filename="../oscar/mainwindow.cpp" line="5464"/>
+        <location filename="../oscar/mainwindow.cpp" line="5785"/>
         <source>Choose where to save zip</source>
         <translation type="unfinished">בחר היכן לשמור את קובץ ה-zip</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5310"/>
-        <location filename="../oscar/mainwindow.cpp" line="5383"/>
-        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5391"/>
+        <location filename="../oscar/mainwindow.cpp" line="5464"/>
+        <location filename="../oscar/mainwindow.cpp" line="5785"/>
         <source>ZIP files (*.zip)</source>
         <translation type="unfinished">קבצי ZIP‏ (*.zip)</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5357"/>
-        <location filename="../oscar/mainwindow.cpp" line="5397"/>
+        <location filename="../oscar/mainwindow.cpp" line="5438"/>
+        <location filename="../oscar/mainwindow.cpp" line="5478"/>
         <source>Creating zip...</source>
         <translation type="unfinished">יוצר קובץ zip...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5342"/>
+        <location filename="../oscar/mainwindow.cpp" line="5423"/>
         <source>Calculating size...</source>
         <translation type="unfinished">מחשב גודל...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5430"/>
-        <location filename="../oscar/mainwindow.cpp" line="5457"/>
-        <location filename="../oscar/mainwindow.cpp" line="5461"/>
+        <location filename="../oscar/mainwindow.cpp" line="5511"/>
+        <location filename="../oscar/mainwindow.cpp" line="5538"/>
+        <location filename="../oscar/mainwindow.cpp" line="5542"/>
         <source>Check Database Integrity</source>
         <translation type="unfinished">בדוק את שלמות מסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5434"/>
-        <location filename="../oscar/mainwindow.cpp" line="5526"/>
+        <location filename="../oscar/mainwindow.cpp" line="5515"/>
+        <location filename="../oscar/mainwindow.cpp" line="5607"/>
         <source>Checking database integrity, please wait...</source>
         <translation type="unfinished">בודק את שלמות מסד הנתונים, אנא המתן...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5458"/>
+        <location filename="../oscar/mainwindow.cpp" line="5539"/>
         <source>The database integrity check passed. No problems were found.</source>
         <translation type="unfinished">בדיקת שלמות מסד הנתונים עברה בהצלחה. לא נמצאו בעיות.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5462"/>
+        <location filename="../oscar/mainwindow.cpp" line="5543"/>
         <source>The database integrity check found problems. Some data may be missing or corrupted.
 
 The integrity check covers the entire database, which may contain multiple profiles.
@@ -5755,14 +5975,14 @@ For advanced recovery options, see the OSCAR documentation.</source>
 לאפשרויות שחזור מתקדמות, עיין בתיעוד של OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5485"/>
-        <location filename="../oscar/mainwindow.cpp" line="5500"/>
-        <location filename="../oscar/mainwindow.cpp" line="5531"/>
-        <location filename="../oscar/mainwindow.cpp" line="5577"/>
-        <location filename="../oscar/mainwindow.cpp" line="5623"/>
-        <location filename="../oscar/mainwindow.cpp" line="5639"/>
-        <location filename="../oscar/mainwindow.cpp" line="5650"/>
-        <location filename="../oscar/mainwindow.cpp" line="5678"/>
+        <location filename="../oscar/mainwindow.cpp" line="5566"/>
+        <location filename="../oscar/mainwindow.cpp" line="5581"/>
+        <location filename="../oscar/mainwindow.cpp" line="5612"/>
+        <location filename="../oscar/mainwindow.cpp" line="5658"/>
+        <location filename="../oscar/mainwindow.cpp" line="5704"/>
+        <location filename="../oscar/mainwindow.cpp" line="5720"/>
+        <location filename="../oscar/mainwindow.cpp" line="5731"/>
+        <location filename="../oscar/mainwindow.cpp" line="5759"/>
         <source>Compress Database</source>
         <translation type="unfinished">דחוס מסד נתונים</translation>
     </message>
@@ -5775,7 +5995,7 @@ This may take several minutes. Continue?</source>
         <translation type="obsolete">פעולה זו תצמצם את מסד הנתונים כדי לפנות שטח דיסק שאינו בשימוש. היא שימושית במיוחד לאחר מחיקת פרופילים.\n\nגודל מסד הנתונים הנוכחי: %1\n\nפעולה זו עשויה לקחת מספר דקות. להמשיך?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5578"/>
+        <location filename="../oscar/mainwindow.cpp" line="5659"/>
         <source>Database compression failed:
 %1</source>
         <translation type="unfinished">דחיסת מסד הנתונים נכשלה:
@@ -5798,23 +6018,23 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="obsolete">הדאטהבייס דוחס בהצלחה.\n\nגודל: %1\n\nלא התפנה מקום — הדאטהבייס כבר היה דחוס.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5720"/>
+        <location filename="../oscar/mainwindow.cpp" line="5801"/>
         <source>Unable to create zip: the database is locked by another process.</source>
         <translation type="unfinished">לא ניתן ליצור zip: הדאטהבייס נעול על ידי תהליך אחר.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5729"/>
+        <location filename="../oscar/mainwindow.cpp" line="5810"/>
         <source>Creating %1.zip...</source>
         <translation type="unfinished">יוצר את %1.zip...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5765"/>
+        <location filename="../oscar/mainwindow.cpp" line="5846"/>
         <source>Reporting issues is not yet implemented</source>
         <translation type="unfinished">דיווח על בעיות טרם יושם</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1862"/>
-        <location filename="../oscar/mainwindow.cpp" line="5776"/>
+        <location filename="../oscar/mainwindow.cpp" line="1877"/>
+        <location filename="../oscar/mainwindow.cpp" line="5857"/>
         <source>OSCAR Information</source>
         <translation>אודות התוכנה</translation>
     </message>
@@ -5824,14 +6044,14 @@ No space was reclaimed — the database was already compact.</source>
         <translation>סימניות</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1780"/>
+        <location filename="../oscar/mainwindow.cpp" line="1795"/>
         <source>Yes</source>
         <translation>כן</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1764"/>
-        <location filename="../oscar/mainwindow.cpp" line="1781"/>
-        <location filename="../oscar/mainwindow.cpp" line="3375"/>
+        <location filename="../oscar/mainwindow.cpp" line="1779"/>
+        <location filename="../oscar/mainwindow.cpp" line="1796"/>
+        <location filename="../oscar/mainwindow.cpp" line="3462"/>
         <source>Cancel</source>
         <translation>בטל</translation>
     </message>
@@ -5839,42 +6059,42 @@ No space was reclaimed — the database was already compact.</source>
 <context>
     <name>MinMaxWidget</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2435"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2477"/>
         <source>Auto-Fit</source>
         <translation type="unfinished">התאמה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2436"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2478"/>
         <source>Defaults</source>
         <translation type="unfinished">ברירות מחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2437"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2479"/>
         <source>Override</source>
         <translation type="unfinished">עקיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2438"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2480"/>
         <source>The Y-Axis scaling mode, &apos;Auto-Fit&apos; for automatic scaling, &apos;Defaults&apos; for settings according to manufacturer, and &apos;Override&apos; to choose your own.</source>
         <translation type="unfinished">מצב קנה המידה של ציר ה-Y, &apos;התאמה אוטומטית&apos; לקנה מידה אוטומטי, &apos;ברירות מחדל&apos; להגדרות לפי היצרן, ו&apos;עקיפה&apos; לבחירת הגדרות משלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2444"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2486"/>
         <source>The Minimum Y-Axis value.. Note this can be a negative number if you wish.</source>
         <translation type="unfinished">ערך המינימום של ציר ה-Y.. שים לב שזה יכול להיות מספר שלילי אם תרצה.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2445"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2487"/>
         <source>The Maximum Y-Axis value.. Must be greater than Minimum to work.</source>
         <translation type="unfinished">ערך המקסימום של ציר ה-Y.. חייב להיות גדול מהמינימום כדי לעבוד.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2488"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2530"/>
         <source>Scaling Mode</source>
         <translation type="unfinished">מצב קנה מידה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2516"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2558"/>
         <source>This button resets the Min and Max to match the Auto-Fit</source>
         <translation type="unfinished">כפתור זה מאפס את המינימום והמקסימום להתאמה עם ההתאמה האוטומטית</translation>
     </message>
@@ -5887,7 +6107,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation>ערוך פרופיל משתמש</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="73"/>
+        <location filename="../oscar/newprofile.ui" line="68"/>
         <source>I agree to all the conditions above.</source>
         <translation>אני מסכים לכל התנאים.</translation>
     </message>
@@ -5912,24 +6132,23 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">...שוב...</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="161"/>
+        <location filename="../oscar/newprofile.ui" line="156"/>
         <source>Locale Settings</source>
         <translation>הגדרות איזוריות</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="220"/>
+        <location filename="../oscar/newprofile.ui" line="215"/>
         <source>Country</source>
         <translation>מדינה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="188"/>
+        <location filename="../oscar/newprofile.ui" line="183"/>
         <source>TimeZone</source>
         <translation>איזור זמן</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="54"/>
         <source>about:blank</source>
-        <translation>about:blank</translation>
+        <translation type="vanished">about:blank</translation>
     </message>
     <message>
         <source>Very weak password protection and not recommended if security is required.</source>
@@ -5940,198 +6159,198 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">איזור DST</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="114"/>
+        <location filename="../oscar/newprofile.ui" line="109"/>
         <source>Profile Information</source>
         <translation type="unfinished">פרטי פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="140"/>
+        <location filename="../oscar/newprofile.ui" line="135"/>
         <source>Profile Name</source>
         <translation type="unfinished">שם פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="252"/>
+        <location filename="../oscar/newprofile.ui" line="247"/>
         <source>Profile Name is required and may be any valid file name. &lt;font color=&quot;red&quot;&gt;For privacy, we recommend you not use your real name as the profile name.&lt;/font&gt; You can change the profile name at any time.</source>
         <translation type="unfinished">שם פרופיל הוא שדה חובה ויכול להיות כל שם קובץ חוקי. &lt;font color=&quot;red&quot;&gt;לשמירה על פרטיות, אנו ממליצים שלא להשתמש בשמך האמיתי כשם הפרופיל.&lt;/font&gt; ניתן לשנות את שם הפרופיל בכל עת.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="287"/>
+        <location filename="../oscar/newprofile.ui" line="282"/>
         <source>Personal Information (for reports)</source>
         <translation>מידע אישי (לדוחות)</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="311"/>
+        <location filename="../oscar/newprofile.ui" line="306"/>
         <source>First Name</source>
         <translation>שם פרטי</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="321"/>
+        <location filename="../oscar/newprofile.ui" line="316"/>
         <source>Last Name</source>
         <translation>שם משפחה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="331"/>
+        <location filename="../oscar/newprofile.ui" line="326"/>
         <source>It&apos;s totally ok to fib or skip this, but your rough age is needed to enhance accuracy of certain calculations.</source>
         <translation>לא חובה, אבל משהו בערך יכול לדייק חלק מהחישובים.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="334"/>
+        <location filename="../oscar/newprofile.ui" line="329"/>
         <source>D.O.B.</source>
         <translation>תאריך לידה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="350"/>
+        <location filename="../oscar/newprofile.ui" line="345"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Biological (birth) gender is sometimes needed to enhance the accuracy of a few calculations, feel free to leave this blank and skip any of them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מין ביולוגי (לידה) נדרש לעיתים כדי לשפר את דיוק מספר חישובים, אל תהסס להשאיר שדה זה ריק ולדלג על אחד מהם.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="353"/>
+        <location filename="../oscar/newprofile.ui" line="348"/>
         <source>Gender</source>
         <translation>מין</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="366"/>
+        <location filename="../oscar/newprofile.ui" line="361"/>
         <source>Male</source>
         <translation>זכר</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="371"/>
+        <location filename="../oscar/newprofile.ui" line="366"/>
         <source>Female</source>
         <translation>נקבה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="387"/>
+        <location filename="../oscar/newprofile.ui" line="382"/>
         <source>Height</source>
         <translation>גובה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="442"/>
+        <location filename="../oscar/newprofile.ui" line="437"/>
         <source>Metric</source>
         <translation>ס&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="447"/>
+        <location filename="../oscar/newprofile.ui" line="442"/>
         <source>English</source>
         <translation>רגל ואינצ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="460"/>
+        <location filename="../oscar/newprofile.ui" line="455"/>
         <source>Contact Information</source>
         <translation>מידע ליצירת קשר</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="487"/>
-        <location filename="../oscar/newprofile.ui" line="835"/>
+        <location filename="../oscar/newprofile.ui" line="482"/>
+        <location filename="../oscar/newprofile.ui" line="830"/>
         <source>Address</source>
         <translation>כתובת</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="510"/>
-        <location filename="../oscar/newprofile.ui" line="872"/>
+        <location filename="../oscar/newprofile.ui" line="505"/>
+        <location filename="../oscar/newprofile.ui" line="867"/>
         <source>Email</source>
         <translation>מייל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="520"/>
-        <location filename="../oscar/newprofile.ui" line="862"/>
+        <location filename="../oscar/newprofile.ui" line="515"/>
+        <location filename="../oscar/newprofile.ui" line="857"/>
         <source>Phone</source>
         <translation>טלפון</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="549"/>
+        <location filename="../oscar/newprofile.ui" line="544"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Personal information is displayed on printed reports and on the Statistics page if &lt;span style=&quot; font-style:italic;&quot;&gt;View/Show Personal Data&lt;/span&gt; menu item is selected. It is not otherwise displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;מידע אישי מוצג בדוחות מודפסים ובדף הסטטיסטיקה אם פריט התפריט &lt;span style=&quot; font-style:italic;&quot;&gt;תצוגה/הצג נתונים אישיים&lt;/span&gt; נבחר. הוא אינו מוצג בדרך אחרת.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="584"/>
+        <location filename="../oscar/newprofile.ui" line="579"/>
         <source>CPAP Treatment Information</source>
         <translation>מידע טיפול סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="611"/>
+        <location filename="../oscar/newprofile.ui" line="606"/>
         <source>Date Diagnosed</source>
         <translation>תאריך אבחנה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="625"/>
+        <location filename="../oscar/newprofile.ui" line="620"/>
         <source>Untreated AHI</source>
         <translation>AHI ללא טיפול</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="639"/>
+        <location filename="../oscar/newprofile.ui" line="634"/>
         <source>CPAP Mode</source>
         <translation>אופן עבודה סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="647"/>
+        <location filename="../oscar/newprofile.ui" line="642"/>
         <source>CPAP</source>
         <translation>לחץ קבוע</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="652"/>
+        <location filename="../oscar/newprofile.ui" line="647"/>
         <source>APAP</source>
         <translation>לחץ משתנה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="657"/>
+        <location filename="../oscar/newprofile.ui" line="652"/>
         <source>Bi-Level</source>
         <translation>שתי רמות</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="662"/>
+        <location filename="../oscar/newprofile.ui" line="657"/>
         <source>ASV</source>
         <translation>ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="670"/>
+        <location filename="../oscar/newprofile.ui" line="665"/>
         <source>RX Pressure</source>
         <translation>לחץ מרשם</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="687"/>
+        <location filename="../oscar/newprofile.ui" line="682"/>
         <source>Notes</source>
         <translation type="unfinished">הערות</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="729"/>
-        <location filename="../oscar/newprofile.ui" line="901"/>
+        <location filename="../oscar/newprofile.ui" line="724"/>
+        <location filename="../oscar/newprofile.ui" line="896"/>
         <source>These fields are for your information and are not displayed other than in this dialog.</source>
         <translation type="unfinished">שדות אלה מיועדים למידע שלך ואינם מוצגים מחוץ לתיבת דו-שיח זו.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="764"/>
+        <location filename="../oscar/newprofile.ui" line="759"/>
         <source>Doctors / Clinic Information</source>
         <translation>מידע רופא\מרפאה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="791"/>
+        <location filename="../oscar/newprofile.ui" line="786"/>
         <source>Doctors Name</source>
         <translation>שם הרופא</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="808"/>
+        <location filename="../oscar/newprofile.ui" line="803"/>
         <source>Practice Name</source>
         <translation>שם המרפאה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="818"/>
+        <location filename="../oscar/newprofile.ui" line="813"/>
         <source>Patient ID</source>
         <translation>שם הפציינט</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1035"/>
+        <location filename="../oscar/newprofile.ui" line="1030"/>
         <source>Cancel</source>
         <translation>בטל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1051"/>
+        <location filename="../oscar/newprofile.ui" line="1046"/>
         <source>Back</source>
         <translation type="unfinished">חזרה</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.ui" line="1067"/>
-        <location filename="../oscar/newprofile.cpp" line="357"/>
-        <location filename="../oscar/newprofile.cpp" line="366"/>
+        <location filename="../oscar/newprofile.ui" line="1062"/>
+        <location filename="../oscar/newprofile.cpp" line="364"/>
+        <location filename="../oscar/newprofile.cpp" line="373"/>
         <source>Next</source>
         <translation type="unfinished">הבא</translation>
     </message>
@@ -6140,7 +6359,7 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">&amp;בא</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="462"/>
+        <location filename="../oscar/newprofile.cpp" line="469"/>
         <source>Select Country</source>
         <translation>בחר מדינה</translation>
     </message>
@@ -6190,38 +6409,38 @@ No space was reclaimed — the database was already compact.</source>
         <translation>השימוש בתוכנה זו היא לגמרי על אחראיות המשתמש.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="333"/>
+        <location filename="../oscar/newprofile.cpp" line="340"/>
         <source>Profile Name Already In Use</source>
         <translation type="unfinished">שם הפרופיל כבר בשימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="334"/>
+        <location filename="../oscar/newprofile.cpp" line="341"/>
         <source>The name &quot;%1&quot; is already used by another profile. Please choose a different name.</source>
         <translation type="unfinished">השם &quot;%1&quot; כבר בשימוש על ידי פרופיל אחר. אנא בחר שם אחר.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="338"/>
-        <location filename="../oscar/newprofile.cpp" line="343"/>
+        <location filename="../oscar/newprofile.cpp" line="345"/>
+        <location filename="../oscar/newprofile.cpp" line="350"/>
         <source>Rename Failed</source>
         <translation type="unfinished">שינוי השם נכשל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="339"/>
+        <location filename="../oscar/newprofile.cpp" line="346"/>
         <source>Could not store the new profile name in the database. The profile keeps its old name.</source>
         <translation type="unfinished">לא ניתן היה לשמור את שם הפרופיל החדש במסד הנתונים. הפרופיל שומר על שמו הישן.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="344"/>
+        <location filename="../oscar/newprofile.cpp" line="351"/>
         <source>Could not rename the profile directory. Check that no files in the profile are open and that you have write permission.</source>
         <translation type="unfinished">לא ניתן לשנות את שם ספריית הפרופיל. ודא שאין קבצים פתוחים בפרופיל ושיש לך הרשאת כתיבה.</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="355"/>
+        <location filename="../oscar/newprofile.cpp" line="362"/>
         <source>Finish</source>
         <translation type="unfinished">סיום</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="527"/>
+        <location filename="../oscar/newprofile.cpp" line="534"/>
         <source>Close this window</source>
         <translation type="unfinished">סגור חלון זה</translation>
     </message>
@@ -6240,12 +6459,12 @@ No space was reclaimed — the database was already compact.</source>
         <translation type="vanished">הססמאות לא תואמות</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="255"/>
+        <location filename="../oscar/newprofile.cpp" line="262"/>
         <source>Profile Changes</source>
         <translation>שינויי פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/newprofile.cpp" line="255"/>
+        <location filename="../oscar/newprofile.cpp" line="262"/>
         <source>Accept and save this information?</source>
         <translation>קבל ושמור מידע זה?</translation>
     </message>
@@ -6423,15 +6642,15 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
     </message>
     <message>
         <location filename="../oscar/overview.ui" line="122"/>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>Custom</source>
         <translation>מותאם</translation>
     </message>
     <message>
         <location filename="../oscar/overview.ui" line="127"/>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>Snapshot</source>
         <translation>תמונת מצב</translation>
     </message>
@@ -6481,7 +6700,7 @@ Note: anonymous sharing may be disabled in your Microsoft account settings.</sou
         <translation>גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="303"/>
+        <location filename="../oscar/overview.cpp" line="307"/>
         <source>Apnea
 Hypopnea
 Index</source>
@@ -6490,114 +6709,114 @@ Index</source>
 נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="312"/>
+        <location filename="../oscar/overview.cpp" line="316"/>
         <source>Usage</source>
         <translation>שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="312"/>
+        <location filename="../oscar/overview.cpp" line="316"/>
         <source>Usage
 (hours)</source>
         <translation>שימוש (שעות)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="318"/>
-        <location filename="../oscar/overview.cpp" line="318"/>
+        <location filename="../oscar/overview.cpp" line="322"/>
+        <location filename="../oscar/overview.cpp" line="322"/>
         <source>Session Times</source>
         <translation>זמני שימושים</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="330"/>
+        <location filename="../oscar/overview.cpp" line="334"/>
         <source>Total Time in Apnea</source>
         <translation>סה&quot;כ זמן בדום נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="330"/>
+        <location filename="../oscar/overview.cpp" line="334"/>
         <source>Total Time in Apnea
 (Minutes)</source>
         <translation>סה&quot;כ זמן בדום נשימה
 (דקות)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="406"/>
+        <location filename="../oscar/overview.cpp" line="410"/>
         <source>How you felt
 (1-10)</source>
         <translation>איך הרגשת
 (0-10)</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 week</source>
         <translation type="unfinished">שבוע</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>2 weeks</source>
         <translation type="unfinished">שבועיים</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>1 month</source>
         <translation type="unfinished">חודש</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="454"/>
+        <location filename="../oscar/overview.cpp" line="491"/>
         <source>3 months</source>
         <translation type="unfinished">3 חודשים</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="455"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
         <source>1 year</source>
         <translation type="unfinished">שנה</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="455"/>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="492"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>All</source>
         <translation type="unfinished">הכל</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1W</source>
         <translation type="unfinished">1ש</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>2W</source>
         <translation type="unfinished">2ש</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1M</source>
         <translation type="unfinished">1ח</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>3M</source>
         <translation type="unfinished">3ח</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="457"/>
+        <location filename="../oscar/overview.cpp" line="494"/>
         <source>1Y</source>
         <translation type="unfinished">1שנ</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="469"/>
+        <location filename="../oscar/overview.cpp" line="506"/>
         <source>Keep the dates now shown as the Custom range</source>
         <translation type="unfinished">שמור את התאריכים המוצגים כעת כטווח מותאם אישית</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="964"/>
+        <location filename="../oscar/overview.cpp" line="1010"/>
         <source>1 night</source>
         <translation type="unfinished">לילה אחד</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="964"/>
+        <location filename="../oscar/overview.cpp" line="1010"/>
         <source>%1 nights</source>
         <translation type="unfinished">%1 לילות</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="301"/>
+        <location filename="../oscar/overview.cpp" line="305"/>
         <source>Respiratory
 Disturbance
 Index</source>
@@ -6606,12 +6825,12 @@ Index</source>
 נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="169"/>
+        <location filename="../oscar/overview.cpp" line="172"/>
         <source>[Date Widget]</source>
         <translation type="unfinished">[וידג&apos;ט תאריך]</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="399"/>
+        <location filename="../oscar/overview.cpp" line="403"/>
         <source>Body
 Mass
 Index</source>
@@ -6620,12 +6839,12 @@ Index</source>
 גוף</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="253"/>
+        <location filename="../oscar/overview.h" line="274"/>
         <source>Hide All Graphs</source>
         <translation type="unfinished">הסתר את כל הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.h" line="254"/>
+        <location filename="../oscar/overview.h" line="275"/>
         <source>Show All Graphs</source>
         <translation type="unfinished">הצג את כל הגרפים</translation>
     </message>
@@ -6660,7 +6879,7 @@ Index</source>
 <context>
     <name>OximeterImport</name>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="147"/>
+        <location filename="../oscar/oximeterimport.cpp" line="166"/>
         <source>Oximeter Import Wizard</source>
         <translation type="unfinished">אשף ייבוא אוקסימטר</translation>
     </message>
@@ -6776,7 +6995,7 @@ Index</source>
         <translation type="obsolete">דף מידע</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="342"/>
+        <location filename="../oscar/oximeterimport.cpp" line="360"/>
         <source>Cancel</source>
         <translation>בטל</translation>
     </message>
@@ -6893,17 +7112,17 @@ Index</source>
         <translation type="obsolete">שם האוקסימטר שונה.. אם ברשותך רק אחד והינך משתף אותו בין פרופילים, הגדר את השם לאותו שם בשני הפרופילים.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1135"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1244"/>
         <source>&quot;%1&quot;, session %2</source>
         <translation type="unfinished">&quot;%1&quot;, סשן %2</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1159"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1268"/>
         <source>Nothing to import</source>
         <translation type="unfinished">אין מה לייבא</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1160"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1269"/>
         <source>Your oximeter did not have any valid sessions.</source>
         <translation type="unfinished">לאוקסימטר שלך לא היו סשנים תקינים.</translation>
     </message>
@@ -6912,12 +7131,12 @@ Index</source>
         <translation type="obsolete">סגור</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1165"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1274"/>
         <source>Waiting for %1 to start</source>
         <translation type="unfinished">ממתין ל-%1 להתחיל</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1166"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1275"/>
         <source>Waiting for the device to start the upload process...</source>
         <translation type="unfinished">ממתין להתחלת תהליך ההעלאה של המכשיר...</translation>
     </message>
@@ -6926,7 +7145,7 @@ Index</source>
         <translation type="obsolete">בחר אפשרות העלאה ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1169"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1278"/>
         <source>You need to tell your oximeter to begin sending data to the computer.</source>
         <translation type="unfinished">עליך להורות לאוקסימטר שלך להתחיל לשלוח נתונים למחשב.</translation>
     </message>
@@ -6947,152 +7166,153 @@ Index</source>
         <translation type="obsolete">ייבוא האוקסימטר הושלם..</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="955"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1064"/>
         <source>Select a valid oximetry data file</source>
         <translation type="unfinished">בחר קובץ נתוני אוקסימטריה תקין</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="954"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1063"/>
         <source>Oximetry Files (*.spo *.spor *.spo2 *.SpO2 *.dat)</source>
         <translation type="unfinished">קבצי אוקסימטריה (*.spo *.spor *.spo2 *.SpO2 *.dat)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="286"/>
+        <location filename="../oscar/oximeterimport.cpp" line="303"/>
         <source>Viatom/Wellue</source>
         <translation type="unfinished">Viatom/Wellue</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="287"/>
+        <location filename="../oscar/oximeterimport.cpp" line="304"/>
         <source>EMAY</source>
         <translation type="unfinished">EMAY</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="288"/>
         <source>Contec CMS50F v3.7+</source>
-        <translation type="unfinished">Contec CMS50F v3.7+</translation>
+        <translation type="obsolete">Contec CMS50F v3.7+</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="289"/>
         <source>Contec CMS50D+/E/F</source>
-        <translation type="unfinished">Contec CMS50D+/E/F</translation>
+        <translation type="obsolete">Contec CMS50D+/E/F</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="290"/>
+        <location filename="../oscar/oximeterimport.cpp" line="308"/>
         <source>ChoiceMMed MD300W1</source>
         <translation type="unfinished">ChoiceMMed MD300W1</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="291"/>
+        <location filename="../oscar/oximeterimport.cpp" line="309"/>
         <source>Other oximeter (CSV)</source>
         <translation type="unfinished">אוקסימטר אחר (CSV)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Oximeter</source>
         <translation type="unfinished">אוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
         <source>Method</source>
         <translation type="unfinished">שיטה</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="382"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="400"/>
+        <location filename="../oscar/oximeterimport.cpp" line="461"/>
         <source>Import</source>
         <translation type="unfinished">יבוא</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="313"/>
-        <location filename="../oscar/oximeterimport.cpp" line="384"/>
+        <location filename="../oscar/oximeterimport.cpp" line="331"/>
+        <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Match to CPAP</source>
         <translation type="unfinished">התאם ל-CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="339"/>
-        <location filename="../oscar/oximeterimport.cpp" line="447"/>
+        <location filename="../oscar/oximeterimport.cpp" line="357"/>
+        <location filename="../oscar/oximeterimport.cpp" line="474"/>
         <source>About oximetry in OSCAR</source>
         <translation type="unfinished">על אוקסימטריה ב-OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="343"/>
+        <location filename="../oscar/oximeterimport.cpp" line="361"/>
         <source>Back</source>
         <translation type="unfinished">חזרה</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="344"/>
-        <location filename="../oscar/oximeterimport.cpp" line="434"/>
-        <location filename="../oscar/oximeterimport.cpp" line="440"/>
+        <location filename="../oscar/oximeterimport.cpp" line="362"/>
+        <location filename="../oscar/oximeterimport.cpp" line="456"/>
+        <location filename="../oscar/oximeterimport.cpp" line="461"/>
+        <location filename="../oscar/oximeterimport.cpp" line="467"/>
         <source>Next</source>
         <translation type="unfinished">הבא</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="384"/>
+        <location filename="../oscar/oximeterimport.cpp" line="404"/>
         <source>Summary</source>
         <translation type="unfinished">סיכום</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="389"/>
+        <location filename="../oscar/oximeterimport.cpp" line="410"/>
         <source>USB cable</source>
         <translation type="unfinished">כבל USB</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="389"/>
-        <location filename="../oscar/oximeterimport.cpp" line="479"/>
+        <location filename="../oscar/oximeterimport.cpp" line="410"/>
+        <location filename="../oscar/oximeterimport.cpp" line="506"/>
         <source>Bluetooth</source>
         <translation type="unfinished">Bluetooth</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="390"/>
+        <location filename="../oscar/oximeterimport.cpp" line="411"/>
         <source>Serial cable</source>
         <translation type="unfinished">כבל טורי</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="390"/>
-        <location filename="../oscar/oximeterimport.cpp" line="484"/>
-        <location filename="../oscar/oximeterimport.cpp" line="485"/>
+        <location filename="../oscar/oximeterimport.cpp" line="409"/>
+        <location filename="../oscar/oximeterimport.cpp" line="411"/>
+        <location filename="../oscar/oximeterimport.cpp" line="513"/>
+        <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>Data files</source>
         <translation type="unfinished">קובצי נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="425"/>
+        <location filename="../oscar/oximeterimport.cpp" line="447"/>
         <source>Save</source>
         <translation type="unfinished">שמור</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="427"/>
+        <location filename="../oscar/oximeterimport.cpp" line="449"/>
         <source>Finish</source>
         <translation type="unfinished">סיום</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="429"/>
+        <location filename="../oscar/oximeterimport.cpp" line="451"/>
         <source>Choose files...</source>
         <translation type="unfinished">בחר קבצים...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="431"/>
+        <location filename="../oscar/oximeterimport.cpp" line="453"/>
         <source>Connect</source>
         <translation type="unfinished">התחבר</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="465"/>
+        <location filename="../oscar/oximeterimport.cpp" line="492"/>
         <source>Which oximeter do you have?</source>
         <translation type="unfinished">איזה אוקסימטר יש לך?</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="470"/>
+        <location filename="../oscar/oximeterimport.cpp" line="497"/>
         <source>Choose your model. OSCAR remembers it for next time.</source>
         <translation type="unfinished">בחר את הדגם שלך. OSCAR יזכור אותו לפעם הבאה.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="476"/>
+        <location filename="../oscar/oximeterimport.cpp" line="503"/>
         <source>O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</source>
         <translation type="unfinished">O2Ring, O2Ring S, SleepU, Checkme O2, Wearable O2</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="477"/>
+        <location filename="../oscar/oximeterimport.cpp" line="504"/>
         <source>USB cable · Bluetooth · Data files</source>
         <translation type="unfinished">כבל USB · Bluetooth · קובצי נתונים</translation>
     </message>
@@ -7101,248 +7321,241 @@ Index</source>
         <translation type="obsolete">EMO-80 (אוקסימטר שינה עם Bluetooth)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="478"/>
         <source>EMO-80 only. SleepO2, EMO-90 and EMO-100 are not supported yet</source>
-        <translation type="unfinished">EMO-80 בלבד. SleepO2, EMO-90 ו-EMO-100 עדיין אינם נתמכים</translation>
+        <translation type="obsolete">EMO-80 בלבד. SleepO2, EMO-90 ו-EMO-100 עדיין אינם נתמכים</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="480"/>
         <source>CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
-        <translation type="unfinished">CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
+        <translation type="obsolete">CMS50F v3.7+, CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="481"/>
-        <location filename="../oscar/oximeterimport.cpp" line="483"/>
         <source>Serial cable · Data files</source>
-        <translation type="unfinished">כבל טורי · קובצי נתונים</translation>
+        <translation type="obsolete">כבל טורי · קובצי נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="482"/>
         <source>CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</source>
-        <translation type="unfinished">CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</translation>
+        <translation type="obsolete">CMS50D+, CMS50E, CMS50F, Pulox PO-200/300</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="484"/>
+        <location filename="../oscar/oximeterimport.cpp" line="513"/>
         <source>Data files (.dat) saved by its own software</source>
         <translation type="unfinished">קובצי נתונים (.dat) שנשמרו על ידי התוכנה שלו</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="485"/>
+        <location filename="../oscar/oximeterimport.cpp" line="514"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row</source>
         <translation type="unfinished">קובץ CSV עם תאריך ושעה, SpO2 ודופק בכל שורה</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="548"/>
         <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable is marked when OSCAR finds it.</source>
-        <translation type="unfinished">לא בטוח איזה? חבר את הכבל של האוקסימטר: כבל Viatom/Wellue מסומן כאשר OSCAR מוצא אותו.</translation>
+        <translation type="obsolete">לא בטוח איזה? חבר את הכבל של האוקסימטר: כבל Viatom/Wellue מסומן כאשר OSCAR מוצא אותו.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="559"/>
+        <location filename="../oscar/oximeterimport.cpp" line="610"/>
+        <location filename="../oscar/oximeterimport.cpp" line="615"/>
         <source>Cable found</source>
         <translation type="unfinished">נמצא כבל</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="573"/>
+        <location filename="../oscar/oximeterimport.cpp" line="637"/>
         <source>How do you want to import?</source>
         <translation type="unfinished">כיצד תרצה לייבא?</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="613"/>
+        <location filename="../oscar/oximeterimport.cpp" line="676"/>
         <source>Through the USB cable</source>
         <translation type="unfinished">דרך כבל ה-USB</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="614"/>
+        <location filename="../oscar/oximeterimport.cpp" line="757"/>
         <source>Use the cable that came with the oximeter. Close O2 Insight Pro first.</source>
         <translation type="unfinished">השתמש בכבל שהגיע עם האוקסימטר. סגור תחילה את O2 Insight Pro.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="615"/>
+        <location filename="../oscar/oximeterimport.cpp" line="677"/>
         <source>Over Bluetooth</source>
         <translation type="unfinished">דרך Bluetooth</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="616"/>
+        <location filename="../oscar/oximeterimport.cpp" line="678"/>
         <source>Through its serial cable</source>
         <translation type="unfinished">דרך הכבל הטורי שלו</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="617"/>
+        <location filename="../oscar/oximeterimport.cpp" line="679"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
         <translation type="unfinished">כוון את שעון האוקסימטר לשעה של מחשב זה בעת החיבור</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="621"/>
+        <location filename="../oscar/oximeterimport.cpp" line="683"/>
         <source>From data files</source>
         <translation type="unfinished">מקובצי נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="629"/>
+        <location filename="../oscar/oximeterimport.cpp" line="691"/>
         <source>Oximeter name (optional):</source>
         <translation type="unfinished">שם האוקסימטר (רשות):</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="631"/>
-        <location filename="../oscar/oximeterimport.cpp" line="1290"/>
+        <location filename="../oscar/oximeterimport.cpp" line="693"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1399"/>
         <source>Oximeter (CSV)</source>
         <translation type="unfinished">אוקסימטר (CSV)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="632"/>
+        <location filename="../oscar/oximeterimport.cpp" line="694"/>
         <source>Leave it empty to keep all CSV imports together. Give each of your oximeters its own name to keep their recordings apart.</source>
         <translation type="unfinished">השאר ריק כדי לשמור את כל יבואי ה-CSV יחד. תן לכל אחד מהאוקסימטרים שלך שם משלו כדי להפריד בין ההקלטות שלהם.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="643"/>
+        <location filename="../oscar/oximeterimport.cpp" line="705"/>
         <source>Accepted format</source>
         <translation type="unfinished">תבנית נתמכת</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="650"/>
+        <location filename="../oscar/oximeterimport.cpp" line="712"/>
         <source>One reading per row: date and time, SpO2 (%), pulse (bpm). Any sampling rate works, because each row has its own time.</source>
         <translation type="unfinished">מדידה אחת בכל שורה: תאריך ושעה, SpO2 (%), דופק (bpm). כל קצב דגימה מתאים, כי לכל שורה יש שעה משלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="652"/>
+        <location filename="../oscar/oximeterimport.cpp" line="714"/>
         <source>Date and time as &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (seconds optional; a &quot;T&quot; between date and time is fine). Local time, unless an offset such as &lt;tt&gt;+01:00&lt;/tt&gt; is given.</source>
         <translation type="unfinished">תאריך ושעה בתבנית &lt;tt&gt;yyyy-MM-dd HH:mm:ss&lt;/tt&gt; (שניות הן רשות; &quot;T&quot; בין התאריך לשעה מותר). שעה מקומית, אלא אם צוין הפרש כגון &lt;tt&gt;+01:00&lt;/tt&gt;.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="654"/>
+        <location filename="../oscar/oximeterimport.cpp" line="716"/>
         <source>The header is optional. With one, the columns can be in any order, and date and time can be two columns (&quot;Date&quot;, &quot;Time&quot;).</source>
         <translation type="unfinished">שורת הכותרת היא רשות. כשהיא קיימת, העמודות יכולות להיות בכל סדר, והתאריך והשעה יכולים להיות בשתי עמודות (&quot;Date&quot;, &quot;Time&quot;).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="656"/>
+        <location filename="../oscar/oximeterimport.cpp" line="718"/>
         <source>Comma, semicolon or tab between fields.</source>
         <translation type="unfinished">פסיק, נקודה-פסיק או טאב בין השדות.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="657"/>
+        <location filename="../oscar/oximeterimport.cpp" line="719"/>
         <source>An empty field or 0 means no reading at that moment.</source>
         <translation type="unfinished">שדה ריק או 0 פירושו שאין מדידה באותו רגע.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="658"/>
+        <location filename="../oscar/oximeterimport.cpp" line="720"/>
         <source>A pause of more than 5 minutes starts a new recording, so one file can hold several nights.</source>
         <translation type="unfinished">הפסקה של יותר מ-5 דקות מתחילה הקלטה חדשה, כך שקובץ אחד יכול להכיל כמה לילות.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="659"/>
+        <location filename="../oscar/oximeterimport.cpp" line="721"/>
         <source>Files saved with &lt;i&gt;Export as CSV&lt;/i&gt; in Wellue&apos;s O2 Insight Pro import as they are.</source>
         <translation type="unfinished">קבצים שנשמרו עם &lt;i&gt;Export as CSV&lt;/i&gt; ב-O2 Insight Pro של Wellue מיובאים כמות שהם.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="686"/>
+        <location filename="../oscar/oximeterimport.cpp" line="748"/>
         <source>From a CSV file.</source>
         <translation type="unfinished">מקובץ CSV.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="687"/>
+        <location filename="../oscar/oximeterimport.cpp" line="749"/>
         <source>From your %1 oximeter.</source>
         <translation type="unfinished">מהאוקסימטר %1 שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="699"/>
         <source>Download straight from the oximeter over the USB cable that came with it, for models that support it. Close Contec&apos;s software first.</source>
-        <translation type="unfinished">הורד ישירות מהאוקסימטר דרך כבל ה-USB שהגיע איתו, בדגמים שתומכים בכך. סגור תחילה את התוכנה של Contec.</translation>
+        <translation type="obsolete">הורד ישירות מהאוקסימטר דרך כבל ה-USB שהגיע איתו, בדגמים שתומכים בכך. סגור תחילה את התוכנה של Contec.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="701"/>
+        <location filename="../oscar/oximeterimport.cpp" line="770"/>
         <source>Plug in the oximeter&apos;s USB cable, then choose upload in the oximeter&apos;s menu when OSCAR asks.</source>
         <translation type="unfinished">חבר את כבל ה-USB של האוקסימטר, ולאחר מכן בחר העלאה בתפריט האוקסימטר כאשר OSCAR יבקש.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="713"/>
+        <location filename="../oscar/oximeterimport.cpp" line="789"/>
         <source>This version of OSCAR can&apos;t read the oximeter&apos;s USB cable.</source>
         <translation type="unfinished">גרסה זו של OSCAR אינה יכולה לקרוא את כבל ה-USB של האוקסימטר.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="714"/>
+        <location filename="../oscar/oximeterimport.cpp" line="790"/>
         <source>Cable found, but OSCAR needs your permission to use it; the next page can set that up.</source>
         <translation type="unfinished">נמצא כבל, אך OSCAR זקוק להרשאתך כדי להשתמש בו; הדף הבא יכול להגדיר זאת.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="716"/>
+        <location filename="../oscar/oximeterimport.cpp" line="792"/>
         <source>Cable found on USB.</source>
         <translation type="unfinished">נמצא כבל ב-USB.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="717"/>
+        <location filename="../oscar/oximeterimport.cpp" line="793"/>
         <source>No cable found yet. Plug it in; OSCAR waits for it on the next page.</source>
         <translation type="unfinished">עדיין לא נמצא כבל. חבר אותו; OSCAR ימתין לו בדף הבא.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="724"/>
+        <location filename="../oscar/oximeterimport.cpp" line="800"/>
         <source>Bluetooth is ready.</source>
         <translation type="unfinished">Bluetooth מוכן.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="730"/>
+        <location filename="../oscar/oximeterimport.cpp" line="806"/>
         <source>Put the oximeter in standby and close the Wellue/Viatom app on your phone. The oximeter switches itself off after about two minutes without a connection.</source>
         <translation type="unfinished">העבר את האוקסימטר למצב המתנה וסגור את אפליקציית Wellue/Viatom בטלפון. האוקסימטר נכבה מעצמו לאחר כשתי דקות ללא חיבור.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="732"/>
+        <location filename="../oscar/oximeterimport.cpp" line="808"/>
         <source>Binary data files generated by a Wellue/Viatom app.</source>
         <translation type="unfinished">קובצי נתונים בינאריים שנוצרו על ידי אפליקציית Wellue/Viatom.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="733"/>
+        <location filename="../oscar/oximeterimport.cpp" line="809"/>
         <source>Recordings downloaded over the cable or Bluetooth are kept in your profile&apos;s Oximetry_Data folder, so they can be imported again later. OSCAR can set the oximeter&apos;s clock when it connects, which keeps oximetry in step with CPAP data.</source>
         <translation type="unfinished">הקלטות שהורדו דרך הכבל או Bluetooth נשמרות בתיקייה Oximetry_Data של הפרופיל שלך, כך שניתן לייבא אותן שוב מאוחר יותר. OSCAR יכול לכוון את שעון האוקסימטר בעת החיבור, מה ששומר על התאמה בין האוקסימטריה לנתוני ה-CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="738"/>
+        <location filename="../oscar/oximeterimport.cpp" line="814"/>
         <source>Switch the oximeter on and close EMAY&apos;s app on your phone.</source>
         <translation type="unfinished">הפעל את האוקסימטר וסגור את האפליקציה של EMAY בטלפון.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="739"/>
+        <location filename="../oscar/oximeterimport.cpp" line="815"/>
         <source>Recordings OSCAR downloaded earlier (.spo2), in your profile&apos;s Oximetry_Data folder.</source>
         <translation type="unfinished">הקלטות ש-OSCAR הוריד קודם לכן (.spo2), בתיקייה Oximetry_Data של הפרופיל שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="740"/>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes. Only the EMO-80 can be downloaded from; EMAY&apos;s SleepO2, EMO-90 and EMO-100 use a different Bluetooth protocol, which OSCAR doesn&apos;t have yet.</source>
-        <translation type="unfinished">OSCAR יכול לכוון את שעון האוקסימטר בעת החיבור, ולעולם אינו מוחק ממנו הקלטות. התמיכה ב-EMAY נכתבה על סמך האפליקציה של EMAY ועדיין לא נוסתה על מכשיר: נא לדווח איך זה עובד. ניתן להוריד רק מה-EMO-80; ה-SleepO2, ה-EMO-90 וה-EMO-100 של EMAY משתמשים בפרוטוקול Bluetooth אחר, ש-OSCAR עדיין אינו תומך בו.</translation>
+        <translation type="obsolete">OSCAR יכול לכוון את שעון האוקסימטר בעת החיבור, ולעולם אינו מוחק ממנו הקלטות. התמיכה ב-EMAY נכתבה על סמך האפליקציה של EMAY ועדיין לא נוסתה על מכשיר: נא לדווח איך זה עובד. ניתן להוריד רק מה-EMO-80; ה-SleepO2, ה-EMO-90 וה-EMO-100 של EMAY משתמשים בפרוטוקול Bluetooth אחר, ש-OSCAR עדיין אינו תומך בו.</translation>
     </message>
     <message>
         <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s app and hasn&apos;t been tried on a device yet: please report how it goes.</source>
         <translation type="obsolete">OSCAR יכול לכוון את שעון האוקסימטר בעת החיבור, ולעולם אינו מוחק ממנו הקלטות. התמיכה ב-EMAY נכתבה על סמך האפליקציה של EMAY ועדיין לא נוסתה על מכשיר: נא לדווח איך זה עובד.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="747"/>
+        <location filename="../oscar/oximeterimport.cpp" line="822"/>
         <source>A CSV file with the date and time, SpO2 and pulse on each row (format below).</source>
         <translation type="unfinished">קובץ CSV עם תאריך ושעה, SpO2 ודופק בכל שורה (התבנית בהמשך).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="748"/>
+        <location filename="../oscar/oximeterimport.cpp" line="823"/>
         <source>Each recording is stored at its own time, so there is nothing to match to CPAP data. Recordings already in OSCAR are skipped.</source>
         <translation type="unfinished">כל הקלטה נשמרת בשעה שלה, כך שאין מה להתאים לנתוני CPAP. הקלטות שכבר נמצאות ב-OSCAR מדולגות.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="752"/>
+        <location filename="../oscar/oximeterimport.cpp" line="827"/>
         <source>MedView .dat files saved by the ChoiceMMed software.</source>
         <translation type="unfinished">קובצי MedView .dat שנשמרו על ידי התוכנה של ChoiceMMed.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="753"/>
+        <location filename="../oscar/oximeterimport.cpp" line="828"/>
         <source>If you want to match the recording to CPAP data, import your CPAP data first.</source>
         <translation type="unfinished">אם ברצונך להתאים את ההקלטה לנתוני CPAP, ייבא תחילה את נתוני ה-CPAP שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="756"/>
+        <location filename="../oscar/oximeterimport.cpp" line="834"/>
         <source>Files saved by SpO2Review or a similar program (.spo, .spor, .spo2).</source>
         <translation type="unfinished">קבצים שנשמרו על ידי SpO2Review או תוכנה דומה (.spo, .spor, .spo2).</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="759"/>
         <source>OSCAR can&apos;t download yet from Contec&apos;s Bluetooth models, or from newer models whose USB cable isn&apos;t a serial cable. For those, save the recording with Contec&apos;s software and import the file.</source>
-        <translation type="unfinished">OSCAR עדיין אינו יכול להוריד מדגמי ה-Bluetooth של Contec, או מדגמים חדשים יותר שכבל ה-USB שלהם אינו כבל טורי. עבור אלה, שמור את ההקלטה בתוכנה של Contec וייבא את הקובץ.</translation>
+        <translation type="obsolete">OSCAR עדיין אינו יכול להוריד מדגמי ה-Bluetooth של Contec, או מדגמים חדשים יותר שכבל ה-USB שלהם אינו כבל טורי. עבור אלה, שמור את ההקלטה בתוכנה של Contec וייבא את הקובץ.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="806"/>
+        <location filename="../oscar/oximeterimport.cpp" line="890"/>
+        <location filename="../oscar/oximeterimport.cpp" line="906"/>
         <source>%n recording(s) imported into OSCAR.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7350,113 +7563,218 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="808"/>
+        <location filename="../oscar/oximeterimport.cpp" line="908"/>
         <source>No recordings were imported. Go back to download them, or check the download&apos;s messages for what went wrong.</source>
         <translation type="unfinished">לא יובאו הקלטות. חזור אחורה כדי להוריד אותן, או בדוק את הודעות ההורדה כדי לראות מה השתבש.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="810"/>
-        <location filename="../oscar/oximeterimport.cpp" line="1309"/>
+        <location filename="../oscar/oximeterimport.cpp" line="894"/>
+        <location filename="../oscar/oximeterimport.cpp" line="910"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1418"/>
         <source>Nothing was imported</source>
         <translation type="unfinished">לא יובא דבר</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="871"/>
+        <location filename="../oscar/oximeterimport.cpp" line="305"/>
+        <source>Contec CMS50 Series (Current Models)</source>
+        <translation type="unfinished">סדרת Contec CMS50 (דגמים עדכניים)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="306"/>
+        <source>Contec CMS50 Series (Older/Obsolete Models)</source>
+        <translation type="unfinished">סדרת Contec CMS50 (דגמים ישנים/מיושנים)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="307"/>
+        <source>Contec RS01</source>
+        <translation type="unfinished">Contec RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="505"/>
+        <source>EMO-80, SleepO2, EMO-90, EMO-100</source>
+        <translation type="unfinished">EMO-80, SleepO2, EMO-90, EMO-100</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="507"/>
+        <source>CMS50F (including Version 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</source>
+        <translation type="unfinished">CMS50F (כולל גרסה 2), CMS50H, CMS50I, CMS50D+ v4.6, Pulox PO-400/500</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="508"/>
+        <source>USB cable · Serial cable · Bluetooth · Data files</source>
+        <translation type="unfinished">כבל USB · כבל טורי · Bluetooth · קובצי נתונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="509"/>
+        <source>CMS50D+, CMS50E, CMS50F (earlier models), Pulox PO-200/300</source>
+        <translation type="unfinished">CMS50D+, CMS50E, CMS50F (דגמים מוקדמים), Pulox PO-200/300</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="510"/>
+        <source>Serial cable · Bluetooth · Data files</source>
+        <translation type="unfinished">כבל טורי · Bluetooth · קובצי נתונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="511"/>
+        <source>Sleep apnea screen meter: SpO2, pulse and nasal airflow</source>
+        <translation type="unfinished">מכשיר סינון לדום נשימה בשינה: SpO2, דופק וזרימת אוויר באף</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="512"/>
+        <source>USB cable · Data files</source>
+        <translation type="unfinished">כבל USB · קובצי נתונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="559"/>
+        <source>Contec CMS50 Series
+Current Models</source>
+        <translation type="unfinished">סדרת Contec CMS50
+דגמים עדכניים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="560"/>
+        <source>Contec CMS50 Series
+Older/Obsolete Models</source>
+        <translation type="unfinished">סדרת Contec CMS50
+דגמים ישנים/מיושנים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="592"/>
+        <source>Not sure which one? Plug in your oximeter&apos;s cable: a Viatom/Wellue cable, a Contec Version 2 cable and an RS01 are marked when OSCAR finds them.</source>
+        <translation type="unfinished">לא בטוח איזה מהם? חבר את הכבל של האוקסימטר שלך: כבל Viatom/Wellue, כבל Contec גרסה 2 ו-RS01 מסומנים כאשר OSCAR מזהה אותם.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="622"/>
+        <source>Device found</source>
+        <translation type="unfinished">נמצא מכשיר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="755"/>
+        <source>For Version 2 models (CMS50E/F, Pulox PO-400, Beurer PO 80 and others whose cable is a plain USB cable). Switch the oximeter on and close Contec&apos;s software first. New: please report how it goes.</source>
+        <translation type="unfinished">לדגמי גרסה 2 (CMS50E/F,‏ Pulox PO-400,‏ Beurer PO 80 ואחרים שהכבל שלהם הוא כבל USB רגיל). הפעילו את האוקסימטר וסגרו קודם את התוכנה של Contec. חדש: נא לדווח איך זה עובד.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="767"/>
+        <source>Download straight from the oximeter over the USB cable that came with it, for models whose cable is a USB-to-serial cable. Close Contec&apos;s software first. Version 2 models: use &quot;Through the USB cable&quot; instead.</source>
+        <translation type="unfinished">הורדה ישירה מהאוקסימטר דרך כבל ה-USB שצורף אליו, לדגמים שהכבל שלהם הוא כבל USB-לטורי. סגרו קודם את התוכנה של Contec. דגמי גרסה 2: השתמשו במקום זאת באפשרות &quot;דרך כבל ה-USB&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="816"/>
+        <source>OSCAR can set the oximeter&apos;s clock when it connects, and never deletes recordings from it. EMAY support was written from EMAY&apos;s and Contec&apos;s apps and hasn&apos;t been tried on a device yet: please report how it goes, with OSCAR&apos;s debug log if it fails.</source>
+        <translation type="unfinished">OSCAR יכולה לכוון את השעון של האוקסימטר בעת ההתחברות, ולעולם אינה מוחקת ממנו הקלטות. התמיכה ב-EMAY נכתבה על סמך האפליקציות של EMAY ושל Contec ועדיין לא נוסתה על מכשיר: נא לדווח איך זה עובד, ואם זה נכשל, לצרף את יומן הניפוי של OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="831"/>
+        <source>For models with Bluetooth LE. Switch the oximeter on, turn on its wireless setting if it has one, and close Contec&apos;s app on your phone. This is new and hasn&apos;t been tried on a device yet: please report how it goes.</source>
+        <translation type="unfinished">לדגמים עם Bluetooth LE. הפעילו את האוקסימטר, הפעילו את הגדרת האלחוט שלו אם יש כזו, וסגרו את האפליקציה של Contec בטלפון. זוהי אפשרות חדשה שעדיין לא נוסתה על מכשיר: נא לדווח איך זה עובד.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="837"/>
+        <source>Version 2 models, whose cable is a plain USB cable and not a USB-to-serial one, are read through the USB cable on the Current Models card. Over the USB cable and over Bluetooth, OSCAR never deletes recordings from the oximeter.</source>
+        <translation type="unfinished">דגמי גרסה 2, שהכבל שלהם הוא כבל USB רגיל ולא כבל USB-לטורי, נקראים דרך כבל ה-USB שבכרטיס &quot;דגמים נוכחיים&quot;. בחיבור דרך כבל ה-USB ודרך Bluetooth, ‏OSCAR לעולם אינה מוחקת הקלטות מהאוקסימטר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="892"/>
+        <source>No recordings were imported. Go back to import them, or check the list&apos;s messages for what went wrong.</source>
+        <translation type="unfinished">לא יובאו הקלטות. חזרו אחורה כדי לייבא אותן, או בדקו בהודעות שברשימה מה השתבש.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="971"/>
         <source>Please wait until the oximeter has finished uploading. Do not unplug it.</source>
         <translation type="unfinished">המתן עד שהאוקסימטר יסיים את ההעלאה. אל תנתק אותו.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="904"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1008"/>
         <source>The Viatom/Wellue data files were imported into OSCAR.</source>
         <translation type="unfinished">קובצי הנתונים של Viatom/Wellue יובאו ל-OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="952"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1061"/>
         <source>Oximetry Files (*.dat)</source>
         <translation type="unfinished">קובצי אוקסימטריה (*.dat)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="953"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1062"/>
         <source>Recordings OSCAR downloaded (*.spo2)</source>
         <translation type="unfinished">הקלטות ש-OSCAR הוריד (*.spo2)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="971"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1080"/>
         <source>No Oximetry module could parse the given file:</source>
         <translation type="unfinished">אף מודול אוקסימטריה לא הצליח לנתח את הקובץ שניתן:</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1006"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1115"/>
         <source>Try again</source>
         <translation type="unfinished">נסה שוב</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1061"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1170"/>
         <source>Looking for the oximeter on its cable...</source>
         <translation type="unfinished">מחפש את האוקסימטר בכבל שלו...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1090"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1199"/>
         <source>Connecting to your %1</source>
         <translation type="unfinished">מתחבר ל-%1 שלך</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1099"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1208"/>
         <source>No oximeter was found on a serial cable. Check that it is plugged in and switched on, and that no other program is using it.</source>
         <translation type="unfinished">לא נמצא אוקסימטר בכבל טורי. ודא שהוא מחובר ומופעל, ושאף תוכנה אחרת אינה משתמשת בו.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1111"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1220"/>
         <source>Connecting to %1...</source>
         <translation type="unfinished">מתחבר ל-%1...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1168"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1277"/>
         <source>Select upload on your oximeter</source>
         <translation type="unfinished">בחר העלאה באוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1170"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1279"/>
         <source>Please connect your oximeter, enter its menu and select upload to commence data transfer...</source>
         <translation type="unfinished">חבר את האוקסימטר, היכנס לתפריט שלו ובחר העלאה כדי להתחיל בהעברת הנתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1192"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1301"/>
         <source>The oximeter did not start sending.</source>
         <translation type="unfinished">האוקסימטר לא התחיל לשלוח.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1199"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1308"/>
         <source>%1 is uploading data...</source>
         <translation type="unfinished">%1 מעלה נתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1200"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1309"/>
         <source>Please wait until the oximeter upload process completes. Do not unplug your oximeter.</source>
         <translation type="unfinished">המתן עד שתהליך ההעלאה מהאוקסימטר יסתיים. אל תנתק את האוקסימטר.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1217"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1326"/>
         <source>Oximeter import completed.</source>
         <translation type="unfinished">יבוא האוקסימטר הושלם.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1235"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1344"/>
         <source>Choose CSV oximetry files</source>
         <translation type="unfinished">בחר קובצי אוקסימטריה בפורמט CSV</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1236"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1345"/>
         <source>CSV files (*.csv *.txt);;All files (*)</source>
         <translation type="unfinished">קובצי CSV (*.csv *.txt);;כל הקבצים (*)</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1260"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1369"/>
         <source>%1: %2 more line(s) could not be read</source>
         <translation type="unfinished">%1: עוד %2 שורות לא נקראו</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1292"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1401"/>
         <source>%n recording(s) imported into OSCAR as &quot;%1&quot;.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7464,12 +7782,12 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1294"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1403"/>
         <source>No recordings were imported.</source>
         <translation type="unfinished">לא יובאו הקלטות.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1297"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1406"/>
         <source>%n recording(s) were already in OSCAR.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7477,12 +7795,12 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1300"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1409"/>
         <source>Problems found:</source>
         <translation type="unfinished">בעיות שנמצאו:</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/oximeterimport.cpp" line="1305"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1414"/>
         <source>... and %n more.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7490,12 +7808,22 @@ Index</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1358"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1459"/>
+        <source>Contec RS01 recordings</source>
+        <translation type="unfinished">הקלטות Contec RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="1467"/>
+        <source>OSCAR copies each recording into your profile before reading it, and never writes to the RS01. Each recording carries its own start time. SpO2, pulse and the pleth wave are shown as the RS01 recorded them. The nasal airflow is shown from its resting level, with breathing in upwards, and is not smoothed.</source>
+        <translation type="unfinished">OSCAR מעתיקה כל הקלטה לפרופיל שלכם לפני קריאתה, ולעולם אינה כותבת ל-RS01. כל הקלטה נושאת את שעת ההתחלה שלה. SpO2, הדופק וגל הפלתיסמוגרפיה מוצגים כפי שה-RS01 הקליט אותם. זרימת האוויר באף מוצגת ביחס לרמת המנוחה שלה, כשהשאיפה כלפי מעלה, וללא החלקה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/oximeterimport.cpp" line="1499"/>
         <source>These recordings carry their own start time, so there is nothing to match to CPAP data.</source>
         <translation type="unfinished">להקלטות אלה יש שעת התחלה משלהן, כך שאין מה להתאים לנתוני CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1365"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1506"/>
         <source>Import finished</source>
         <translation type="unfinished">היבוא הסתיים</translation>
     </message>
@@ -7532,12 +7860,12 @@ Index</source>
         <translation type="obsolete">ייבוא האוקסימטריה החיה הופסק</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1505"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1646"/>
         <source>%1 session(s) on %2, starting at %3</source>
         <translation type="unfinished">%1 סשן/ים ב-%2, מתחיל ב-%3</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1509"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1650"/>
         <source>No CPAP data available on %1</source>
         <translation type="unfinished">אין נתוני CPAP זמינים ב-%1</translation>
     </message>
@@ -7554,32 +7882,32 @@ Index</source>
         <translation type="obsolete">אני רוצה להשתמש בזמן שהמחשב שלי הקליט עבור סשן האוקסימטריה החי הזה.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1403"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1544"/>
         <source>I need to set the time manually, because my oximeter doesn&apos;t have an internal clock.</source>
         <translation type="unfinished">עלי להגדיר את הזמן ידנית, מכיוון שלאוקסימטר שלי אין שעון פנימי.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1473"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1614"/>
         <source>it overlaps the recording by %1%.</source>
         <translation type="unfinished">היא חופפת להקלטה ב-%1%.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1475"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1616"/>
         <source>its length is closest to the recording&apos;s, on the last night with CPAP data.</source>
         <translation type="unfinished">אורכה הקרוב ביותר לאורך ההקלטה, בלילה האחרון עם נתוני CPAP.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1477"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1618"/>
         <source>Suggested: the CPAP session starting %1, because %2 Choose another below if it isn&apos;t right.</source>
         <translation type="unfinished">מוצע: שימוש ה-CPAP שמתחיל ב-%1, כי %2 בחר אחר למטה אם זה לא נכון.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1587"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1728"/>
         <source>Something went wrong getting session data</source>
         <translation type="unfinished">משהו השתבש בעת קבלת נתוני הסשן</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="1332"/>
+        <location filename="../oscar/oximeterimport.cpp" line="1441"/>
         <source>Oximeter Session %1</source>
         <translation type="unfinished">סשן אוקסימטר %1</translation>
     </message>
@@ -7588,12 +7916,12 @@ Index</source>
         <translation type="obsolete">ברוך הבא לאשף ייבוא האוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="448"/>
+        <location filename="../oscar/oximeterimport.cpp" line="475"/>
         <source>Pulse Oximeters are medical devices used to measure blood oxygen saturation. During extended Apnea events and abnormal breathing patterns, blood oxygen saturation levels can drop significantly, and can indicate issues that need medical attention.</source>
         <translation type="unfinished">אוקסימטרים לדופק הם מכשירים רפואיים המשמשים למדידת רמת ריווי החמצן בדם. במהלך אירועי דום נשימה ממושכים ודפוסי נשימה לא תקינים, רמות ריווי החמצן בדם עלולות לרדת באופן משמעותי, ועשויות להצביע על בעיות הדורשות טיפול רפואי.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="449"/>
+        <location filename="../oscar/oximeterimport.cpp" line="476"/>
         <source>OSCAR gives you the ability to track Oximetry data alongside CPAP session data, which can give valuable insight into the effectiveness of CPAP treatment. It will also work standalone with your Pulse Oximeter, allowing you to store, track and review your recorded data.</source>
         <translation type="unfinished">OSCAR מעניק לך את היכולת לעקוב אחר נתוני אוקסימטריה לצד נתוני סשן CPAP, מה שיכול לספק תובנות יקרות ערך לגבי יעילות טיפול ה-CPAP. הוא גם יעבוד באופן עצמאי עם מד האוקסימטר שלך, ומאפשר לך לאחסן, לעקוב ולסקור את הנתונים המוקלטים שלך.</translation>
     </message>
@@ -7610,12 +7938,12 @@ Index</source>
         <translation type="obsolete">הוא גם יכול לקרוא מקבצי .dat של אוקסימטר ChoiceMMed MD300W1.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="450"/>
+        <location filename="../oscar/oximeterimport.cpp" line="477"/>
         <source>Please remember:</source>
         <translation type="unfinished">אנא זכור:</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="451"/>
+        <location filename="../oscar/oximeterimport.cpp" line="478"/>
         <source>If you are trying to sync oximetry and CPAP data, please make sure you imported your CPAP sessions first before proceeding!</source>
         <translation type="unfinished">אם אתה מנסה לסנכרן נתוני אוקסימטריה ונתוני CPAP, אנא ודא שייבאת את סשני ה-CPAP שלך תחילה לפני שתמשיך!</translation>
     </message>
@@ -7628,12 +7956,12 @@ Index</source>
         <translation type="obsolete">כדי ש-OSCAR יוכל לאתר ולקרוא ישירות ממכשיר האוקסימטר שלך, עליך לוודא שמנהלי ההתקן הנכונים (למשל USB to Serial UART) הותקנו במחשב שלך. למידע נוסף על כך, %1לחץ כאן%2.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="757"/>
+        <location filename="../oscar/oximeterimport.cpp" line="835"/>
         <source>Contec CMS50D+ devices do not have an internal clock, and do not record a starting time. If you do not have a CPAP session to link a recording to, you will have to enter the start time manually after the import process is completed.</source>
         <translation type="unfinished">מכשירי Contec CMS50D+ אינם כוללים שעון פנימי, ואינם מתעדים שעת התחלה. אם אין לך סשן CPAP לקישור הקלטה אליו, יהיה עליך להזין את שעת ההתחלה ידנית לאחר השלמת תהליך הייבוא.</translation>
     </message>
     <message>
-        <location filename="../oscar/oximeterimport.cpp" line="452"/>
+        <location filename="../oscar/oximeterimport.cpp" line="479"/>
         <source>Even for devices with an internal clock, it is still recommended to get into the habit of starting oximeter records at the same time as CPAP sessions, because CPAP internal clocks tend to drift over time, and not all can be reset easily.</source>
         <translation type="unfinished">אפילו עבור מכשירים עם שעון פנימי, מומלץ עדיין לרכוש את ההרגל של התחלת הקלטות האוקסימטר בו-זמנית עם סשני CPAP, מכיוון שהשעונים הפנימיים של CPAP נוטים להיסחף לאורך זמן, ולא לכולם ניתן לאפס בקלות.</translation>
     </message>
@@ -7675,6 +8003,300 @@ Index</source>
     <message>
         <source>Serial Port</source>
         <translation type="vanished">ממשק טורי</translation>
+    </message>
+</context>
+<context>
+    <name>PdfReportDialog</name>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="66"/>
+        <source>Combined PDF Report</source>
+        <translation type="unfinished">דוח PDF משולב</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="72"/>
+        <source>Period</source>
+        <translation type="unfinished">תקופה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 7 days</source>
+        <translation type="unfinished">7 הימים האחרונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 30 days</source>
+        <translation type="unfinished">30 הימים האחרונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>Last 90 days</source>
+        <translation type="unfinished">90 הימים האחרונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="75"/>
+        <source>From</source>
+        <translation type="unfinished">מ-</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="78"/>
+        <source>Counted back from the last night with CPAP data</source>
+        <translation type="unfinished">נספר אחורה מהלילה האחרון שיש בו נתוני CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="90"/>
+        <source>to</source>
+        <translation type="unfinished">עד</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="95"/>
+        <source>Include</source>
+        <translation type="unfinished">לכלול</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="98"/>
+        <source>Statistics of the period</source>
+        <translation type="unfinished">סטטיסטיקה של התקופה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="101"/>
+        <source>Changes to device settings</source>
+        <translation type="unfinished">שינויים בהגדרות המכשיר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="102"/>
+        <source>Oximetry (if there is data)</source>
+        <translation type="unfinished">אוקסימטריה (אם יש נתונים)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="103"/>
+        <source>Device information</source>
+        <translation type="unfinished">מידע על המכשיר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="109"/>
+        <source>Overview: the graphs now shown on the Overview tab, over the period</source>
+        <translation type="unfinished">סקירה: הגרפים המוצגים כעת בלשונית &quot;סקירה&quot;, לאורך התקופה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="112"/>
+        <source>Daily: each night as the Daily tab prints it</source>
+        <translation type="unfinished">יומי: כל לילה כפי שלשונית &quot;יומי&quot; מדפיסה אותו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last night</source>
+        <translation type="unfinished">הלילה האחרון</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last 3</source>
+        <translation type="unfinished">3 האחרונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>Last 7</source>
+        <translation type="unfinished">7 האחרונים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="116"/>
+        <source>All nights of the period</source>
+        <translation type="unfinished">כל הלילות בתקופה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="127"/>
+        <source>Personal data</source>
+        <translation type="unfinished">נתונים אישיים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="129"/>
+        <source>Device serial numbers</source>
+        <translation type="unfinished">מספרים סידוריים של המכשירים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="133"/>
+        <source>Your name and contact details are printed, because View &gt; Show Personal Data is on.</source>
+        <translation type="unfinished">שמך ופרטי הקשר שלך מודפסים, מכיוון שהאפשרות תצוגה &gt; הצג נתונים אישיים מופעלת.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="134"/>
+        <source>Your name and contact details are left out, because View &gt; Show Personal Data is off.</source>
+        <translation type="unfinished">שמך ופרטי הקשר שלך מושמטים, מכיוון שהאפשרות תצוגה &gt; הצג נתונים אישיים כבויה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="143"/>
+        <source>Cancel</source>
+        <translation type="unfinished">בטל</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="144"/>
+        <source>Create Report...</source>
+        <translation type="unfinished">צור דוח...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="225"/>
+        <source>All nights of the period (%1)</source>
+        <translation type="unfinished">כל הלילות בתקופה (%1)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="231"/>
+        <source>No nights with CPAP data in this period</source>
+        <translation type="unfinished">אין לילות עם נתוני CPAP בתקופה זו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="232"/>
+        <source>About %1 pages</source>
+        <translation type="unfinished">כ-%1 עמודים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="244"/>
+        <source>%1 to %2</source>
+        <translation type="unfinished">%1 עד %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="245"/>
+        <source>OSCAR report %1</source>
+        <translation type="unfinished">דוח OSCAR %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="246"/>
+        <source>OSCAR report %1 %2</source>
+        <translation type="unfinished">דוח OSCAR %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="261"/>
+        <source>Save PDF Report</source>
+        <translation type="unfinished">שמור דוח PDF</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="262"/>
+        <source>PDF files (*.pdf)</source>
+        <translation type="unfinished">קובצי PDF (*.pdf)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="267"/>
+        <source>Creating the report...</source>
+        <translation type="unfinished">יוצר את הדוח...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="271"/>
+        <source>Cancelling...</source>
+        <translation type="unfinished">מבטל...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="294"/>
+        <source>The report is saved.</source>
+        <translation type="unfinished">הדוח נשמר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportdialog.cpp" line="295"/>
+        <source>Open</source>
+        <translation type="unfinished">פתח</translation>
+    </message>
+</context>
+<context>
+    <name>PdfReportWriter</name>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="105"/>
+        <source>There are no CPAP nights between these dates.</source>
+        <translation type="unfinished">אין לילות CPAP בין התאריכים האלה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="111"/>
+        <source>Could not create a temporary PDF.</source>
+        <translation type="unfinished">לא ניתן ליצור קובץ PDF זמני.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="122"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="284"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="289"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="293"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="295"/>
+        <source>Could not write %1.</source>
+        <translation type="unfinished">לא ניתן לכתוב את %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="160"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="238"/>
+        <source>Statistics...</source>
+        <translation type="unfinished">סטטיסטיקה...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="175"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="245"/>
+        <source>Overview...</source>
+        <translation type="unfinished">סקירה כללית...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="192"/>
+        <source>OSCAR Report</source>
+        <translation type="unfinished">דוח OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="193"/>
+        <source>%1 to %2</source>
+        <translation type="unfinished">%1 עד %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="200"/>
+        <source>Nights with CPAP data</source>
+        <translation type="unfinished">לילות עם נתוני CPAP</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="203"/>
+        <source>Created</source>
+        <translation type="unfinished">נוצר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="204"/>
+        <source>Contents</source>
+        <translation type="unfinished">תוכן עניינים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="205"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Page</source>
+        <translation type="unfinished">עמוד</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="214"/>
+        <source>Statistics</source>
+        <translation type="unfinished">סטטיסטיקה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="219"/>
+        <source>%1 nights, %2 to %3</source>
+        <translation type="unfinished">%1 לילות, %2 עד %3</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Index of nights</source>
+        <translation type="unfinished">אינדקס לילות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="221"/>
+        <source>last page</source>
+        <translation type="unfinished">העמוד האחרון</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="257"/>
+        <source>Night %1 of %2...</source>
+        <translation type="unfinished">לילה %1 מתוך %2...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="261"/>
+        <source>Could not show the night of %1 on the Daily tab.</source>
+        <translation type="unfinished">לא ניתן להציג את הלילה של %1 בלשונית היומית.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="273"/>
+        <source>Index of nights...</source>
+        <translation type="unfinished">אינדקס לילות...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/pdfreportwriter.cpp" line="274"/>
+        <source>Night</source>
+        <translation type="unfinished">לילה</translation>
     </message>
 </context>
 <context>
@@ -7901,22 +8523,22 @@ Defaults to 60 minutes.. Highly recommend it&apos;s left at this value.</source>
         <translation type="unfinished">הגדרות כלליות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3275"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3368"/>
         <source>Pixmap caching is a graphics acceleration technique. May cause problems with font drawing in graph display area on your platform.</source>
         <translation type="unfinished">מטמון Pixmap הוא טכניקת האצת גרפיקה. עשוי לגרום לבעיות בהצגת גופנים באזור תצוגת הגרף בפלטפורמה שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3285"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3378"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These features have recently been pruned. They will come back later. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;תכונות אלו הוסרו לאחרונה. הן יחזרו בהמשך. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3295"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3388"/>
         <source>Daily view navigation buttons will skip over days without data records</source>
         <translation type="unfinished">כפתורי ניווט בתצוגה היומית ידלגו על ימים ללא רשומות נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3298"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3391"/>
         <source>Skip over Empty Days</source>
         <translation type="unfinished">דלג על ימים ריקים</translation>
     </message>
@@ -8084,44 +8706,107 @@ as this is the only value available on summary-only days.</source>
     <message>
         <location filename="../oscar/preferencesdialog.ui" line="2271"/>
         <location filename="../oscar/preferencesdialog.ui" line="2370"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="1981"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="2044"/>
         <source>Reset Channel</source>
         <translation type="unfinished">אפס ערוץ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2592"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2473"/>
+        <source>Save screenshots to:</source>
+        <translation type="unfinished">שמירת צילומי מסך אל:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2483"/>
+        <source>Where a screenshot (F12) goes.
+Clipboard only: nothing is saved, paste the picture where you need it.
+Ask each time: choose the file name and folder for every screenshot.
+OSCAR Data folder: saved in the Screenshots folder of the OSCAR Data folder.
+A folder I choose: saved in the folder named below.</source>
+        <translation type="unfinished">לאן נשמר צילום מסך (F12).
+לוח הגזירים בלבד: שום דבר לא נשמר, יש להדביק את התמונה היכן שצריך.
+לשאול בכל פעם: בחירת שם הקובץ והתיקייה עבור כל צילום מסך.
+תיקיית נתוני OSCAR: נשמר בתיקייה Screenshots שבתיקיית נתוני OSCAR.
+תיקייה שאבחר: נשמר בתיקייה שמצוינת למטה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2491"/>
+        <source>Clipboard only</source>
+        <translation type="unfinished">לוח הגזירים בלבד</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2496"/>
+        <source>Ask each time</source>
+        <translation type="unfinished">לשאול בכל פעם</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2501"/>
+        <source>OSCAR Data folder</source>
+        <translation type="unfinished">תיקיית הנתונים של OSCAR</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2506"/>
+        <source>A folder I choose</source>
+        <translation type="unfinished">תיקייה לבחירתי</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2531"/>
+        <source>Folder:</source>
+        <translation type="unfinished">תיקייה:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2541"/>
+        <source>The folder screenshots are saved in. If it cannot be used when a screenshot is taken, OSCAR asks where to save instead.</source>
+        <translation type="unfinished">התיקייה שבה נשמרים צילומי המסך. אם לא ניתן להשתמש בה בעת צילום המסך, OSCAR ישאל היכן לשמור במקום זאת.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2548"/>
+        <source>Browse...</source>
+        <translation type="unfinished">עיון...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2557"/>
+        <source>Copies each saved screenshot to the clipboard as well, ready to paste.</source>
+        <translation type="unfinished">מעתיק גם כל צילום מסך שנשמר אל הלוח, מוכן להדבקה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2560"/>
+        <source>Also copy the screenshot to the clipboard</source>
+        <translation type="unfinished">העתק גם את צילום המסך ללוח</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="2685"/>
         <source>Check for new version every</source>
         <translation type="unfinished">בדוק גרסה חדשה כל</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2615"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2708"/>
         <source>days.</source>
         <translation type="unfinished">ימים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2645"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2738"/>
         <source>Last Checked For Updates: </source>
         <translation type="unfinished">בדיקה אחרונה לעדכונים: </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2658"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2751"/>
         <source>TextLabel</source>
         <translation type="unfinished">תווית טקסט</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2871"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2964"/>
         <source>Overlay Flags</source>
         <translation type="unfinished">דגלי שכבת-על</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2897"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2990"/>
         <source>The visual method of displaying waveform overlay flags.
 </source>
         <translation type="unfinished">שיטת התצוגה החזותית של דגלי שכבת-על של צורת גל.
 </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2902"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2995"/>
         <source>Standard Bars</source>
         <translation type="unfinished">פסים סטנדרטיים</translation>
     </message>
@@ -8134,7 +8819,7 @@ as this is the only value available on summary-only days.</source>
         <translation type="obsolete">גובה תצוגת ברירת המחדל של גרפים בפיקסלים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2963"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3056"/>
         <source>How long you want the tooltips to stay visible.</source>
         <translation type="unfinished">כמה זמן תרצה שהתיאורים הקצרים יישארו גלויים.</translation>
     </message>
@@ -8639,217 +9324,216 @@ Higher percentiles cope better with nights spent mostly desaturated, but on stea
         <translation type="unfinished">השתמש ב-MessageBox להצגת התראות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2469"/>
         <source>Always save screenshots in the OSCAR Data folder</source>
-        <translation type="unfinished">שמור תמיד צילומי מסך בתיקיית הנתונים של OSCAR</translation>
+        <translation type="obsolete">שמור תמיד צילומי מסך בתיקיית הנתונים של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2476"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2569"/>
         <source>Adds New, Open, Recent, and Delete items to File &gt; Database.
 Intended for support staff and developers.</source>
         <translation type="unfinished">מוסיף פריטי חדש, פתח, אחרון ומחק לקובץ &gt; מסד נתונים.
 מיועד לצוות תמיכה ומפתחים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2480"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2573"/>
         <source>Add database menu items</source>
         <translation type="unfinished">הוסף פריטי תפריט למסד נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2487"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2580"/>
         <source>Show the Insights page: its tab, its Welcome tile and its View menu entry. Untick to hide Insights.</source>
         <translation type="unfinished">הצג את דף תובנות: הלשונית שלו, האריח שלו בדף כניסה והפריט שלו בתפריט תצוגה. בטל את הסימון כדי להסתיר את תובנות.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2490"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2583"/>
         <source>Show Insights page</source>
         <translation type="unfinished">הצג את דף תובנות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2544"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2637"/>
         <source>Check For Updates</source>
         <translation type="unfinished">בדוק אם קיימים עדכונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2559"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2652"/>
         <source>You are using a test version of OSCAR. Test versions check for updates automatically at least once every seven days.  You may set the interval to less than seven days.</source>
         <translation type="unfinished">אתה משתמש בגרסת בדיקה של OSCAR. גרסאות בדיקה בודקות עדכונים אוטומטית לפחות אחת לשבעה ימים. באפשרותך להגדיר את המרווח לפחות משבעה ימים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2577"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2670"/>
         <source>Automatically check for updates</source>
         <translation type="unfinished">בדוק אוטומטית אם קיימים עדכונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2599"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2692"/>
         <source>How often OSCAR should check for updates.</source>
         <translation type="unfinished">באיזו תדירות OSCAR יבדוק אם קיימים עדכונים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2680"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2773"/>
         <source>If you are interested in helping test new features and bugfixes early, click here.</source>
         <translation type="unfinished">אם אתה מעוניין לסייע בבדיקת תכונות חדשות ותיקוני באגים מוקדם, לחץ כאן.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2696"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2789"/>
         <source>If you would like to help test early versions of OSCAR, please see the Wiki page about testing OSCAR.  We welcome everyone who would like to test OSCAR, help develop OSCAR, and help with translations to existing or new languages. https://www.sleepfiles.com/OSCAR</source>
         <translation type="unfinished">אם ברצונך לסייע בבדיקת גרסאות מוקדמות של OSCAR, עיין בדף ה-Wiki בנושא בדיקת OSCAR. אנו מברכים את כולם שרוצים לבדוק את OSCAR, לסייע בפיתוח OSCAR, ולסייע בתרגומים לשפות קיימות או חדשות. https://www.sleepfiles.com/OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2726"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2819"/>
         <source>Appearance</source>
         <translation type="unfinished">מראה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2755"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2848"/>
         <source>Graph Settings</source>
         <translation type="unfinished">הגדרות גרף</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2761"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2854"/>
         <source>On Opening</source>
         <translation type="unfinished">בעת פתיחה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2771"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2864"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which tab to open on loading a profile. (Note: It will default to Profile if OSCAR is set to not open a profile on startup)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;איזה לשונית לפתוח בעת טעינת פרופיל. (הערה: ברירת המחדל תהיה פרופיל אם OSCAR מוגדר לא לפתוח פרופיל בהפעלה)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2774"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2778"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2867"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2871"/>
         <source>Profile</source>
         <translation>פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2783"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2822"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2876"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2915"/>
         <source>Welcome</source>
         <translation>כניסה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2788"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2827"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2881"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2920"/>
         <source>Daily</source>
         <translation>יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2793"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2832"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="626"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="759"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2886"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2925"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="675"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="808"/>
         <source>Overview</source>
         <translation>מבט על</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2798"/>
-        <location filename="../oscar/preferencesdialog.ui" line="2837"/>
-        <location filename="../oscar/preferencesdialog.ui" line="3507"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2891"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2930"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3644"/>
         <source>Statistics</source>
         <translation>סטטיסטיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2806"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2899"/>
         <source>Switch Tabs</source>
         <translation type="unfinished">החלף לשוניות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2817"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2910"/>
         <source>No change</source>
         <translation type="unfinished">ללא שינוי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2845"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2938"/>
         <source>After Import</source>
         <translation type="unfinished">לאחר ייבוא</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2855"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2948"/>
         <source>Daily Graph Height</source>
         <translation type="unfinished">גובה גרף יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2881"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2974"/>
         <source>Line Thickness</source>
         <translation type="unfinished">עובי קו</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2907"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3000"/>
         <source>Top Markers</source>
         <translation type="unfinished">סמנים עליונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2917"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3010"/>
         <source>The pixel thickness of line plots</source>
         <translation type="unfinished">עובי הפיקסלים של תרשימי קו</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2941"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3034"/>
         <source>Tooltip Timeout</source>
         <translation type="unfinished">זמן תפוגה של טיפים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2951"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3044"/>
         <source>Scroll Dampening</source>
         <translation type="unfinished">בלימת גלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3021"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3114"/>
         <source>Graph Tooltips</source>
         <translation type="unfinished">טיפי גרף</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3029"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3122"/>
         <source>Bar Tops</source>
         <translation type="unfinished">ראשי עמודות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3034"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3127"/>
         <source>Line Chart</source>
         <translation type="unfinished">תרשים קו</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3048"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3141"/>
         <source>Default display height of Daily graphs in pixels</source>
         <translation type="unfinished">גובה תצוגת ברירת המחדל של גרפי יומי בפיקסלים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3067"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3160"/>
         <source>Overview Graph Height</source>
         <translation type="unfinished">גובה גרף מבט על</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3083"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3176"/>
         <source>Default display height of Overview graphs in pixels</source>
         <translation type="unfinished">גובה תצוגת ברירת המחדל של גרפי מבט על בפיקסלים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3104"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3197"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This makes scrolling when zoomed in easier on sensitive bidirectional TouchPads&lt;/p&gt;&lt;p&gt;50ms is recommended value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;זה מקל על הגלילה בעת הגדלה על משטחי מגע דו-כיווניים רגישים&lt;/p&gt;&lt;p&gt;50ms הוא הערך המומלץ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3159"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3252"/>
         <source>Overview Linecharts</source>
         <translation type="unfinished">תרשימי קו של סקירה כללית</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3169"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3262"/>
         <source>Grid Line Darkness</source>
         <translation type="unfinished">עוצמת קווי רשת</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3181"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3274"/>
         <source>Controls the darkness of the horizontal grid lines on graphs. Higher values make the lines more visible. Default is 64.</source>
         <translation type="unfinished">שולט בעוצמת הכהות של קווי הרשת האופקיים בגרפים. ערכים גבוהים יותר הופכים את הקווים לגלויים יותר. ברירת המחדל היא 64.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3242"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3335"/>
         <source>Other Visual Settings</source>
         <translation type="unfinished">הגדרות ויזואליות אחרות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3248"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3341"/>
         <source>Anti-Aliasing applies smoothing to graph plots.. 
 Certain plots look more attractive with this on. 
 This also affects printed reports.
@@ -8862,77 +9546,97 @@ Try it and see if you like it.</source>
 נסה זאת וראה אם אתה אוהב.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3255"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3348"/>
         <source>Use Anti-Aliasing</source>
         <translation type="unfinished">השתמש בהחלקת קצוות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3262"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3355"/>
         <source>Makes certain plots look more &quot;square waved&quot;.</source>
         <translation type="unfinished">גורם לתרשימים מסוימים להיראות יותר &quot;בצורת גל מרובע&quot;.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3265"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3358"/>
         <source>Square Wave Plots</source>
         <translation type="unfinished">גרפי גל מרובע</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3305"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3398"/>
         <source>Whether to allow changing yAxis scales by double clicking on yAxis labels</source>
         <translation type="unfinished">האם לאפשר שינוי קנה מידה של ציר Y על ידי לחיצה כפולה על תוויות ציר Y</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3308"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3401"/>
         <source>Allow YAxis Scaling</source>
         <translation type="unfinished">אפשר שינוי קנה מידה של ציר Y</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3315"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3408"/>
         <source>Combine machines with same capabilities in Changes to Device Settings report</source>
         <translation type="unfinished">שלב מכשירים עם יכולות זהות בדוח שינויים בהגדרות המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3318"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3411"/>
         <source>Combine similar machines</source>
         <translation type="unfinished">שלב מכשירים דומים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3328"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3421"/>
         <source>Include Serial Number</source>
         <translation type="unfinished">כלול מספר סידורי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3345"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3440"/>
+        <source>PDF page size</source>
+        <translation type="unfinished">גודל עמוד PDF</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3450"/>
+        <source>Page size of the PDF files OSCAR writes itself, such as the Combined PDF Report. A report sent to a printer uses the printer&apos;s own paper.</source>
+        <translation type="unfinished">גודל העמוד של קובצי ה-PDF ש-OSCAR יוצר בעצמו, כגון דוח ה-PDF המשולב. דוח שנשלח למדפסת משתמש בנייר של המדפסת עצמה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3454"/>
+        <source>A4</source>
+        <translation type="unfinished">A4</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3459"/>
+        <source>US Letter</source>
+        <translation type="unfinished">US Letter</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.ui" line="3482"/>
         <source>For multiple sessions, displays a thin gray bar for each session at the top of the Event Flags, SpO2, Pulse, and Movement graphs.</source>
         <translation type="unfinished">עבור מספר סשנים, מציג פס אפור דק עבור כל סשן בחלק העליון של גרפי דגלי האירועים, SpO2, דופק ותנועה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3348"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3485"/>
         <source>Enables SessionBar in Event Flags, SpO2, Pulse, and Movement Graphs</source>
         <translation type="unfinished">מפעיל את סרגל הסשן בגרפי דגלי האירועים, SpO2, דופק ותנועה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3368"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3505"/>
         <source>Colour scheme</source>
         <translation type="unfinished">ערכת צבעים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3376"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3513"/>
         <source>Follow system</source>
         <translation type="unfinished">לפי המערכת</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3381"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3518"/>
         <source>Light</source>
         <translation type="unfinished">שינה קלה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3386"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3523"/>
         <source>Dark</source>
         <translation type="unfinished">כהה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3409"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3546"/>
         <source>Use Qt&apos;s Fusion theme instead of the platform-native theme.
 Provides a consistent look across platforms.
 OSCAR will restart when you click OK.</source>
@@ -8941,84 +9645,84 @@ OSCAR will restart when you click OK.</source>
 OSCAR יופעל מחדש כאשר תלחץ על אישור.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3414"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3551"/>
         <source>Use Fusion theme (OSCAR will restart)</source>
         <translation type="unfinished">השתמש בערכת נושא Fusion‏ (OSCAR יופעל מחדש)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3421"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3558"/>
         <source>Show tooltips, including those on graphs, in your system&apos;s colors instead of OSCAR&apos;s black on yellow.
 Follows high contrast themes, and dark mode if it was on when OSCAR started.</source>
         <translation type="unfinished">הצג תיאורי כלים, כולל אלה שבגרפים, בצבעי המערכת במקום השחור על צהוב של OSCAR.
 עוקב אחר ערכות נושא בניגודיות גבוהה, ואחר מצב כהה אם היה פעיל כש-OSCAR הופעל.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3425"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3562"/>
         <source>Use system tooltip colors</source>
         <translation type="unfinished">השתמש בצבעי תיאורי הכלים של המערכת</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3432"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3569"/>
         <source>Show the Modern Welcome, Daily and Overview pages. Untick to go back to the Classic pages.</source>
         <translation type="unfinished">הצג את הדפים המודרניים של כניסה, יומי ומבט על. בטל את הסימון כדי לחזור לדפים הקלאסיים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3435"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3572"/>
         <source>Use Modern design</source>
         <translation type="unfinished">השתמש בעיצוב המודרני</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3444"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3581"/>
         <source>Welcome card colour</source>
         <translation type="unfinished">צבע כרטיסי הכניסה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3451"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3588"/>
         <source>Plain: no card colour. By group: tint shows the kind of number. By status: green or red when the night is better or worse than both averages.</source>
         <translation type="unfinished">פשוט: ללא צבע לכרטיסים. לפי קבוצה: הגוון מציג את סוג המספר. לפי מצב: ירוק או אדום כשהלילה טוב יותר או גרוע יותר משני הממוצעים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3455"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3592"/>
         <source>Plain</source>
         <translation type="unfinished">פשוט</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3460"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3597"/>
         <source>By group</source>
         <translation type="unfinished">לפי קבוצה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3465"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3602"/>
         <source>By status</source>
         <translation type="unfinished">לפי מצב</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3975"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4112"/>
         <source>Cancel</source>
         <translation>בטל</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3982"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4119"/>
         <source>Ok</source>
         <translation type="unfinished">אישור</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2516"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2609"/>
         <source>Graphics Engine (Requires Restart)</source>
         <translation type="unfinished">מנוע גרפי (דורש הפעלה מחדש)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2522"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2615"/>
         <source>Try changing this from the default setting (Desktop OpenGL) if you experience rendering problems with OSCAR&apos;s graphs.</source>
         <translation type="unfinished">נסה לשנות זאת מהגדרת ברירת המחדל (Desktop OpenGL) אם אתה חווה בעיות עיבוד עם הגרפים של OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3582"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3719"/>
         <source>Fonts (Application wide settings)</source>
         <translation type="unfinished">גופנים (הגדרות כלל-יישום)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3278"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3371"/>
         <source>Use Pixmap Caching</source>
         <translation type="unfinished">השתמש במטמון Pixmap</translation>
     </message>
@@ -9132,375 +9836,385 @@ p, li { white-space: pre-wrap; }
 &lt;p align=&quot;justify&quot; style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans&apos;; font-size:10pt;&quot;&gt;תהליך הייבוא הטורי לוקח את זמן ההתחלה מהסשן הראשון של CPAP של אמש. (זכור לייבא תחילה את נתוני ה-CPAP שלך!)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="2683"/>
+        <location filename="../oscar/preferencesdialog.ui" line="2776"/>
         <source>I want to be notified of test versions. (Advanced users only please.)</source>
         <translation type="unfinished">אני רוצה לקבל התראות על גרסאות בדיקה. (למשתמשים מתקדמים בלבד.)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3288"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3381"/>
         <source>Animations &amp;&amp; Fancy Stuff</source>
         <translation type="unfinished">אנימציות ודברים מרהיבים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3325"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3418"/>
         <source>Whether to include device serial number on device settings changes report</source>
         <translation type="unfinished">האם לכלול את המספר הסידורי של המכשיר בדוח שינויי הגדרות המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3335"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3428"/>
         <source>Print reports in black and white, which can be more legible on non-color printers</source>
         <translation type="unfinished">הדפס דוחות בשחור ולבן, שיכול להיות קריא יותר במדפסות ללא צבע</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3338"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3431"/>
         <source>Print reports in black and white (monochrome)</source>
         <translation type="unfinished">הדפס דוחות בשחור ולבן (מונוכרום)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3355"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3492"/>
         <source>Needed for high Resolution displays where title overwrites labels</source>
         <translation type="unfinished">נדרש לתצוגות ברזולוציה גבוהה שבהן הכותרת מכסה את התוויות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3358"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3495"/>
         <source>Disable daily graph titles</source>
         <translation type="unfinished">השבת כותרות גרף יומיות</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3526"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3663"/>
         <source>Every 3rd Line</source>
         <translation type="unfinished">כל שורה שלישית</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3531"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3668"/>
         <source>Every 2nd Line</source>
         <translation type="unfinished">כל שורה שנייה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3536"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3673"/>
         <source>Disabled</source>
         <translation type="unfinished">מושבת</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3560"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3697"/>
         <source> Alternating Color Spacing</source>
         <translation type="unfinished"> ריווח צבעים מתחלף</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3617"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3754"/>
         <source>Font</source>
         <translation>גופן</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3636"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3773"/>
         <source>Size</source>
         <translation>גודל</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3655"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3792"/>
         <source>Bold  </source>
         <translation type="unfinished">מודגש  </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3677"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3814"/>
         <source>Italic</source>
         <translation type="unfinished">נטוי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3690"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3827"/>
         <source>Application</source>
         <translation>כללי</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3754"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3891"/>
         <source>Graph Text</source>
         <translation>גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3815"/>
+        <location filename="../oscar/preferencesdialog.ui" line="3952"/>
         <source>Graph Titles</source>
         <translation>כותרות הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3876"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4013"/>
         <source>Big  Text</source>
         <translation>טקסט גדול</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.ui" line="3943"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="629"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="763"/>
+        <location filename="../oscar/preferencesdialog.ui" line="4080"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="678"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="812"/>
         <source>Details</source>
         <translation>פרטים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="106"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="115"/>
         <source>Clinical Mode:</source>
         <translation type="unfinished">מצב קליני:</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="107"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="116"/>
         <source>Reports what is on the data card, all of it including any and all data deselected in the Permissive mode.</source>
         <translation type="unfinished">מדווח על מה שנמצא בכרטיס הנתונים, כולו, כולל כל הנתונים שבוטלה בחירתם במצב המתירני.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="108"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="117"/>
         <source>Basically replicates the reports and data stored on the devices data card.</source>
         <translation type="unfinished">בעצם משכפל את הדוחות והנתונים המאוחסנים בכרטיס הנתונים של המכשיר.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="109"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="118"/>
         <source>This includes pap devices, oximeters, etc. Compliance reports fall under this mode.</source>
         <translation type="unfinished">זה כולל מכשירי PAP, מד-חמצן וכדומה. דוחות ציות נכללים במצב זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="110"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="119"/>
         <source>Compliance reports always include all data within the chosen Compliance period, even if otherwise deselected.</source>
         <translation type="unfinished">דוחות ציות כוללים תמיד את כל הנתונים בתוך תקופת הציות שנבחרה, גם אם בוטלה בחירתם אחרת.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="112"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="121"/>
         <source>Permissive Mode:</source>
         <translation type="unfinished">מצב מתירני:</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="113"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="122"/>
         <source>Allows user to select which data sets/ sessions to be used for calculations and display.</source>
         <translation type="unfinished">מאפשר למשתמש לבחור אילו מערכי נתונים/סשנים ישמשו לחישובים ולתצוגה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="114"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="123"/>
         <source>Additional charts and calculations may be available that are not available from the vendor data.</source>
         <translation type="unfinished">תרשימים וחישובים נוספים עשויים להיות זמינים שאינם זמינים מנתוני הספק.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="115"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="124"/>
         <source>Enables Custom UserFlags displayed in the statistics Therapy Efficacy section</source>
         <translation type="unfinished">מפעיל סימוני משתמש מותאמים אישית המוצגים בסעיף יעילות הטיפול בסטטיסטיקה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="116"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="125"/>
         <source>Enables Steady Breathing Event Flags and Waveform (see CPAP tab)</source>
         <translation type="unfinished">מפעיל סימוני אירועי נשימה יציבה וצורת גל (ראה לשונית CPAP)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="129"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="138"/>
         <source>Flag</source>
         <translation type="unfinished">סימון</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="130"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="139"/>
         <source>Minor Flag</source>
         <translation type="unfinished">סימון משני</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="131"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="140"/>
         <source>Span</source>
         <translation type="unfinished">טווח</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="132"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="141"/>
         <source>Always Minor</source>
         <translation type="unfinished">משני תמיד</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="144"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="153"/>
         <source>No CPAP devices detected</source>
         <translation>לא נמצא מכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="145"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="154"/>
         <source>Will you be using a ResMed brand device?</source>
         <translation type="unfinished">האם אתה משתמש במכשיר מתוצרת ResMed?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="152"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="161"/>
         <source>&lt;p&gt;&lt;b&gt;Please Note:&lt;/b&gt; OSCAR&apos;s advanced session splitting capabilities are not possible with &lt;b&gt;ResMed&lt;/b&gt; devices due to a limitation in the way their settings and summary data is stored, and therefore they have been disabled for this profile.&lt;/p&gt;&lt;p&gt;On ResMed devices, days will &lt;b&gt;split at noon&lt;/b&gt; like in ResMed&apos;s commercial software.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;&lt;b&gt;שים לב:&lt;/b&gt; יכולות פיצול הסשנים המתקדמות של OSCAR אינן אפשריות עם מכשירי &lt;b&gt;ResMed&lt;/b&gt; בשל מגבלה באופן שבו הגדרותיהם ונתוני הסיכום שלהם מאוחסנים, ולכן הן הושבתו עבור פרופיל זה.&lt;/p&gt;&lt;p&gt;במכשירי ResMed, ימים &lt;b&gt;יפוצלו בצהריים&lt;/b&gt; כמו בתוכנה המסחרית של ResMed.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1527"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1590"/>
         <source>Must enable Permissive Mode (see Clinical Tab)</source>
         <translation type="unfinished">חייב להפעיל מצב מתירני (ראה לשונית קלינית)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="409"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="458"/>
         <source>Never</source>
         <translation>אף פעם</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="297"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="315"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 The moon or sun button at the right end of the tabs also switches between Light and Dark.</source>
         <translation type="unfinished">לפי המערכת: בהיר או כהה כפי שהוגדר במערכת ההפעלה. בהיר או כהה: תמיד כך.
 לחצן הירח או השמש בקצה הימני של הלשוניות מחליף גם הוא בין בהיר לכהה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="299"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="317"/>
         <source>Follow system: light or dark as set in your operating system. Light or Dark: always that.
 OSCAR will restart when you click OK.</source>
         <translation type="unfinished">לפי המערכת: בהיר או כהה כפי שהוגדר במערכת ההפעלה. בהיר או כהה: תמיד כך.
 OSCAR יופעל מחדש כשתלחץ על אישור.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="504"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="391"/>
+        <source>On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.</source>
+        <translation type="unfinished">ב-Linux, יש להדביק את צילום המסך לפני סגירת OSCAR: בחלק מסביבות שולחן העבודה הלוח מתרוקן כאשר OSCAR נסגר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="410"/>
+        <source>Choose the folder for screenshots</source>
+        <translation type="unfinished">בחר את התיקייה לצילומי מסך</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencesdialog.cpp" line="553"/>
         <source>Rolling (recommended)</source>
         <translation type="unfinished">מתגלגל (מומלץ)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="505"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="554"/>
         <source>Whole night</source>
         <translation type="unfinished">כל הלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="506"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="555"/>
         <source>First hour</source>
         <translation type="unfinished">השעה הראשונה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="507"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="556"/>
         <source>Manual</source>
         <translation type="unfinished">ידני</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="624"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="757"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="673"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="806"/>
         <source>Name</source>
         <translation>שם</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="625"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="758"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="674"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="807"/>
         <source>Color</source>
         <translation>צבע</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="627"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="676"/>
         <source>Flag Type</source>
         <translation>סוג דגל</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="628"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="762"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="677"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="811"/>
         <source>Label</source>
         <translation type="unfinished">תווית</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="645"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="694"/>
         <source>CPAP Events</source>
         <translation>ארועי סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="646"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="695"/>
         <source>Oximeter Events</source>
         <translation>ארועי אוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="647"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="696"/>
         <source>Positional Events</source>
         <translation type="unfinished">אירועי תנוחה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="648"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="697"/>
         <source>Sleep Stage Events</source>
         <translation type="unfinished">אירועי שלבי שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="649"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="698"/>
         <source>Unknown Events</source>
         <translation>אירועים אחרים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="691"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="740"/>
         <source>Double click to change the descriptive name the &apos;%1&apos; channel.</source>
         <translation type="unfinished">לחץ לחיצה כפולה כדי לשנות את השם התיאורי של ערוץ &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="699"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="830"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="748"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="890"/>
         <source>Double click to change the default color for this channel plot/flag/data.</source>
         <translation type="unfinished">לחץ לחיצה כפולה כדי לשנות את צבע ברירת המחדל עבור גרף/דגל/נתונים של ערוץ זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="704"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="753"/>
         <source>Whether this flag has a dedicated overview chart.</source>
         <translation type="unfinished">האם לדגל זה יש תרשים סקירה ייעודי.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="714"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="763"/>
         <source>Here you can change the type of flag shown for this event</source>
         <translation type="unfinished">כאן ניתן לשנות את סוג הדגל המוצג עבור אירוע זה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="719"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="854"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="768"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="914"/>
         <source>This is the short-form label to indicate this channel on screen.</source>
         <translation type="unfinished">זוהי תווית הקיצור לציון ערוץ זה על המסך.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="725"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="860"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="774"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="920"/>
         <source>This is a description of what this channel does.</source>
         <translation type="unfinished">זוהי תיאור של מה שערוץ זה עושה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="760"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="809"/>
         <source>Lower</source>
         <translation type="unfinished">תחתון</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="761"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="810"/>
         <source>Upper</source>
         <translation type="unfinished">עליון</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="780"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="829"/>
         <source>CPAP Waveforms</source>
         <translation type="unfinished">צורות גל CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="781"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="830"/>
         <source>Oximeter Waveforms</source>
         <translation type="unfinished">צורות גל אוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="782"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="831"/>
         <source>Positional Waveforms</source>
         <translation type="unfinished">צורות גל תנוחה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="783"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="832"/>
         <source>Sleep Stage Waveforms</source>
         <translation type="unfinished">צורות גל שלבי שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="823"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="883"/>
         <source>Double click to change the descriptive name this channel.</source>
         <translation type="unfinished">לחץ לחיצה כפולה כדי לשנות את השם התיאורי של ערוץ זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="839"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="899"/>
         <source>Whether a breakdown of this waveform displays in overview.</source>
         <translation type="unfinished">האם פירוט של צורת גל זו מוצג בסקירה.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="844"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="904"/>
         <source>Here you can set the &lt;b&gt;lower&lt;/b&gt; threshold used for certain calculations on the %1 waveform</source>
         <translation type="unfinished">כאן ניתן להגדיר את הסף ה&lt;b&gt;תחתון&lt;/b&gt; המשמש לחישובים מסוימים על צורת הגל %1</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="849"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="909"/>
         <source>Here you can set the &lt;b&gt;upper&lt;/b&gt; threshold used for certain calculations on the %1 waveform</source>
         <translation type="unfinished">כאן ניתן להגדיר את הסף ה&lt;b&gt;עליון&lt;/b&gt; המשמש לחישובים מסוימים על צורת הגל %1</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="964"/>
-        <location filename="../oscar/preferencesdialog.cpp" line="973"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1024"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1033"/>
         <source>Resync Device Detected Events</source>
         <translation type="unfinished">סנכרן מחדש אירועים שזוהו על ידי המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="965"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1025"/>
         <source>Resyncing moves device detected events and changes their durations, and the changes are saved with your data.
 
 Turning this option off later will not restore the original positions and durations. Only purging the data and re-importing it from the SD card or OSCAR&apos;s backup will.
@@ -9513,7 +10227,7 @@ Are you sure you want to turn it on?</source>
 האם אתה בטוח שברצונך להפעיל אותה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="974"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1034"/>
         <source>Device detected events that have already been resynced keep their changed positions and durations.
 
 To restore them, purge the data and re-import it from the SD card or OSCAR&apos;s backup.</source>
@@ -9522,12 +10236,12 @@ To restore them, purge the data and re-import it from the SD card or OSCAR&apos;
 כדי לשחזר אותם, מחק את הנתונים וייבא אותם מחדש מכרטיס ה-SD או מהגיבוי של OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1009"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1069"/>
         <source>Data Processing Required</source>
         <translation type="unfinished">נדרש עיבוד נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1010"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1070"/>
         <source>A data re/decompression procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
@@ -9536,7 +10250,7 @@ Are you sure you want to make these changes?</source>
 האם אתם בטוחים שברצונכם לבצע שינויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1020"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1080"/>
         <source>A data reindexing procedure is required to apply these changes. This operation may take a couple of minutes to complete.
 
 Are you sure you want to make these changes?</source>
@@ -9545,12 +10259,12 @@ Are you sure you want to make these changes?</source>
 האם אתם בטוחים שברצונכם לבצע שינויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1839"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1902"/>
         <source>(empty)</source>
         <translation type="unfinished">(ריק)</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1840"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1903"/>
         <source>Default: %1</source>
         <translation type="unfinished">ברירת מחדל: %1</translation>
     </message>
@@ -9563,7 +10277,7 @@ Are you sure you want to make these changes?</source>
 האם אתה בטוח שברצונך לבצע שינויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1019"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1079"/>
         <source>Data Reindex Required</source>
         <translation type="unfinished">נדרש אינדוקס מחדש של נתונים</translation>
     </message>
@@ -9576,12 +10290,12 @@ Are you sure you want to make these changes?</source>
 האם אתה בטוח שברצונך לבצע שינויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1026"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1086"/>
         <source>Restart Required</source>
         <translation>נחוץ אתחול</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1027"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1087"/>
         <source>One or more of the changes you have made will require this application to be restarted, in order for these changes to come into effect.
 
 Would you like do this now?</source>
@@ -9590,27 +10304,27 @@ Would you like do this now?</source>
 לאתחל עכשיו?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1469"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1532"/>
         <source>ResMed S9 devices routinely delete certain data from your SD card older than 7 and 30 days (depending on resolution).</source>
         <translation type="unfinished">מכשירי ResMed S9 מוחקים באופן שגרתי נתונים מסוימים מכרטיס ה-SD שלך שעברו 7 ו-30 ימים (בהתאם לרזולוציה).</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1470"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1533"/>
         <source> If you ever need to reimport this data again (whether in OSCAR or ResScan) this data won&apos;t come back.</source>
         <translation type="unfinished"> אם תצטרך לייבא מחדש נתונים אלה (בין אם ב-OSCAR או ב-ResScan), הנתונים לא יחזרו.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1471"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1534"/>
         <source> If you need to conserve disk space, please remember to carry out manual backups.</source>
         <translation type="unfinished"> אם עליך לחסוך בשטח דיסק, אנא זכור לבצע גיבויים ידניים.</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1472"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1535"/>
         <source> Are you sure you want to disable these backups?</source>
         <translation type="unfinished"> האם אתה בטוח שברצונך להשבית גיבויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1617"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1680"/>
         <source>Switching off backups is not a good idea, because OSCAR needs these to rebuild the database if errors are found.
 
 </source>
@@ -9619,198 +10333,221 @@ Would you like do this now?</source>
 </translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1618"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1681"/>
         <source>Are you really sure you want to do this?</source>
         <translation type="unfinished">האם אתה באמת בטוח שברצונך לעשות זאת?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1468"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1531"/>
         <source>This may not be a good idea</source>
         <translation type="unfinished">ייתכן שזה אינו רעיון טוב</translation>
     </message>
 </context>
 <context>
+    <name>PreferencesSearchBox</name>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="268"/>
+        <source>Search settings...</source>
+        <translation type="unfinished">חיפוש בהגדרות...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="270"/>
+        <source>Search settings</source>
+        <translation type="unfinished">חיפוש בהגדרות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="272"/>
+        <source>Settings found</source>
+        <translation type="unfinished">נמצאו הגדרות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/preferencessearch.cpp" line="300"/>
+        <source>Nothing found</source>
+        <translation type="unfinished">לא נמצאו תוצאות</translation>
+    </message>
+</context>
+<context>
     <name>ProfileImporter</name>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="59"/>
+        <location filename="../oscar/profileimporter.cpp" line="60"/>
         <source>Validating source profile...</source>
         <translation type="unfinished">מאמת פרופיל מקור...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="62"/>
+        <location filename="../oscar/profileimporter.cpp" line="63"/>
         <source>Invalid source profile: %1</source>
         <translation type="unfinished">פרופיל מקור לא תקין: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="71"/>
+        <location filename="../oscar/profileimporter.cpp" line="72"/>
         <source>Failed to begin database transaction: %1</source>
         <translation type="unfinished">נכשל בתחילת טרנזקציית מסד הנתונים: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="81"/>
+        <location filename="../oscar/profileimporter.cpp" line="82"/>
         <source>Copying profile structure...</source>
         <translation type="unfinished">מעתיק מבנה פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="94"/>
+        <location filename="../oscar/profileimporter.cpp" line="95"/>
         <source>Failed to copy machines.xml</source>
         <translation type="unfinished">נכשל בהעתקת machines.xml</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="101"/>
+        <location filename="../oscar/profileimporter.cpp" line="102"/>
         <source>Creating profile in database...</source>
         <translation type="unfinished">יוצר פרופיל במסד הנתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="109"/>
+        <location filename="../oscar/profileimporter.cpp" line="110"/>
         <source>Migrating profile metadata...</source>
         <translation type="unfinished">מעביר מטא-נתוני פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="124"/>
+        <location filename="../oscar/profileimporter.cpp" line="125"/>
         <source>Copying user information...</source>
         <translation type="unfinished">מעתיק מידע משתמש...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="208"/>
+        <location filename="../oscar/profileimporter.cpp" line="209"/>
         <source>Saving profile metadata...</source>
         <translation type="unfinished">שומר מטא-נתוני פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="210"/>
+        <location filename="../oscar/profileimporter.cpp" line="211"/>
         <source>Failed to commit profile metadata: %1</source>
         <translation type="unfinished">נכשל בשמירת מטא-נתוני פרופיל: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="223"/>
+        <location filename="../oscar/profileimporter.cpp" line="224"/>
         <source>Loading session data from files...</source>
         <translation type="unfinished">טוען נתוני סשן מקבצים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="255"/>
+        <location filename="../oscar/profileimporter.cpp" line="256"/>
         <source>Failed to begin transaction for summaries: %1</source>
         <translation type="unfinished">נכשל בתחילת טרנזקציה עבור סיכומים: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="266"/>
+        <location filename="../oscar/profileimporter.cpp" line="267"/>
         <source>Calculating daily summaries...</source>
         <translation type="unfinished">מחשב סיכומים יומיים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="273"/>
+        <location filename="../oscar/profileimporter.cpp" line="274"/>
         <source>Saving profile data...</source>
         <translation type="unfinished">שומר נתוני פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="280"/>
+        <location filename="../oscar/profileimporter.cpp" line="281"/>
         <source>Failed to save profile to database</source>
         <translation type="unfinished">נכשל בשמירת הפרופיל למסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="293"/>
+        <location filename="../oscar/profileimporter.cpp" line="294"/>
         <source>Committing final data...</source>
         <translation type="unfinished">מבצע שמירה סופית של נתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="296"/>
+        <location filename="../oscar/profileimporter.cpp" line="297"/>
         <source>Failed to commit final data: %1</source>
         <translation type="unfinished">נכשל בשמירה סופית של נתונים: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="315"/>
+        <location filename="../oscar/profileimporter.cpp" line="316"/>
         <source>Import complete!</source>
         <translation type="unfinished">הייבוא הושלם!</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="331"/>
+        <location filename="../oscar/profileimporter.cpp" line="363"/>
         <source>Source path does not exist</source>
         <translation type="unfinished">נתיב המקור אינו קיים</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="336"/>
+        <location filename="../oscar/profileimporter.cpp" line="368"/>
         <source>Source is not a valid OSCAR profile (missing machines.xml)</source>
         <translation type="unfinished">המקור אינו פרופיל OSCAR תקין (חסר קובץ machines.xml)</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="379"/>
+        <location filename="../oscar/profileimporter.cpp" line="411"/>
         <source>Failed to create machine folder: %1</source>
         <translation type="unfinished">נכשל ביצירת תיקיית מכשיר: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="387"/>
+        <location filename="../oscar/profileimporter.cpp" line="419"/>
         <source>Scanning backup files...</source>
         <translation type="unfinished">סורק קבצי גיבוי...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="447"/>
+        <location filename="../oscar/profileimporter.cpp" line="479"/>
         <source>Copying backup files: %1 / %2</source>
         <translation type="unfinished">מעתיק קבצי גיבוי: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="507"/>
+        <location filename="../oscar/profileimporter.cpp" line="539"/>
         <source>Failed to load machines from database</source>
         <translation type="unfinished">נכשל בטעינת מכשירים ממסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="711"/>
+        <location filename="../oscar/profileimporter.cpp" line="743"/>
         <source>No machine folders found in source profile</source>
         <translation type="unfinished">לא נמצאו תיקיות מכשירים בפרופיל המקור</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="730"/>
+        <location filename="../oscar/profileimporter.cpp" line="762"/>
         <source>Loading machine %1 of %2...</source>
         <translation type="unfinished">טוען מכשיר %1 מתוך %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="749"/>
-        <location filename="../oscar/profileimporter.cpp" line="813"/>
+        <location filename="../oscar/profileimporter.cpp" line="781"/>
+        <location filename="../oscar/profileimporter.cpp" line="845"/>
         <source>Failed to start transaction for machine: %1</source>
         <translation type="unfinished">נכשל בהתחלת טרנזקציה עבור מכשיר: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="758"/>
+        <location filename="../oscar/profileimporter.cpp" line="790"/>
         <source>Saving sessions for machine %1 of %2...</source>
         <translation type="unfinished">שומר סשנים עבור מכשיר %1 מתוך %2...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="760"/>
-        <location filename="../oscar/profileimporter.cpp" line="823"/>
+        <location filename="../oscar/profileimporter.cpp" line="792"/>
+        <location filename="../oscar/profileimporter.cpp" line="855"/>
         <source>Failed to commit sessions for machine: %1</source>
         <translation type="unfinished">נכשל בשמירת סשנים עבור מכשיר: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="821"/>
+        <location filename="../oscar/profileimporter.cpp" line="853"/>
         <source>Saving sessions...</source>
         <translation type="unfinished">שומר סשנים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="831"/>
-        <location filename="../oscar/profileimporter.cpp" line="836"/>
+        <location filename="../oscar/profileimporter.cpp" line="863"/>
+        <location filename="../oscar/profileimporter.cpp" line="868"/>
         <source>Could not match machine folder(s) to imported profile: %1</source>
         <translation type="unfinished">לא ניתן להתאים תיקיית מכשיר/ים לפרופיל המיובא: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="978"/>
+        <location filename="../oscar/profileimporter.cpp" line="1010"/>
         <source>Import cancelled by user</source>
         <translation type="unfinished">הייבוא בוטל על ידי המשתמש</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1051"/>
+        <location filename="../oscar/profileimporter.cpp" line="1083"/>
         <source>Loaded %1 of %2 sessions...</source>
         <translation type="unfinished">נטענו %1 מתוך %2 סשנים...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1056"/>
+        <location filename="../oscar/profileimporter.cpp" line="1088"/>
         <source>Session persistence failures: %1 session(s) and %2 event set(s) failed to store</source>
         <translation type="unfinished">כשלים בשמירת סשנים: %1 סשן/ים ו-%2 קבוצות אירועים לא נשמרו</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1059"/>
+        <location filename="../oscar/profileimporter.cpp" line="1091"/>
         <source> (first failure: %1</source>
         <translation type="unfinished"> (כשל ראשון: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileimporter.cpp" line="1061"/>
+        <location filename="../oscar/profileimporter.cpp" line="1093"/>
         <source>; SQL: %1</source>
         <translation type="unfinished">; SQL: %1</translation>
     </message>
@@ -9835,21 +10572,21 @@ Would you like do this now?</source>
     <message>
         <location filename="../oscar/profileselector.ui" line="182"/>
         <location filename="../oscar/profileselector.cpp" line="103"/>
-        <location filename="../oscar/profileselector.cpp" line="522"/>
+        <location filename="../oscar/profileselector.cpp" line="523"/>
         <source>Open Profile</source>
         <translation type="unfinished">פתח פרופיל</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.ui" line="189"/>
         <location filename="../oscar/profileselector.cpp" line="105"/>
-        <location filename="../oscar/profileselector.cpp" line="523"/>
+        <location filename="../oscar/profileselector.cpp" line="524"/>
         <source>Edit Profile</source>
         <translation type="unfinished">ערוך פרופיל</translation>
     </message>
     <message>
         <location filename="../oscar/profileselector.ui" line="196"/>
         <location filename="../oscar/profileselector.cpp" line="107"/>
-        <location filename="../oscar/profileselector.cpp" line="521"/>
+        <location filename="../oscar/profileselector.cpp" line="522"/>
         <source>New Profile</source>
         <translation type="unfinished">פרופיל חדש</translation>
     </message>
@@ -9866,7 +10603,7 @@ Would you like do this now?</source>
         <translation type="unfinished">אנא בחר או צור פרופיל...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.ui" line="284"/>
+        <location filename="../oscar/profileselector.ui" line="287"/>
         <location filename="../oscar/profileselector.cpp" line="109"/>
         <source>Destroy Profile</source>
         <translation>מחק פרופיל</translation>
@@ -9916,154 +10653,197 @@ Would you like do this now?</source>
         <translation type="vanished">הזן סיסמה עבור %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="603"/>
+        <location filename="../oscar/profileselector.cpp" line="610"/>
         <source>Select a profile first</source>
         <translation type="unfinished">בחר פרופיל תחילה</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="661"/>
+        <location filename="../oscar/profileselector.cpp" line="673"/>
         <source>The selected profile does not appear to contain any data and cannot be removed by OSCAR</source>
         <translation type="unfinished">הפרופיל הנבחר אינו מכיל נתונים ולא ניתן להסירו על ידי OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="670"/>
+        <location filename="../oscar/profileselector.cpp" line="682"/>
         <source>You are about to destroy profile &apos;&lt;b&gt;%1&lt;/b&gt;&apos;.</source>
         <translation type="unfinished">אתה עומד למחוק את הפרופיל &apos;&lt;b&gt;%1&lt;/b&gt;&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="671"/>
+        <location filename="../oscar/profileselector.cpp" line="683"/>
         <source>Think carefully, as this will irretrievably delete the profile along with all &lt;b&gt;backup data&lt;/b&gt; stored under&lt;br/&gt;%1.</source>
         <translation type="unfinished">חשוב היטב, פעולה זו תמחק לצמיתות את הפרופיל יחד עם כל &lt;b&gt;נתוני הגיבוי&lt;/b&gt; השמורים תחת&lt;br/&gt;%1.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="672"/>
+        <location filename="../oscar/profileselector.cpp" line="684"/>
         <source>Enter the word &lt;b&gt;DELETE&lt;/b&gt; below (exactly as shown) to confirm.</source>
         <translation type="unfinished">הזן את המילה &lt;b&gt;DELETE&lt;/b&gt; למטה (בדיוק כפי שמוצג) לאישור.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="680"/>
+        <location filename="../oscar/profileselector.cpp" line="692"/>
         <source>Cancel</source>
         <translation type="unfinished">בטל</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="681"/>
+        <location filename="../oscar/profileselector.cpp" line="693"/>
         <source>Delete Profile</source>
         <translation type="unfinished">מחק פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="692"/>
+        <location filename="../oscar/profileselector.cpp" line="706"/>
         <source>DELETE</source>
         <translation type="unfinished">DELETE</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="693"/>
+        <location filename="../oscar/profileselector.cpp" line="708"/>
         <source>Sorry</source>
         <translation type="unfinished">מצטערים</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="693"/>
+        <location filename="../oscar/profileselector.cpp" line="708"/>
         <source>You need to enter DELETE in capital letters.</source>
         <translation type="unfinished">עליך להזין DELETE באותיות גדולות.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="707"/>
+        <location filename="../oscar/profileselector.cpp" line="722"/>
         <source>Preparing database for deletion...</source>
         <translation type="unfinished">מכין את מסד הנתונים למחיקה...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="713"/>
+        <location filename="../oscar/profileselector.cpp" line="728"/>
         <source>Deleting profile </source>
         <translation type="unfinished">מוחק פרופיל </translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="738"/>
+        <location filename="../oscar/profileselector.cpp" line="753"/>
         <source>Failed to delete profile from database. The operation has been rolled back.</source>
         <translation type="unfinished">מחיקת הפרופיל ממסד הנתונים נכשלה. הפעולה בוטלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="754"/>
+        <location filename="../oscar/profileselector.cpp" line="769"/>
         <source>Deleting backup files...</source>
         <translation type="unfinished">מוחק קבצי גיבוי...</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="762"/>
+        <location filename="../oscar/profileselector.cpp" line="777"/>
         <source>There was an error deleting the profile directory, you need to manually remove it.</source>
         <translation type="unfinished">אירעה שגיאה במחיקת תיקיית הפרופיל, עליך להסיר אותה ידנית.</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="768"/>
-        <location filename="../oscar/profileselector.cpp" line="772"/>
+        <location filename="../oscar/profileselector.cpp" line="783"/>
+        <location filename="../oscar/profileselector.cpp" line="787"/>
         <source>Profile &apos;%1&apos; was successfully deleted</source>
         <translation type="unfinished">הפרופיל &apos;%1&apos; נמחק בהצלחה</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="787"/>
+        <location filename="../oscar/profileselector.cpp" line="802"/>
         <source>%1, %2</source>
         <translation type="unfinished">%1, %2</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>Bytes</source>
         <translation type="unfinished">בייטים</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>KB</source>
         <translation type="unfinished">KB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>MB</source>
         <translation type="unfinished">MB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>GB</source>
         <translation type="unfinished">GB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>TB</source>
         <translation type="unfinished">TB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="799"/>
+        <location filename="../oscar/profileselector.cpp" line="814"/>
         <source>PB</source>
         <translation type="unfinished">PB</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="844"/>
+        <location filename="../oscar/profileselector.cpp" line="863"/>
+        <source>missing</source>
+        <translation type="unfinished">חסר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="873"/>
         <source>Backups:</source>
         <translation type="unfinished">גיבויים:</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="845"/>
+        <location filename="../oscar/profileselector.cpp" line="876"/>
         <source>Database (all profiles):</source>
         <translation type="unfinished">מסד נתונים (כל הפרופילים):</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="860"/>
-        <location filename="../oscar/profileselector.cpp" line="900"/>
+        <location filename="../oscar/profileselector.cpp" line="884"/>
         <source>Hide disk usage information</source>
         <translation type="unfinished">הסתר מידע על שימוש בדיסק</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="863"/>
+        <location filename="../oscar/profileselector.cpp" line="886"/>
         <source>Show disk usage information</source>
         <translation type="unfinished">הצג מידע על שימוש בדיסק</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="881"/>
+        <location filename="../oscar/profileselector.cpp" line="930"/>
         <source>Name: </source>
         <translation type="unfinished">שם: </translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="903"/>
-        <source>Something went wrong</source>
-        <translation type="unfinished">משהו השתבש</translation>
+        <location filename="../oscar/profileselector.cpp" line="972"/>
+        <source>Profile folder not found</source>
+        <translation type="unfinished">תיקיית הפרופיל לא נמצאה</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="884"/>
+        <location filename="../oscar/profileselector.cpp" line="973"/>
+        <source>The folder for profile &quot;%1&quot; is missing:</source>
+        <translation type="unfinished">התיקייה של הפרופיל &quot;%1&quot; חסרה:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="976"/>
+        <source>Your sleep data is stored in the database and is not affected. The folder only holds the backup copies of SD cards made during import.</source>
+        <translation type="unfinished">נתוני השינה שלך מאוחסנים במסד הנתונים ואינם מושפעים. התיקייה מכילה רק את עותקי הגיבוי של כרטיסי SD שנוצרו במהלך הייבוא.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="977"/>
+        <source>If you still have this folder (for example on another computer or drive), click Cancel, copy it to the location above, then open the profile again.</source>
+        <translation type="unfinished">אם התיקייה הזו עדיין ברשותך (למשל במחשב או בכונן אחר), יש ללחוץ על ביטול, להעתיק אותה למיקום שלמעלה ולאחר מכן לפתוח את הפרופיל שוב.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="978"/>
+        <source>Otherwise OSCAR can create a new empty folder. Backups of previously imported data will not be available.</source>
+        <translation type="unfinished">אחרת, OSCAR יכול ליצור תיקייה ריקה חדשה. גיבויים של נתונים שיובאו בעבר לא יהיו זמינים.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="979"/>
+        <source>Create Empty Folder</source>
+        <translation type="unfinished">יצירת תיקייה ריקה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="994"/>
+        <source>OSCAR could not create the folder:</source>
+        <translation type="unfinished">OSCAR לא הצליח ליצור את התיקייה:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="1001"/>
+        <source>This profile has no name or no entry in the database and cannot be opened.</source>
+        <translation type="unfinished">לפרופיל זה אין שם או רשומה במסד הנתונים, ולכן לא ניתן לפתוח אותו.</translation>
+    </message>
+    <message>
+        <source>Something went wrong</source>
+        <translation type="obsolete">משהו השתבש</translation>
+    </message>
+    <message>
+        <location filename="../oscar/profileselector.cpp" line="933"/>
         <source>Phone: %1</source>
         <translation type="unfinished">טלפון: %1</translation>
     </message>
@@ -10093,32 +10873,32 @@ Would you like do this now?</source>
         <translation type="unfinished">גרסה %1</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="461"/>
+        <location filename="../oscar/profileselector.cpp" line="462"/>
         <source>Open</source>
         <translation type="unfinished">פתח</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="524"/>
+        <location filename="../oscar/profileselector.cpp" line="525"/>
         <source>Close Profile</source>
         <translation type="unfinished">סגור פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="887"/>
+        <location filename="../oscar/profileselector.cpp" line="936"/>
         <source>Email: &lt;a href=&apos;mailto:%1&apos;&gt;%1&lt;/a&gt;</source>
         <translation type="unfinished">אימייל: &lt;a href=&apos;mailto:%1&apos;&gt;%1&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="890"/>
+        <location filename="../oscar/profileselector.cpp" line="939"/>
         <source>Address:</source>
         <translation type="unfinished">כתובת:</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="893"/>
+        <location filename="../oscar/profileselector.cpp" line="942"/>
         <source>No profile information given</source>
         <translation type="unfinished">לא סופק מידע פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/profileselector.cpp" line="896"/>
+        <location filename="../oscar/profileselector.cpp" line="944"/>
         <source>Profile: %1</source>
         <translation type="unfinished">פרופיל: %1</translation>
     </message>
@@ -10217,82 +10997,82 @@ Would you like do this now?</source>
         <translation type="unfinished">(סיכום בלבד)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="728"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="731"/>
         <location filename="../oscar/Graphs/gOverviewGraph.cpp" line="1165"/>
         <source>No Data</source>
         <translation>אין נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="950"/>
         <source>ft</source>
         <translation>רגל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="935"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="951"/>
         <source>lb</source>
         <translation>ליברה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="936"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="952"/>
         <source>oz</source>
         <translation>אונקיה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="938"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="954"/>
         <source>cmH2O</source>
         <translation>cmH2O</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="489"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="490"/>
         <source>Med.</source>
         <translation type="unfinished">תרופה.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="507"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="508"/>
         <source>Min: %1</source>
         <translation type="unfinished">מינימום: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="538"/>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="548"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="539"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="549"/>
         <source>Min: </source>
         <translation type="unfinished">מינימום: </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="543"/>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="553"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="544"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="554"/>
         <source>Max: </source>
         <translation type="unfinished">מקסימום: </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="572"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="573"/>
         <source>Max: %1</source>
         <translation type="unfinished">מקסימום: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="578"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="579"/>
         <source>%1 (%2 days): </source>
         <translation type="unfinished">%1 (%2 ימים): </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="580"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="581"/>
         <source>%1 (%2 day): </source>
         <translation type="unfinished">%1 (%2 יום): </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="675"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="709"/>
         <source>% in %1</source>
         <translation type="unfinished">% ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="681"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="715"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="66"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="955"/>
         <source>Hours</source>
         <translation>שעות</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="687"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="721"/>
         <source>Min %1</source>
         <translation>מינימום %1</translation>
     </message>
@@ -10349,7 +11129,7 @@ Length: %1</source>
         <translation type="unfinished">זמני שימושים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="274"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="283"/>
         <source>%1
 Length: %3
 Start: %2
@@ -10360,17 +11140,17 @@ Start: %2
 </translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="276"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="285"/>
         <source>Mask On</source>
         <translation type="unfinished">מסכה מופעלת</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="276"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="285"/>
         <source>Mask Off</source>
         <translation type="unfinished">מסכה כבויה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="287"/>
+        <location filename="../oscar/Graphs/gSessionTimesChart.cpp" line="296"/>
         <source>%1
 Length: %3
 Start: %2</source>
@@ -10401,23 +11181,28 @@ TTIA: %1</translation>
         <translation type="unfinished">סה&quot;כ זמן בדום נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="950"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="966"/>
         <source>bpm</source>
         <translation>נשימות לדקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="951"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
         <source>l/min</source>
         <translation type="unfinished">ל&apos;/דקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="974"/>
+        <source>Severity</source>
+        <translation type="unfinished">חומרה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2925"/>
         <source>Error</source>
         <translation>שגיאה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1181"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1182"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1183"/>
@@ -10425,17 +11210,17 @@ TTIA: %1</translation>
         <translation>אזהרה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="985"/>
         <source>Only Settings and Compliance Data Available</source>
         <translation type="unfinished">רק נתוני הגדרות ותאימות זמינים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
         <source>Summary Data Only</source>
         <translation type="unfinished">נתוני סיכום בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
         <location filename="../oscar/datafolderdialog.cpp" line="233"/>
         <location filename="../oscar/datafolderdialog.cpp" line="303"/>
         <location filename="../oscar/main.cpp" line="199"/>
@@ -10443,45 +11228,45 @@ TTIA: %1</translation>
         <translation type="unfinished">בטל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="978"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="995"/>
         <source>Destroy</source>
         <translation type="unfinished">מחק</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="979"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="996"/>
         <source>Save</source>
         <translation type="unfinished">שמור</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="983"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1000"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
         <source>Feeling</source>
         <translation type="unfinished">תחושה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1068"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1028"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1115"/>
         <source>Min IPAP</source>
         <translation>IPAP מינימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1071"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1118"/>
         <source>Max IPAP</source>
         <translation>IPAP מקסימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
         <source>Device</source>
         <translation>מכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1143"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="259"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="367"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="373"/>
@@ -10490,7 +11275,7 @@ TTIA: %1</translation>
         <translation>דלוק</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1144"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1094"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1305"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="366"/>
@@ -10500,179 +11285,178 @@ TTIA: %1</translation>
         <translation>כבוי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
         <source>BMI</source>
         <translation>BMI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="345"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="357"/>
         <source>App key:</source>
         <translation type="unfinished">מפתח אפליקציה:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="336"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="348"/>
         <source>Operating system:</source>
         <translation type="unfinished">מערכת הפעלה:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="341"/>
         <source>Built with Qt %1 on %2</source>
         <translation type="unfinished">נבנה עם Qt %1 על %2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="337"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="349"/>
         <source>Graphics Engine:</source>
         <translation type="unfinished">מנוע גרפיקה:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="338"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="350"/>
         <source>Graphics Engine type:</source>
         <translation type="unfinished">סוג מנוע גרפיקה:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="332"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="344"/>
         <source>Compiler:</source>
         <translation type="unfinished">מהדר:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="928"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="944"/>
         <source>Software Engine</source>
         <translation type="unfinished">מנוע תוכנה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="929"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="945"/>
         <source>Desktop OpenGL</source>
         <translation type="unfinished">Desktop OpenGL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="931"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="947"/>
         <source> m</source>
         <translation type="unfinished"> מ&apos;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="932"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="948"/>
         <source> cm</source>
         <translation type="unfinished"> ס&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="933"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="949"/>
         <source>in</source>
         <translation type="unfinished">אינץ&apos;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="937"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="953"/>
         <source>kg</source>
         <translation type="unfinished">ק&quot;ג</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
         <source>Minutes</source>
         <translation type="unfinished">דקות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="941"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
         <source>Seconds</source>
         <translation>שניות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="942"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="958"/>
         <source>milliSeconds</source>
         <translation type="unfinished">מילישניות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="943"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="959"/>
         <source>h</source>
         <translation type="unfinished">ש</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="944"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
         <source>m</source>
         <translation type="unfinished">ד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="961"/>
         <source>s</source>
         <translation type="unfinished">ש</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="946"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="962"/>
         <source>ms</source>
         <translation type="unfinished">מש</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="947"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
         <source>Events/hr</source>
         <translation type="unfinished">אירועים/שעה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
         <source>Hz</source>
         <translation type="unfinished">הרץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="952"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="968"/>
         <source>Liters</source>
         <translation type="unfinished">ליטרים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="953"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
         <source>ml</source>
         <translation type="unfinished">מ&quot;ל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="954"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="970"/>
         <source>Breaths/min</source>
         <translation type="unfinished">נשימות/דקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="972"/>
         <source>ratio</source>
         <translation type="unfinished">יחס</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="957"/>
         <source>Severity (0-1)</source>
-        <translation type="unfinished">חומרה (0-1)</translation>
+        <translation type="obsolete">חומרה (0-1)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="958"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
         <source>Degrees</source>
         <translation type="unfinished">מעלות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="977"/>
         <source>Question</source>
         <translation>שאלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="963"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="980"/>
         <source>Information</source>
         <translation>מידע</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="981"/>
         <source>Busy</source>
         <translation type="unfinished">עסוק</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="965"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
         <source>Please Note</source>
         <translation type="unfinished">שים לב</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
         <source>No Data Available</source>
         <translation>אין נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="969"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
         <source>Graphs Switched Off</source>
         <translation type="unfinished">גרפים מכובים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="988"/>
         <source>Sessions Switched Off</source>
         <translation type="unfinished">סשנים מכובים</translation>
     </message>
@@ -10681,45 +11465,45 @@ TTIA: %1</translation>
         <translation type="vanished">&amp;בטל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="982"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="355"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="999"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
         <source>Weight</source>
         <translation>משקל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="984"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1001"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="230"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="230"/>
         <source>Pulse Rate</source>
         <translation>דופק</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1003"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="236"/>
         <source>Plethy</source>
         <translatorcomment>אין מילה כזאת</translatorcomment>
         <translation>פלתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="990"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
         <source>Profile</source>
         <translation>פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="994"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1011"/>
         <source>Oximeter</source>
         <translation>אוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
         <source>Default</source>
         <translation type="unfinished">ברירת מחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="889"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="936"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1081"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2844"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="190"/>
@@ -10727,465 +11511,465 @@ TTIA: %1</translation>
         <translation>סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1002"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1019"/>
         <source>BiPAP</source>
         <translation>ביפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1003"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2847"/>
         <source>Bi-Level</source>
         <translation>בי-לבל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1019"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1066"/>
         <source>EPAP</source>
         <translation>EPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1005"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1022"/>
         <source>EEPAP</source>
         <translation type="unfinished">EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
         <source>Min EEPAP</source>
         <translation type="unfinished">מינימום EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1007"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
         <source>Max EEPAP</source>
         <translation type="unfinished">מקסימום EEPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1065"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1112"/>
         <source>Min EPAP</source>
         <translation>EPAP מינימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1009"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
         <source>Max EPAP</source>
         <translation>EPAP מקסימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1022"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1069"/>
         <source>IPAP</source>
         <translation>IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="191"/>
         <source>APAP</source>
         <translation>APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1014"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2849"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="197"/>
         <source>ASV</source>
         <translation>ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1015"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="339"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
         <source>AVAPS</source>
         <translation>AVAPS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1016"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
         <source>ST/ASV</source>
         <translation>ST/ASV</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1018"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2910"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2937"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="207"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="186"/>
         <source>Humidifier</source>
         <translation>מעשיר לחות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1020"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="182"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="187"/>
         <source>OH</source>
         <translation type="unfinished">OH</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1022"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="189"/>
         <source>CH</source>
         <translation type="unfinished">CH</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1023"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="180"/>
         <source>OA</source>
         <translation>OA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1024"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="193"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1026"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="178"/>
         <source>CA</source>
         <translation>CA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1027"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="195"/>
         <source>FL</source>
         <translation>FL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1028"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1045"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="217"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1046"/>
         <source>LE</source>
         <translation>LE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1030"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="214"/>
         <source>EP</source>
         <translation>EP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1031"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1048"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="199"/>
         <source>VS</source>
         <translation>VS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1033"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="201"/>
         <source>VS2</source>
         <translation>VS2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1034"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
         <source>RERA</source>
         <translation>RERA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1035"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2835"/>
         <source>PP</source>
         <translation>PP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1036"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
         <source>P</source>
         <translation>P</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1037"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="197"/>
         <source>RE</source>
         <translation>RE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1038"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="211"/>
         <source>NR</source>
         <translation>NR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1039"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1056"/>
         <source>NRI</source>
         <translation>NRI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
         <source>O2</source>
         <translation>O2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1041"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>PC</source>
         <translation>PC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="220"/>
         <source>UF1</source>
         <translation>UF1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1043"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="223"/>
         <source>UF2</source>
         <translation>UF2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1044"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1061"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="226"/>
         <source>UF3</source>
         <translation>UF3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1046"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1063"/>
         <source>PS</source>
         <translation>PS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1047"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>AHI</source>
         <translation>AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
         <source>OAHI</source>
         <translation type="unfinished">OAHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1049"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
         <source>CAHI</source>
         <translation type="unfinished">CAHI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1050"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>RDI</source>
         <translation>RDI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
         <source>AI</source>
         <translation>AI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1052"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
         <source>HI</source>
         <translation>HI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1053"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
         <source>UAI</source>
         <translation>UAI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
         <source>CAI</source>
         <translation>CAI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
         <source>FLI</source>
         <translation>FLI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1074"/>
         <source>REI</source>
         <translation>REI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1058"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
         <source>EPI</source>
         <translation>EPI</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="176"/>
         <source>PB</source>
         <translation>PB</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1064"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
         <source>IE</source>
         <translation>IE</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1065"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Insp. Time</source>
         <translation>זמן שאיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1066"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Exp. Time</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>זמן נשיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1067"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>Resp. Event</source>
         <translation>אירוע נשימתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1068"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1085"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Flow Limitation</source>
         <translation>הגבלת זרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1069"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
         <source>Flow Limit</source>
         <translation>מגבלת זרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1070"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="986"/>
         <source>SensAwake</source>
         <translation type="unfinished">SensAwake</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1071"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
         <source>Pat. Trig. Breath</source>
         <translation>תבנית נשימה פציינט</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1072"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
         <source>Tgt. Min. Vent</source>
         <translation>יעד אורור מינימלי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1073"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1090"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
         <source>Target Vent.</source>
         <translation>יעד אוורור</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1074"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1091"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Minute Vent.</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum
 https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%96%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94_%D7%A9%D7%9C_%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%94%D7%A0%D7%A9%D7%99%D7%9E%D7%94</translatorcomment>
         <translation>אוורור לדקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1075"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1092"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
         <source>Tidal Volume</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum
 https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%96%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94_%D7%A9%D7%9C_%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%94%D7%A0%D7%A9%D7%99%D7%9E%D7%94</translatorcomment>
         <translation>נפח גאות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1093"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="391"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Resp. Rate</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>קצב נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1077"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2764"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2783"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
         <source>Snore</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>נחירה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1078"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
         <source>Leak</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>דליפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1079"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
         <source>Leaks</source>
         <translation>דליפות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
         <source>Large Leak</source>
         <translation>דליפה גדולה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="208"/>
         <source>LL</source>
         <translation>LL</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1082"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1099"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Total Leaks</source>
         <translation>סה&quot;כ דליפות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
         <source>Unintentional Leaks</source>
         <translation>דליפות לא מכוונות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
         <source>MaskPressure</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>לחץ מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1085"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1102"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
         <source>Flow Rate</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>קצב זרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1086"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
         <source>Sleep Stage</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>שלב שינה</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="41"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
         <source>Usage</source>
         <translation>שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1088"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
         <source>Sessions</source>
         <translation>שימושים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1089"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1106"/>
         <source>Pr. Relief</source>
         <translation>הפחתת לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1091"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
         <source>Bookmarks</source>
         <translation>סימניות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1094"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1078"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="881"/>
@@ -11194,229 +11978,229 @@ https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%96%D7%99%D7%95%D7%9C%D7%95%D7%92%D
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2841"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <source>Mode</source>
         <translation>מצב</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1095"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
         <source>Model</source>
         <translation>מודל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1096"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
         <source>Brand</source>
         <translation>יצרן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1097"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1114"/>
         <source>Serial</source>
         <translation>מספר סידורי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
         <source>Series</source>
         <translation>סדרה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1100"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
         <source>Channel</source>
         <translation>ערוץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
         <source>Settings</source>
         <translation>הגדרות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1103"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
         <source>Inclination</source>
         <translation type="unfinished">נטייה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1104"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1121"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
         <source>Orientation</source>
         <translation type="unfinished">כיוון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1105"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1122"/>
         <source>Motion</source>
         <translation type="unfinished">תנועה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
         <source>Name</source>
         <translation>שם</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1108"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
         <source>DOB</source>
         <translation>תאריך לידה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1109"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1126"/>
         <source>Phone</source>
         <translation>טלפון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1110"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1127"/>
         <source>Address</source>
         <translation>כתובת</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1111"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
         <source>Email</source>
         <translation>מייל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1112"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
         <source>Patient ID</source>
         <translation>מספר מזהה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1113"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
         <source>Date</source>
         <translation>תאריך</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1115"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
         <source>Bedtime</source>
         <translation>זמן שינה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1116"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
         <source>Wake-up</source>
         <translation>זמן קימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1117"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
         <source>Mask Time</source>
         <translation>זמן מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1118"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="896"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="970"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1135"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="943"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1017"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="202"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="273"/>
         <source>Unknown</source>
         <translation>לא ידוע</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1119"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
         <source>None</source>
         <translation>כלום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1120"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
         <source>Ready</source>
         <translation>מוכן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1122"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
         <source>First</source>
         <translation>ראשון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1123"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1140"/>
         <source>Last</source>
         <translation>אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1124"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1141"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
         <source>Start</source>
         <translation>התחלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1125"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1142"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
         <source>End</source>
         <translation>סוף</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="975"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1129"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1146"/>
         <source>Yes</source>
         <translation>כן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="976"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1130"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="993"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1147"/>
         <source>No</source>
         <translation>לא</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1132"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1149"/>
         <source>Min</source>
         <translation>מינימום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1133"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1150"/>
         <source>Max</source>
         <translation>מקסימום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1134"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1151"/>
         <source>Med</source>
         <translation>חציון</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gSummaryChart.cpp" line="124"/>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="128"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1136"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1153"/>
         <source>Average</source>
         <translation>ממוצע</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1137"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1154"/>
         <source>Median</source>
         <translation>חציון</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="493"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1138"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="494"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1155"/>
         <source>Avg</source>
         <translation>ממוצע</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="491"/>
-        <location filename="../oscar/SleepLib/common.cpp" line="1139"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="492"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1156"/>
         <source>W-Avg</source>
         <translation>ממוצע משוקלל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="987"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1004"/>
         <source>Pressure</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation type="unfinished">לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="989"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1006"/>
         <source>Daily</source>
         <translation>יומי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1008"/>
         <source>Overview</source>
         <translation>מבט על</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="992"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1009"/>
         <source>Oximetry</source>
         <translation>אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="995"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1012"/>
         <source>Event Flags</source>
         <translatorcomment>Keep chart titles in English so they can be posted to an English forum</translatorcomment>
         <translation>דגלי אירועים</translation>
@@ -11444,176 +12228,202 @@ https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%96%D7%99%D7%95%D7%9C%D7%95%D7%92%D
         <translation type="unfinished">עליך להפעיל את כלי ההעברה של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="829"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="833"/>
         <source>Launching Windows Explorer failed</source>
         <translation type="unfinished">הפעלת Windows Explorer נכשלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="830"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="834"/>
         <source>Could not find explorer.exe in path to launch Windows Explorer.</source>
         <translation type="unfinished">לא ניתן למצוא את explorer.exe בנתיב כדי להפעיל את Windows Explorer.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="892"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="896"/>
         <source>OSCAR %1 needs to upgrade its database for %2 %3 %4</source>
         <translation type="unfinished">OSCAR %1 צריך לשדרג את מסד הנתונים שלו עבור %2 %3 %4</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="909"/>
         <source>&lt;b&gt;OSCAR maintains a backup of your devices data card that it uses for this purpose.&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;OSCAR שומר גיבוי של כרטיס הנתונים של המכשיר שלך ומשתמש בו למטרה זו.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="918"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
         <source>OSCAR does not yet have any automatic card backups stored for this device.</source>
         <translation type="unfinished">ל-OSCAR אין עדיין גיבויי כרטיס אוטומטיים שמורים עבור מכשיר זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="926"/>
         <location filename="../oscar/main.cpp" line="604"/>
         <source>Important:</source>
         <translation type="unfinished">חשוב:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="922"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="926"/>
         <source>Once you upgrade, you &lt;font size=+1&gt;cannot&lt;/font&gt; use this profile with the previous version anymore.</source>
         <translation type="unfinished">לאחר השדרוג, &lt;font size=+1&gt;לא תוכל&lt;/font&gt; להשתמש בפרופיל זה עם הגרסה הקודמת יותר.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="923"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="927"/>
         <source>If you are concerned, click No to exit, and backup your profile manually, before starting OSCAR again.</source>
         <translation type="unfinished">אם אתה חושש, לחץ לא כדי לצאת, וגבה את הפרופיל שלך ידנית, לפני שתפעיל את OSCAR שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="924"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="928"/>
         <source>Are you ready to upgrade, so you can run the new version of OSCAR?</source>
         <translation type="unfinished">האם אתה מוכן לשדרג, כדי שתוכל להפעיל את הגרסה החדשה של OSCAR?</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="938"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="942"/>
         <source>Sorry, the purge operation failed, which means this version of OSCAR can&apos;t start.</source>
         <translation type="unfinished">מצטערים, פעולת הניקוי נכשלה, מה שאומר שגרסה זו של OSCAR לא יכולה להתחיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1102"/>
         <source>Loading Channel Information</source>
         <translation type="unfinished">טוען מידע ערוצים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1108"/>
         <source>Migrating Journal Data to Database</source>
         <translation type="unfinished">מעביר נתוני יומן למסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1120"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1149"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3274"/>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3334"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1124"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1153"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3453"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3513"/>
         <source>Calculating Daily Summaries</source>
         <translation type="unfinished">מחשב סיכומים יומיים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1586"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1606"/>
+        <source>The profile name is empty.</source>
+        <translation type="unfinished">שם הפרופיל ריק.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1609"/>
+        <source>The profile name can&apos;t start or end with a space.</source>
+        <translation type="unfinished">שם הפרופיל לא יכול להתחיל או להסתיים ברווח.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1612"/>
+        <source>The profile name can&apos;t be &quot;.&quot;, &quot;..&quot; or end with a dot.</source>
+        <translation type="unfinished">שם הפרופיל לא יכול להיות &quot;.&quot; או &quot;..&quot; או להסתיים בנקודה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1617"/>
+        <source>The profile name can&apos;t contain any of these characters: %1</source>
+        <translation type="unfinished">שם הפרופיל לא יכול להכיל אף אחד מהתווים הבאים: %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1624"/>
+        <source>&quot;%1&quot; is reserved by Windows and can&apos;t be used as a profile name.</source>
+        <translation type="unfinished">&quot;%1&quot; שמור על ידי Windows ולא ניתן להשתמש בו כשם פרופיל.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1639"/>
         <source>Profile Name Conflict</source>
         <translation type="unfinished">התנגשות בשם פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1587"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1640"/>
         <source>A profile named &apos;%1&apos; already exists in the database but its directory is missing.</source>
         <translation type="unfinished">פרופיל בשם &apos;%1&apos; כבר קיים במסד הנתונים אך הספרייה שלו חסרה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1588"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1641"/>
         <source>You cannot create a new profile with this name.</source>
         <translation type="unfinished">אינך יכול ליצור פרופיל חדש עם שם זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1589"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1642"/>
         <source>Options:</source>
         <translation type="unfinished">אפשרויות:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1590"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1643"/>
         <source>1. Choose a different profile name</source>
         <translation type="unfinished">1. בחר שם פרופיל אחר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1591"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1644"/>
         <source>2. Restore the missing profile directory</source>
         <translation type="unfinished">2. שחזר את ספריית הפרופיל החסרה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1592"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1645"/>
         <source>3. Use OSCAR&apos;s profile management tools to permanently remove the old profile</source>
         <translation type="unfinished">3. השתמש בכלי ניהול הפרופילים של OSCAR כדי להסיר לצמיתות את הפרופיל הישן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1597"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1650"/>
         <source>Profile Already Exists</source>
         <translation type="unfinished">פרופיל כבר קיים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1598"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1651"/>
         <source>A profile named &apos;%1&apos; already exists and is active.</source>
         <translation type="unfinished">פרופיל בשם &apos;%1&apos; כבר קיים ופעיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="1599"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="1652"/>
         <source>Please choose a different name.</source>
         <translation type="unfinished">אנא בחר שם אחר.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3188"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3271"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3367"/>
         <source>Repairing Respiratory Event Records</source>
         <translation type="unfinished">מתקן רשומות של אירועי נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3469"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3648"/>
         <source>Repairing BMC Session Times</source>
         <translation type="unfinished">מתקן זמני סשן של BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="3603"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="3782"/>
         <source>Recalculating Oximetry Events</source>
         <translation type="unfinished">מחשב מחדש אירועי אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="906"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="910"/>
         <source>&lt;i&gt;Your old device data should be regenerated provided this backup feature has not been disabled in preferences during a previous data import.&lt;/i&gt;</source>
         <translation type="unfinished">&lt;i&gt;נתוני המכשיר הישן שלך אמורים להיווצר מחדש בתנאי שתכונת הגיבוי לא הושבתה בהגדרות במהלך ייבוא נתונים קודם.&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="919"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="923"/>
         <source>This means you will need to import this device data again afterwards from your own backups or data card.</source>
         <translation type="unfinished">משמעות הדבר היא שתצטרך לייבא את נתוני המכשיר שוב לאחר מכן מהגיבויים שלך או מכרטיס הנתונים.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="927"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="931"/>
         <source>Device Database Changes</source>
         <translation type="unfinished">שינויים במסד נתוני המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="943"/>
         <source>The device data folder needs to be removed manually.</source>
         <translation type="unfinished">תיקיית נתוני המכשיר צריכה להיות מוסרת באופן ידני.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="944"/>
         <source>This folder currently resides at the following location:</source>
         <translation type="unfinished">תיקייה זו נמצאת כעת במיקום הבא:</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="948"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="952"/>
         <source>Rebuilding from %1 Backup</source>
         <translation type="unfinished">בנייה מחדש מגיבוי %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="957"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="961"/>
         <source>Would you like to switch on automatic backups, so next time a new version of OSCAR needs to do so, it can rebuild from these?</source>
         <translation type="unfinished">האם תרצה להפעיל גיבויים אוטומטיים, כך שבפעם הבאה שגרסה חדשה של OSCAR תזדקק לכך, היא תוכל לבנות מחדש מגיבויים אלה?</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/profiles.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/profiles.cpp" line="968"/>
         <source>OSCAR will now start the import wizard so you can reinstall your %1 data.</source>
         <translation type="unfinished">OSCAR יפתח כעת את אשף הייבוא כדי שתוכל להתקין מחדש את נתוני ה-%1 שלך.</translation>
     </message>
@@ -11626,98 +12436,106 @@ https://he.wikipedia.org/wiki/%D7%A4%D7%99%D7%96%D7%99%D7%95%D7%9C%D7%95%D7%92%D
         <translation type="obsolete">השתמש במנהל הקבצים שלך כדי ליצור עותק של תיקיית הפרופיל שלך, ולאחר מכן הפעל מחדש את OSCAR והשלם את תהליך השדרוג.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="206"/>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="216"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="217"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="227"/>
         <source>Selection Length</source>
         <translation type="unfinished">אורך הבחירה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="278"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="289"/>
         <source>Database Outdated
 Please Rebuild CPAP Data</source>
         <translation type="unfinished">מסד הנתונים מיושן
 אנא בנה מחדש את נתוני ה-CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="463"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="196"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="484"/>
         <source> (%2 min, %3 sec)</source>
         <translation type="unfinished"> (%2 דק&apos;, %3 שנ&apos;)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="465"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="198"/>
+        <source>%1 hours, %2 minutes and %3 seconds</source>
+        <translation type="unfinished">%1 שעות, %2 דקות ו-%3 שניות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="202"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="204"/>
+        <location filename="../oscar/Graphs/gFlagsLine.cpp" line="486"/>
         <source> (%3 sec)</source>
         <translation type="unfinished"> (%3 שנ&apos;)</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="478"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="488"/>
         <source>Snapshot %1</source>
         <translation type="unfinished">תמונת מצב %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="476"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="478"/>
         <source>Pop out Graph</source>
         <translation type="unfinished">הצג גרף בחלון נפרד</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="546"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="567"/>
         <source>The popout window is full. You should capture the existing
 popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">חלון הקופץ מלא. עליך ללכוד את חלון הקופץ הקיים,
 למחוק אותו, ולאחר מכן להקפיץ את הגרף הזה שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1764"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1796"/>
         <source>Your machine doesn&apos;t record data to graph in Daily View</source>
         <translation type="unfinished">המכשיר שלך אינו מקליט נתונים לגרף בתצוגה יומית</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1767"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1799"/>
         <source>There is no data to graph</source>
         <translation type="unfinished">אין נתונים לגרף</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="1889"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="1923"/>
         <source>d MMM yyyy [ %1 - %2 ]</source>
         <translation type="unfinished">d MMM yyyy [ %1 - %2 ]</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2720"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2762"/>
         <source>Hide All Events</source>
         <translation type="unfinished">הסתר את כל האירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2721"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2763"/>
         <source>Show All Events</source>
         <translation type="unfinished">הצג את כל האירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="814"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="846"/>
         <source>Unpin %1 Graph</source>
         <translation type="unfinished">בטל הצמדה של גרף %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="816"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="848"/>
         <source>Popout %1 Graph</source>
         <translation type="unfinished">הקפץ את גרף %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="815"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="847"/>
         <source>Pin %1 Graph</source>
         <translation type="unfinished">הצמד את גרף %1</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="717"/>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1105"/>
+        <location filename="../oscar/Graphs/MinutesAtPressure.cpp" line="720"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1108"/>
         <source>Plots Disabled</source>
         <translation type="unfinished">גרפים מושבתים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1181"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1184"/>
         <source>Duration %1:%2:%3</source>
         <translation type="unfinished">משך %1:%2:%3</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gLineChart.cpp" line="1182"/>
+        <location filename="../oscar/Graphs/gLineChart.cpp" line="1185"/>
         <source>AHI %1</source>
         <translation type="unfinished">AHI %1</translation>
     </message>
@@ -11825,60 +12643,60 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>מידע על המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1539"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1563"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1546"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1570"/>
         <source>ERROR:NOT AVAILABLE</source>
         <translation type="unfinished">שגיאה: לא זמין</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1588"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1595"/>
         <source>varies</source>
         <translation type="unfinished">משתנה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1640"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1647"/>
         <source>n/a</source>
         <translation type="unfinished">לא רלוונטי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1657"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1664"/>
         <source>Fixed %1 (%2)</source>
         <translation type="unfinished">קבוע %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1660"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1667"/>
         <source>Min %1 Max %2 (%3)</source>
         <translation type="unfinished">מינימום %1 מקסימום %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1664"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1671"/>
         <source>EPAP %1 IPAP %2 (%3)</source>
         <translation type="unfinished">EPAP %1 IPAP %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1668"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1675"/>
         <source>PS %1 over %2-%3 (%4)</source>
         <translation type="unfinished">PS %1 מעל %2-%3 (%4)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1673"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1687"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1680"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1694"/>
         <source>Min EPAP %1 Max IPAP %2 PS %3-%4 (%5)</source>
         <translation type="unfinished">מינימום EPAP %1 מקסימום IPAP %2 PS %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1678"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1685"/>
         <source>Min EEPAP %1 Max EEPAP %2 PDIFF %3-%4 (%5)</source>
         <translation type="unfinished">מינימום EEPAP %1 מקסימום EEPAP %2 PDIFF %3-%4 (%5)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1683"/>
-        <location filename="../oscar/SleepLib/day.cpp" line="1704"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1690"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1711"/>
         <source>EPAP %1 PS %2-%3 (%4)</source>
         <translation type="unfinished">EPAP %1 PS %2-%3 (%4)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/day.cpp" line="1697"/>
+        <location filename="../oscar/SleepLib/day.cpp" line="1704"/>
         <source>EPAP %1-%2 PS %3-%4 (%5)</source>
         <translation type="unfinished">EPAP %1-%2 PS %3-%4 (%5)</translation>
     </message>
@@ -11942,12 +12760,12 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2674"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2693"/>
         <source>Backing up files...</source>
         <translation type="unfinished">מגבה קבצים...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2681"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2700"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="251"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="181"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="536"/>
@@ -11957,62 +12775,62 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">קורא קבצי נתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2746"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2748"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2765"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2767"/>
         <source>SmartFlex Mode</source>
         <translation>SmartFlex Mode</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2747"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2766"/>
         <source>Intellipap pressure relief mode.</source>
         <translation type="unfinished">מצב הקלת לחץ של Intellipap.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2753"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2772"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="208"/>
         <source>Ramp Only</source>
         <translation type="unfinished">רמפה בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="910"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2754"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="957"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2773"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="209"/>
         <source>Full Time</source>
         <translation type="unfinished">זמן מלא</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2757"/>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2759"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2776"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2778"/>
         <source>SmartFlex Level</source>
         <translation type="unfinished">רמת SmartFlex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2758"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2777"/>
         <source>Intellipap pressure relief level.</source>
         <translation type="unfinished">רמת הקלת לחץ של Intellipap.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2765"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2784"/>
         <source>Snoring event.</source>
         <translation type="unfinished">אירוע נחירות.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2766"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2785"/>
         <source>SN</source>
         <translation>SN</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="77"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="112"/>
         <source>DeVilbiss</source>
         <translation>DeVilbiss</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="77"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="112"/>
         <source>Intellipap</source>
         <translation>Intellipap</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="85"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.h" line="120"/>
         <source>SmartFlex Settings</source>
         <translation type="unfinished">הגדרות SmartFlex</translation>
     </message>
@@ -12047,7 +12865,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>System One</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2651"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2670"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="736"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="519"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="878"/>
@@ -12129,8 +12947,8 @@ popout window, delete it, then pop out this graph again.</source>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="527"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="911"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="926"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1772"/>
-        <location filename="../oscar/mainwindow.cpp" line="4434"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1778"/>
+        <location filename="../oscar/mainwindow.cpp" line="4521"/>
         <source>Importing Sessions...</source>
         <translation type="unfinished">מייבא סשנים...</translation>
     </message>
@@ -12263,7 +13081,7 @@ popout window, delete it, then pop out this graph again.</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1165"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1166"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="208"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="187"/>
         <source>Humidifier level</source>
         <translation type="unfinished">רמת מכשיר הלחות</translation>
     </message>
@@ -12317,7 +13135,7 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1239"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1929"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1935"/>
         <source>Artefact</source>
         <translation type="unfinished">ארטיפקט</translation>
     </message>
@@ -12474,8 +13292,8 @@ popout window, delete it, then pop out this graph again.</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1210"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1212"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1963"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1965"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1971"/>
         <source>rRMV</source>
         <translation type="unfinished">rRMV</translation>
     </message>
@@ -12535,7 +13353,7 @@ popout window, delete it, then pop out this graph again.</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1277"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1279"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1939"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1945"/>
         <source>eFL</source>
         <extracomment>Displayname for &quot;epoch with flowlimitation&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">eFL</translation>
@@ -12546,7 +13364,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">DS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2705"/>
+        <location filename="../oscar/SleepLib/loader_plugins/intellipap_loader.cpp" line="2724"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="340"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="202"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="842"/>
@@ -12554,9 +13372,9 @@ popout window, delete it, then pop out this graph again.</source>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="1367"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="1857"/>
         <location filename="../oscar/SleepLib/loader_plugins/yuwell_loader.cpp" line="2379"/>
-        <location filename="../oscar/mainwindow.cpp" line="1258"/>
-        <location filename="../oscar/mainwindow.cpp" line="4480"/>
-        <location filename="../oscar/mainwindow.cpp" line="4814"/>
+        <location filename="../oscar/mainwindow.cpp" line="1276"/>
+        <location filename="../oscar/mainwindow.cpp" line="4567"/>
+        <location filename="../oscar/mainwindow.cpp" line="4901"/>
         <source>Finishing up...</source>
         <translation type="unfinished">מסיים...</translation>
     </message>
@@ -12621,7 +13439,7 @@ popout window, delete it, then pop out this graph again.</source>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="744"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="462"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="894"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1753"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1759"/>
         <source>Backing Up Files...</source>
         <translation type="unfinished">מגבה קבצים...</translation>
     </message>
@@ -12657,7 +13475,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>CPAP-Check</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="937"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2845"/>
         <source>AutoCPAP</source>
         <translation>AutoCPAP</translation>
@@ -12673,149 +13491,149 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>דו-רמה אוטומטי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="416"/>
         <source>Import Error - Out of Memory</source>
         <translation type="unfinished">שגיאת ייבוא - נגמר הזיכרון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="417"/>
         <source>Additional memory could not be allocated during the import.</source>
         <translation type="unfinished">לא ניתן היה להקצות זיכרון נוסף במהלך הייבוא.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="418"/>
         <source>Please try switching to 64-bit OSCAR or setting your preferences to ignore older sessions.</source>
         <translation type="unfinished">נסה לעבור ל-OSCAR בגרסת 64-bit או להגדיר את ההעדפות שלך להתעלם מסשנים ישנים יותר.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="887"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
         <source>BMC Mode</source>
         <translation type="unfinished">מצב BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="891"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="938"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2850"/>
         <source>S</source>
         <translation>S</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="892"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="888"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2851"/>
         <source>S/T</source>
         <translation>S/T</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="893"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="940"/>
         <source>T</source>
         <translation type="unfinished">T</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="894"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="941"/>
         <source>Titration</source>
         <translation type="unfinished">כיול</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="895"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="942"/>
         <source>AutoS</source>
         <translation type="unfinished">AutoS</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
         <source>Reslex</source>
         <translation type="unfinished">Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="900"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="947"/>
         <source>BMC Reslex is an exhalation pressure relief feature</source>
         <translation type="unfinished">BMC Reslex הוא תכונת הקלת לחץ בנשיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="902"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="916"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="963"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1023"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="649"/>
         <source>1</source>
         <translation type="unfinished">1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="903"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="917"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="977"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="950"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="964"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1024"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="650"/>
         <source>2</source>
         <translation type="unfinished">2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="904"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="918"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="978"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="951"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="965"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1025"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="651"/>
         <source>3</source>
         <translation type="unfinished">3</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="905"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1077"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="952"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1124"/>
         <source>Patient</source>
         <translation type="unfinished">מטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="909"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="956"/>
         <source>Reslex Mode</source>
         <translation type="unfinished">מצב Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="919"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="979"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1026"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="652"/>
         <source>4</source>
         <translation type="unfinished">4</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="920"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="980"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1027"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="653"/>
         <source>5</source>
         <translation type="unfinished">5</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="924"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="971"/>
         <source>SmartA</source>
         <translation type="unfinished">SmartA</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="929"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="976"/>
         <source>SmartB</source>
         <translation type="unfinished">SmartB</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="934"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="981"/>
         <source>SmartC</source>
         <translation type="unfinished">SmartC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="996"/>
         <source>Leak Alert</source>
         <translation type="unfinished">התראת דליפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="954"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
         <source>Air Tube Type</source>
         <translation type="unfinished">סוג צינור אוויר</translation>
     </message>
@@ -12824,7 +13642,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">רגיל 22 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
         <source>Normal 15mm</source>
         <translation type="unfinished">רגיל 15 מ&quot;מ</translation>
     </message>
@@ -12833,29 +13651,29 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">מחומם 22 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="959"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1006"/>
         <source>Normal 19mm</source>
         <translation type="unfinished">רגיל 19 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1008"/>
         <source>Heated 19mm</source>
         <translation type="unfinished">מחומם 19 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="962"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1009"/>
         <source>Heated 15mm</source>
         <translation type="unfinished">מחומם 15 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
         <source>Nasal Pillows</source>
         <translation type="unfinished">כריות אף</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="974"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1021"/>
         <source>Heated Tube Level</source>
         <translation type="unfinished">רמת צינור מחומם</translation>
     </message>
@@ -12876,9 +13694,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">InitialP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="998"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
         <source>Initial P</source>
         <translation type="unfinished">לחץ התחלתי</translation>
     </message>
@@ -12887,9 +13705,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">TreatP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
         <source>Treat P</source>
         <translation type="unfinished">לחץ טיפולי</translation>
     </message>
@@ -12898,37 +13716,37 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">ManualP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1004"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
         <source>Manual P</source>
         <translation type="unfinished">לחץ ידני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1007"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
         <source>Min APAP</source>
         <translation type="unfinished">מינימום APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1010"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
         <source>Max APAP</source>
         <translation type="unfinished">מקסימום APAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
         <source>Sensitivity</source>
         <translation type="unfinished">רגישות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1016"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1063"/>
         <source>Initial EPAP</source>
         <translation type="unfinished">EPAP התחלתי</translation>
     </message>
@@ -12937,51 +13755,51 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">ISens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1029"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
         <source>I Sens</source>
         <translation type="unfinished">I Sens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1031"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1042"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1078"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1089"/>
         <source>Very Low</source>
         <translation type="unfinished">נמוך מאוד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1043"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1079"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1090"/>
         <source>Low</source>
         <translation type="unfinished">נמוך</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1033"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1044"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1091"/>
         <source>Medium Low</source>
         <translation type="unfinished">נמוך בינוני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1034"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1045"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1092"/>
         <source>Medium</source>
         <translation type="unfinished">בינוני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1035"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1046"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1093"/>
         <source>Medium High</source>
         <translation type="unfinished">גבוה בינוני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1036"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1047"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1094"/>
         <source>High</source>
         <translation type="unfinished">גבוה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1037"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1048"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1084"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1095"/>
         <source>Very High</source>
         <translation type="unfinished">גבוה מאוד</translation>
     </message>
@@ -12990,16 +13808,16 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">ESens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1087"/>
         <source>E Sens</source>
         <translation type="unfinished">E Sens</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1101"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="332"/>
@@ -13007,9 +13825,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">Ti מינימום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1057"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1104"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="328"/>
@@ -13021,9 +13839,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">BackupRR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1060"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1107"/>
         <source>Backup RR</source>
         <translation type="unfinished">Backup RR</translation>
     </message>
@@ -13040,62 +13858,62 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">מקסימום IPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
         <source>Reslex Availability</source>
         <translation type="unfinished">זמינות Reslex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1075"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1122"/>
         <source>Reslex setting can be restricted to only clinician menu or may be made available for the user to change</source>
         <translation type="unfinished">ניתן להגביל את הגדרת Reslex לתפריט הקלינאי בלבד, או לאפשר למשתמש לשנות אותה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1076"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1123"/>
         <source>Clinician</source>
         <translation type="unfinished">קלינאי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Pres. Response</source>
         <translation type="unfinished">תגובת לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1080"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1127"/>
         <source>Shape of the pressure change the device applies as it adjusts</source>
         <translation type="unfinished">צורת שינוי הלחץ שהמכשיר מפעיל בעת ההתאמה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1130"/>
         <source>Fast</source>
         <translation type="unfinished">מהיר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1235"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1282"/>
         <source>Reading data...</source>
         <translation type="unfinished">קורא נתונים...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1309"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1362"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1356"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1409"/>
         <source>BMC Backup</source>
         <translation type="unfinished">גיבוי BMC</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1328"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1375"/>
         <source>Backing up new nights...</source>
         <translation type="unfinished">מגבה לילות חדשים...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1113"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1160"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.cpp" line="68"/>
         <source>Find sessions to import...</source>
         <translation type="unfinished">מחפש סשנים לייבוא...</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/apex_loader.cpp" line="195"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="1364"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="1343"/>
         <source>Creating data backup...</source>
         <translation type="unfinished">יוצר גיבוי נתונים...</translation>
     </message>
@@ -13105,7 +13923,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">קורא כרטיס Apex Medical...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1276"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1323"/>
         <source>Starting import...</source>
         <translation type="unfinished">מתחיל ייבוא...</translation>
     </message>
@@ -13153,9 +13971,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>P-Flex</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1098"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2868"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2892"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2894"/>
@@ -13379,7 +14197,7 @@ popout window, delete it, then pop out this graph again.</source>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2908"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1971"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1977"/>
         <source>Humidifier Status</source>
         <translation type="unfinished">סטטוס מכשיר לחות</translation>
     </message>
@@ -13470,18 +14288,18 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">12mm</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="939"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="986"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2991"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2993"/>
         <source>Auto On</source>
         <translation type="unfinished">הפעלה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="944"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="991"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3000"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3002"/>
         <source>Auto Off</source>
@@ -13563,7 +14381,7 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="186"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="945"/>
         <location filename="../oscar/SleepLib/loader_plugins/vrem_loader.cpp" line="636"/>
         <source>CPAP Mode</source>
         <translation>אופן עבודה סיפאפ</translation>
@@ -13637,7 +14455,7 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="213"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
         <source>Exhale Pressure Relief Level</source>
         <translation type="unfinished">רמת הקלת לחץ נשיפה</translation>
     </message>
@@ -13719,33 +14537,33 @@ popout window, delete it, then pop out this graph again.</source>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1969"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1975"/>
         <source>Humid. Status</source>
         <translation type="unfinished">סטטוס לחות</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="226"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1976"/>
         <source>Humidifier Enabled Status</source>
         <translation type="unfinished">סטטוס הפעלת מכשיר הלחות</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1978"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1984"/>
         <source>Humid. Level</source>
         <translation type="unfinished">רמת לחות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="914"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="961"/>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1019"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1168"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2940"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="209"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="188"/>
         <location filename="../oscar/SleepLib/loader_plugins/sleepstyle_loader.cpp" line="1012"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1979"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1980"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1985"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1986"/>
         <source>Humidity Level</source>
         <translation type="unfinished">רמת לחות</translation>
     </message>
@@ -13816,13 +14634,13 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>ידני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1129"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="286"/>
         <source>Soft</source>
         <translation>רך</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1081"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1128"/>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1096"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="285"/>
         <source>Standard</source>
@@ -14016,7 +14834,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">מנתח רשומות STR.edf...</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1128"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1145"/>
         <location filename="../oscar/SleepLib/loader_plugins/prismavent_loader.cpp" line="934"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2951"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="3042"/>
@@ -14024,9 +14842,9 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>אוטומטי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="966"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1013"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="268"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="268"/>
         <source>Mask</source>
@@ -14043,13 +14861,13 @@ popout window, delete it, then pop out this graph again.</source>
         <translation>כריות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1014"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="271"/>
         <source>Full Face</source>
         <translation>פנים מלאות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="968"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1015"/>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="272"/>
         <source>Nasal</source>
         <translation>נאזאלי</translation>
@@ -14126,7 +14944,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">מנהל שינה Zeo</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/machine.cpp" line="847"/>
+        <location filename="../oscar/SleepLib/machine.cpp" line="848"/>
         <source>Loading %1 data for %2...</source>
         <translation type="unfinished">טוען נתוני %1 עבור %2...</translation>
     </message>
@@ -14151,7 +14969,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="obsolete">טוען נתוני סיכום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/machine.cpp" line="1178"/>
+        <location filename="../oscar/SleepLib/machine.cpp" line="1170"/>
         <source>Loading %1 sessions from database...</source>
         <translation type="unfinished">טוען %1 סשנים ממסד הנתונים...</translation>
     </message>
@@ -14253,12 +15071,12 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">לחץ מקסימום</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="985"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="993"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1032"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.cpp" line="1040"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="165"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="165"/>
         <source>Ramp Time</source>
@@ -14325,7 +15143,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">תקופה חריגה של נשימת Cheyne Stokes</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1059"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1076"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="174"/>
         <source>CSR</source>
         <translation>CSR</translation>
@@ -14351,7 +15169,7 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">דרכי אוויר חסומות חלקית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/common.cpp" line="1025"/>
+        <location filename="../oscar/SleepLib/common.cpp" line="1042"/>
         <location filename="../oscar/SleepLib/schema.cpp" line="191"/>
         <source>UA</source>
         <translation>UA</translation>
@@ -14429,61 +15247,61 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">פלתיסמוגרם אופטי המציג את קצב הלב</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>Perfusion Index</source>
         <translation type="unfinished">מדד פרפוזיה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>A relative assessment of the pulse strength at the monitoring site</source>
         <translation type="unfinished">הערכה יחסית של עוצמת הדופק באתר הניטור</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="243"/>
         <source>Perf. Index %</source>
         <translation type="unfinished">% מדד פרפוזיה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>A sudden (user definable) change in heart rate</source>
         <translation type="unfinished">שינוי פתאומי (הניתן להגדרה על ידי המשתמש) בקצב הלב</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>A sudden (user definable) drop in blood oxygen saturation</source>
         <translation type="unfinished">ירידה פתאומית (הניתנת להגדרה על ידי המשתמש) ברוויית החמצן בדם</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>SD</source>
         <translation>סטיית תקן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="252"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="256"/>
         <source>Breathing flow rate waveform</source>
         <translation type="unfinished">צורת גל של קצב זרימת הנשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="255"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="259"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
         <source>Mask Pressure</source>
         <translation type="unfinished">לחץ מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="258"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="262"/>
         <source>Mask Pressure (High frequency)</source>
         <translation type="unfinished">לחץ מסכה (תדר גבוה)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>A ResMed data item: Trigger Cycle Event</source>
         <translation type="unfinished">פריט נתונים של ResMed: אירוע מחזור טריגר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="261"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="265"/>
         <source>Amount of air displaced per breath</source>
         <translation type="unfinished">כמות האוויר המועברת בכל נשימה</translation>
     </message>
@@ -14523,205 +15341,222 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">נחירה ויברטורית כפי שזוהתה על ידי מכשיר System One</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="264"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <source>Nasal Flow</source>
+        <translation type="unfinished">זרימה אפית</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="239"/>
+        <source>Nasal airflow from a sleep screener&apos;s cannula, as pressure: zero at rest, breathing in upwards</source>
+        <translation type="unfinished">זרימת אוויר אפית מהקנולה של מכשיר סקירת שינה, מוצגת כלחץ: אפס במנוחה, שאיפה כלפי מעלה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="240"/>
+        <location filename="../oscar/tests/rs01importtests.cpp" line="105"/>
+        <source>Pa</source>
+        <translation type="unfinished">Pa</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/schema.cpp" line="268"/>
         <source>Graph displaying snore volume</source>
         <translation type="unfinished">גרף המציג את עוצמת הנחירות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Minute Ventilation</source>
         <translation type="unfinished">אוורור דקתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="267"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="271"/>
         <source>Amount of air displaced per minute</source>
         <translation type="unfinished">כמות האוויר המועברת בדקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Respiratory Rate</source>
         <translation type="unfinished">קצב נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="270"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="274"/>
         <source>Rate of breaths per minute</source>
         <translation type="unfinished">מספר נשימות בדקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Patient Triggered Breaths</source>
         <translation type="unfinished">נשימות שהופעלו על ידי המטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Percentage of breaths triggered by patient</source>
         <translation type="unfinished">אחוז הנשימות שהופעלו על ידי המטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="273"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="277"/>
         <source>Pat. Trig. Breaths</source>
         <translation type="unfinished">נשימות מופעלות מטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
         <source>Leak Rate</source>
         <translation type="unfinished">קצב דליפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="276"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
         <source>Rate of detected mask leakage</source>
         <translation type="unfinished">קצב דליפת המסכה שזוהתה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
         <source>Ratio between Inspiratory and Expiratory time</source>
         <translation type="unfinished">יחס בין זמן השאיפה לזמן הנשיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Expiratory Time</source>
         <translation type="unfinished">זמן נשיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="283"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="287"/>
         <source>Time taken to breathe out</source>
         <translation type="unfinished">הזמן הנדרש לנשיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Inspiratory Time</source>
         <translation type="unfinished">זמן שאיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="286"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="290"/>
         <source>Time taken to breathe in</source>
         <translation type="unfinished">הזמן הנדרש לשאיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="289"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="293"/>
         <source>Respiratory Event</source>
         <translation type="unfinished">אירוע נשימתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Graph showing severity of flow limitations</source>
         <translation type="unfinished">גרף המציג את חומרת מגבלות הזרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="292"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="296"/>
         <source>Flow Limit.</source>
         <translation type="unfinished">הגבלת זרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="295"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="299"/>
         <source>Target Minute Ventilation</source>
         <translation type="unfinished">אוורור דקתי יעד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>Maximum Leak</source>
         <translation type="unfinished">דליפה מקסימלית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>The maximum rate of mask leakage</source>
         <translation type="unfinished">קצב הדליפה המקסימלי של המסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="298"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="302"/>
         <source>Max Leaks</source>
         <translation type="unfinished">דליפות מקס&apos;</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>Graph showing running AHI for the past hour</source>
         <translation type="unfinished">גרף המציג את ה-AHI הרצוף עבור השעה האחרונה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Total Leak Rate</source>
         <translation type="unfinished">קצב דליפה כולל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="304"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="308"/>
         <source>Detected mask leakage including natural Mask leakages</source>
         <translation type="unfinished">דליפת מסכה שזוהתה כולל דליפות מסכה טבעיות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median Leak Rate</source>
         <translation type="unfinished">קצב דליפה חציוני</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median rate of detected mask leakage</source>
         <translation type="unfinished">קצב חציוני של דליפת מסכה שזוהתה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="307"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="311"/>
         <source>Median Leaks</source>
         <translation type="unfinished">דליפות חציוניות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>Graph showing running RDI for the past hour</source>
         <translation type="unfinished">גרף המציג את ה-RDI הרצוף עבור השעה האחרונה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="318"/>
         <source>Sleep position in degrees</source>
         <translation type="unfinished">מיקום שינה במעלות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="317"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="321"/>
         <source>Upright angle in degrees</source>
         <translation type="unfinished">זווית זקיפה במעלות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
         <source>Movement</source>
         <translation type="unfinished">תנועה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="320"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="324"/>
         <source>Movement detector</source>
         <translation type="unfinished">גלאי תנועה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
         <source>Mask On Time</source>
         <translation type="unfinished">זמן חבישת מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="323"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="327"/>
         <source>Time started according to str.edf</source>
         <translation type="unfinished">זמן התחלה לפי str.edf</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
         <source>Summary Only</source>
         <translation type="unfinished">סיכום בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="326"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="330"/>
         <source>CPAP Session contains summary data only</source>
         <translation type="unfinished">סשן CPAP מכיל נתוני סיכום בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="364"/>
         <source>How you feel (1 = like crap, 10 = unstoppable)</source>
         <translation type="unfinished">איך אתה מרגיש (1 = נורא, 10 = בלתי ניתן לעצירה)</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/prisma_loader.cpp" line="1077"/>
         <location filename="../oscar/SleepLib/loader_plugins/prs1_loader.cpp" line="2840"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
         <source>PAP Mode</source>
         <translation type="unfinished">מצב PAP</translation>
     </message>
@@ -14827,400 +15662,400 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">דגל משתמש מספר 3 (UF3)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="242"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="246"/>
         <source>Pulse Change (PC)</source>
         <translation type="unfinished">שינוי דופק (PC)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="245"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="249"/>
         <source>SpO2 Drop (SD)</source>
         <translation type="unfinished">ירידת SpO2 (SD)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="280"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="284"/>
         <source>I/E Value</source>
         <translation type="unfinished">ערך I/E</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="301"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="305"/>
         <source>Apnea Hypopnea Index (AHI)</source>
         <translation type="unfinished">מדד דום נשימה-היפופניאה (AHI)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="310"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="314"/>
         <source>Respiratory Disturbance Index (RDI)</source>
         <translation type="unfinished">מדד הפרעות נשימה (RDI)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="329"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
         <source>PAP Device Mode</source>
         <translation type="unfinished">מצב מכשיר PAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="333"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="337"/>
         <source>APAP (Variable)</source>
         <translation type="unfinished">APAP (משתנה)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="334"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="338"/>
         <source>Fixed Bi-Level</source>
         <translation type="unfinished">Bi-Level קבוע</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="335"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="339"/>
         <source>Auto Bi-Level (Fixed PS)</source>
         <translation type="unfinished">Auto Bi-Level (PS קבוע)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="336"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="340"/>
         <source>Auto Bi-Level (Variable PS)</source>
         <translation type="unfinished">Auto Bi-Level (PS משתנה)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="337"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="341"/>
         <source>ASV (Fixed EPAP)</source>
         <translation type="unfinished">ASV (EPAP קבוע)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="338"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="342"/>
         <source>ASV (Variable EPAP)</source>
         <translation type="unfinished">ASV (EPAP משתנה)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
         <source>Steady Breathing</source>
         <translation type="unfinished">נשימה יציבה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="343"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="347"/>
         <source>Variation in minute ventilation</source>
         <translation type="unfinished">שונות באוורור דקתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>Steady breathing (SB)</source>
         <translation type="unfinished">נשימה יציבה (SB)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>Low variation in minute ventilation</source>
         <translation type="unfinished">שונות נמוכה באוורור דקתי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="346"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="350"/>
         <source>SB</source>
         <translation type="unfinished">SB</translation>
     </message>
     <message>
         <location filename="../oscar/SleepLib/loader_plugins/resmed_loader.cpp" line="351"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
         <source>Height</source>
         <translation>גובה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="356"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="360"/>
         <source>Physical Height</source>
         <translation type="unfinished">גובה פיזי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
         <source>Notes</source>
         <translation>הערות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="357"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
         <source>Bookmark Notes</source>
         <translation type="unfinished">הערות סימניה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="359"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
         <source>Body Mass Index</source>
         <translation type="unfinished">מדד מסת גוף</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="361"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
         <source>Bookmark Start</source>
         <translation type="unfinished">התחלת סימנייה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="362"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="366"/>
         <source>Bookmark End</source>
         <translation type="unfinished">סיום סימנייה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="363"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="367"/>
         <source>Last Updated</source>
         <translation type="unfinished">עודכן לאחרונה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
         <source>Journal Notes</source>
         <translation type="unfinished">הערות יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="365"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="369"/>
         <source>Journal</source>
         <translation>יומן</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="372"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
         <source>1=Awake 2=REM 3=Light Sleep 4=Deep Sleep</source>
         <translation type="unfinished">1=ער 2=REM 3=שינה קלה 4=שינה עמוקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
         <source>Brain Wave</source>
         <translation type="unfinished">גל מוחי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="374"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
         <source>BrainWave</source>
         <translation type="unfinished">גל מוחי</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
         <source>Awakenings</source>
         <translation type="unfinished">התעוררויות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="375"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
         <source>Number of Awakenings</source>
         <translation type="unfinished">מספר התעוררויות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
         <source>Morning Feel</source>
         <translation type="unfinished">תחושת בוקר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="376"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
         <source>How you felt in the morning</source>
         <translation type="unfinished">איך הרגשת בבוקר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
         <source>Time Awake</source>
         <translation type="unfinished">זמן ער</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="377"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
         <source>Time spent awake</source>
         <translation type="unfinished">זמן בהיות ער</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time In REM Sleep</source>
         <translation type="unfinished">זמן בשינה REM</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time spent in REM Sleep</source>
         <translation type="unfinished">זמן שבילית בשינה REM</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="378"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
         <source>Time in REM Sleep</source>
         <translation type="unfinished">זמן בשינה REM</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time In Light Sleep</source>
         <translation type="unfinished">זמן בשינה קלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time spent in light sleep</source>
         <translation type="unfinished">זמן שבילית בשינה קלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="379"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="383"/>
         <source>Time in Light Sleep</source>
         <translation type="unfinished">זמן בשינה קלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time In Deep Sleep</source>
         <translation type="unfinished">זמן בשינה עמוקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time spent in deep sleep</source>
         <translation type="unfinished">זמן בשינה עמוקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="380"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="384"/>
         <source>Time in Deep Sleep</source>
         <translation type="unfinished">זמן בשינה עמוקה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
         <source>Time to Sleep</source>
         <translation type="unfinished">זמן להירדמות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="381"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="385"/>
         <source>Time taken to get to sleep</source>
         <translation type="unfinished">הזמן שלוקח להירדם</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>Zeo ZQ</source>
         <translation>Zeo ZQ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>Zeo sleep quality measurement</source>
         <translation type="unfinished">מדידת איכות שינה של Zeo</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="382"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
         <source>ZEO ZQ</source>
         <translation>ZEO ZQ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Respiratory Rate (Watch)</source>
         <translation type="unfinished">קצב נשימה (Watch)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Breaths per minute measured by Apple Watch</source>
         <translation type="unfinished">נשימות לדקה כפי שנמדד על ידי Apple Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="386"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
         <source>Resp. Rate (Watch)</source>
         <translation type="unfinished">קצב נשימה (Watch)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart Rate Variability (SDNN)</source>
         <translation type="unfinished">שונות קצב לב (SDNN)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>Heart rate variability measured by Apple Watch</source>
         <translation type="unfinished">שונות קצב לב כפי שנמדדה על ידי Apple Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="388"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="392"/>
         <source>HRV (SDNN)</source>
         <translation type="unfinished">HRV (SDNN)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Breathing Disturbances</source>
         <translation type="unfinished">הפרעות נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="389"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="393"/>
         <source>Apple&apos;s per-night sleep-breathing-disturbance count</source>
         <translation type="unfinished">ספירת הפרעות נשימה במהלך שינה לפי לילה של Apple</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist Temperature</source>
         <translation type="unfinished">טמפרטורת פרק היד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="390"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="394"/>
         <source>Wrist temperature measured by Apple Watch, stored in Celsius</source>
         <translation type="unfinished">טמפרטורת פרק היד שנמדדה על ידי Apple Watch, מאוחסנת במעלות צלזיוס</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="397"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="401"/>
         <source>Pressure Wave</source>
         <translation type="unfinished">גל לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="400"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="404"/>
         <source>Flow Abnormality</source>
         <translation type="unfinished">חריגה בזרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
         <source>I/E Ratio %</source>
         <translation type="unfinished">יחס I/E %</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="403"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="407"/>
         <source>Inspiration duration compared to expiration duration expressed as a percentage</source>
         <translation type="unfinished">משך הנשימה פנימה בהשוואה למשך הנשימה החוצה, מבוטא באחוזים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
         <source>Debugging channel #1</source>
         <translation type="unfinished">ערוץ ניפוי שגיאות מספר 1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
         <source>Test #1</source>
         <translation type="unfinished">בדיקה מספר 1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="415"/>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="419"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>For internal use only</source>
         <translation type="unfinished">לשימוש פנימי בלבד</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>Debugging channel #2</source>
         <translation type="unfinished">ערוץ ניפוי שגיאות מספר 2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="416"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="420"/>
         <source>Test #2</source>
         <translation type="unfinished">בדיקה מספר 2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="851"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="855"/>
         <source>Zero</source>
         <translation type="unfinished">אפס</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="855"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="859"/>
         <source>Leak Redline Threshold</source>
         <translation type="unfinished">סף קו אדום לדליפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="857"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="861"/>
         <source>Upper Threshold</source>
         <translation type="unfinished">סף עליון</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/schema.cpp" line="860"/>
+        <location filename="../oscar/SleepLib/schema.cpp" line="864"/>
         <source>Lower Threshold</source>
         <translation type="unfinished">סף תחתון</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1370"/>
-        <location filename="../oscar/main.cpp" line="1437"/>
-        <location filename="../oscar/main.cpp" line="1456"/>
+        <location filename="../oscar/main.cpp" line="1390"/>
+        <location filename="../oscar/main.cpp" line="1457"/>
+        <location filename="../oscar/main.cpp" line="1476"/>
         <source>Exiting</source>
         <translation type="unfinished">יוצא</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1372"/>
+        <location filename="../oscar/main.cpp" line="1392"/>
         <source>As you did not select a data folder, OSCAR will exit.</source>
         <translation type="unfinished">מכיוון שלא בחרת תיקיית נתונים, OSCAR יצא.</translation>
     </message>
@@ -15230,12 +16065,12 @@ popout window, delete it, then pop out this graph again.</source>
         <translation type="unfinished">או CANCEL כדי לדלג על ההעברה.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1032"/>
+        <location filename="../oscar/main.cpp" line="1049"/>
         <source>OSCAR crashed due to an incompatibility with your graphics hardware.</source>
         <translation type="unfinished">OSCAR קרס עקב אי-תאימות עם חומרת הגרפיקה שלך.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1033"/>
+        <location filename="../oscar/main.cpp" line="1050"/>
         <source>To resolve this, OSCAR has reverted to a slower but more compatible method of drawing.</source>
         <translation type="unfinished">כדי לפתור זאת, OSCAR חזר לשיטת ציור איטית יותר אך תואמת יותר.</translation>
     </message>
@@ -15486,87 +16321,87 @@ Cleaning up, please wait...</source>
         <translation type="unfinished">שדרוג מסד הנתונים נכשל</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1154"/>
+        <location filename="../oscar/main.cpp" line="1171"/>
         <source>OSCAR is set up to run as a portable application, but cannot write to its settings folder:</source>
         <translation type="unfinished">OSCAR מוגדר לפעול כיישום נייד, אך אינו יכול לכתוב לתיקיית ההגדרות שלו:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1156"/>
+        <location filename="../oscar/main.cpp" line="1173"/>
         <source>Copy the OSCAR folder to a location you can write to, such as a USB drive, or remove %1 from it to run OSCAR normally.</source>
         <translation type="unfinished">העתיקו את תיקיית OSCAR למיקום שאפשר לכתוב אליו, כמו כונן USB, או הסירו ממנה את %1 כדי להפעיל את OSCAR כרגיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1175"/>
+        <location filename="../oscar/main.cpp" line="1192"/>
         <source>OSCAR Portable</source>
         <translation type="unfinished">OSCAR Portable</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1176"/>
+        <location filename="../oscar/main.cpp" line="1193"/>
         <source>The &quot;%1&quot; folder is inside a folder named after the download:</source>
         <translation type="unfinished">התיקייה &quot;%1&quot; נמצאת בתוך תיקייה שנקראת על שם ההורדה:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1178"/>
+        <location filename="../oscar/main.cpp" line="1195"/>
         <source>OSCAR keeps your data and settings in a &quot;%1&quot; folder next to &quot;%2&quot;, so they would be kept in that folder too, and a newer version of OSCAR Portable extracted the same way would not find them.</source>
         <translation type="unfinished">OSCAR שומר את הנתונים וההגדרות שלכם בתיקייה &quot;%1&quot; לצד &quot;%2&quot;, כך שגם הם יישמרו בתיקייה זו, וגרסה חדשה יותר של OSCAR Portable שחולצה באותו אופן לא תמצא אותם.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1181"/>
+        <location filename="../oscar/main.cpp" line="1198"/>
         <source>We recommend that you quit, move the &quot;%1&quot; folder to %2, and start OSCAR from there.</source>
         <translation type="unfinished">אנו ממליצים לצאת, להעביר את התיקייה &quot;%1&quot; אל %2 ולהפעיל את OSCAR משם.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1183"/>
+        <location filename="../oscar/main.cpp" line="1200"/>
         <source>Quit</source>
         <translation type="unfinished">יציאה</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1184"/>
+        <location filename="../oscar/main.cpp" line="1201"/>
         <source>Continue Here</source>
         <translation type="unfinished">המשך כאן</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1288"/>
+        <location filename="../oscar/main.cpp" line="1308"/>
         <source>Your graphics hardware does not support the version of OpenGL that OSCAR needs.</source>
         <translation type="unfinished">חומרת הגרפיקה שלך אינה תומכת בגרסת OpenGL הנדרשת עבור OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1289"/>
+        <location filename="../oscar/main.cpp" line="1309"/>
         <source>OSCAR will restart using a slower but more compatible method of drawing.</source>
         <translation type="unfinished">OSCAR יופעל מחדש באמצעות שיטת ציור איטית יותר אך תואמת יותר.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1293"/>
+        <location filename="../oscar/main.cpp" line="1313"/>
         <source>OSCAR was unable to restart itself. Please start OSCAR again.</source>
         <translation type="unfinished">OSCAR לא הצליח להפעיל את עצמו מחדש. אנא הפעל את OSCAR שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1371"/>
+        <location filename="../oscar/main.cpp" line="1391"/>
         <source>OSCAR will exit without changing your data folder.</source>
         <translation type="unfinished">OSCAR ייצא בלי לשנות את תיקיית הנתונים שלכם.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1396"/>
+        <location filename="../oscar/main.cpp" line="1416"/>
         <source>Locate your OSCAR 2 data folder</source>
         <translation type="unfinished">אתר את תיקיית הנתונים של OSCAR 2 שלך</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1407"/>
+        <location filename="../oscar/main.cpp" line="1427"/>
         <source>This folder contains OSCAR 1.x data, not OSCAR 2 data.</source>
         <translation type="unfinished">תיקייה זו מכילה נתוני OSCAR 1.x, לא נתוני OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1408"/>
+        <location filename="../oscar/main.cpp" line="1428"/>
         <source>This folder does not contain an OSCAR 2 database.</source>
         <translation type="unfinished">תיקייה זו אינה מכילה מסד נתונים של OSCAR 2.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1409"/>
+        <location filename="../oscar/main.cpp" line="1429"/>
         <source>Not an OSCAR 2 data folder</source>
         <translation type="unfinished">לא תיקיית נתונים של OSCAR 2</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1411"/>
+        <location filename="../oscar/main.cpp" line="1431"/>
         <source>Choose another folder, or Cancel to return to the previous screen.</source>
         <translation type="unfinished">בחר תיקייה אחרת, או בטל כדי לחזור למסך הקודם.</translation>
     </message>
@@ -15587,7 +16422,7 @@ Cleaning up, please wait...</source>
         <translation type="obsolete">בחר או צור תיקייה חדשה עבור נתוני OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1373"/>
+        <location filename="../oscar/main.cpp" line="1393"/>
         <source>Next time you run OSCAR, you will be asked again.</source>
         <translation type="unfinished">בפעם הבאה שתפעיל את OSCAR, תישאל שוב.</translation>
     </message>
@@ -15604,92 +16439,92 @@ Cleaning up, please wait...</source>
         <translation type="obsolete">האם אתה בטוח שברצונך להשתמש בתיקייה זו?</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1427"/>
+        <location filename="../oscar/main.cpp" line="1447"/>
         <source>Data directory:</source>
         <translation type="unfinished">תיקיית נתונים:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1429"/>
+        <location filename="../oscar/main.cpp" line="1449"/>
         <source>Portable mode:</source>
         <translation type="unfinished">מצב נייד:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1430"/>
+        <location filename="../oscar/main.cpp" line="1450"/>
         <source>settings in %1</source>
         <translation type="unfinished">הגדרות ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1431"/>
+        <location filename="../oscar/main.cpp" line="1451"/>
         <source>Database schema:</source>
         <translation type="unfinished">סכמת מסד נתונים:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1438"/>
+        <location filename="../oscar/main.cpp" line="1458"/>
         <source>Unable to create the OSCAR data folder at</source>
         <translation type="unfinished">לא ניתן ליצור את תיקיית הנתונים של OSCAR ב-</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1451"/>
+        <location filename="../oscar/main.cpp" line="1471"/>
         <source>Unable to write to OSCAR data directory</source>
         <translation type="unfinished">לא ניתן לכתוב לתיקיית הנתונים של OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1452"/>
+        <location filename="../oscar/main.cpp" line="1472"/>
         <source>Error code</source>
         <translation type="unfinished">קוד שגיאה</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1453"/>
+        <location filename="../oscar/main.cpp" line="1473"/>
         <source>OSCAR cannot continue and is exiting.</source>
         <translation type="unfinished">OSCAR לא יכול להמשיך ויוצא.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1480"/>
+        <location filename="../oscar/main.cpp" line="1500"/>
         <source>This OSCAR database folder is already open in another instance of OSCAR.</source>
         <translation type="unfinished">תיקיית מסד הנתונים של OSCAR כבר פתוחה במופע אחר של OSCAR.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1481"/>
+        <location filename="../oscar/main.cpp" line="1501"/>
         <source>Folder:</source>
         <translation type="unfinished">תיקייה:</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1482"/>
+        <location filename="../oscar/main.cpp" line="1502"/>
         <source>Close the other OSCAR instance before opening this database.</source>
         <translation type="unfinished">סגור את מופע OSCAR האחר לפני פתיחת מסד הנתונים הזה.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1484"/>
+        <location filename="../oscar/main.cpp" line="1504"/>
         <source>(Other instance process ID: %1)</source>
         <translation type="unfinished">(מזהה תהליך המופע האחר: %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1496"/>
+        <location filename="../oscar/main.cpp" line="1516"/>
         <source>Unable to write to debug log. You can still use the debug pane (Help/Troubleshooting/Show Debug Pane) but the debug log will not be written to disk.</source>
         <translation type="unfinished">לא ניתן לכתוב ליומן הניפוי. עדיין ניתן להשתמש בחלונית הניפוי (עזרה/פתרון בעיות/הצג חלונית ניפוי) אך יומן הניפוי לא יישמר על הדיסק.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1526"/>
+        <location filename="../oscar/main.cpp" line="1546"/>
         <source>Database Error</source>
         <translation type="unfinished">שגיאת מסד נתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1566"/>
+        <location filename="../oscar/main.cpp" line="1586"/>
         <source>Check Database Integrity</source>
         <translation type="unfinished">בדוק את שלמות מסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1562"/>
+        <location filename="../oscar/main.cpp" line="1582"/>
         <source>Checking database integrity, please wait...</source>
         <translation type="unfinished">בודק את שלמות מסד הנתונים, אנא המתן...</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1593"/>
+        <location filename="../oscar/main.cpp" line="1613"/>
         <source>Database Integrity Warning</source>
         <translation type="unfinished">אזהרת שלמות מסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1594"/>
+        <location filename="../oscar/main.cpp" line="1614"/>
         <source>OSCAR detected that the previous session ended unexpectedly, and the database integrity check found problems.
 
 Some data may be missing or corrupted.
@@ -15728,192 +16563,197 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="obsolete">לחץ [אישור] כדי לעבור למסך הבא או [לא] אם אינך מעוניין להשתמש בנתוני OSCAR 1.x כלשהם.</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1767"/>
+        <location filename="../oscar/main.cpp" line="1787"/>
         <source>Version &quot;%1&quot; is invalid, cannot continue!</source>
         <translation type="unfinished">הגרסה &quot;%1&quot; אינה חוקית, לא ניתן להמשיך!</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1776"/>
+        <location filename="../oscar/main.cpp" line="1796"/>
         <source>The version of OSCAR you are running (%1) is OLDER than the one used to create this data (%2).</source>
         <translation type="unfinished">גרסת OSCAR שאתה מפעיל (%1) היא ישנה יותר מזו שבה נוצרו הנתונים (%2).</translation>
     </message>
     <message>
-        <location filename="../oscar/main.cpp" line="1780"/>
+        <location filename="../oscar/main.cpp" line="1800"/>
         <source>It is likely that doing this will cause data corruption, are you sure you want to do this?</source>
         <translation type="unfinished">סביר להניח שפעולה זו תגרום לפגיעה בנתונים, האם אתה בטוח שברצונך לעשות זאת?</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="515"/>
+        <location filename="../oscar/mainwindow.cpp" line="521"/>
         <source>OSCAR Reminder</source>
         <translation type="unfinished">תזכורת OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="515"/>
+        <location filename="../oscar/mainwindow.cpp" line="521"/>
         <source>Don&apos;t forget to place your datacard back in your CPAP device</source>
         <translation type="unfinished">אל תשכח להחזיר את כרטיס הנתונים שלך למכשיר ה-CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="755"/>
+        <location filename="../oscar/mainwindow.cpp" line="773"/>
         <source>There is a lockfile already present for this profile &apos;%1&apos;, claimed on &apos;%2&apos;.</source>
         <translation type="unfinished">קיים כבר קובץ נעילה עבור פרופיל זה &apos;%1&apos;, נטען בתאריך &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="756"/>
+        <location filename="../oscar/mainwindow.cpp" line="774"/>
         <source>You can only work with one instance of an individual OSCAR profile at a time.</source>
         <translation type="unfinished">ניתן לעבוד עם מופע אחד בלבד של פרופיל OSCAR אישי בכל פעם.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="757"/>
+        <location filename="../oscar/mainwindow.cpp" line="775"/>
         <source>If you are using cloud storage, make sure OSCAR is closed and syncing has completed first on the other computer before proceeding.</source>
         <translation type="unfinished">אם אתה משתמש באחסון ענן, ודא ש-OSCAR סגור וסנכרון הנתונים הושלם תחילה במחשב האחר לפני שממשיכים.</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="810"/>
+        <location filename="../oscar/mainwindow.cpp" line="828"/>
         <source>Loading profile &quot;%1&quot;...</source>
         <translation type="unfinished">טוען פרופיל &quot;%1&quot;...</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1542"/>
+        <location filename="../oscar/mainwindow.cpp" line="1559"/>
         <source>Chromebook file system detected, but no removable device found
 </source>
         <translation type="unfinished">זוהה מערכת קבצים של Chromebook, אך לא נמצא התקן נתיק
 </translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="1543"/>
+        <location filename="../oscar/mainwindow.cpp" line="1560"/>
         <source>You must share your SD card with Linux using the ChromeOS Files program</source>
         <translation type="unfinished">עליך לשתף את כרטיס ה-SD שלך עם Linux באמצעות תוכנית הקבצים של ChromeOS</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="3876"/>
+        <location filename="../oscar/mainwindow.cpp" line="3963"/>
         <source>Recompressing Session Files</source>
         <translation type="unfinished">דחיסה מחדש של קבצי הפעלה</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5320"/>
+        <location filename="../oscar/mainwindow.cpp" line="5401"/>
         <source>Please select a location for your zip other than the data card itself!</source>
         <translation type="unfinished">אנא בחר מיקום לקובץ ה-zip שאינו כרטיס הנתונים עצמו!</translation>
     </message>
     <message>
-        <location filename="../oscar/mainwindow.cpp" line="5369"/>
-        <location filename="../oscar/mainwindow.cpp" line="5421"/>
-        <location filename="../oscar/mainwindow.cpp" line="5755"/>
+        <location filename="../oscar/mainwindow.cpp" line="5450"/>
+        <location filename="../oscar/mainwindow.cpp" line="5502"/>
+        <location filename="../oscar/mainwindow.cpp" line="5836"/>
         <source>Unable to create zip!</source>
         <translation type="unfinished">לא ניתן ליצור קובץ zip!</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1511"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1574"/>
         <source>Are you sure you want to reset all your channel colors and settings to defaults?</source>
         <translation type="unfinished">האם אתה בטוח שברצונך לאפס את כל צבעי הערוצים וההגדרות לברירות המחדל?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1552"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1615"/>
         <source>Are you sure you want to reset all your oximetry settings to defaults?</source>
         <translation type="unfinished">האם אתה בטוח שברצונך לאפס את כל הגדרות האוקסימטריה לברירות המחדל?</translation>
     </message>
     <message>
-        <location filename="../oscar/preferencesdialog.cpp" line="1667"/>
+        <location filename="../oscar/preferencesdialog.cpp" line="1730"/>
         <source>Are you sure you want to reset all your waveform channel colors and settings to defaults?</source>
         <translation type="unfinished">האם אתה בטוח שברצונך לאפס את כל צבעי ערוצי הגלים וההגדרות לברירות המחדל?</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="44"/>
+        <location filename="../oscar/reports.cpp" line="45"/>
         <source>There are no graphs visible to print</source>
         <translation>אין גרפים נראים להדפסה</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="59"/>
+        <location filename="../oscar/reports.cpp" line="61"/>
         <source>Would you like to show bookmarked areas in this report?</source>
         <translation>האם ברצונך להראות אזורים מסומנים בדו&quot;ח הזה?</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="103"/>
+        <location filename="../oscar/reports.cpp" line="104"/>
         <source>Printing %1 Report</source>
         <translation>מדפיס דו&quot;ח %1</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="134"/>
+        <location filename="../oscar/reports.cpp" line="161"/>
         <source>%1 Report</source>
         <translation>דו&quot;ח %1</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="192"/>
+        <location filename="../oscar/reports.cpp" line="220"/>
         <source>: %1 hours, %2 minutes, %3 seconds
 </source>
         <translation>: %1 שעות, %2 דקות, %3 שניות
 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="247"/>
+        <location filename="../oscar/reports.cpp" line="275"/>
         <source>RDI	%1
 </source>
         <translation>RDI	%1\n</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="249"/>
+        <location filename="../oscar/reports.cpp" line="277"/>
         <source>AHI	%1
 </source>
         <translation>AHI	%1\n</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="281"/>
+        <location filename="../oscar/reports.cpp" line="311"/>
         <source>AI=%1 HI=%2 CAI=%3 </source>
         <translation>AI=%1 HI=%2 CAI=%3</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="290"/>
+        <location filename="../oscar/reports.cpp" line="320"/>
         <source>OHI=%1 CHI=%2 </source>
         <translation type="unfinished">OHI=%1 CHI=%2 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="291"/>
+        <location filename="../oscar/reports.cpp" line="321"/>
         <source>OAHI=%1 CAHI=%2 </source>
         <translation type="unfinished">OAHI=%1 CAHI=%2 </translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="297"/>
+        <location filename="../oscar/reports.cpp" line="327"/>
         <source>REI=%1 VSI=%2 FLI=%3 PB/CSR=%4%%</source>
         <translation>REI=%1 VSI=%2 FLI=%3 PB/CSR=%4%%</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="301"/>
+        <location filename="../oscar/reports.cpp" line="331"/>
         <source>UAI=%1 </source>
         <translation>UAI=%1</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="303"/>
+        <location filename="../oscar/reports.cpp" line="333"/>
         <source>NRI=%1 LKI=%2 EPI=%3</source>
         <translation>NRI=%1 LKI=%2 EPI=%3</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="306"/>
+        <location filename="../oscar/reports.cpp" line="336"/>
         <source>AI=%1 </source>
         <translation>AI=%1</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="382"/>
+        <location filename="../oscar/reports.cpp" line="414"/>
         <source>Reporting from %1 to %2</source>
         <translation>מדווח מ %1 עד %2</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="448"/>
+        <location filename="../oscar/reports.cpp" line="480"/>
         <source>Entire Day&apos;s Flow Waveform</source>
         <translation>צורת גל ליום שלם</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="450"/>
+        <location filename="../oscar/reports.cpp" line="482"/>
         <source>Current Selection</source>
         <translation type="unfinished">הבחירה הנוכחית</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="460"/>
+        <location filename="../oscar/reports.cpp" line="492"/>
         <source>Entire Day</source>
         <translation>יום שלם</translation>
     </message>
     <message>
-        <location filename="../oscar/reports.cpp" line="583"/>
+        <location filename="../oscar/htmlpages.cpp" line="96"/>
         <source>Page %1 of %2</source>
         <translation>דף %1 מתוך %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/htmlpages.cpp" line="96"/>
+        <source>Page %1</source>
+        <translation type="unfinished">עמוד %1</translation>
     </message>
     <message>
         <location filename="../oscar/welcome.cpp" line="440"/>
@@ -15941,52 +16781,52 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">לא יובאו עדיין נתוני אוקסימטריה.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="344"/>
+        <location filename="../oscar/statistics.cpp" line="346"/>
         <source>Permissive Mode</source>
         <translation type="unfinished">מצב מתירני</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="347"/>
+        <location filename="../oscar/statistics.cpp" line="349"/>
         <source>Total disabled sessions: %1, found in %2 days</source>
         <translation type="unfinished">סך הפגישות המושבתות: %1, נמצאו ב-%2 ימים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="349"/>
+        <location filename="../oscar/statistics.cpp" line="351"/>
         <source>Total disabled sessions: %1</source>
         <translation type="unfinished">סך הפגישות המושבתות: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="352"/>
+        <location filename="../oscar/statistics.cpp" line="354"/>
         <source>Duration of longest disabled session: %1 minutes, Total duration of all disabled sessions: %2 minutes.</source>
         <translation type="unfinished">משך הפגישה המושבתת הארוכה ביותר: %1 דקות, סך משך כל הפגישות המושבתות: %2 דקות.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="355"/>
+        <location filename="../oscar/statistics.cpp" line="357"/>
         <source>The reporting period is %1 days between %2 and %3</source>
         <translation type="unfinished">תקופת הדיווח היא %1 ימים בין %2 ל-%3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="365"/>
+        <location filename="../oscar/statistics.cpp" line="367"/>
         <source>Updating Statistics cache</source>
         <translation type="unfinished">מעדכן מטמון סטטיסטיקות</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1015"/>
+        <location filename="../oscar/statistics.cpp" line="1028"/>
         <source>Usage Statistics</source>
         <translation type="unfinished">סטטיסטיקות שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1259"/>
+        <location filename="../oscar/statistics.cpp" line="1272"/>
         <source>Everything</source>
         <translation>הכל</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2354"/>
+        <location filename="../oscar/statistics.cpp" line="2427"/>
         <source>Not available for all devices in this period</source>
         <translation type="unfinished">לא זמין עבור כל המכשירים בתקופה זו</translation>
     </message>
     <message>
-        <location filename="../oscar/overview.cpp" line="1155"/>
+        <location filename="../oscar/overview.cpp" line="1201"/>
         <source>Loading summaries</source>
         <translation type="unfinished">טוען סיכומים</translation>
     </message>
@@ -16170,7 +17010,7 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">בדוק עדכונים עבור OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/checkupdates.cpp" line="285"/>
+        <location filename="../oscar/checkupdates.cpp" line="286"/>
         <source>Unable to check for updates. Please try again later.</source>
         <translation type="unfinished">לא ניתן לבדוק עדכונים. אנא נסה שוב מאוחר יותר.</translation>
     </message>
@@ -16207,24 +17047,24 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">דף זה בשפות אחרות:</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3430"/>
-        <location filename="../oscar/overview.cpp" line="858"/>
+        <location filename="../oscar/daily.cpp" line="3475"/>
+        <location filename="../oscar/overview.cpp" line="904"/>
         <source>%1 Graphs</source>
         <translation type="unfinished">%1 גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3434"/>
-        <location filename="../oscar/overview.cpp" line="862"/>
+        <location filename="../oscar/daily.cpp" line="3479"/>
+        <location filename="../oscar/overview.cpp" line="908"/>
         <source>%1 of %2 Graphs</source>
         <translation type="unfinished">%1 מתוך %2 גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3471"/>
+        <location filename="../oscar/daily.cpp" line="3516"/>
         <source>%1 Event Types</source>
         <translation type="unfinished">%1 סוגי אירועים</translation>
     </message>
     <message>
-        <location filename="../oscar/daily.cpp" line="3475"/>
+        <location filename="../oscar/daily.cpp" line="3520"/>
         <source>%1 of %2 Event Types</source>
         <translation type="unfinished">%1 מתוך %2 סוגי אירועים</translation>
     </message>
@@ -16240,34 +17080,34 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">Prisma Smart</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
         <source>iPR</source>
         <translation type="unfinished">iPR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="905"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="960"/>
         <source>Resvent Exhale Pressure Relief</source>
         <translation type="unfinished">הקלת לחץ נשיפה של Resvent</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="912"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.cpp" line="967"/>
         <source>iPR Level</source>
         <translation type="unfinished">רמת iPR</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="120"/>
         <source>Resvent</source>
         <translation type="unfinished">Resvent</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="120"/>
         <source>iBreeze</source>
         <translation type="unfinished">iBreeze</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="129"/>
+        <location filename="../oscar/SleepLib/loader_plugins/resvent_loader.h" line="128"/>
         <source>IPR: </source>
         <translation type="unfinished">IPR: </translation>
     </message>
@@ -16291,8 +17131,8 @@ You may continue, but some data may be incomplete or incorrect.</source>
         <translation type="unfinished">ההתראה פגה בעוד %1 שניות.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="111"/>
-        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="112"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="141"/>
+        <location filename="../oscar/SleepLib/loader_plugins/bmc_loader.h" line="142"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.h" line="26"/>
         <location filename="../oscar/SleepLib/loader_plugins/bmcg3x_loader.h" line="27"/>
         <source>BMC</source>
@@ -16500,27 +17340,27 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">משקל: %1 ליברות</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="226"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="240"/>
         <source>Lowest pressure</source>
         <translation type="unfinished">הלחץ הנמוך ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="227"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="241"/>
         <source>Highest pressure</source>
         <translation type="unfinished">הלחץ הגבוה ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="228"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="242"/>
         <source>The middle of the night&apos;s pressures</source>
         <translation type="unfinished">אמצע הלחצים של הלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="229"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="243"/>
         <source>At or below this %1% of the time</source>
         <translation type="unfinished">בערך זה או מתחתיו %1% מהזמן</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gPressureChart.cpp" line="336"/>
+        <location filename="../oscar/Graphs/gPressureChart.cpp" line="352"/>
         <source>Peak Pressure</source>
         <translation type="unfinished">לחץ שיא</translation>
     </message>
@@ -16572,59 +17412,59 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">שינה לפי Watch</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="221"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="200"/>
         <source>Mask Leak Setting</source>
         <translation type="unfinished">הגדרת דליפת מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="222"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="201"/>
         <source>Theoretical mask leak at 12 cmH2O</source>
         <translation type="unfinished">דליפת מסכה תיאורטית ב-12 cmH2O</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="223"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="202"/>
         <source>Mask Leak</source>
         <translation type="unfinished">דליפת מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="234"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="236"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="213"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="215"/>
         <source>Comfort Control Plus</source>
         <translation type="unfinished">Comfort Control Plus</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="235"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="214"/>
         <source>Comfort Control Plus level</source>
         <translation type="unfinished">רמת Comfort Control Plus</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="246"/>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="248"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="225"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>Patient Circuit</source>
         <translation type="unfinished">מעגל מטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="247"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="226"/>
         <source>Patient circuit diameter</source>
         <translation type="unfinished">קוטר מעגל מטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="248"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="227"/>
         <source>mm</source>
         <translation type="unfinished">מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="254"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="233"/>
         <source>15 mm</source>
         <translation type="unfinished">15 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="255"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="234"/>
         <source>22 mm</source>
         <translation type="unfinished">22 מ&quot;מ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="940"/>
+        <location filename="../oscar/SleepLib/loader_plugins/sefam_loader.cpp" line="967"/>
         <source>Reading %1 card...</source>
         <translation type="unfinished">קורא כרטיס %1...</translation>
     </message>
@@ -17030,17 +17870,17 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         <translation type="unfinished">SoftPAP: </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="845"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="846"/>
         <source>unknown device</source>
         <translation type="unfinished">מכשיר לא ידוע</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1873"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1879"/>
         <source>OSCAR&apos;s backup of this device holds the nights from %1 on. Older nights cannot be restored from it.</source>
         <translation type="unfinished">הגיבוי של OSCAR למכשיר זה מכיל את הלילות החל מ-%1. לא ניתן לשחזר ממנו לילות ישנים יותר.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1910"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1916"/>
         <source>%n night(s) are not in OSCAR&apos;s backup of this device (%1) and will be missing after rebuilding.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -17048,7 +17888,7 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1914"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1920"/>
         <source>%n night(s) with detailed data are only in the summary data of the backup (%1). After rebuilding they will have no flow waveform, and pressure, leak and events only at low resolution.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -17056,282 +17896,282 @@ Dreem data must be formatted as a semicolon-delimited CSV file. Please ensure yo
         </translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1918"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1924"/>
         <source>Before rebuilding, import saved copies of the cards that hold these nights, so they are added to the backup.</source>
         <translation type="unfinished">לפני הבנייה מחדש, ייבא עותקים שמורים של הכרטיסים שמכילים לילות אלה, כדי שיתווספו לגיבוי.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1930"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
         <source>Falsification of a signal which stops event detection. e.g. change in position, coughing, speaking, swallowing etc.</source>
         <translation type="unfinished">עיוות של אות שעוצר את זיהוי האירועים, לדוגמה שינוי תנוחה, שיעול, דיבור, בליעה וכו&apos;.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1932"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1938"/>
         <source>Art</source>
         <extracomment>Displayname on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">Art</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1936"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1942"/>
         <source>Epoch flow limitation</source>
         <translation type="unfinished">מקטע זמן עם הגבלת זרימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1937"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
         <source>An epoch with flowlimitation.</source>
         <translation type="unfinished">מקטע זמן עם הגבלת זרימה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1943"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
         <source>Epoch Snore</source>
         <translation type="unfinished">מקטע זמן עם נחירה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1944"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
         <source>An epoch with snoring.</source>
         <translation type="unfinished">מקטע זמן עם נחירות.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1946"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
         <source>eSN</source>
         <extracomment>Displayname for &quot;epoch with snoring&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">eSN</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1949"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
         <source>Epoch mild Obstruction</source>
         <translation type="unfinished">מקטע זמן עם חסימה קלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1950"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
         <source>An epoch with mild obstruction.</source>
         <translation type="unfinished">מקטע זמן עם חסימה קלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1952"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
         <source>emO</source>
         <extracomment>Displayname for &quot;epoch with mild obstruction&quot; on the graph-legend - keep this short!</extracomment>
         <translation type="unfinished">emO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1955"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1961"/>
         <source>Epoch severe Obstruction</source>
         <translation type="unfinished">מקטע זמן עם חסימה חמורה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1956"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1962"/>
         <source>An epoch with severe obstruction.</source>
         <translation type="unfinished">מקטע זמן עם חסימה חמורה.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1958"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
         <source>esO</source>
         <extracomment>Displayname for &quot;epoch with severe Obstruction&quot; on the events-graph - keep this short!</extracomment>
         <translation type="unfinished">esO</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1964"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1970"/>
         <source>Relative respiratory minute volume (100 = reference value of the device)</source>
         <translation type="unfinished">נפח נשימה דקתי יחסי (100 = ערך הייחוס של המכשיר)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1994"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
         <source>Humid. Usage</source>
         <translation type="unfinished">שימוש במעשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1995"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
         <source>Percentage of time the humidifier was used (for the entire day)</source>
         <translation type="unfinished">אחוז הזמן שבו נעשה שימוש במעשיר הלחות (עבור היום כולו)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="1996"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
         <source>Humidifier Usage</source>
         <translation type="unfinished">שימוש במעשיר לחות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2000"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2002"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2008"/>
         <source>SoftPAP Lock</source>
         <translation type="unfinished">נעילת SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2001"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2007"/>
         <source>Shows if the SoftPAP setting can be changed</source>
         <translation type="unfinished">מציג אם ניתן לשנות את הגדרת SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2005"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2058"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
         <source>Available</source>
         <translation type="unfinished">זמין</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2006"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2012"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2065"/>
         <source>Locked</source>
         <translation type="unfinished">נעול</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2009"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2011"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
         <source>SoftPAP Level</source>
         <translation type="unfinished">רמת SoftPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2010"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
         <source>Breathing Relief Level</source>
         <translation type="unfinished">רמת הקלת נשימה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2015"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
         <source>Gentle</source>
         <translation type="unfinished">עדין</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2016"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
         <source>Normal</source>
         <translation type="unfinished">רגיל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2017"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2023"/>
         <source>Breathing relief with inhalation assistance</source>
         <translation type="unfinished">הקלת נשימה עם סיוע בשאיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2020"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2022"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2026"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2028"/>
         <source>Soft Start</source>
         <translation type="unfinished">התחלה רכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2021"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2027"/>
         <source>Soft Start (Ramp) Status</source>
         <translation type="unfinished">מצב התחלה רכה (רמפה)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2032"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2034"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
         <source>Pressure Rise</source>
         <translation type="unfinished">עליית לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2033"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
         <source>Speed of pressure increase</source>
         <translation type="unfinished">מהירות העלייה בלחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2035"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2041"/>
         <source>cmH2O/s</source>
         <translation type="unfinished">cmH2O/s</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2038"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2040"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
         <source>Masktest Pressure</source>
         <translation type="unfinished">לחץ בדיקת מסכה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2039"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
         <source>Pressure for the Masktest at startup</source>
         <translation type="unfinished">הלחץ לבדיקת המסכה בהפעלה</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2044"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2045"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2046"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2050"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2051"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2052"/>
         <source>Automatic Start</source>
         <translation type="unfinished">התחלה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2053"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2055"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2059"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2061"/>
         <source>Patient Information Menu</source>
         <translation type="unfinished">תפריט מידע למטופל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2054"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2060"/>
         <source>Shows if the patient menu is available</source>
         <translation type="unfinished">מציג אם תפריט המטופל זמין</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2062"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2064"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2068"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2070"/>
         <source>Therapy Diary</source>
         <translation type="unfinished">יומן טיפול</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2063"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2069"/>
         <source>Shows if the therapy diary is saved on the SD card</source>
         <translation type="unfinished">מציג אם יומן הטיפול נשמר בכרטיס ה-SD</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2071"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2073"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2079"/>
         <source>Automatic Storage</source>
         <translation type="unfinished">שמירה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2072"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
         <source>Shows which information is automatically saved to the SD card after each session</source>
         <translation type="unfinished">מציג איזה מידע נשמר אוטומטית בכרטיס ה-SD לאחר כל הפעלה</translation>
     </message>
     <message>
         <location filename="../oscar/Graphs/gUsageChart.cpp" line="134"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2076"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2086"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
         <location filename="../oscar/overviewstats.cpp" line="97"/>
         <source>Compliance</source>
         <translation type="unfinished">היענות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2077"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
         <source>Compliance + efficacy</source>
         <translation type="unfinished">היענות + יעילות</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2078"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2084"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2094"/>
         <source>Detailed signal data</source>
         <translation type="unfinished">נתוני אות מפורטים</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2081"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2083"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2087"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2089"/>
         <source>Manual Storage</source>
         <translation type="unfinished">שמירה ידנית</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2082"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2088"/>
         <source>Shows which information is saved to the SD card by holding down the Info key</source>
         <translation type="unfinished">מציג איזה מידע נשמר בכרטיס ה-SD בלחיצה ממושכת על מקש Info</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2091"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2093"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
         <source>Total usage time</source>
         <translation type="unfinished">זמן שימוש כולל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2092"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
         <source>Total usage time of this device by you (at import)</source>
         <translation type="unfinished">זמן השימוש הכולל שלך במכשיר זה (בעת הייבוא)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2097"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2099"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2103"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
         <source>Total therapy time</source>
         <translation type="unfinished">זמן טיפול כולל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2098"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2104"/>
         <source>Total therapy time of this device by you (at import)</source>
         <translation type="unfinished">זמן הטיפול הכולל שלך במכשיר זה (בעת הייבוא)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2105"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2109"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2111"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2115"/>
         <source>Total humidifier time</source>
         <extracomment>Name
 ----------
@@ -17339,15 +18179,15 @@ Displayname</extracomment>
         <translation type="unfinished">זמן מעשיר לחות כולל</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2107"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2113"/>
         <source>Total usage time of the humidifier by you (at import)</source>
         <extracomment>Explanation</extracomment>
         <translation type="unfinished">זמן השימוש הכולל שלך במעשיר הלחות (בעת הייבוא)</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2115"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2116"/>
-        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2117"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2121"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2122"/>
+        <location filename="../oscar/SleepLib/loader_plugins/weinmann_loader.cpp" line="2123"/>
         <source>Firmware Version</source>
         <translation type="unfinished">גרסת קושחה</translation>
     </message>
@@ -17467,6 +18307,272 @@ Displayname</extracomment>
         <location filename="../oscar/SleepLib/loader_plugins/icon_loader.cpp" line="1018"/>
         <source>Humidifier setting</source>
         <translation type="unfinished">הגדרת מעשיר לחות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="113"/>
+        <source>%1: the header can&apos;t be read (%2).</source>
+        <translation type="unfinished">%1: לא ניתן לקרוא את הכותרת (%2).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="119"/>
+        <source>Could not create the folder %1.</source>
+        <translation type="unfinished">לא ניתן ליצור את התיקייה %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="124"/>
+        <source>%1: could not copy %2.</source>
+        <translation type="unfinished">%1: לא ניתן להעתיק את %2.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="128"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="155"/>
+        <source>%1: the recording contains no usable samples.</source>
+        <translation type="unfinished">%1: ההקלטה אינה מכילה דגימות שמישות.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="167"/>
+        <source>%1: the session could not be added.</source>
+        <translation type="unfinished">%1: לא ניתן להוסיף את הסשן.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="172"/>
+        <source>%1: that night already has another oximeter&apos;s recording.</source>
+        <translation type="unfinished">‏%1: ללילה הזה כבר יש הקלטה של אוקסימטר אחר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_import.cpp" line="176"/>
+        <source>%1: the recording could not be saved.</source>
+        <translation type="unfinished">‏%1: לא ניתן היה לשמור את ההקלטה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="100"/>
+        <source>header too short (%1 bytes)</source>
+        <translation type="unfinished">הכותרת קצרה מדי (%1 בתים)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="103"/>
+        <source>no start time in the header</source>
+        <translation type="unfinished">אין שעת התחלה בכותרת</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="111"/>
+        <source>unreadable record layout in the header</source>
+        <translation type="unfinished">מבנה רשומה בלתי קריא בכותרת</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="112"/>
+        <source>header too short for %1 signals</source>
+        <translation type="unfinished">הכותרת קצרה מדי עבור %1 אותות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="128"/>
+        <source>unreadable signal description in the header</source>
+        <translation type="unfinished">תיאור אות בלתי קריא בכותרת</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="140"/>
+        <source>no header (.HD) in %1</source>
+        <translation type="unfinished">אין כותרת (‎.HD) ב-%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
+        <source>no segments (.SEG)</source>
+        <translation type="unfinished">אין מקטעים (‎.SEG)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_reader.cpp" line="195"/>
+        <source>no readable records</source>
+        <translation type="unfinished">אין רשומות קריאות</translation>
+    </message>
+</context>
+<context>
+    <name>RS01ClockSetter</name>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="175"/>
+        <source>setting the clock is not available on this system</source>
+        <translation type="unfinished">כיוון השעון אינו זמין במערכת זו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="176"/>
+        <source>the RS01 was not found on USB (switch it on before plugging in the cable)</source>
+        <translation type="unfinished">ה-RS01 לא נמצא ב-USB (יש להדליק אותו לפני חיבור הכבל)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="177"/>
+        <source>OSCAR needs your permission to use the RS01&apos;s USB connection</source>
+        <translation type="unfinished">OSCAR זקוק להרשאתך כדי להשתמש בחיבור ה-USB של ה-RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="178"/>
+        <source>the RS01 could not be opened (another program may be using it)</source>
+        <translation type="unfinished">לא ניתן היה לפתוח את ה-RS01 (ייתכן שתוכנה אחרת משתמשת בו)</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="179"/>
+        <source>the device did not answer as an RS01</source>
+        <translation type="unfinished">ההתקן לא הגיב כ-RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="180"/>
+        <source>the RS01 did not answer</source>
+        <translation type="unfinished">ה-RS01 לא הגיב</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="181"/>
+        <source>the RS01 did not confirm the new time</source>
+        <translation type="unfinished">ה-RS01 לא אישר את השעה החדשה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/loader_plugins/rs01_clocksetter.cpp" line="182"/>
+        <source>the computer&apos;s date is outside the years the RS01 keeps (2000–2127)</source>
+        <translation type="unfinished">התאריך במחשב מחוץ לטווח השנים שה-RS01 שומר (2000–2127)</translation>
+    </message>
+</context>
+<context>
+    <name>RS01Page</name>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="69"/>
+        <source>Recording</source>
+        <translation type="unfinished">הקלטה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="69"/>
+        <source>Status</source>
+        <translation type="unfinished">מצב</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="75"/>
+        <source>Choose folder…</source>
+        <translation type="unfinished">בחירת תיקייה…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="77"/>
+        <source>A folder with the device&apos;s recordings (MMDDhhmm folders), or the device itself</source>
+        <translation type="unfinished">תיקייה עם ההקלטות של המכשיר (תיקיות MMDDhhmm), או המכשיר עצמו</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="79"/>
+        <source>Set the RS01&apos;s clock</source>
+        <translation type="unfinished">כיוון השעון של RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="81"/>
+        <source>Sets the RS01&apos;s clock to this computer&apos;s time, over its USB cable. Recordings already made keep the time they were made at.</source>
+        <translation type="unfinished">מכוון את השעון של RS01 לשעה של מחשב זה, דרך כבל ה-USB שלו. הקלטות שכבר בוצעו שומרות על השעה שבה הוקלטו.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="85"/>
+        <source>Allow OSCAR to use the RS01</source>
+        <translation type="unfinished">לאפשר ל-OSCAR להשתמש ב-RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="121"/>
+        <source>The device is mounted with write access. macOS may then write its own files to it, and the device damages its recordings after that. Unplugging is not enough: unmount it and mount it read-only in Terminal, then press Choose folder…:</source>
+        <translation type="unfinished">המכשיר מעוגן עם הרשאת כתיבה. במצב זה macOS עלולה לכתוב אליו קבצים משלה, ולאחר מכן המכשיר פוגע בהקלטות שלו. ניתוק הכבל אינו מספיק: יש לבטל את העיגון שלו ולעגן אותו לקריאה בלבד ב-Terminal, ואז ללחוץ על בחירת תיקייה…:</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="125"/>
+        <source>OSCAR itself never writes to the device.</source>
+        <translation type="unfinished">OSCAR עצמו לעולם אינו כותב למכשיר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="130"/>
+        <source>The RS01&apos;s clock was set to %1.</source>
+        <translation type="unfinished">השעון של RS01 כוון ל-%1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="132"/>
+        <source>The clock was not set: %1.</source>
+        <translation type="unfinished">השעון לא כוון: %1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="140"/>
+        <source>Setting the clock…</source>
+        <translation type="unfinished">מכוון את השעון…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="149"/>
+        <source>Waiting for your password...</source>
+        <translation type="unfinished">ממתין לסיסמה שלך...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="162"/>
+        <source>Not changed: the password prompt was cancelled.</source>
+        <translation type="unfinished">לא שונה: בקשת הסיסמה בוטלה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="163"/>
+        <source>The permission could not be set up (%1).</source>
+        <translation type="unfinished">לא ניתן היה להגדיר את ההרשאה (%1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="164"/>
+        <source>exit code %1</source>
+        <translation type="unfinished">קוד יציאה %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="218"/>
+        <source>Plug the RS01 in (switched on before the cable): OSCAR lists its recordings when its disk appears. Or choose a folder with a copy of its recordings.</source>
+        <translation type="unfinished">חברו את RS01 (כשהוא מופעל לפני חיבור הכבל): OSCAR יציג את ההקלטות שלו כשהדיסק שלו יופיע. לחלופין, בחרו תיקייה עם עותק של ההקלטות שלו.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="233"/>
+        <source>RS01 recordings</source>
+        <translation type="unfinished">הקלטות RS01</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="252"/>
+        <source>the header can&apos;t be read</source>
+        <translation type="unfinished">לא ניתן לקרוא את הכותרת</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="256"/>
+        <source>%1, %2</source>
+        <translation type="unfinished">%1, %2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="260"/>
+        <location filename="../oscar/rs01page.cpp" line="301"/>
+        <location filename="../oscar/tests/rs01importtests.cpp" line="229"/>
+        <source>already in OSCAR</source>
+        <translation type="unfinished">כבר נמצא ב-OSCAR</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../oscar/rs01page.cpp" line="264"/>
+        <source>%n recording(s) in %1. Tick the ones to import.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="265"/>
+        <source>No RS01 recordings in %1.</source>
+        <translation type="unfinished">אין הקלטות RS01 ב-%1.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="289"/>
+        <source>importing…</source>
+        <translation type="unfinished">מייבא…</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="297"/>
+        <source>imported</source>
+        <translation type="unfinished">יובא</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="314"/>
+        <source>Imported %1, failed %2: see the list.</source>
+        <translation type="unfinished">יובאו %1, נכשלו %2: ראו את הרשימה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/rs01page.cpp" line="315"/>
+        <source>Imported %1.</source>
+        <translation type="unfinished">יובאו %1.</translation>
     </message>
 </context>
 <context>
@@ -18533,10 +19639,12 @@ Create it?</source>
     <name>RestoreDialog</name>
     <message>
         <location filename="../oscar/restoredialog.ui" line="14"/>
-        <location filename="../oscar/restoredialog.cpp" line="413"/>
-        <location filename="../oscar/restoredialog.cpp" line="588"/>
-        <location filename="../oscar/restoredialog.cpp" line="598"/>
-        <location filename="../oscar/restoredialog.cpp" line="613"/>
+        <location filename="../oscar/restoredialog.cpp" line="425"/>
+        <location filename="../oscar/restoredialog.cpp" line="602"/>
+        <location filename="../oscar/restoredialog.cpp" line="612"/>
+        <location filename="../oscar/restoredialog.cpp" line="627"/>
+        <location filename="../oscar/restoredialog.cpp" line="704"/>
+        <location filename="../oscar/restoredialog.cpp" line="720"/>
         <source>Restore Profile</source>
         <translation type="unfinished">שחזור פרופיל</translation>
     </message>
@@ -18656,8 +19764,8 @@ Create it?</source>
     </message>
     <message>
         <location filename="../oscar/restoredialog.ui" line="432"/>
-        <location filename="../oscar/restoredialog.cpp" line="749"/>
-        <location filename="../oscar/restoredialog.cpp" line="791"/>
+        <location filename="../oscar/restoredialog.cpp" line="780"/>
+        <location filename="../oscar/restoredialog.cpp" line="830"/>
         <source>Cancel</source>
         <translation type="unfinished">בטל</translation>
     </message>
@@ -18682,138 +19790,138 @@ Create it?</source>
         <translation type="unfinished">שחזר</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="58"/>
+        <location filename="../oscar/restoredialog.cpp" line="59"/>
         <source>Cancelling...</source>
         <translation type="unfinished">מבטל...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="120"/>
+        <location filename="../oscar/restoredialog.cpp" line="132"/>
         <source>Partial (date range)</source>
         <translation type="unfinished">חלקי (טווח תאריכים)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="128"/>
+        <location filename="../oscar/restoredialog.cpp" line="140"/>
         <source>(not recorded)</source>
         <translation type="unfinished">(לא הוקלט)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="131"/>
+        <location filename="../oscar/restoredialog.cpp" line="143"/>
         <source>Full export</source>
         <translation type="unfinished">ייצוא מלא</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="132"/>
+        <location filename="../oscar/restoredialog.cpp" line="144"/>
         <source>All dates</source>
         <translation type="unfinished">כל התאריכים</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="135"/>
+        <location filename="../oscar/restoredialog.cpp" line="147"/>
         <source>Yes</source>
         <translation type="unfinished">כן</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="135"/>
+        <location filename="../oscar/restoredialog.cpp" line="147"/>
         <source>No</source>
         <translation type="unfinished">לא</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="258"/>
-        <location filename="../oscar/restoredialog.cpp" line="682"/>
+        <location filename="../oscar/restoredialog.cpp" line="270"/>
+        <location filename="../oscar/restoredialog.cpp" line="696"/>
         <source>Profile name cannot be empty.</source>
         <translation type="unfinished">שם הפרופיל אינו יכול להיות ריק.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="295"/>
+        <location filename="../oscar/restoredialog.cpp" line="307"/>
         <source>Rename — import as &quot;%1&quot;</source>
         <translation type="unfinished">שנה שם — ייבא בשם &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="314"/>
+        <location filename="../oscar/restoredialog.cpp" line="326"/>
         <source>A profile named &quot;%1&quot; already exists. Select a resolution option.</source>
         <translation type="unfinished">פרופיל בשם &quot;%1&quot; כבר קיים. בחר אפשרות פתרון.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="316"/>
+        <location filename="../oscar/restoredialog.cpp" line="328"/>
         <source>Package validated successfully.</source>
         <translation type="unfinished">החבילה אומתה בהצלחה.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="323"/>
+        <location filename="../oscar/restoredialog.cpp" line="335"/>
         <source>WARNING: SD card images in profile will be deleted and replaced by those in the backup file.</source>
         <translation type="unfinished">אזהרה: תמונות כרטיס SD בפרופיל יימחקו ויוחלפו בתמונות מקובץ הגיבוי.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="393"/>
+        <location filename="../oscar/restoredialog.cpp" line="405"/>
         <source>Detected: %1</source>
         <translation type="unfinished">זוהה: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="396"/>
+        <location filename="../oscar/restoredialog.cpp" line="408"/>
         <source>Proton Drive links require manual download</source>
         <translation type="unfinished">קישורי Proton Drive דורשים הורדה ידנית</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="399"/>
+        <location filename="../oscar/restoredialog.cpp" line="411"/>
         <source>Unrecognized service — you may need to download the file manually</source>
         <translation type="unfinished">שירות לא מזוהה — ייתכן שתצטרך להוריד את הקובץ באופן ידני</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="414"/>
+        <location filename="../oscar/restoredialog.cpp" line="426"/>
         <source>The URL you entered is not valid.</source>
         <translation type="unfinished">כתובת ה-URL שהזנת אינה חוקית.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="440"/>
+        <location filename="../oscar/restoredialog.cpp" line="453"/>
         <source>Downloading from %1...</source>
         <translation type="unfinished">מוריד מ-%1...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="462"/>
+        <location filename="../oscar/restoredialog.cpp" line="475"/>
         <source>Downloading... (%1 / %2)</source>
         <translation type="unfinished">מוריד... (%1 / %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="472"/>
+        <location filename="../oscar/restoredialog.cpp" line="485"/>
         <source>Downloading... (%1 received)</source>
         <translation type="unfinished">מוריד... (%1 התקבל)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="481"/>
+        <location filename="../oscar/restoredialog.cpp" line="494"/>
         <source>Download complete. Validating...</source>
         <translation type="unfinished">ההורדה הושלמה. מאמת...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="499"/>
+        <location filename="../oscar/restoredialog.cpp" line="513"/>
         <source>Download failed.</source>
         <translation type="unfinished">ההורדה נכשלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="501"/>
+        <location filename="../oscar/restoredialog.cpp" line="515"/>
         <source>Download Failed</source>
         <translation type="unfinished">ההורדה נכשלה</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="518"/>
+        <location filename="../oscar/restoredialog.cpp" line="532"/>
         <source>Open Backup Package</source>
         <translation type="unfinished">פתח חבילת גיבוי</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="520"/>
+        <location filename="../oscar/restoredialog.cpp" line="534"/>
         <source>OSCAR Backup Files (*.oscar);;All Files (*)</source>
         <translation type="unfinished">קובצי גיבוי של OSCAR‏ (*.oscar);;כל הקבצים (*)</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="554"/>
+        <location filename="../oscar/restoredialog.cpp" line="568"/>
         <source>Validating...</source>
         <translation type="unfinished">מאמת...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="587"/>
+        <location filename="../oscar/restoredialog.cpp" line="601"/>
         <source>Validation failed: %1</source>
         <translation type="unfinished">האימות נכשל: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="589"/>
+        <location filename="../oscar/restoredialog.cpp" line="603"/>
         <source>The selected file is not a valid backup package.
 
 %1</source>
@@ -18822,12 +19930,12 @@ Create it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="597"/>
+        <location filename="../oscar/restoredialog.cpp" line="611"/>
         <source>Incompatible: %1</source>
         <translation type="unfinished">אינו תואם: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="599"/>
+        <location filename="../oscar/restoredialog.cpp" line="613"/>
         <source>This backup cannot be restored.
 
 %1</source>
@@ -18836,7 +19944,7 @@ Create it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="614"/>
+        <location filename="../oscar/restoredialog.cpp" line="628"/>
         <source>This backup was created with an older database schema (v%1; current is v%2).
 
 Your sleep session data will be fully restored. Some settings or report configurations may not be restored and will be regenerated by OSCAR on first use.
@@ -18849,12 +19957,26 @@ Click Validate to continue.</source>
 לחץ על אמת כדי להמשיך.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="709"/>
+        <location filename="../oscar/restoredialog.cpp" line="705"/>
+        <source>Please choose a different profile name.
+
+%1</source>
+        <translation type="unfinished">אנא בחר שם פרופיל אחר.
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="721"/>
+        <source>The profile &quot;%1&quot; is open. Open a different profile (or close this one) before replacing it, or choose Rename.</source>
+        <translation type="unfinished">הפרופיל &quot;%1&quot; פתוח. פתח פרופיל אחר (או סגור את הפרופיל הזה) לפני החלפתו, או בחר &apos;שנה שם&apos;.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="740"/>
         <source>Confirm Replace — Backup Data Will Be Deleted</source>
         <translation type="unfinished">אשר החלפה — נתוני גיבוי יימחקו</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="710"/>
+        <location filename="../oscar/restoredialog.cpp" line="741"/>
         <source>WARNING: The existing profile &quot;%1&quot; contains a Backup directory that holds CPAP backup data.
 
 Because this restore package includes SD card data, the entire profile directory — including all CPAP backup data — will be permanently deleted and replaced.
@@ -18867,12 +19989,12 @@ This cannot be undone. Are you sure you want to continue?</source>
 לא ניתן לבטל פעולה זו. האם אתה בטוח שברצונך להמשיך?</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="719"/>
+        <location filename="../oscar/restoredialog.cpp" line="750"/>
         <source>Confirm Replace</source>
         <translation type="unfinished">אשר החלפה</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="720"/>
+        <location filename="../oscar/restoredialog.cpp" line="751"/>
         <source>This will permanently delete the existing profile and all its data.
 
 Are you sure you want to replace it?</source>
@@ -18881,42 +20003,52 @@ Are you sure you want to replace it?</source>
 האם אתה בטוח שברצונך להחליפו?</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="752"/>
+        <location filename="../oscar/restoredialog.cpp" line="783"/>
         <source>Starting restore...</source>
         <translation type="unfinished">מתחיל שחזור...</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="768"/>
+        <location filename="../oscar/restoredialog.cpp" line="799"/>
         <source>Restore complete.</source>
         <translation type="unfinished">השחזור הושלם.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="780"/>
+        <location filename="../oscar/restoredialog.cpp" line="813"/>
+        <location filename="../oscar/restoredialog.cpp" line="816"/>
         <source>Restore Complete</source>
         <translation type="unfinished">השחזור הושלם</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="781"/>
+        <location filename="../oscar/restoredialog.cpp" line="814"/>
         <source>Profile &quot;%1&quot; restored successfully.</source>
         <translation type="unfinished">הפרופיל &quot;%1&quot; שוחזר בהצלחה.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="796"/>
+        <location filename="../oscar/restoredialog.cpp" line="817"/>
+        <source>Profile &quot;%1&quot; was restored, but its SD card data could not be copied. Any files the profile folder already had were left unchanged.
+
+%2</source>
+        <translation type="unfinished">הפרופיל &quot;%1&quot; שוחזר, אך לא ניתן היה להעתיק את נתוני כרטיס ה-SD שלו. קבצים שכבר היו בתיקיית הפרופיל נותרו ללא שינוי.
+
+%2</translation>
+    </message>
+    <message>
+        <location filename="../oscar/restoredialog.cpp" line="835"/>
         <source>Restore cancelled.</source>
         <translation type="unfinished">השחזור בוטל.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="798"/>
+        <location filename="../oscar/restoredialog.cpp" line="837"/>
         <source>Restore failed.</source>
         <translation type="unfinished">השחזור נכשל.</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="799"/>
+        <location filename="../oscar/restoredialog.cpp" line="838"/>
         <source>Restore Failed</source>
         <translation type="unfinished">השחזור נכשל</translation>
     </message>
     <message>
-        <location filename="../oscar/restoredialog.cpp" line="800"/>
+        <location filename="../oscar/restoredialog.cpp" line="839"/>
         <source>The restore could not be completed. The database was not modified.
 
 %1</source>
@@ -19619,45 +20751,65 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">פשט את שם הקובץ</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="184"/>
+        <location filename="../oscar/sharedialog.ui" line="186"/>
+        <source>Each device&apos;s serial number is replaced with a random value. Untick this if the person helping you needs the real serial number, or will import your data card into the restored profile: with replaced numbers the card is imported as a second device.</source>
+        <translation type="unfinished">המספר הסידורי של כל מכשיר מוחלף בערך אקראי. בטל את הסימון אם מי שעוזר לך זקוק למספר הסידורי האמיתי, או אם הוא ייבא את כרטיס הנתונים שלך לפרופיל המשוחזר: עם מספרים מוחלפים, הכרטיס ייובא כמכשיר נוסף.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="189"/>
+        <source>Replace device serial numbers</source>
+        <translation type="unfinished">החלף את המספרים הסידוריים של המכשירים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="199"/>
+        <source>Leaves your journal (notes, bookmarks, weight) out of the file. Notes are shared exactly as you wrote them, so tick this if they hold anything the recipient does not need to see.</source>
+        <translation type="unfinished">משמיט מהקובץ את היומן שלך (הערות, סימניות, משקל). ההערות משותפות בדיוק כפי שכתבת אותן, לכן סמן אפשרות זו אם הן מכילות מידע שהנמען אינו צריך לראות.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="202"/>
+        <source>Exclude the journal</source>
+        <translation type="unfinished">אל תכלול את היומן</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.ui" line="212"/>
         <source>Destination</source>
         <translation type="unfinished">יעד</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="193"/>
+        <location filename="../oscar/sharedialog.ui" line="221"/>
         <source>Share via:</source>
         <translation type="unfinished">שתף באמצעות:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="221"/>
+        <location filename="../oscar/sharedialog.ui" line="249"/>
         <source>Directory:</source>
         <translation type="unfinished">ספרייה:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="231"/>
+        <location filename="../oscar/sharedialog.ui" line="259"/>
         <source>Browse...</source>
         <translation type="unfinished">עיון...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="238"/>
+        <location filename="../oscar/sharedialog.ui" line="266"/>
         <source>File:</source>
         <translation type="unfinished">קובץ:</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="248"/>
+        <location filename="../oscar/sharedialog.ui" line="276"/>
         <location filename="../oscar/sharedialog.cpp" line="257"/>
         <source>(select a directory first)</source>
         <translation type="unfinished">(בחר תיקייה תחילה)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="263"/>
+        <location filename="../oscar/sharedialog.ui" line="291"/>
         <source>Not signed in to Dropbox.</source>
         <translation type="unfinished">לא מחובר ל-Dropbox.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="286"/>
-        <location filename="../oscar/sharedialog.ui" line="327"/>
-        <location filename="../oscar/sharedialog.ui" line="368"/>
+        <location filename="../oscar/sharedialog.ui" line="314"/>
+        <location filename="../oscar/sharedialog.ui" line="355"/>
+        <location filename="../oscar/sharedialog.ui" line="396"/>
         <location filename="../oscar/sharedialog.cpp" line="296"/>
         <location filename="../oscar/sharedialog.cpp" line="307"/>
         <location filename="../oscar/sharedialog.cpp" line="318"/>
@@ -19665,32 +20817,32 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">התחברות...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="304"/>
+        <location filename="../oscar/sharedialog.ui" line="332"/>
         <source>Not signed in to Google Drive.</source>
         <translation type="unfinished">לא מחובר ל-Google Drive.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="345"/>
+        <location filename="../oscar/sharedialog.ui" line="373"/>
         <source>Not signed in to OneDrive.</source>
         <translation type="unfinished">לא מחובר ל-OneDrive.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="410"/>
+        <location filename="../oscar/sharedialog.ui" line="438"/>
         <source>Share link will appear here after upload</source>
         <translation type="unfinished">קישור השיתוף יופיע כאן לאחר ההעלאה</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="420"/>
+        <location filename="../oscar/sharedialog.ui" line="448"/>
         <source>Copy Link</source>
         <translation type="unfinished">העתק קישור</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="435"/>
+        <location filename="../oscar/sharedialog.ui" line="463"/>
         <source>Open Containing Folder</source>
         <translation type="unfinished">פתח תיקייה מכילה</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="458"/>
+        <location filename="../oscar/sharedialog.ui" line="486"/>
         <location filename="../oscar/sharedialog.cpp" line="342"/>
         <location filename="../oscar/sharedialog.cpp" line="346"/>
         <location filename="../oscar/sharedialog.cpp" line="350"/>
@@ -19698,8 +20850,8 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">שיתוף</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.ui" line="468"/>
-        <location filename="../oscar/sharedialog.cpp" line="491"/>
+        <location filename="../oscar/sharedialog.ui" line="496"/>
+        <location filename="../oscar/sharedialog.cpp" line="511"/>
         <source>Cancel</source>
         <translation type="unfinished">בטל</translation>
     </message>
@@ -19742,7 +20894,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="294"/>
-        <location filename="../oscar/sharedialog.cpp" line="701"/>
+        <location filename="../oscar/sharedialog.cpp" line="724"/>
         <source>Signed in to Dropbox.</source>
         <translation type="unfinished">מחובר ל-Dropbox.</translation>
     </message>
@@ -19753,7 +20905,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="305"/>
-        <location filename="../oscar/sharedialog.cpp" line="854"/>
+        <location filename="../oscar/sharedialog.cpp" line="877"/>
         <source>Signed in to Google Drive.</source>
         <translation type="unfinished">מחובר ל-Google Drive.</translation>
     </message>
@@ -19764,7 +20916,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
     </message>
     <message>
         <location filename="../oscar/sharedialog.cpp" line="316"/>
-        <location filename="../oscar/sharedialog.cpp" line="877"/>
+        <location filename="../oscar/sharedialog.cpp" line="900"/>
         <source>Signed in to OneDrive.</source>
         <translation type="unfinished">מחובר ל-OneDrive.</translation>
     </message>
@@ -19779,17 +20931,51 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
         <translation type="unfinished">צור קובץ</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="429"/>
+        <location filename="../oscar/sharedialog.cpp" line="427"/>
+        <source>The file contains session data, events, and machine settings for the selected date range</source>
+        <translation type="unfinished">הקובץ מכיל נתוני הפעלות, אירועים והגדרות מכשיר עבור טווח התאריכים שנבחר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="428"/>
+        <source>Personal information (name, date of birth, contact and doctor details, folder paths) is removed, and the profile is given a neutral name</source>
+        <translation type="unfinished">מידע אישי (שם, תאריך לידה, פרטי קשר ופרטי הרופא, נתיבי תיקיות) מוסר, והפרופיל מקבל שם ניטרלי</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="430"/>
+        <source>Device serial numbers are replaced with random values</source>
+        <translation type="unfinished">המספרים הסידוריים של המכשירים מוחלפים בערכים אקראיים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="431"/>
+        <source>Device serial numbers are included</source>
+        <translation type="unfinished">המספרים הסידוריים של המכשירים כלולים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="433"/>
+        <source>Your journal (notes, bookmarks, weight) is included. Notes are shared exactly as you wrote them</source>
+        <translation type="unfinished">היומן שלך (הערות, סימניות, משקל) כלול. ההערות משותפות בדיוק כפי שכתבת אותן</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="437"/>
+        <source>You are about to share a file containing your sleep therapy data.</source>
+        <translation type="unfinished">אתה עומד לשתף קובץ המכיל את נתוני טיפול השינה שלך.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="441"/>
+        <source>Make sure you trust the recipient before sharing this data.</source>
+        <translation type="unfinished">ודא שאתה סומך על הנמען לפני שיתוף נתונים אלה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/sharedialog.cpp" line="453"/>
         <source>Sharing Medical Data</source>
         <translation type="unfinished">שיתוף נתונים רפואיים</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="434"/>
+        <location filename="../oscar/sharedialog.cpp" line="458"/>
         <source>&lt;b&gt;Important: You are sharing medical data&lt;/b&gt;</source>
         <translation type="unfinished">&lt;b&gt;חשוב: אתה משתף נתונים רפואיים&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="438"/>
         <source>You are about to share a file containing your sleep therapy data.
 
 • The file contains session data, events, and machine settings
@@ -19797,7 +20983,7 @@ Common tables: daily_summaries, session_summaries, sessions, machines, session_s
 • Personal information (name, DOB, contact details) will be removed
 
 Make sure you trust the recipient before sharing this data.</source>
-        <translation type="unfinished">אתה עומד לשתף קובץ המכיל את נתוני טיפול השינה שלך.
+        <translation type="obsolete">אתה עומד לשתף קובץ המכיל את נתוני טיפול השינה שלך.
 
 • הקובץ מכיל נתוני סשן, אירועים והגדרות מכשיר
   עבור טווח התאריכים שנבחר
@@ -19806,87 +20992,87 @@ Make sure you trust the recipient before sharing this data.</source>
 וודא שאתה סומך על הנמען לפני שיתוף נתונים אלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="448"/>
+        <location filename="../oscar/sharedialog.cpp" line="466"/>
         <source>I understand this data will be shared with another person</source>
         <translation type="unfinished">אני מבין שנתונים אלה ישותפו עם אדם אחר</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="454"/>
+        <location filename="../oscar/sharedialog.cpp" line="472"/>
         <source>Continue</source>
         <translation type="unfinished">המשך</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="606"/>
+        <location filename="../oscar/sharedialog.cpp" line="626"/>
         <source>Select Output Directory</source>
         <translation type="unfinished">בחר תיקיית פלט</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="623"/>
-        <location filename="../oscar/sharedialog.cpp" line="645"/>
+        <location filename="../oscar/sharedialog.cpp" line="643"/>
+        <location filename="../oscar/sharedialog.cpp" line="665"/>
         <source>Share Profile</source>
         <translation type="unfinished">שתף פרופיל</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="623"/>
+        <location filename="../oscar/sharedialog.cpp" line="643"/>
         <source>No profile selected.</source>
         <translation type="unfinished">לא נבחר פרופיל.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="634"/>
+        <location filename="../oscar/sharedialog.cpp" line="654"/>
         <source>Creating file...</source>
         <translation type="unfinished">יוצר קובץ...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="646"/>
+        <location filename="../oscar/sharedialog.cpp" line="666"/>
         <source>Please select an output directory.</source>
         <translation type="unfinished">אנא בחר תיקיית פלט.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="691"/>
-        <location filename="../oscar/sharedialog.cpp" line="844"/>
+        <location filename="../oscar/sharedialog.cpp" line="714"/>
         <location filename="../oscar/sharedialog.cpp" line="867"/>
+        <location filename="../oscar/sharedialog.cpp" line="890"/>
         <source>Opening browser for sign in...</source>
         <translation type="unfinished">פותח דפדפן לכניסה...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="703"/>
+        <location filename="../oscar/sharedialog.cpp" line="726"/>
         <source>Dropbox sign in failed.</source>
         <translation type="unfinished">הכניסה ל-Dropbox נכשלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="732"/>
+        <location filename="../oscar/sharedialog.cpp" line="755"/>
         <source>File created: %1  (%2)</source>
         <translation type="unfinished">הקובץ נוצר: %1  (%2)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="736"/>
-        <location filename="../oscar/sharedialog.cpp" line="801"/>
+        <location filename="../oscar/sharedialog.cpp" line="759"/>
+        <location filename="../oscar/sharedialog.cpp" line="824"/>
         <source>Close</source>
         <translation type="unfinished">סגור</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="742"/>
+        <location filename="../oscar/sharedialog.cpp" line="765"/>
         <source>Uploading...</source>
         <translation type="unfinished">מעלה...</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="755"/>
-        <location filename="../oscar/sharedialog.cpp" line="814"/>
+        <location filename="../oscar/sharedialog.cpp" line="778"/>
+        <location filename="../oscar/sharedialog.cpp" line="837"/>
         <source>Share cancelled.</source>
         <translation type="unfinished">השיתוף בוטל.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="757"/>
+        <location filename="../oscar/sharedialog.cpp" line="780"/>
         <source>Failed to create file.</source>
         <translation type="unfinished">יצירת הקובץ נכשלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="758"/>
+        <location filename="../oscar/sharedialog.cpp" line="781"/>
         <source>Share Failed</source>
         <translation type="unfinished">השיתוף נכשל</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="759"/>
+        <location filename="../oscar/sharedialog.cpp" line="782"/>
         <source>Could not create the sharing file.
 
 %1</source>
@@ -19895,37 +21081,37 @@ Make sure you trust the recipient before sharing this data.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="780"/>
+        <location filename="../oscar/sharedialog.cpp" line="803"/>
         <source>Uploading... (%1 / %2)</source>
         <translation type="unfinished">מעלה... (%1 / %2)</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="793"/>
+        <location filename="../oscar/sharedialog.cpp" line="816"/>
         <source>Upload complete. Link copied to clipboard.</source>
         <translation type="unfinished">ההעלאה הושלמה. הקישור הועתק ללוח.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="816"/>
+        <location filename="../oscar/sharedialog.cpp" line="839"/>
         <source>Upload failed.</source>
         <translation type="unfinished">ההעלאה נכשלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="817"/>
+        <location filename="../oscar/sharedialog.cpp" line="840"/>
         <source>Upload Failed</source>
         <translation type="unfinished">ההעלאה נכשלה</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="827"/>
+        <location filename="../oscar/sharedialog.cpp" line="850"/>
         <source>Link copied to clipboard.</source>
         <translation type="unfinished">הקישור הועתק ללוח.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="856"/>
+        <location filename="../oscar/sharedialog.cpp" line="879"/>
         <source>Google Drive sign in failed.</source>
         <translation type="unfinished">הכניסה ל-Google Drive נכשלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/sharedialog.cpp" line="879"/>
+        <location filename="../oscar/sharedialog.cpp" line="902"/>
         <source>OneDrive sign in failed.</source>
         <translation type="unfinished">הכניסה ל-OneDrive נכשלה.</translation>
     </message>
@@ -19951,439 +21137,440 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>Statistics</name>
     <message>
-        <location filename="../oscar/statistics.cpp" line="761"/>
+        <location filename="../oscar/statistics.cpp" line="774"/>
         <source>CPAP Statistics</source>
         <translation>סטטיסטיקות סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="776"/>
-        <location filename="../oscar/statistics.cpp" line="1958"/>
+        <location filename="../oscar/statistics.cpp" line="789"/>
+        <location filename="../oscar/statistics.cpp" line="2031"/>
         <source>CPAP Usage</source>
         <translation>שימוש במכשיר סיפאפ</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="778"/>
-        <location filename="../oscar/statistics.cpp" line="885"/>
+        <location filename="../oscar/statistics.cpp" line="791"/>
+        <location filename="../oscar/statistics.cpp" line="898"/>
         <source>Total Days</source>
         <translation type="unfinished">סך הימים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="779"/>
-        <location filename="../oscar/statistics.cpp" line="886"/>
+        <location filename="../oscar/statistics.cpp" line="792"/>
+        <location filename="../oscar/statistics.cpp" line="899"/>
         <source>Used Days</source>
         <translation type="unfinished">ימים בשימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="782"/>
-        <location filename="../oscar/statistics.cpp" line="783"/>
+        <location filename="../oscar/statistics.cpp" line="795"/>
+        <location filename="../oscar/statistics.cpp" line="796"/>
         <source>Used Days %1%2 hrs/day</source>
         <translation type="unfinished">ימים בשימוש %1%2 שעות/יום</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="785"/>
+        <location filename="../oscar/statistics.cpp" line="798"/>
         <source>Percent Total Days %1%2 hrs/day</source>
         <translation type="unfinished">אחוז סך הימים %1%2 שעות/יום</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="786"/>
+        <location filename="../oscar/statistics.cpp" line="799"/>
         <source>Percent Used Days %1%2 hrs/day</source>
         <translation type="unfinished">אחוז ימים בשימוש %1%2 שעות/יום</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="781"/>
-        <location filename="../oscar/statistics.cpp" line="887"/>
+        <location filename="../oscar/statistics.cpp" line="794"/>
+        <location filename="../oscar/statistics.cpp" line="900"/>
         <source>Days Not Used</source>
         <translation type="unfinished">ימים ללא שימוש</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="788"/>
+        <location filename="../oscar/statistics.cpp" line="801"/>
         <source>Average Hours per Night</source>
         <translation>משך שימוש ממוצע ללילה (שעות)</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="789"/>
+        <location filename="../oscar/statistics.cpp" line="802"/>
         <source>Median Hours per Night</source>
         <translation type="unfinished">חציון שעות בלילה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="791"/>
+        <location filename="../oscar/statistics.cpp" line="804"/>
         <source>Therapy Efficacy</source>
         <translation>אפקטיביות הטיפול</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="798"/>
+        <location filename="../oscar/statistics.cpp" line="811"/>
         <source>AHI Median</source>
         <translation type="unfinished">חציון AHI</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="838"/>
+        <location filename="../oscar/statistics.cpp" line="851"/>
         <source>Other Statistics</source>
         <translation type="unfinished">סטטיסטיקות נוספות</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="850"/>
+        <location filename="../oscar/statistics.cpp" line="863"/>
         <source>Leak Statistics</source>
         <translation>נתוני דליפה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="855"/>
+        <location filename="../oscar/statistics.cpp" line="868"/>
         <source>Pressure Statistics</source>
         <translation>נתוני לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="880"/>
+        <location filename="../oscar/statistics.cpp" line="893"/>
         <source>Oximeter Statistics</source>
         <translation>נתוני אוקסימטריה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="884"/>
+        <location filename="../oscar/statistics.cpp" line="897"/>
         <source>Oximeter Usage</source>
         <translation type="unfinished">שימוש באוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="888"/>
+        <location filename="../oscar/statistics.cpp" line="901"/>
         <source>Blood Oxygen Saturation</source>
         <translation>נתוני ריווי חמצן</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="893"/>
+        <location filename="../oscar/statistics.cpp" line="906"/>
         <source>Pulse Rate</source>
         <translation>דופק</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="904"/>
+        <location filename="../oscar/statistics.cpp" line="917"/>
         <source>%1 Median</source>
         <translation>חציון %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="905"/>
-        <location filename="../oscar/statistics.cpp" line="906"/>
+        <location filename="../oscar/statistics.cpp" line="918"/>
+        <location filename="../oscar/statistics.cpp" line="919"/>
         <source>Average %1</source>
         <translation>ממוצע %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="908"/>
+        <location filename="../oscar/statistics.cpp" line="921"/>
         <source>Min %1</source>
         <translation>מינימום %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="909"/>
+        <location filename="../oscar/statistics.cpp" line="922"/>
         <source>Max %1</source>
         <translation>מקסימום %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="910"/>
+        <location filename="../oscar/statistics.cpp" line="923"/>
         <source>%1 Index</source>
         <translation type="unfinished">מדד %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="911"/>
+        <location filename="../oscar/statistics.cpp" line="924"/>
         <source>% of time in %1</source>
         <translation type="unfinished">% מהזמן ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="912"/>
+        <location filename="../oscar/statistics.cpp" line="925"/>
         <source>% of time above %1 threshold</source>
         <translation type="unfinished">% מהזמן מעל סף %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="913"/>
+        <location filename="../oscar/statistics.cpp" line="926"/>
         <source>% of time below %1 threshold</source>
         <translation type="unfinished">% מהזמן מתחת לסף %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="935"/>
+        <location filename="../oscar/statistics.cpp" line="948"/>
         <source>Name: %1, %2</source>
         <translation type="unfinished">שם: %1, %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="937"/>
+        <location filename="../oscar/statistics.cpp" line="950"/>
         <source>DOB: %1</source>
         <translation type="unfinished">תאריך לידה: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="940"/>
+        <location filename="../oscar/statistics.cpp" line="953"/>
         <source>Phone: %1</source>
         <translation type="unfinished">טלפון: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="943"/>
+        <location filename="../oscar/statistics.cpp" line="956"/>
         <source>Email: %1</source>
         <translation type="unfinished">דוא&quot;ל: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="946"/>
+        <location filename="../oscar/statistics.cpp" line="959"/>
         <source>Address:</source>
         <translation type="unfinished">כתובת:</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1035"/>
+        <location filename="../oscar/statistics.cpp" line="1048"/>
         <source>This report was prepared on %1 by OSCAR %2</source>
         <translation type="unfinished">דוח זה הוכן בתאריך %1 על ידי OSCAR %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1318"/>
+        <location filename="../oscar/statistics.cpp" line="1330"/>
         <source>First Use</source>
         <translation>שימוש ראשון</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1319"/>
+        <location filename="../oscar/statistics.cpp" line="1331"/>
         <source>Last Use</source>
         <translation>שימוש אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1381"/>
+        <location filename="../oscar/statistics.cpp" line="1394"/>
         <source>Days</source>
         <translation>ימים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1385"/>
+        <location filename="../oscar/statistics.cpp" line="1398"/>
         <source>Pressure Relief</source>
         <translation>הפחתת לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1387"/>
+        <location filename="../oscar/statistics.cpp" line="1400"/>
         <source>Pressure Settings</source>
         <translation>הגדרות לחץ</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1629"/>
+        <location filename="../oscar/statistics.cpp" line="1662"/>
         <source>Last 60 Days</source>
         <translation type="unfinished">60 ימים אחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1630"/>
+        <location filename="../oscar/statistics.cpp" line="1663"/>
         <source>Last 90 Days</source>
         <translation type="unfinished">90 ימים אחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1642"/>
+        <location filename="../oscar/statistics.cpp" line="1675"/>
         <source>Everything</source>
         <translation>הכל</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1732"/>
+        <location filename="../oscar/statistics.cpp" line="1765"/>
         <source>Database has No %1 data available.</source>
         <translation type="unfinished">אין נתוני %1 זמינים במסד הנתונים.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1735"/>
+        <location filename="../oscar/statistics.cpp" line="1768"/>
         <source>Database has %1 day of %2 Data on %3</source>
         <translation type="unfinished">במסד הנתונים יש יום %1 של נתוני %2 בתאריך %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1741"/>
+        <location filename="../oscar/statistics.cpp" line="1774"/>
         <source>Database has %1 days of %2 Data, between %3 and %4</source>
         <translation type="unfinished">במסד הנתונים יש %1 ימים של נתוני %2, בין %3 ל-%4</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1961"/>
+        <location filename="../oscar/statistics.cpp" line="2034"/>
         <source>Total Days: %1</source>
         <translation type="unfinished">סה&quot;כ ימים: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1962"/>
+        <location filename="../oscar/statistics.cpp" line="2035"/>
         <source>Days Not Used: %1</source>
         <translation type="unfinished">ימים ללא שימוש: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1965"/>
+        <location filename="../oscar/statistics.cpp" line="2038"/>
         <source>Days %1 %2 %3%</source>
         <translation type="unfinished">ימים %1 %2 %3%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1966"/>
-        <location filename="../oscar/statistics.cpp" line="1967"/>
+        <location filename="../oscar/statistics.cpp" line="2039"/>
+        <location filename="../oscar/statistics.cpp" line="2040"/>
         <source>Days %1 %2 Hours: %3</source>
         <translation type="unfinished">ימים %1 %2 שעות: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1990"/>
+        <location filename="../oscar/statistics.cpp" line="2063"/>
         <source>Days %1 of 5 or greater: %2</source>
         <translation type="unfinished">ימים %1 של 5 ומעלה: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1997"/>
+        <location filename="../oscar/statistics.cpp" line="2070"/>
         <source>Best %1</source>
         <translation type="unfinished">הטוב ביותר %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2001"/>
-        <location filename="../oscar/statistics.cpp" line="2014"/>
+        <location filename="../oscar/statistics.cpp" line="2074"/>
+        <location filename="../oscar/statistics.cpp" line="2087"/>
         <source>Date: %1 %2: %3</source>
         <translation type="unfinished">תאריך: %1 %2: %3</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2007"/>
+        <location filename="../oscar/statistics.cpp" line="2080"/>
         <source>Worst %1</source>
         <translation type="unfinished">הגרוע ביותר %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2197"/>
+        <location filename="../oscar/statistics.cpp" line="2270"/>
         <source>Best Device Setting</source>
         <translation type="unfinished">הגדרת המכשיר הטובה ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2209"/>
+        <location filename="../oscar/statistics.cpp" line="2282"/>
         <source>Worst Device Setting</source>
         <translation type="unfinished">הגדרת המכשיר הגרועה ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1038"/>
+        <location filename="../oscar/statistics.cpp" line="1051"/>
         <source>OSCAR is free open-source CPAP report software</source>
         <translation type="unfinished">OSCAR הוא תוכנת דיווח CPAP חופשית וקוד פתוח</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1312"/>
+        <location filename="../oscar/statistics.cpp" line="1324"/>
+        <location filename="../oscar/tests/summarystatisticstests.cpp" line="407"/>
         <source>Device Information</source>
         <translation>אודות המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1373"/>
+        <location filename="../oscar/statistics.cpp" line="1386"/>
         <source>Changes to Device Settings</source>
         <translation>היסטוריית הגדרות המכשיר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1458"/>
+        <location filename="../oscar/statistics.cpp" line="1491"/>
         <source>No data found?!?</source>
         <translation type="unfinished">לא נמצאו נתונים?!?</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1460"/>
+        <location filename="../oscar/statistics.cpp" line="1493"/>
         <source>Oscar has no data to report :(</source>
         <translation type="unfinished">אין ל-Oscar נתונים לדווח עליהם :(</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1635"/>
+        <location filename="../oscar/statistics.cpp" line="1668"/>
         <source>Most Recent</source>
         <translation>שימוש אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1636"/>
+        <location filename="../oscar/statistics.cpp" line="1669"/>
         <source>Last Week</source>
         <translation>שבוע אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1628"/>
-        <location filename="../oscar/statistics.cpp" line="1637"/>
+        <location filename="../oscar/statistics.cpp" line="1661"/>
+        <location filename="../oscar/statistics.cpp" line="1670"/>
         <source>Last 30 Days</source>
         <translation>30 ימים אחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1638"/>
+        <location filename="../oscar/statistics.cpp" line="1671"/>
         <source>Last 6 Months</source>
         <translation>ששה חודשים אחרונים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1640"/>
+        <location filename="../oscar/statistics.cpp" line="1673"/>
         <source>Last Year</source>
         <translation>שנה אחרונה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1607"/>
+        <location filename="../oscar/statistics.cpp" line="1640"/>
         <source>Last Session</source>
         <translation>שימוש אחרון</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1706"/>
+        <location filename="../oscar/statistics.cpp" line="1739"/>
         <source>Details</source>
         <translation>פרטים</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="1964"/>
+        <location filename="../oscar/statistics.cpp" line="2037"/>
         <source>Days Used: %1</source>
         <translation type="unfinished">ימי שימוש: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2045"/>
+        <location filename="../oscar/statistics.cpp" line="2118"/>
         <source>Best Flow Limitation</source>
         <translation type="unfinished">מגבלת זרימה טובה ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2049"/>
-        <location filename="../oscar/statistics.cpp" line="2062"/>
+        <location filename="../oscar/statistics.cpp" line="2122"/>
+        <location filename="../oscar/statistics.cpp" line="2135"/>
         <source>Date: %1 FL: %2</source>
         <translation type="unfinished">תאריך: %1 FL: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2055"/>
+        <location filename="../oscar/statistics.cpp" line="2128"/>
         <source>Worst Flow Limitation</source>
         <translation type="unfinished">מגבלת זרימה גרועה ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2067"/>
+        <location filename="../oscar/statistics.cpp" line="2140"/>
         <source>No Flow Limitation on record</source>
         <translation type="unfinished">אין מגבלת זרימה ברשומה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2088"/>
+        <location filename="../oscar/statistics.cpp" line="2161"/>
         <source>Worst Large Leaks</source>
         <translation type="unfinished">דליפות גדולות גרועות ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2096"/>
+        <location filename="../oscar/statistics.cpp" line="2169"/>
         <source>Date: %1 Leak: %2%</source>
         <translation type="unfinished">תאריך: %1 דליפה: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2102"/>
+        <location filename="../oscar/statistics.cpp" line="2175"/>
         <source>No Large Leaks on record</source>
         <translation type="unfinished">אין דליפות גדולות ברשומה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2125"/>
+        <location filename="../oscar/statistics.cpp" line="2198"/>
         <source>Worst CSR</source>
         <translation type="unfinished">CSR גרוע ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2133"/>
+        <location filename="../oscar/statistics.cpp" line="2206"/>
         <source>Date: %1 CSR: %2%</source>
         <translation type="unfinished">תאריך: %1 CSR: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2138"/>
+        <location filename="../oscar/statistics.cpp" line="2211"/>
         <source>No CSR on record</source>
         <translation type="unfinished">אין CSR ברשומה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2155"/>
+        <location filename="../oscar/statistics.cpp" line="2228"/>
         <source>Worst PB</source>
         <translation type="unfinished">PB גרוע ביותר</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2163"/>
+        <location filename="../oscar/statistics.cpp" line="2236"/>
         <source>Date: %1 PB: %2%</source>
         <translation type="unfinished">תאריך: %1 PB: %2%</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2168"/>
+        <location filename="../oscar/statistics.cpp" line="2241"/>
         <source>No PB on record</source>
         <translation type="unfinished">אין PB ברשומה</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2176"/>
+        <location filename="../oscar/statistics.cpp" line="2249"/>
         <source>Want more information?</source>
         <translation type="unfinished">רוצה מידע נוסף?</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2177"/>
+        <location filename="../oscar/statistics.cpp" line="2250"/>
         <source>OSCAR needs all summary data loaded to calculate best/worst data for individual days.</source>
         <translation type="unfinished">OSCAR זקוק לכל נתוני הסיכום הטעונים כדי לחשב את הנתונים הטובים/גרועים ביותר עבור ימים בודדים.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2178"/>
+        <location filename="../oscar/statistics.cpp" line="2251"/>
         <source>Please enable Pre-Load Summaries checkbox in preferences to make sure this data is available.</source>
         <translation type="unfinished">אנא הפעל את תיבת הסימון טעינה מקדימה של סיכומים בהעדפות כדי לוודא שנתונים אלה זמינים.</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2200"/>
-        <location filename="../oscar/statistics.cpp" line="2212"/>
+        <location filename="../oscar/statistics.cpp" line="2273"/>
+        <location filename="../oscar/statistics.cpp" line="2285"/>
         <source>Date: %1 - %2</source>
         <translation type="unfinished">תאריך: %1 - %2</translation>
     </message>
     <message>
-        <location filename="../oscar/statistics.cpp" line="2204"/>
-        <location filename="../oscar/statistics.cpp" line="2216"/>
+        <location filename="../oscar/statistics.cpp" line="2277"/>
+        <location filename="../oscar/statistics.cpp" line="2289"/>
         <source>Total Hours: %1</source>
         <translation type="unfinished">סך השעות: %1</translation>
     </message>
@@ -20492,23 +21679,59 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="59"/>
-        <source>Individual sessions, one row per session, no aggregation</source>
-        <translation type="unfinished">סשנים בודדים, שורה אחת לכל סשן, ללא צבירה</translation>
+        <source>Individual sessions, one row per session, no aggregation. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">הפעלות בודדות, שורה אחת לכל הפעלה, ללא צבירה. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="60"/>
-        <source>Daily aggregation of session summaries</source>
-        <translation type="unfinished">צבירה יומית של סיכומי סשנים</translation>
+        <source>Daily aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">צבירה יומית של סיכומי הפעלות. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="61"/>
-        <source>Weekly aggregation of session summaries</source>
-        <translation type="unfinished">צבירה שבועית של סיכומי סשנים</translation>
+        <source>Weekly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">צבירה שבועית של סיכומי הפעלות. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="62"/>
+        <source>Monthly aggregation of session summaries. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">צבירה חודשית של סיכומי הפעלות. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
+        <source>Machine configuration settings for all sessions. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">הגדרות התצורה של המכשיר עבור כל ההפעלות. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
+        <source>Profiles that have imported CPAP data with date ranges. Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">פרופילים שייבאו נתוני CPAP, עם טווחי תאריכים. התאריכים מתחלפים בשעה 12:00 בצהריים. אם שעת פיצול היום שונתה, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שתצוגת &apos;יומי&apos; תציג הפעלה ביום אחר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
+        <source>Individual respiratory events with timestamps (AHI-contributing only). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">אירועים נשימתיים בודדים עם חותמות זמן (רק אירועים שנכללים ב-AHI). התאריכים מתחלפים בצהריים. אם שונתה נקודת פיצול היום, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שהתצוגה היומית תציג הפעלה ביום אחר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
+        <source>Detailed per-session channel statistics (selected respiratory channels). Dates are cut at noon. With a changed day split, combined sessions or a time correction, Daily may show a session on another day.</source>
+        <translation type="unfinished">סטטיסטיקה מפורטת של ערוצים לכל הפעלה (ערוצי נשימה נבחרים). התאריכים מתחלפים בצהריים. אם שונתה נקודת פיצול היום, אם אוחדו הפעלות או אם בוצע תיקון זמן, ייתכן שהתצוגה היומית תציג הפעלה ביום אחר.</translation>
+    </message>
+    <message>
+        <source>Individual sessions, one row per session, no aggregation</source>
+        <translation type="obsolete">סשנים בודדים, שורה אחת לכל סשן, ללא צבירה</translation>
+    </message>
+    <message>
+        <source>Daily aggregation of session summaries</source>
+        <translation type="obsolete">צבירה יומית של סיכומי סשנים</translation>
+    </message>
+    <message>
+        <source>Weekly aggregation of session summaries</source>
+        <translation type="obsolete">צבירה שבועית של סיכומי סשנים</translation>
+    </message>
+    <message>
         <source>Monthly aggregation of session summaries</source>
-        <translation type="unfinished">צבירה חודשית של סיכומי סשנים</translation>
+        <translation type="obsolete">צבירה חודשית של סיכומי סשנים</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="63"/>
@@ -20516,9 +21739,8 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">ערוצים בשימוש על ידי פרופיל משתמש זה</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="64"/>
         <source>Machine configuration settings for all sessions</source>
-        <translation type="unfinished">הגדרות תצורת מכשיר עבור כל הסשנים</translation>
+        <translation type="obsolete">הגדרות תצורת מכשיר עבור כל הסשנים</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="65"/>
@@ -20526,14 +21748,12 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">כל הפרופילים במסד הנתונים</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="66"/>
         <source>Profiles that have imported CPAP data with date ranges</source>
-        <translation type="unfinished">פרופילים שייבאו נתוני CPAP עם טווחי תאריכים</translation>
+        <translation type="obsolete">פרופילים שייבאו נתוני CPAP עם טווחי תאריכים</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="67"/>
         <source>Individual respiratory events with timestamps (AHI-contributing only)</source>
-        <translation type="unfinished">אירועי נשימה בודדים עם חותמות זמן (תורמי AHI בלבד)</translation>
+        <translation type="obsolete">אירועי נשימה בודדים עם חותמות זמן (תורמי AHI בלבד)</translation>
     </message>
     <message>
         <location filename="../oscar/exports/system_report_strings.cpp" line="68"/>
@@ -20541,9 +21761,8 @@ Make sure you trust the recipient before sharing this data.</source>
         <translation type="unfinished">סיכום חודשי התואם את דף הסטטיסטיקות — שורה אחת לחודש</translation>
     </message>
     <message>
-        <location filename="../oscar/exports/system_report_strings.cpp" line="69"/>
         <source>Detailed per-session channel statistics (selected respiratory channels)</source>
-        <translation type="unfinished">סטטיסטיקות ערוצים מפורטות לכל סשן (ערוצי נשימה נבחרים)</translation>
+        <translation type="obsolete">סטטיסטיקות ערוצים מפורטות לכל סשן (ערוצי נשימה נבחרים)</translation>
     </message>
 </context>
 <context>
@@ -20648,6 +21867,67 @@ Make sure you trust the recipient before sharing this data.</source>
         <location filename="../oscar/SleepLib/viatomble/viatomble_dialect.cpp" line="85"/>
         <source>The device did not answer over USB. Check that the cable is plugged in firmly and that the oximeter is switched on.</source>
         <translation type="unfinished">המכשיר לא ענה דרך USB. ודא שהכבל מחובר היטב ושהאוקסימטר מופעל.</translation>
+    </message>
+</context>
+<context>
+    <name>ViatomBle::ContecDownloader</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="807"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="822"/>
+        <source>the oximeter refused</source>
+        <translation type="unfinished">האוקסימטר סירב</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="824"/>
+        <source>The oximeter refused the request (step %1).</source>
+        <translation type="unfinished">האוקסימטר דחה את הבקשה (שלב %1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="941"/>
+        <source>The oximeter stores its recordings in a form OSCAR doesn&apos;t know (%1).</source>
+        <translation type="unfinished">האוקסימטר שומר את ההקלטות שלו בתבנית ש-OSCAR אינו מכיר (%1).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1055"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1076"/>
+        <source>the oximeter didn&apos;t answer</source>
+        <translation type="unfinished">האוקסימטר לא ענה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1058"/>
+        <source>the oximeter stopped sending</source>
+        <translation type="unfinished">האוקסימטר הפסיק לשלוח</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1088"/>
+        <source>The oximeter didn&apos;t answer (step %1). Check that it is switched on and close to the computer, and that its phone app isn&apos;t connected to it.</source>
+        <translation type="unfinished">האוקסימטר לא הגיב (שלב %1). ודאו שהוא מופעל וקרוב למחשב, ושאפליקציית הטלפון שלו אינה מחוברת אליו.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1134"/>
+        <source>not on the oximeter</source>
+        <translation type="unfinished">לא נמצא באוקסימטר</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1229"/>
+        <source>the data did not arrive intact</source>
+        <translation type="unfinished">הנתונים לא הגיעו בשלמותם</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1286"/>
+        <source>the recording is empty</source>
+        <translation type="unfinished">ההקלטה ריקה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1294"/>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1301"/>
+        <source>could not write %1</source>
+        <translation type="unfinished">לא ניתן לכתוב את %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/contec.cpp" line="1336"/>
+        <source>cancelled</source>
+        <translation type="unfinished">בוטל</translation>
     </message>
 </context>
 <context>
@@ -20869,10 +22149,33 @@ Make sure you trust the recipient before sharing this data.</source>
     </message>
 </context>
 <context>
+    <name>ViatomBle::Probe</name>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="23"/>
+        <source>The oximeter took too long to answer.</source>
+        <translation type="unfinished">האוקסימטר התמהמה יותר מדי בתשובה.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="58"/>
+        <source>Bluetooth error: %1</source>
+        <translation type="unfinished">שגיאת Bluetooth: %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="61"/>
+        <source>The oximeter disconnected.</source>
+        <translation type="unfinished">האוקסימטר התנתק.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_probe.cpp" line="123"/>
+        <source>One of its services could not be read (error %1).</source>
+        <translation type="unfinished">לא ניתן היה לקרוא את אחד השירותים שלו (שגיאה %1).</translation>
+    </message>
+</context>
+<context>
     <name>ViatomBle::Scanner</name>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="174"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="180"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="175"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_scanner.cpp" line="181"/>
         <source>OSCAR is not allowed to use Bluetooth. You can allow it in the system&apos;s privacy settings.</source>
         <translation type="unfinished">ל-OSCAR אין הרשאה להשתמש ב-Bluetooth. ניתן לאפשר זאת בהגדרות הפרטיות של המערכת.</translation>
     </message>
@@ -20880,79 +22183,79 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>ViatomBle::UsbLink</name>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="441"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="508"/>
         <source>Could not open %1: %2</source>
         <translation type="unfinished">לא ניתן לפתוח את %1: %2</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="462"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="530"/>
         <source>The USB cable is in use by another program, or by a virtual machine.</source>
         <translation type="unfinished">כבל ה-USB נמצא בשימוש של תוכנה אחרת או של מכונה וירטואלית.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="463"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="531"/>
         <source>Could not claim the USB cable: %1</source>
         <translation type="unfinished">לא ניתן לתפוס את כבל ה-USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="485"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="651"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="908"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="553"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="720"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="978"/>
         <source>The USB cable did not accept its setup: %1</source>
         <translation type="unfinished">כבל ה-USB לא קיבל את ההגדרה שלו: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="508"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="527"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="671"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="683"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="863"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="576"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="595"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="740"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="752"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>The USB cable stopped working: %1</source>
         <translation type="unfinished">כבל ה-USB הפסיק לעבוד: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="509"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="863"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="577"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="932"/>
         <source>unplugged</source>
         <translation type="unfinished">מנותק</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="550"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="561"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="736"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="945"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="618"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="629"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="805"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1015"/>
         <source>Could not send to the USB cable: %1</source>
         <translation type="unfinished">לא ניתן לשלוח לכבל ה-USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="622"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="890"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="690"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="959"/>
         <source>The USB cable is in use by another program, such as O2 Insight Pro. Close it and try again.</source>
         <translation type="unfinished">כבל ה-USB נמצא בשימוש של תוכנה אחרת, כגון O2 Insight Pro. סגור אותה ונסה שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="623"/>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="891"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="691"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="960"/>
         <source>Could not open the USB cable: %1</source>
         <translation type="unfinished">לא ניתן לפתוח את כבל ה-USB: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="726"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="795"/>
         <source>timed out</source>
         <translation type="unfinished">הזמן הקצוב פג</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="877"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="946"/>
         <source>The USB cable is no longer connected.</source>
         <translation type="unfinished">כבל ה-USB כבר אינו מחובר.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="883"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="952"/>
         <source>Could not open the USB cable.</source>
         <translation type="unfinished">לא ניתן לפתוח את כבל ה-USB.</translation>
     </message>
     <message>
-        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="975"/>
+        <location filename="../oscar/SleepLib/viatomble/viatomble_usb.cpp" line="1045"/>
         <source>This version of OSCAR can&apos;t use the USB cable.</source>
         <translation type="unfinished">גרסה זו של OSCAR אינה יכולה להשתמש בכבל ה-USB.</translation>
     </message>
@@ -20960,312 +22263,356 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>ViatomImportPanel</name>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="120"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="130"/>
         <source>Bluetooth search failed: %1</source>
         <translation type="unfinished">חיפוש Bluetooth נכשל: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="136"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="146"/>
         <source>&lt;h3&gt;Choose your oximeter&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;בחר את האוקסימטר שלך&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="141"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="250"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="151"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="260"/>
         <source>Search again</source>
         <translation type="unfinished">חפש שוב</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="143"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="282"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="153"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
         <source>Connect</source>
         <translation type="unfinished">התחבר</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="149"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="159"/>
         <source>Set the oximeter&apos;s clock to this computer&apos;s time when connecting</source>
         <translation type="unfinished">כוון את שעון האוקסימטר לשעה של מחשב זה בעת החיבור</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="157"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="167"/>
         <source>Allow OSCAR to use the cable...</source>
         <translation type="unfinished">אפשר ל-OSCAR להשתמש בכבל...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="158"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="168"/>
         <source>Installs a rule that lets you use the oximeter&apos;s USB cable (%1). You are asked for your password once.</source>
         <translation type="unfinished">מתקין כלל שמאפשר לך להשתמש בכבל ה-USB של האוקסימטר (%1). תתבקש להזין את הסיסמה פעם אחת.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="181"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="191"/>
         <source>&lt;h3&gt;Choose recordings to download&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;בחר הקלטות להורדה&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="189"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="199"/>
         <source>Download again recordings already downloaded</source>
         <translation type="unfinished">הורד שוב הקלטות שכבר הורדו</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="199"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="209"/>
         <source>Import into OSCAR as files arrive</source>
         <translation type="unfinished">ייבא ל-OSCAR עם הגעת הקבצים</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="207"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="284"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="217"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="294"/>
         <source>Download</source>
         <translation type="unfinished">הורדה</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="229"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="239"/>
         <source>&lt;h3&gt;Downloading&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;מוריד&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="236"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="246"/>
         <source>Cancel download</source>
         <translation type="unfinished">בטל הורדה</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="240"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="250"/>
         <source>Stopping after the current block...</source>
         <translation type="unfinished">עוצר לאחר הבלוק הנוכחי...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="246"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="256"/>
         <source>Choose more recordings</source>
         <translation type="unfinished">בחר הקלטות נוספות</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="263"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="273"/>
         <source>This recording:</source>
         <translation type="unfinished">הקלטה זו:</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="265"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="275"/>
         <source>All selected recordings:</source>
         <translation type="unfinished">כל ההקלטות שנבחרו:</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="286"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="292"/>
+        <source>Read details</source>
+        <translation type="unfinished">קריאת פרטים</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="296"/>
         <source>Next</source>
         <translation type="unfinished">הבא</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="345"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="355"/>
         <source>(unnamed)</source>
         <translation type="unfinished">(ללא שם)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="347"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="357"/>
         <source>   signal %1 dBm</source>
         <translation type="unfinished">   אות %1 dBm</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="368"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="378"/>
         <source>No oximeter on a USB cable, and Bluetooth can&apos;t be used: %1</source>
         <translation type="unfinished">אין אוקסימטר על כבל USB, ולא ניתן להשתמש ב-Bluetooth: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="369"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="379"/>
         <source>Choose your oximeter and click Connect. (Bluetooth can&apos;t be used: %1)</source>
         <translation type="unfinished">בחר את האוקסימטר שלך ולחץ על התחבר. (לא ניתן להשתמש ב-Bluetooth: %1)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="374"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="384"/>
         <source>Searching for oximeters...</source>
         <translation type="unfinished">מחפש אוקסימטרים...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="392"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="406"/>
+        <source>Contec oximeter on the USB cable   %1</source>
+        <translation type="unfinished">אוקסימטר Contec בכבל USB   %1</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="408"/>
         <source>Checkme O2 on the USB cable   %1</source>
         <translation type="unfinished">Checkme O2 על כבל ה-USB   %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="393"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="409"/>
         <source>Viatom/Wellue oximeter on the USB cable   %1</source>
         <translation type="unfinished">אוקסימטר Viatom/Wellue על כבל ה-USB   %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="396"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="412"/>
         <source>   (no permission)</source>
         <translation type="unfinished">   (אין הרשאה)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="415"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="431"/>
         <source>Waiting for your password...</source>
         <translation type="unfinished">ממתין לסיסמה שלך...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="422"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="438"/>
         <source>Done: OSCAR can now use the cable.</source>
         <translation type="unfinished">בוצע: OSCAR יכול כעת להשתמש בכבל.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="429"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="445"/>
         <source>Not changed: the password prompt was cancelled.</source>
         <translation type="unfinished">לא שונה: בקשת הסיסמה בוטלה.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="431"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="447"/>
         <source>The permission could not be set up (%1). %2</source>
         <translation type="unfinished">לא ניתן היה להגדיר את ההרשאה (%1). %2</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="432"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="448"/>
         <source>exit code %1</source>
         <translation type="unfinished">קוד יציאה %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="453"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="469"/>
         <source>Waiting for the oximeter on its USB cable. Plug in the cable; if the oximeter is already on it, take it off the cable and put it back.</source>
         <translation type="unfinished">ממתין לאוקסימטר על כבל ה-USB שלו. חבר את הכבל; אם האוקסימטר כבר מחובר אליו, נתק אותו מהכבל וחבר שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="466"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="482"/>
         <source>OSCAR needs your permission to use the oximeter&apos;s USB cable. Click &quot;Allow OSCAR to use the cable&quot;; you are asked for your password once.</source>
         <translation type="unfinished">OSCAR זקוק להרשאתך כדי להשתמש בכבל ה-USB של האוקסימטר. לחץ על &quot;אפשר ל-OSCAR להשתמש בכבל&quot;; תתבקש להזין את הסיסמה פעם אחת.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="470"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="570"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="486"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="596"/>
         <source>Choose your oximeter and click Connect.</source>
         <translation type="unfinished">בחר את האוקסימטר שלך ולחץ על התחבר.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="489"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="506"/>
         <source>: not supported yet</source>
         <translation type="unfinished">: עדיין לא נתמך</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="494"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="511"/>
         <source>   (used last time)</source>
         <translation type="unfinished">   (שימש בפעם האחרונה)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="524"/>
         <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet.</source>
-        <translation type="unfinished">אוקסימטר זה משתמש בפרוטוקול ה-Bluetooth של Contec, ש-OSCAR עדיין אינו יכול להוריד ממנו.</translation>
+        <translation type="obsolete">אוקסימטר זה משתמש בפרוטוקול ה-Bluetooth של Contec, ש-OSCAR עדיין אינו יכול להוריד ממנו.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="557"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="544"/>
+        <source>This oximeter uses Contec&apos;s Bluetooth protocol, which OSCAR can&apos;t download from yet. Choose it and click &quot;Read details&quot; to record what it offers in OSCAR&apos;s log, which helps the developers add it. Nothing is changed on the oximeter.</source>
+        <translation type="unfinished">אוקסימטר זה משתמש בפרוטוקול ה-Bluetooth של Contec, ש-OSCAR עדיין אינו יכול להוריד ממנו נתונים. בחרו בו ולחצו על &quot;קריאת פרטים&quot; כדי לרשום ביומן של OSCAR את מה שהוא מציע, וכך לעזור למפתחים להוסיף תמיכה בו. שום דבר לא ישתנה באוקסימטר.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="579"/>
         <source>Still searching for oximeters...</source>
         <translation type="unfinished">עדיין מחפש אוקסימטרים...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="567"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="589"/>
         <source>No oximeter found. Check that it is switched on or in standby, close to the computer, and not connected to a phone app, then search again.</source>
         <translation type="unfinished">לא נמצא אוקסימטר. ודא שהוא מופעל או במצב המתנה, קרוב למחשב ואינו מחובר לאפליקציה בטלפון, ולאחר מכן חפש שוב.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="638"/>
-        <location filename="../oscar/viatomimportpanel.cpp" line="645"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="593"/>
+        <source>No oximeter OSCAR can download from was found. To help the developers add one marked &quot;not supported yet&quot;, select it and click &quot;Read details&quot;.</source>
+        <translation type="unfinished">לא נמצא אוקסימטר ש-OSCAR יכול להוריד ממנו נתונים. כדי לעזור למפתחים להוסיף אוקסימטר שמסומן &quot;עדיין לא נתמך&quot;, בחרו בו ולחצו על &quot;קריאת פרטים&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="680"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="687"/>
         <source>The device disconnected: %1</source>
         <translation type="unfinished">המכשיר התנתק: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="659"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="701"/>
         <source>Another program seems to be using the oximeter&apos;s USB cable, such as O2 Insight Pro. Close it for a reliable download.</source>
         <translation type="unfinished">נראה שתוכנה אחרת משתמשת בכבל ה-USB של האוקסימטר, כגון O2 Insight Pro. סגור אותה להורדה אמינה.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="671"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="713"/>
         <source>Connecting to the USB cable...</source>
         <translation type="unfinished">מתחבר לכבל ה-USB...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="677"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="719"/>
         <source>Connecting to %1...</source>
         <translation type="unfinished">מתחבר ל-%1...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="690"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="733"/>
         <source>Connected. Reading the list of recordings...</source>
         <translation type="unfinished">מחובר. קורא את רשימת ההקלטות...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="701"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="744"/>
         <source>Could not connect: %1</source>
         <translation type="unfinished">לא ניתן להתחבר: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="765"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="773"/>
+        <source>This oximeter</source>
+        <translation type="unfinished">אוקסימטר זה</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="780"/>
+        <source>To help the developers add it, send them OSCAR&apos;s log: Help &gt; Troubleshooting &gt; Create zip of OSCAR diagnostic logs.</source>
+        <translation type="unfinished">כדי לעזור למפתחים להוסיף אותו, שלחו להם את היומן של OSCAR: עזרה &gt; פתרון בעיות &gt; יצירת קובץ zip של יומני האבחון של OSCAR.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
+        <source>%1 can&apos;t be downloaded from yet. OSCAR has recorded what it offers (%2 services, %3 characteristics) in its log.</source>
+        <translation type="unfinished">עדיין לא ניתן להוריד נתונים מ-%1. OSCAR רשם ביומן שלו את מה שהוא מציע (%2 שירותים, %3 מאפיינים).</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="789"/>
+        <source>%1 can&apos;t be downloaded from yet, and its details could not be read: %2 Check that it is switched on and not connected to a phone app, then try again.</source>
+        <translation type="unfinished">עדיין לא ניתן להוריד נתונים מ-%1, ולא ניתן היה לקרוא את פרטיו: %2 ודאו שהוא מופעל ואינו מחובר לאפליקציית טלפון, ונסו שוב.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="796"/>
+        <source>Reading the details of %1 for OSCAR&apos;s log...</source>
+        <translation type="unfinished">קורא את פרטי %1 עבור היומן של OSCAR...</translation>
+    </message>
+    <message>
+        <location filename="../oscar/viatomimportpanel.cpp" line="849"/>
         <source>%1 h %2 min</source>
         <translation type="unfinished">%1 שע׳ %2 דק׳</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="766"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="850"/>
         <source>%1 min</source>
         <translation type="unfinished">%1 דק׳</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="767"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 fast.</source>
         <translation type="unfinished">שעון האוקסימטר הקדים ב-%1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="767"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="851"/>
         <source>The oximeter&apos;s clock was %1 slow.</source>
         <translation type="unfinished">שעון האוקסימטר פיגר ב-%1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="770"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="854"/>
         <source>Recordings already on it are timed by the old clock; Data &gt; Time Corrections can shift them after import.</source>
         <translation type="unfinished">הקלטות שכבר נמצאות בו מתוזמנות לפי השעון הישן; נתונים &gt; תיקוני זמן יכול להזיז אותן לאחר היבוא.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="774"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="858"/>
         <source>Setting the oximeter&apos;s clock...</source>
         <translation type="unfinished">מכוון את שעון האוקסימטר...</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="783"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="867"/>
         <source>Its clock has been set to this computer&apos;s time.</source>
         <translation type="unfinished">השעון שלו כוון לשעה של מחשב זה.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="786"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="870"/>
         <source>Its clock could not be set: %1</source>
         <translation type="unfinished">לא ניתן היה לכוון את השעון שלו: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="797"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="881"/>
         <source>Model %1</source>
         <translation type="unfinished">דגם %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="800"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="884"/>
         <source>serial number %1</source>
         <translation type="unfinished">מספר סידורי %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="803"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="887"/>
         <source>battery %1</source>
         <translation type="unfinished">סוללה %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="806"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="890"/>
         <source>firmware %1</source>
         <translation type="unfinished">קושחה %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="810"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="894"/>
         <source>Files are saved in %1</source>
         <translation type="unfinished">הקבצים נשמרים ב-%1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="817"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="901"/>
         <source>   already downloaded</source>
         <translation type="unfinished">   כבר הורד</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="829"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="913"/>
         <source>There are no recordings on this device.</source>
         <translation type="unfinished">אין הקלטות במכשיר זה.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="830"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="914"/>
         <source>%n recording(s) on the device.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21273,57 +22620,57 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="837"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="921"/>
         <source>Stopped: %1</source>
         <translation type="unfinished">נעצר: %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="863"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="947"/>
         <source>Tick the recordings you want to download.</source>
         <translation type="unfinished">סמן את ההקלטות שברצונך להוריד.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="882"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="966"/>
         <source>Downloading. Keep the oximeter close to the computer.</source>
         <translation type="unfinished">מוריד. שמור את האוקסימטר קרוב למחשב.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="905"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="989"/>
         <source>Downloaded %1</source>
         <translation type="unfinished">הורד %1</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="912"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="996"/>
         <source>    imported into OSCAR</source>
         <translation type="unfinished">    יובא ל-OSCAR</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="915"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="999"/>
         <source>    could not be imported; the file is kept</source>
         <translation type="unfinished">    לא ניתן לייבא; הקובץ נשמר</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="924"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1008"/>
         <source>Skipped %1: already downloaded</source>
         <translation type="unfinished">דולג %1: כבר הורד</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="932"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1016"/>
         <source>    imported the saved copy into OSCAR (if it was already there, it is unchanged)</source>
         <translation type="unfinished">    העותק השמור יובא ל-OSCAR (אם כבר היה שם, הוא לא השתנה)</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="935"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1019"/>
         <source>    the saved copy could not be imported</source>
         <translation type="unfinished">    לא ניתן היה לייבא את העותק השמור</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="944"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1028"/>
         <source>Failed %1: %2</source>
         <translation type="unfinished">נכשל %1: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="955"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1039"/>
         <source>%n downloaded</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21331,7 +22678,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="957"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1041"/>
         <source>%n already downloaded</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21339,7 +22686,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="960"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1044"/>
         <source>%n failed</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21347,7 +22694,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="963"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1047"/>
         <source>%n imported</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21355,7 +22702,7 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../oscar/viatomimportpanel.cpp" line="965"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1049"/>
         <source>%n could not be imported</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -21363,27 +22710,27 @@ Make sure you trust the recipient before sharing this data.</source>
         </translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="968"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Download cancelled: %1.</source>
         <translation type="unfinished">ההורדה בוטלה: %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="968"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1052"/>
         <source>Finished: %1.</source>
         <translation type="unfinished">הסתיים: %1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="971"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1055"/>
         <source>Files are in %1.</source>
         <translation type="unfinished">הקבצים נמצאים ב-%1.</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="977"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1061"/>
         <source>Oximeter Download</source>
         <translation type="unfinished">הורדה מאוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/viatomimportpanel.cpp" line="978"/>
+        <location filename="../oscar/viatomimportpanel.cpp" line="1062"/>
         <source>A download is in progress. Stop it?</source>
         <translation type="unfinished">הורדה מתבצעת. לעצור אותה?</translation>
     </message>
@@ -21928,37 +23275,37 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>gGraph</name>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="718"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="728"/>
         <source>Double click Y-axis: Return to AUTO-FIT Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: חזרה לסולם התאמה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="720"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="730"/>
         <source>Double click Y-axis: Return to DEFAULT Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: חזרה לסולם ברירת המחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="722"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="732"/>
         <source>Double click Y-axis: Return to OVERRIDE Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: חזרה לסולם עקיפה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="725"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="735"/>
         <source>Double click Y-axis: For Dynamic Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: למדידה דינמית</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="729"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="739"/>
         <source>Double click Y-axis: Select DEFAULT Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: בחר סולם ברירת מחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="731"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="741"/>
         <source>Double click Y-axis: Select AUTO-FIT Scaling</source>
         <translation type="unfinished">לחץ פעמיים על ציר Y: בחר סולם התאמה אוטומטית</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraph.cpp" line="993"/>
+        <location filename="../oscar/Graphs/gGraph.cpp" line="1003"/>
         <source>%1 days</source>
         <translation type="unfinished">%1 ימים</translation>
     </message>
@@ -21966,145 +23313,160 @@ Make sure you trust the recipient before sharing this data.</source>
 <context>
     <name>gGraphView</name>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="481"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="483"/>
         <source>100% zoom level</source>
         <translation type="unfinished">רמת זום 100%</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="483"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="485"/>
         <source>Restore X-axis zoom to 100% to view entire selected period.</source>
         <translation type="unfinished">אפס את זום ציר ה-X ל-100% כדי להציג את כל התקופה הנבחרת.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="485"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="487"/>
         <source>Restore X-axis zoom to 100% to view entire day&apos;s data.</source>
         <translation type="unfinished">אפס את זום ציר ה-X ל-100% כדי להציג את נתוני היום כולו.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="487"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="489"/>
         <source>Reset Graph Heights</source>
         <translation type="unfinished">אפס גבהי גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="488"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="490"/>
         <source>Resets all graphs to a uniform height.</source>
         <translation type="unfinished">מאפס את כל הגרפים לגובה אחיד.</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="491"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="492"/>
+        <source>Show Settings Changes</source>
+        <translation type="unfinished">הצג שינויי הגדרות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="494"/>
+        <source>Marks each change of device settings with a dashed line in the Overview graphs.</source>
+        <translation type="unfinished">מסמן כל שינוי בהגדרות המכשיר בקו מקווקו בגרפים של הסקירה הכללית.</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="506"/>
         <source>Y-Axis</source>
         <translation type="unfinished">ציר Y</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="492"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="510"/>
         <source>Plots</source>
         <translation type="unfinished">גרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="496"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="514"/>
         <source>CPAP Overlays</source>
         <translation type="unfinished">שכבות-על של CPAP</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="499"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="518"/>
         <source>Oximeter Overlays</source>
         <translation type="unfinished">שכבות-על של אוקסימטר</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="502"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="522"/>
         <source>Dotted Lines</source>
         <translation type="unfinished">קווים מקווקוים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="721"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="742"/>
         <source>Display</source>
         <translation type="unfinished">תצוגה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="725"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="747"/>
         <source>Close</source>
         <translation type="unfinished">סגור</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="729"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="751"/>
         <source>Y-axis</source>
         <translation type="unfinished">ציר Y</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="730"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="752"/>
         <source>Auto scale</source>
         <translation type="unfinished">קנה מידה אוטומטי</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="732"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="754"/>
         <source>Default scale</source>
         <translation type="unfinished">קנה מידה ברירת מחדל</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="741"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="763"/>
         <source>Dynamic scale</source>
         <translation type="unfinished">קנה מידה דינמי</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="749"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="771"/>
         <source>Override scale...</source>
         <translation type="unfinished">עקיפת קנה מידה...</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="755"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="777"/>
         <source>Overlays</source>
         <translation type="unfinished">שכבות</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="789"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="817"/>
+        <source>Show settings changes</source>
+        <translation type="unfinished">הצג שינויים בהגדרות</translation>
+    </message>
+    <message>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="821"/>
         <source>Reset graph heights</source>
         <translation type="unfinished">אפס את גובה הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="791"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Unpin</source>
         <translation type="unfinished">בטל הצמדה</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="791"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="823"/>
         <source>Pin</source>
         <translation type="unfinished">הצמד</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="793"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="825"/>
         <source>Pop out</source>
         <translation type="unfinished">פתח בחלון נפרד</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="796"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Remove clone</source>
         <translation type="unfinished">הסר שכפול</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="796"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="828"/>
         <source>Clone</source>
         <translation type="unfinished">שכפל</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="798"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="830"/>
         <source>100% zoom</source>
         <translation type="unfinished">זום 100%</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2163"/>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2216"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2205"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2258"/>
         <source>Double click title to pin / unpin
 Click and drag to reorder graphs</source>
         <translation type="unfinished">לחץ לחיצה כפולה על הכותרת כדי לנעוץ / לבטל נעיצה
 לחץ וגרור כדי לסדר מחדש את הגרפים</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2529"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2571"/>
         <source>Remove Clone</source>
         <translation type="unfinished">הסר שכפול</translation>
     </message>
     <message>
-        <location filename="../oscar/Graphs/gGraphView.cpp" line="2532"/>
+        <location filename="../oscar/Graphs/gGraphView.cpp" line="2574"/>
         <source>Clone %1 Graph</source>
         <translation type="unfinished">שכפל גרף %1</translation>
     </message>
@@ -22112,7 +23474,7 @@ Click and drag to reorder graphs</source>
 <context>
     <name>gSummaryChart</name>
     <message>
-        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="381"/>
+        <location filename="../oscar/Graphs/gSummaryChart.cpp" line="382"/>
         <source>Details</source>
         <translation type="unfinished">פרטים</translation>
     </message>

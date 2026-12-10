@@ -1,3 +1,4 @@
+#include "pdfreportdialog.h"
 /* PDF Report Options Tests
  *
  * Copyright (c) 2026 The OSCAR Team
@@ -75,9 +76,9 @@ void PdfReportOptionsTests::testEstimatePages()
 {
     PdfReportOptions o;
     o.apply(PdfReportOptions::Detailed);
-    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 1 + 7 * 2 + 1 + 2);
+    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 1 + 1 + 7 * 2 + 1 + 2 + 1);
     o.apply(PdfReportOptions::Brief);
-    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 1);
+    QCOMPARE(estimatePages(o, 7, 11, 6, 2), 2);
 }
 
 void PdfReportOptionsTests::testMapRoundTrip()
@@ -131,4 +132,53 @@ void PdfReportOptionsTests::testMatchesPreset()
     o.apply(PdfReportOptions::Everything);
     o.personalData = false;   // not part of a set
     QVERIFY(o.matches(PdfReportOptions::Everything));
+}
+
+void PdfReportOptionsTests::testDefaults()
+{
+    const PdfReportOptions o;
+    QCOMPARE(o.period, PdfReportOptions::Last30);
+    QVERIFY(o.statistics && !o.daily && !o.overview);
+    QVERIFY(o.anySection());
+    // nothing that identifies a device unless asked for
+    QVERIFY(!o.serialNumbers);
+}
+
+void PdfReportOptionsTests::testSuggestedFileName()
+{
+    const QDate from(2026, 11, 7), to(2026, 12, 6);
+    const QString plain = PdfReportDialog::suggestedFileName(from, to, QString());
+    QVERIFY2(plain.contains(QStringLiteral("2026-11-07")) && plain.contains(QStringLiteral("2026-12-06")), qPrintable(plain));
+    QVERIFY(plain.endsWith(QStringLiteral(".pdf")));
+
+    // the name appears only when given, and never brings a path separator with it
+    const QString named = PdfReportDialog::suggestedFileName(from, to, QStringLiteral("  Blue/Dragon: 2025?  "));
+    QVERIFY2(named.contains(QStringLiteral("Blue_Dragon_ 2025_")), qPrintable(named));
+    for (QChar c : QStringLiteral("\\/:*?\"<>|")) QVERIFY2(!named.contains(c), qPrintable(named));
+    QVERIFY(!plain.contains(QStringLiteral("Blue")));
+    QCOMPARE(PdfReportDialog::suggestedFileName(from, to, QStringLiteral("   ")), plain);
+
+    // one night: its date once
+    const QString single = PdfReportDialog::suggestedFileName(to, to, QString());
+    QCOMPARE(single.count(QStringLiteral("2026-12-06")), 1);
+}
+
+void PdfReportOptionsTests::testMapWithUnknownValues()
+{
+    // values out of range keep the default; keys of an older or newer build are ignored
+    const PdfReportOptions o = PdfReportOptions::fromMap({
+        { QStringLiteral("period"), 99 },
+        { QStringLiteral("nights"), -4 },
+        { QStringLiteral("overviewPreset"), QStringLiteral("therapy") },
+        { QStringLiteral("personalData"), true },
+    });
+    QCOMPARE(o.period, PdfReportOptions::Last30);
+    QCOMPARE(o.nights, PdfReportOptions::Last7Nights);
+    QVERIFY(o.statistics && !o.daily && !o.serialNumbers);
+    // These choices are supported in the integrated report.
+    QVERIFY(o.toMap().contains(QStringLiteral("personalData")));
+    QVERIFY(o.toMap().contains(QStringLiteral("overviewPreset")));
+
+    const PdfReportOptions empty = PdfReportOptions::fromMap({});
+    QCOMPARE(empty.toMap(), PdfReportOptions().toMap());
 }

@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Generate trimmed Qt dialog translation catalogs for OSCAR."""
+"""Generate trimmed Qt dialog translation catalogs for OSCAR.
+
+Qt's own widgets (file dialog, standard buttons, the print dialog Qt draws on Linux) take
+their text from Qt's catalogues, not from OSCAR's.  OSCAR ships none of Qt's catalogues;
+instead this script copies the contexts OSCAR needs out of the Qt translation sources into
+Translations/qt/oscar_qt_<code>.ts, which the build compiles and initTranslations() loads.
+
+A context that is not listed in TEMPLATE_CONTEXTS stays in English in every language.
+
+Translations already present in an oscar_qt_<code>.ts file are kept when the script is run
+again, so a translator's corrections to these files are not lost.
+"""
 
 from __future__ import annotations
 
@@ -13,8 +24,68 @@ TRANSLATIONS_DIR = REPO_ROOT / "Translations"
 OUTPUT_DIR = TRANSLATIONS_DIR / "qt"
 QT_TRANSLATIONS_DIR = Path(r"C:\Qt\6.10.2\Src\qttranslations\translations")
 
-TEMPLATE_CONTEXTS = ("QDialogButtonBox", "QFileDialog", "QPlatformTheme")
+# Standard buttons and the file dialog.  Where Qt has no catalogue for a language, these
+# contexts are filled from MANUAL_OVERRIDES and from OSCAR's own catalogue.
+GUESSABLE_CONTEXTS = ("QDialogButtonBox", "QFileDialog", "QPlatformTheme")
+
+# The same button labels as in QPlatformTheme, some with a "&" before the shortcut letter.
+# Where Qt has no catalogue they are filled the same way, with the "&" left out, so that a
+# language's OK and Cancel do not depend on the desktop the user runs.
+BUTTON_CONTEXTS = ("QGnomeTheme", "QProgressDialog")
+
+TEMPLATE_CONTEXTS = GUESSABLE_CONTEXTS + (
+    # The print dialog, drawn by Qt itself on Linux (File > Print Report): the dialog, its
+    # Properties and page setup tabs, the CUPS job options, and the paper size names.
+    "QPrintDialog",
+    "QPrintWidget",
+    "QPrintSettingsOutput",
+    "QPrintPropertiesDialog",
+    "QPrintPropertiesWidget",
+    "QPageSetupWidget",
+    "QCupsJobWidget",
+    "QCupsPrinterSupport",
+    "QPageSize",
+    "Print Device Input Slot",
+    "Print Device Output Bin",
+    # OK, Save, Cancel and Close on GNOME desktops (Ubuntu), where they do not come from
+    # QPlatformTheme.
+    "QGnomeTheme",
+    # The file list of Qt's own file dialog: Name, Size, Type, Date Modified.
+    "QFileSystemModel",
+    # Right-click menus of text fields, spin boxes and scroll bars.
+    "QLineEdit",
+    "QWidgetTextControl",
+    "QUnicodeControlCharacterMenu",
+    "QAbstractSpinBox",
+    "QScrollBar",
+    # Other widgets OSCAR uses: colour picker, "Show Details..." in message boxes, Cancel in
+    # progress dialogs, tab scroll buttons, dock widget buttons.
+    "QColorDialog",
+    "QMessageBox",
+    "QProgressDialog",
+    "QTabBar",
+    "QDockWidget",
+    # Key names in the shortcuts that menus show beside their items ("Shift+F2").  English
+    # names are still accepted when a shortcut is read from text (QKeySequence tries the
+    # translated names first, then the English ones).
+    "QShortcut",
+    # macOS: the application menu (Hide, Quit) and the "Don't Save" button.
+    "MAC_APPLICATION_MENU",
+    "QCocoaTheme",
+)
+
+# Deliberately left out, though Qt's catalogue has them:
+# - QGuiApplication: holds QT_LAYOUT_DIRECTION, which turns the whole interface right-to-left
+#   for Arabic and Hebrew.  OSCAR's layouts have never been tried that way.
+# - QCocoaMenuItem: macOS uses these words to decide which menu items move to the application
+#   menu, so translating them changes where items are, not only how they read.
+# - Error text (QIODevice, QFile, QSaveFile, QProcess, the SQL and network contexts): it goes
+#   into the debug log too, which is read in English.
+# - Screen reader text (QAccessibleActionInterface, QSpiAccessibleBridge, QComboBox).
+# - Widgets OSCAR does not use: QWizard, QFontDialog, QErrorMessage, QMdiSubWindow,
+#   QPrintPreviewDialog, QKeySequenceEdit, QUndo*.
 TEMPLATE_FILE = QT_TRANSLATIONS_DIR / "qtbase_de.ts"
+DEFAULT_INDENT = "    "
 
 QT_CODE_MAP = {
     "ar": ["ar"],
@@ -496,18 +567,54 @@ def load_template() -> list[tuple[str, list[str]]]:
     return template
 
 
+def load_existing(path: Path) -> tuple[dict[str, dict[str, str]], str]:
+    """Read an oscar_qt_<code>.ts file written earlier.
+
+    Returns its translations by context and source, and the indent it uses, so that
+    running the script again keeps a translator's corrections and the file's layout.
+    A file that does not exist yet gives no translations and the default indent.
+    """
+    if not path.exists():
+        return {}, DEFAULT_INDENT
+    _, contexts, _ = parse_catalog(path)
+    match = re.search(r"^( +)<context>", path.read_text(encoding="utf-8"), re.MULTILINE)
+    return contexts, match.group(1) if match else DEFAULT_INDENT
+
+
 def lookup_translation(
     code: str,
     context_name: str,
     source: str,
+    existing: dict[str, dict[str, str]],
     qt_contexts: dict[str, dict[str, str]],
     qt_fallback: dict[str, str],
     oscar_fallback: dict[str, str],
 ) -> str:
+    # A translation already in the file wins, unless it is only the English text put there
+    # when nothing better was known.
+    kept = existing.get(context_name, {}).get(source)
+    if kept and kept != source:
+        return kept
     if source in qt_contexts.get(context_name, {}):
         return qt_contexts[context_name][source]
     if source in qt_fallback:
         return qt_fallback[source]
+    # Past this point the match is by English text alone, taken from wherever OSCAR uses the
+    # same word.  That is safe for button labels, but elsewhere it picks the wrong sense (in
+    # the print dialog "in", the inch, becomes the preposition), so other contexts stay in
+    # English.
+    if context_name in BUTTON_CONTEXTS:
+        # The manual table first, as for QPlatformTheme, so both give the same word.  An
+        # entry that only repeats the English is passed over.
+        plain = source.replace("&", "")
+        for table in (MANUAL_OVERRIDES.get(code, {}), oscar_fallback):
+            for candidate in (source, plain):
+                guess = table.get(candidate)
+                if guess and guess != candidate:
+                    return guess
+        return source
+    if context_name not in GUESSABLE_CONTEXTS:
+        return source
     if source in MANUAL_OVERRIDES.get(code, {}):
         return MANUAL_OVERRIDES[code][source]
     if source in oscar_fallback:
@@ -520,6 +627,8 @@ def write_ts_file(
     language: str,
     template: list[tuple[str, list[str]]],
     code: str,
+    existing: dict[str, dict[str, str]],
+    indent: str,
     qt_contexts: dict[str, dict[str, str]],
     qt_fallback: dict[str, str],
     oscar_fallback: dict[str, str],
@@ -535,9 +644,9 @@ def write_ts_file(
             source_element.text = source
             translation = ET.SubElement(message, "translation")
             translation.text = lookup_translation(
-                code, context_name, source, qt_contexts, qt_fallback, oscar_fallback
+                code, context_name, source, existing, qt_contexts, qt_fallback, oscar_fallback
             )
-    ET.indent(ts, space="    ")
+    ET.indent(ts, space=indent)
     xml = ET.tostring(ts, encoding="unicode")
     output = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -563,8 +672,10 @@ def main() -> None:
         language, _, oscar_fallback = parse_catalog(translation_path)
         qt_contexts, qt_fallback = build_qt_sources(code)
         output_path = OUTPUT_DIR / f"oscar_qt_{code}.ts"
+        existing, indent = load_existing(output_path)
         write_ts_file(
-            output_path, language, template, code, qt_contexts, qt_fallback, oscar_fallback
+            output_path, language, template, code, existing, indent,
+            qt_contexts, qt_fallback, oscar_fallback
         )
         print(f"Generated {output_path.relative_to(REPO_ROOT)}")
 

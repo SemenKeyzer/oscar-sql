@@ -96,6 +96,11 @@ bool supported();
 constexpr quint16 CONTEC_HID_VENDOR_ID = 0x28e9;
 constexpr quint16 CONTEC_HID_PRODUCT_ID = 0x028a;
 QList<Port> findPorts(bool *contecCable = nullptr);
+/*! The Contec RS01 sleep screen meter's HID interface, 28e9:01f3, if one is plugged in: it takes
+ *  the same 64-byte reports as the Version 2 cable (Cable::ContecHid) and serves only to set the
+ *  clock; the recordings are read from its disk. Never among findPorts(). */
+constexpr quint16 CONTEC_RS01_PRODUCT_ID = 0x01f3;
+QList<Port> findRs01Ports();
 //! How to give OSCAR access to the cable, for when a port isn't accessible.
 QString permissionHint();
 /*! Linux: the udev rule that lets the logged-in user open the cable, and where OSCAR

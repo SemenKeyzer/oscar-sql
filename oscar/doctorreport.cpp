@@ -334,16 +334,33 @@ bool writePdf(const DoctorReport &report, const QString &path, QString *error)
     return true;
 }
 
-int paintPage(QPainter &painter, QPrinter &printer, const DoctorReport &report, bool startOnNewPage)
+Layout layout(QPrinter &printer, const DoctorReport &report, bool footer)
 {
-    QFont font(QStringLiteral("Helvetica"));
-    font.setPointSizeF(8.5);
-    const QSizeF page = htmlPageSize(printer);
+    Layout result;
+    result.font = QFont(QStringLiteral("Helvetica"));
+    result.font.setPointSizeF(8.5);
+    const QSizeF page = htmlPageSize(printer, result.font, footer);
     const QSize chartPixels(2400, 720);
     const QString url = QStringLiteral("doctorreport-chart.png");
     const QSizeF chartSize(page.width(), page.width() * chartPixels.height() / chartPixels.width());
-    return paintHtmlPages(painter, printer, html(report, url, chartSize), font,
-                          { { url, chart(report, chartPixels) } }, startOnNewPage, 7.5);
+    result.content = html(report, url, chartSize);
+    result.images.insert(url, chart(report, chartPixels));
+    result.pages = htmlPageCount(printer, result.content, result.font, result.images, footer);
+    if (result.pages > 1) {
+        QFont compact(result.font);
+        compact.setPointSizeF(7.5);
+        if (htmlPageCount(printer, result.content, compact, result.images, footer) == 1) {
+            result.font = compact;
+            result.pages = 1;
+        }
+    }
+    return result;
+}
+
+int paintPage(QPainter &painter, QPrinter &printer, const DoctorReport &report, bool startOnNewPage)
+{
+    const Layout page = layout(printer, report, false);
+    return paintHtmlPages(painter, printer, page.content, page.font, page.images, startOnNewPage);
 }
 
 } // namespace DoctorReportPage

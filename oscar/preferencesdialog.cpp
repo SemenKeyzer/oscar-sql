@@ -15,12 +15,15 @@
 #include <test_macros.h>
 
 #include <QLabel>
+#include <QLineEdit>
 #include <QColorDialog>
 #include <QMessageBox>
 #include <QStatusBar>
 #include <QProcess>
 #include <QDesktopServices>
 #include <QFileDialog>
+#include <QStandardPaths>
+#include <QDir>
 #include <QGuiApplication>
 #include <QTextStream>
 #include <QCalendarWidget>
@@ -38,16 +41,18 @@
 #include "helptips.h"
 #include "analysisprefs.h"
 #include "SleepLib/analysis/analysis_service.h"
-#include "helptips.h"
+#include "preferencessearch.h"
 #include "treecheckdelegate.h"
 #include "tooltipcolors.h"
 #include "colorscheme.h"
+#include "pdfpaper.h"
 #include "uikit/theme.h"
 #include "version.h"
 
 #include <Graphs/gGraphView.h>
 #include <mainwindow.h>
 #include "ui_preferencesdialog.h"
+#include "translation.h"
 #include "SleepLib/machine_common.h"
 #include "SleepLib/common.h"
 
@@ -214,22 +219,11 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     }
     ui->tabWidget->setCurrentIndex(0);
 
-    // search across every tab: type a word, pick the setting from the list
-    m_search = new QLineEdit(this);
-    m_search->setPlaceholderText(tr("Search settings..."));
-    m_search->setClearButtonEnabled(true);
-    m_searchResults = new QListWidget(this);
-    m_searchResults->setMaximumHeight(m_searchResults->fontMetrics().height() * 9);
-    m_searchResults->setVisible(false);
-    ui->mainlayout->insertWidget(0, m_search);
-    ui->mainlayout->insertWidget(1, m_searchResults);
-    connect(m_search, &QLineEdit::textChanged, this, &PreferencesDialog::searchChanged);
-    connect(m_searchResults, &QListWidget::itemActivated, this,
-            [this](QListWidgetItem *item) { searchChosen(m_searchResults->row(item)); });
-    connect(m_searchResults, &QListWidget::currentRowChanged, this, &PreferencesDialog::searchChosen);
-    m_search->installEventFilter(this);
-    m_searchResults->installEventFilter(this);
-    QTimer::singleShot(0, m_search, [this]() { m_search->setFocus(); });
+    // A search over every tab, above them; it takes the focus once the dialog is shown
+    auto *search = new PreferencesSearchBox(ui->tabWidget, this);
+    ui->mainlayout->insertWidget(0, search);
+    QTimer::singleShot(0, search->field(), [field = search->field()]() { field->setFocus(); });
+
     auto *analysisScroll = new QScrollArea(ui->tabWidget);
     analysisScroll->setWidgetResizable(true);
     analysisScroll->setFrameShape(QFrame::NoFrame);
@@ -336,6 +330,7 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->includeSerial->setChecked(AppSetting->includeSerial());
     ui->includeSerial->setEnabled(!AppSetting->combineSimilarMachines());
     ui->monochromePrinting->setChecked(AppSetting->monochromePrinting());
+    ui->pdfPageSize->setCurrentIndex(int(PdfPaper::fromInt(AppSetting->pdfPageSize())));
     ui->eventFlagSessionBar->setChecked(profile->appearance->eventFlagSessionBar());
     ui->disableDailyGraphTitles->setChecked(AppSetting->disableDailyGraphTitles());
     ui->useFusionTheme->setChecked(AppSetting->useFusionTheme());
@@ -413,7 +408,38 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, Profile *_profile) :
     ui->enableMultithreading->setVisible(false);
     ui->removeCardNotificationCheckbox->setChecked(AppSetting->removeCardReminder());
     ui->notifyMessageBoxCheckbox->setChecked(AppSetting->notifyMessagBoxOption());
-    ui->dontAskWhenSavingScreenshotsCheckbox->setChecked(AppSetting->dontAskWhenSavingScreenshots());
+    // Screenshot location. The combo box rows are in ScreenshotSaveMode order.
+    ui->screenshotSaveMode->setCurrentIndex(int(AppSetting->screenshotSaveMode()));
+    ui->screenshotFolder->setText(QDir::toNativeSeparators(AppSetting->screenshotFolder()));
+    ui->screenshotToClipboard->setChecked(AppSetting->screenshotToClipboard());
+#ifdef Q_OS_LINUX
+    // On Linux the clipboard's contents belong to the program that copied them: without a
+    // clipboard manager (most desktops run one) they are gone once OSCAR closes.
+    const QString clipboardNote = "\n" + tr("On Linux, paste the screenshot before closing OSCAR: on some desktops the clipboard is emptied when OSCAR closes.");
+    ui->screenshotSaveMode->setToolTip(ui->screenshotSaveMode->toolTip() + clipboardNote);
+    ui->screenshotToClipboard->setToolTip(ui->screenshotToClipboard->toolTip() + clipboardNote);
+#endif
+    const auto screenshotModeChanged = [this](int mode) {
+        const bool custom = (mode == SSM_CustomFolder);
+        ui->screenshotFolderLabel->setEnabled(custom);
+        ui->screenshotFolder->setEnabled(custom);
+        ui->screenshotFolderBrowse->setEnabled(custom);
+        // "Clipboard only" copies to the clipboard by definition
+        ui->screenshotToClipboard->setEnabled(mode != SSM_ClipboardOnly);
+    };
+    connect(ui->screenshotSaveMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, screenshotModeChanged);
+    screenshotModeChanged(ui->screenshotSaveMode->currentIndex());
+    connect(ui->screenshotFolderBrowse, &QPushButton::clicked, this, [this]() {
+        QString start = QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed());
+        if (start.isEmpty() || !QDir(start).exists()) {
+            start = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+        }
+        const QString folder = QFileDialog::getExistingDirectory(this, tr("Choose the folder for screenshots"),
+                                                                 start, QFileDialog::ShowDirsOnly | nativeDialogOption());
+        if (!folder.isEmpty()) {
+            ui->screenshotFolder->setText(QDir::toNativeSeparators(folder));
+        }
+    });
     ui->showDatabaseMenuCheckbox->setChecked(AppSetting->showDatabaseMenu());
     ui->showInsights->setChecked(AppSetting->showInsights());
     ui->cacheSessionData->setChecked(AppSetting->cacheSessions());
@@ -1113,6 +1139,7 @@ bool PreferencesDialog::Save()
         mainwin->GenerateStatistics();
     }
     AppSetting->setMonochromePrinting(ui->monochromePrinting->isChecked());
+    AppSetting->setPdfPageSize(ui->pdfPageSize->currentIndex());
     p_profile->appearance->setEventFlagSessionBar(ui->eventFlagSessionBar->isChecked());
     AppSetting->setDisableDailyGraphTitles(ui->disableDailyGraphTitles->isChecked());
 
@@ -1189,7 +1216,9 @@ bool PreferencesDialog::Save()
     AppSetting->setMultithreading(ui->enableMultithreading->isChecked());
     AppSetting->setRemoveCardReminder(ui->removeCardNotificationCheckbox->isChecked());
     AppSetting->setNotifyMessagBoxOption(ui->notifyMessageBoxCheckbox->isChecked());
-    AppSetting->setDontAskWhenSavingScreenshots(ui->dontAskWhenSavingScreenshotsCheckbox->isChecked());
+    AppSetting->setScreenshotSaveMode(ScreenshotSaveMode(ui->screenshotSaveMode->currentIndex()));
+    AppSetting->setScreenshotFolder(QDir::fromNativeSeparators(ui->screenshotFolder->text().trimmed()));
+    AppSetting->setScreenshotToClipboard(ui->screenshotToClipboard->isChecked());
     AppSetting->setShowDatabaseMenu(ui->showDatabaseMenuCheckbox->isChecked());
     // MainWindow shows or hides the Insights tab, tile and menu entry when this changes.
     AppSetting->setShowInsights(ui->showInsights->isChecked());
@@ -2096,53 +2125,4 @@ void PreferencesDialog::on_calculateUnintentionalLeaks_toggled(bool)
 void PreferencesDialog::on_combineSimilarMachines_toggled(bool checked)
 {
     ui->includeSerial->setEnabled(!checked);
-}
-
-void PreferencesDialog::searchChanged(const QString &text)
-{
-    // the tabs change (channel lists rebuilt, settings shown or hidden), so look afresh each time
-    m_searchFound = PreferencesSearch::find(PreferencesSearch::index(ui->tabWidget), text);
-    m_searchResults->clear();
-    for (const PreferencesSearch::Entry &e : std::as_const(m_searchFound)) {
-        m_searchResults->addItem(PreferencesSearch::label(e));
-    }
-    const bool searching = PreferencesSearch::normalized(text).size() >= 2;
-    if (searching && m_searchFound.isEmpty()) {
-        auto *none = new QListWidgetItem(tr("Nothing found"), m_searchResults);
-        none->setFlags(Qt::NoItemFlags);
-    }
-    m_searchResults->setVisible(searching);
-}
-
-void PreferencesDialog::searchChosen(int row)
-{
-    if (row < 0 || row >= m_searchFound.size()) return;
-    PreferencesSearch::reveal(ui->tabWidget, m_searchFound[row]);
-}
-
-bool PreferencesDialog::eventFilter(QObject *watched, QEvent *event)
-{
-    if ((watched == m_search || watched == m_searchResults) && event->type() == QEvent::KeyPress) {
-        const int key = static_cast<QKeyEvent *>(event)->key();
-        if (watched == m_search && (key == Qt::Key_Return || key == Qt::Key_Enter)) {
-            // Enter shows the first match, never presses OK
-            searchChosen(m_searchResults->currentRow() >= 0 ? m_searchResults->currentRow() : 0);
-            return true;
-        }
-        if (watched == m_search && key == Qt::Key_Down && m_searchResults->isVisible() && m_searchResults->count() > 0) {
-            m_searchResults->setFocus();
-            m_searchResults->setCurrentRow(0);
-            return true;
-        }
-        if ((key == Qt::Key_Return || key == Qt::Key_Enter) && watched == m_searchResults) {
-            searchChosen(m_searchResults->currentRow());
-            return true;
-        }
-        if (key == Qt::Key_Escape && !m_search->text().isEmpty()) {
-            m_search->clear();
-            m_search->setFocus();
-            return true;
-        }
-    }
-    return QDialog::eventFilter(watched, event);
 }

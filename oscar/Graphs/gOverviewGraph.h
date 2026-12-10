@@ -57,6 +57,15 @@ class gOverviewGraph: public Layer
     //! \brief Returns true if no data was found for this day during SetDay
     virtual bool isEmpty() { return m_empty; }
 
+    //! \brief Whether any day from \a start to \a end (ms since the epoch, read as local
+    //! dates) has a value; isEmpty() answers for the whole profile
+    bool hasDataBetween(qint64 start, qint64 end) override;
+
+    /*! \brief Whether any of \a dayNumbers (days since 1970-01-01, the keys this graph keeps
+        its values under) lies between the local dates of \a start and \a end (ms since the
+        epoch) */
+    static bool anyDayBetween(const QList<int> &dayNumbers, qint64 start, qint64 end);
+
     //! \brief Adds a layer to the gOverviewGraph (When in Bar mode, it becomes culminative, eg, the AHI chart)
     void addSlice(ChannelID code, QColor color, SummaryType type, EventDataType tval = 0.00f) {
         m_codes.push_back(code);

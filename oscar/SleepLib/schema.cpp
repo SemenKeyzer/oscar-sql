@@ -243,7 +243,7 @@ void init()
             QObject::tr("Plethysmogram"), QObject::tr("An optical Photo-plethysmogram showing heart rhythm"), QObject::tr("Plethy"),     STR_UNIT_Hz,           DEFAULT,    QColor(64, 64, 64)));
 
     schema::channel.add(GRP_OXI, new Channel(OXI_NasalFlow = 0x1806, WAVEFORM, MT_OXIMETER, SESSION, "NasalFlow",
-            QObject::tr("Nasal flow"), QObject::tr("Nasal-cannula pressure of a sleep screener"), QObject::tr("Nasal flow"),
+            QObject::tr("Nasal Flow"), QObject::tr("Nasal airflow from a sleep screener's cannula, as pressure: zero at rest, breathing in upwards"), QObject::tr("Nasal Flow"),
             QObject::tr("Pa"), DEFAULT, QColor(0x20, 0x60, 0xa0)));
 
     schema::channel.add(GRP_OXI, new Channel(OXI_Perf             = 0x1805, WAVEFORM,   MT_OXIMETER, SESSION, STR_GRAPH_Oxi_Perf,

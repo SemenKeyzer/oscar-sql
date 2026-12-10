@@ -137,6 +137,15 @@ QString gSessionTimesChart::detailSubtitle(Day *, int)
     return QString();
 }
 
+bool gSessionTimesChart::dayHasData(Day *day, int idx)
+{
+    Q_UNUSED(idx)
+    for (const auto & sess : day->sessions) {
+        if (sess->enabled() && (sess->type() == m_machtype)) return true;
+    }
+    return false;
+}
+
 void gSessionTimesChart::paint(QPainter &painter, gGraph &graph, const QRegion &region)
 {
     QRectF rect = region.boundingRect();

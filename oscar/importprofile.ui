@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Import Profile from OSCAR 1.0</string>
+   <string>Import Profile from OSCAR 1.x</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">

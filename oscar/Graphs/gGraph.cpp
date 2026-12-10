@@ -286,6 +286,16 @@ bool gGraph::isEmpty()
     return empty;
 }
 
+bool gGraph::hasDataBetween(qint64 start, qint64 end)
+{
+    for (const auto & layer : m_layers) {
+        if (layer->hasDataBetween(start, end)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 float gGraph::printScaleX() { return m_graphview->printScaleX(); }
 float gGraph::printScaleY() { return m_graphview->printScaleY(); }
 

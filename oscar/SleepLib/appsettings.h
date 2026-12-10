@@ -56,6 +56,7 @@ const QString STR_AS_AllowYAxisScaling = "AllowYAxisScaling";
 const QString STR_AS_IncludeSerial = "IncludeSerial";
 const QString STR_AS_CombineSimilarMachines = "CombineSimilarMachines";
 const QString STR_AS_MonochromePrinting = "PrintBW";
+const QString STR_AS_PdfPageSize = "PdfPageSize";
 //const QString STR_AS_EventFlagSessionBar = "EventFlagSessionBar";
 const QString STR_AS_DisableDailyGraphTitles = "DisableDailyGraphTitles";
 #if defined(STEADY_BREATHING)
@@ -98,6 +99,17 @@ const QString STR_US_RemoveCardReminder = "RemoveCardReminder";
 const QString STR_US_HasSDCardImport = "HasSDCardImport";
 const QString STR_US_NotifyMessagBoxOption = "NotifyMessagBoxOption";
 const QString STR_US_DontAskWhenSavingScreenshots = "DontAskWhenSavingScreenshots";
+const QString STR_US_ScreenshotSaveMode = "ScreenshotSaveMode";
+const QString STR_US_ScreenshotFolder = "ScreenshotFolder";
+const QString STR_US_ScreenshotToClipboard = "ScreenshotToClipboard";
+
+//! \brief Where a screenshot goes. The values are stored in the preferences, so they must not change.
+enum ScreenshotSaveMode {
+    SSM_ClipboardOnly = 0,  //!< Copied to the clipboard, no file written
+    SSM_Ask = 1,            //!< A save dialog is shown each time
+    SSM_DataFolder = 2,     //!< Saved in the Screenshots folder of the OSCAR Data folder
+    SSM_CustomFolder = 3    //!< Saved in the folder the user picked (screenshotFolder())
+};
 const QString STR_US_ShowPersonalData = "ShowPersonalData";
 const QString STR_AS_PressureUnit = "PressureUnit";
 const QString STR_AS_QuickAccess = "QuickAccess";
@@ -203,6 +215,8 @@ public:
   bool combineSimilarMachines() const { return getPref(STR_AS_CombineSimilarMachines).toBool(); }
   //! \brief Whether to print reports in black and white, which can be more legible on non-color printers
   bool monochromePrinting() const { return getPref(STR_AS_MonochromePrinting).toBool(); }
+  //! Page size of the PDF files OSCAR writes itself, a PdfPaper::Size (pdfpaper.h)
+  int pdfPageSize() const { return getPref(STR_AS_PdfPageSize).toInt(); }
   bool disableDailyGraphTitles() const { return getPref(STR_AS_DisableDailyGraphTitles).toBool(); }
   //! \Allow disabling of sessions
   //! \brief Whether to show graph tooltips
@@ -263,6 +277,15 @@ public:
   bool hasSDCardImport() const { return getPref(STR_US_HasSDCardImport).toBool(); }
   bool notifyMessagBoxOption() const { return getPref(STR_US_NotifyMessagBoxOption).toBool(); }
   bool dontAskWhenSavingScreenshots() const { return getPref(STR_US_DontAskWhenSavingScreenshots).toBool(); }
+  //! \brief Where screenshots go, see ScreenshotSaveMode
+  ScreenshotSaveMode screenshotSaveMode() const {
+      int mode = getPref(STR_US_ScreenshotSaveMode).toInt();
+      return (mode < SSM_ClipboardOnly || mode > SSM_CustomFolder) ? SSM_Ask : ScreenshotSaveMode(mode);
+  }
+  //! \brief The folder screenshots are saved in when the mode is SSM_CustomFolder
+  QString screenshotFolder() const { return getPref(STR_US_ScreenshotFolder).toString(); }
+  //! \brief Whether a saved screenshot is copied to the clipboard as well
+  bool screenshotToClipboard() const { return getPref(STR_US_ScreenshotToClipboard).toBool(); }
   bool autoOpenLastUsed() const { return getPref(STR_GEN_AutoOpenLastUsed).toBool(); }
   //! \brief Whether to show the Database submenu. Stored in QSettings so it survives DB switches.
   bool showDatabaseMenu() const { QSettings s; return s.value("ShowDatabaseMenu", false).toBool(); }
@@ -313,6 +336,7 @@ public:
   void setCombineSimilarMachines(bool b) { setPref(STR_AS_CombineSimilarMachines, b); }
   //! \brief Sets whether to print reports in black and white, which can be more legible on non-color printers
   void setMonochromePrinting(bool b) { setPref(STR_AS_MonochromePrinting, b); }
+  void setPdfPageSize(int size) { setPref(STR_AS_PdfPageSize, size); }
   void setDisableDailyGraphTitles(bool b) { setPref(STR_AS_DisableDailyGraphTitles, b); }
   //! \brief Sets whether to allow double clicking on Y-Axis labels to change vertical scaling mode
   void setGraphTooltips(bool b) { setPref(STR_AS_GraphTooltips, m_graphTooltips=b); }
@@ -354,6 +378,14 @@ public:
   void setHasSDCardImport(bool b) { setPref(STR_US_HasSDCardImport, b); }
   void setNotifyMessagBoxOption(bool b) { setPref(STR_US_NotifyMessagBoxOption, b); }
   void setDontAskWhenSavingScreenshots(bool b) { setPref(STR_US_DontAskWhenSavingScreenshots, b); }
+  //! \brief Sets where screenshots go. The older on/off setting is kept in step, for
+  //! earlier versions of OSCAR that open the same data folder.
+  void setScreenshotSaveMode(ScreenshotSaveMode mode) {
+      setPref(STR_US_ScreenshotSaveMode, int(mode));
+      setPref(STR_US_DontAskWhenSavingScreenshots, mode == SSM_DataFolder);
+  }
+  void setScreenshotFolder(const QString &folder) { setPref(STR_US_ScreenshotFolder, folder); }
+  void setScreenshotToClipboard(bool b) { setPref(STR_US_ScreenshotToClipboard, b); }
   void setShowPersonalData(bool b) { setPref(STR_US_ShowPersonalData, b); }
   void setPressureUnit(PressureUnit unit) { setPref(STR_AS_PressureUnit, (int)unit); ::setPressureUnit(unit); }
   //! \brief Sets whether to show the Database submenu. Stored in QSettings so it survives DB switches.

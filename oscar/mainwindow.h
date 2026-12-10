@@ -250,7 +250,7 @@ class MainWindow : public QMainWindow
     /// Rebuilds the profile selector list.
     void refreshProfileSelector();
 
-    /*! rief Shows a profile's new name after Profiles::Rename(): in the title bar when it
+    /*! \brief Shows a profile's new name after Profiles::Rename(): in the title bar when it
                is the open profile, and in the profile list, where its row stays selected. */
     void profileRenamed(Profile *profile);
 
@@ -343,6 +343,8 @@ class MainWindow : public QMainWindow
 
     //! \brief Passes the Daily, Overview & Oximetry object to Print Report, based on current tab
     void on_actionPrint_Report_triggered();
+
+    //! \brief File -> Combined PDF Report: opens the window that writes Statistics, Overview and Daily as one PDF
     void on_actionPdf_Report_triggered();
 
     //! \brief Opens the Profile Editor

@@ -2,10 +2,275 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pl_PL" sourcelanguage="en_US">
     <context>
+        <name>MAC_APPLICATION_MENU</name>
+        <message>
+            <source>Services</source>
+            <translation>Us&#322;ugi</translation>
+        </message>
+        <message>
+            <source>Hide %1</source>
+            <translation>Ukryj %1</translation>
+        </message>
+        <message>
+            <source>Hide Others</source>
+            <translation>Ukryj pozosta&#322;e</translation>
+        </message>
+        <message>
+            <source>Show All</source>
+            <translation>Poka&#380; wszystko</translation>
+        </message>
+        <message>
+            <source>Preferences...</source>
+            <translation>Preferencje&#8230;</translation>
+        </message>
+        <message>
+            <source>Quit %1</source>
+            <translation>Zako&#324;cz %1</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Informacje o %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Print Device Input Slot</name>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatyczny</translation>
+        </message>
+    </context>
+    <context>
+        <name>Print Device Output Bin</name>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatyczny</translation>
+        </message>
+    </context>
+    <context>
+        <name>QAbstractSpinBox</name>
+        <message>
+            <source>&amp;Select All</source>
+            <translation>&amp;Zaznacz wszystko</translation>
+        </message>
+        <message>
+            <source>&amp;Step up</source>
+            <translation>Krok do &amp;g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Step &amp;down</source>
+            <translation>Krok w &amp;d&#243;&#322;</translation>
+        </message>
+    </context>
+    <context>
+        <name>QCocoaTheme</name>
+        <message>
+            <source>Don't Save</source>
+            <translation>Nie zachowuj</translation>
+        </message>
+    </context>
+    <context>
+        <name>QColorDialog</name>
+        <message>
+            <source>Hu&amp;e:</source>
+            <translation>&amp;Barwa:</translation>
+        </message>
+        <message>
+            <source>&amp;Sat:</source>
+            <translation>&amp;Nasycenie:</translation>
+        </message>
+        <message>
+            <source>&amp;Val:</source>
+            <translation>&amp;Warto&#347;&#263;:</translation>
+        </message>
+        <message>
+            <source>&amp;Red:</source>
+            <translation>&amp;Czerwie&#324;:</translation>
+        </message>
+        <message>
+            <source>&amp;Green:</source>
+            <translation>&amp;Ziele&#324;:</translation>
+        </message>
+        <message>
+            <source>Bl&amp;ue:</source>
+            <translation>B&#322;&#281;ki&amp;t:</translation>
+        </message>
+        <message>
+            <source>A&amp;lpha channel:</source>
+            <translation>Kana&#322; &amp;alfa:</translation>
+        </message>
+        <message>
+            <source>&amp;HTML:</source>
+            <translation>&amp;HTML:</translation>
+        </message>
+        <message>
+            <source>Cursor at %1, %2
+Press ESC to cancel</source>
+            <translation>Pozycja kursora: %1, %2
+Naci&#347;nij ESC aby anulowa&#263;</translation>
+        </message>
+        <message>
+            <source>&amp;Pick Screen Color</source>
+            <translation>&amp;Wybierz kolor z ekranu</translation>
+        </message>
+        <message>
+            <source>Select Color</source>
+            <translation>Wybierz kolor</translation>
+        </message>
+        <message>
+            <source>&amp;Basic colors</source>
+            <translation>&amp;Kolory podstawowe</translation>
+        </message>
+        <message>
+            <source>&amp;Custom colors</source>
+            <translation>W&#322;a&amp;sne kolory</translation>
+        </message>
+        <message>
+            <source>&amp;Add to Custom Colors</source>
+            <translation>&amp;Dodaj do w&#322;asnych kolor&#243;w</translation>
+        </message>
+    </context>
+    <context>
+        <name>QCupsJobWidget</name>
+        <message>
+            <source>Job</source>
+            <translation>Zadanie</translation>
+        </message>
+        <message>
+            <source>Job Control</source>
+            <translation>Kontrola zadania</translation>
+        </message>
+        <message>
+            <source>Scheduled printing:</source>
+            <translation>Planowany wydruk:</translation>
+        </message>
+        <message>
+            <source>Billing information:</source>
+            <translation>Informacje billingowe:</translation>
+        </message>
+        <message>
+            <source>Job priority:</source>
+            <translation>Priorytet zadania:</translation>
+        </message>
+        <message>
+            <source>Banner Pages</source>
+            <translation>Strony oddzielaj&#261;ce</translation>
+        </message>
+        <message>
+            <source>End:</source>
+            <translation>Ko&#324;cowa:</translation>
+        </message>
+        <message>
+            <source>Start:</source>
+            <translation>Pocz&#261;tkowa:</translation>
+        </message>
+        <message>
+            <source>Print Immediately</source>
+            <translation>Wydrukuj natychmiast</translation>
+        </message>
+        <message>
+            <source>Hold Indefinitely</source>
+            <translation>Wstrzymaj</translation>
+        </message>
+        <message>
+            <source>Day (06:00 to 17:59)</source>
+            <translation>Dzie&#324; (06:00 to 17:59)</translation>
+        </message>
+        <message>
+            <source>Night (18:00 to 05:59)</source>
+            <translation>Noc (18:00 to 05:59)</translation>
+        </message>
+        <message>
+            <source>Second Shift (16:00 to 23:59)</source>
+            <translation>Druga zmiana (16:00 to 23:59)</translation>
+        </message>
+        <message>
+            <source>Third Shift (00:00 to 07:59)</source>
+            <translation>Trzecia zmiana (00:00 to 07:59)</translation>
+        </message>
+        <message>
+            <source>Weekend (Saturday to Sunday)</source>
+            <translation>Weekend (od soboty do niedzieli)</translation>
+        </message>
+        <message>
+            <source>Specific Time</source>
+            <translation>Konkretny czas</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Brak</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standardowe</translation>
+        </message>
+        <message>
+            <source>Unclassified</source>
+            <translation>Jawne</translation>
+        </message>
+        <message>
+            <source>Confidential</source>
+            <translation>Poufne</translation>
+        </message>
+        <message>
+            <source>Classified</source>
+            <translation>Niejawne</translation>
+        </message>
+        <message>
+            <source>Secret</source>
+            <translation>Tajne</translation>
+        </message>
+        <message>
+            <source>Top Secret</source>
+            <translation>&#346;ci&#347;le tajne</translation>
+        </message>
+    </context>
+    <context>
+        <name>QCupsPrinterSupport</name>
+        <message>
+            <source>Authentication Needed</source>
+            <translation>Authentication Needed</translation>
+        </message>
+        <message>
+            <source>Authentication needed to use %1.</source>
+            <translation>Authentication needed to use %1.</translation>
+        </message>
+        <message>
+            <source>Authentication needed to use %1 on %2.</source>
+            <translation>Authentication needed to use %1 on %2.</translation>
+        </message>
+        <message>
+            <source>Username:</source>
+            <translation>Username:</translation>
+        </message>
+        <message>
+            <source>Password:</source>
+            <translation>Password:</translation>
+        </message>
+    </context>
+    <context>
         <name>QDialogButtonBox</name>
         <message>
             <source>OK</source>
             <translation>OK</translation>
+        </message>
+    </context>
+    <context>
+        <name>QDockWidget</name>
+        <message>
+            <source>Float</source>
+            <translation>Uwolnij</translation>
+        </message>
+        <message>
+            <source>Undocks and re-attaches the dock widget</source>
+            <translation>Uwalnia i ponownie dokuje wid&#380;et</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zamknij</translation>
+        </message>
+        <message>
+            <source>Closes the dock widget</source>
+            <translation>Closes the dock widget</translation>
         </message>
     </context>
     <context>
@@ -208,6 +473,716 @@ Czy na pewno chcesz go usun&#261;&#263;?</translation>
         </message>
     </context>
     <context>
+        <name>QFileSystemModel</name>
+        <message>
+            <source>Name</source>
+            <translation>Nazwa</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Rozmiar</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>Typ</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Rodzaj</translation>
+        </message>
+        <message>
+            <source>Date Modified</source>
+            <translation>Data modyfikacji</translation>
+        </message>
+        <message>
+            <source>My Computer</source>
+            <translation>M&#243;j komputer</translation>
+        </message>
+        <message>
+            <source>Computer</source>
+            <translation>Komputer</translation>
+        </message>
+    </context>
+    <context>
+        <name>QGnomeTheme</name>
+        <message>
+            <source>&amp;OK</source>
+            <translation>&amp;OK</translation>
+        </message>
+        <message>
+            <source>&amp;Save</source>
+            <translation>&amp;Zachowaj</translation>
+        </message>
+        <message>
+            <source>&amp;Cancel</source>
+            <translation>&amp;Anuluj</translation>
+        </message>
+        <message>
+            <source>&amp;Close</source>
+            <translation>&amp;Zamknij</translation>
+        </message>
+        <message>
+            <source>Close without Saving</source>
+            <translation>Zamknij bez zapisywania</translation>
+        </message>
+    </context>
+    <context>
+        <name>QLineEdit</name>
+        <message>
+            <source>&amp;Undo</source>
+            <translation>&amp;Cofnij</translation>
+        </message>
+        <message>
+            <source>&amp;Redo</source>
+            <translation>&amp;Przywr&#243;&#263;</translation>
+        </message>
+        <message>
+            <source>Cu&amp;t</source>
+            <translation>W&amp;ytnij</translation>
+        </message>
+        <message>
+            <source>&amp;Copy</source>
+            <translation>S&amp;kopiuj</translation>
+        </message>
+        <message>
+            <source>&amp;Paste</source>
+            <translation>&amp;Wklej</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Usu&#324;</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Zaznacz wszystko</translation>
+        </message>
+    </context>
+    <context>
+        <name>QMessageBox</name>
+        <message>
+            <source>Show Details...</source>
+            <translation>Poka&#380; szczeg&#243;&#322;y...</translation>
+        </message>
+        <message>
+            <source>Hide Details...</source>
+            <translation>Ukryj szczeg&#243;&#322;y...</translation>
+        </message>
+        <message>
+            <source>&lt;h3&gt;About Qt&lt;/h3&gt;&lt;p&gt;This program uses Qt version %1.&lt;/p&gt;</source>
+            <translation>&lt;h3&gt;Informacje o Qt&lt;/h3&gt;&lt;p&gt; Ten program u&#380;ywa Qt w wersji %1.&lt;/p&gt;</translation>
+        </message>
+        <message>
+            <source>&lt;p&gt;Qt is a C++ toolkit for cross-platform application development.&lt;/p&gt;&lt;p&gt;Qt provides single-source portability across all major desktop operating systems. It is also available for embedded Linux and other embedded and mobile operating systems.&lt;/p&gt;&lt;p&gt;Qt is available under multiple licensing options designed to accommodate the needs of our various users.&lt;/p&gt;&lt;p&gt;Qt licensed under our commercial license agreement is appropriate for development of proprietary/commercial software where you do not want to share any source code with third parties or otherwise cannot comply with the terms of GNU (L)GPL.&lt;/p&gt;&lt;p&gt;Qt licensed under GNU (L)GPL is appropriate for the development of Qt&amp;nbsp;applications provided you can comply with the terms and conditions of the respective licenses.&lt;/p&gt;&lt;p&gt;Please see &lt;a href="https://%2/"&gt;%2&lt;/a&gt; for an overview of Qt licensing.&lt;/p&gt;&lt;p&gt;Copyright (C) The Qt Company Ltd. and other contributors.&lt;/p&gt;&lt;p&gt;Qt and the Qt logo are trademarks of The Qt Company Ltd.&lt;/p&gt;&lt;p&gt;Qt is The Qt Company Ltd. product developed as an open source project. See &lt;a href="https://%3/"&gt;%3&lt;/a&gt; for more information.&lt;/p&gt;</source>
+            <translation>&lt;p&gt;Qt is a C++ toolkit for cross-platform application development.&lt;/p&gt;&lt;p&gt;Qt provides single-source portability across all major desktop operating systems. It is also available for embedded Linux and other embedded and mobile operating systems.&lt;/p&gt;&lt;p&gt;Qt is available under multiple licensing options designed to accommodate the needs of our various users.&lt;/p&gt;&lt;p&gt;Qt licensed under our commercial license agreement is appropriate for development of proprietary/commercial software where you do not want to share any source code with third parties or otherwise cannot comply with the terms of GNU (L)GPL.&lt;/p&gt;&lt;p&gt;Qt licensed under GNU (L)GPL is appropriate for the development of Qt&amp;nbsp;applications provided you can comply with the terms and conditions of the respective licenses.&lt;/p&gt;&lt;p&gt;Please see &lt;a href="https://%2/"&gt;%2&lt;/a&gt; for an overview of Qt licensing.&lt;/p&gt;&lt;p&gt;Copyright (C) The Qt Company Ltd. and other contributors.&lt;/p&gt;&lt;p&gt;Qt and the Qt logo are trademarks of The Qt Company Ltd.&lt;/p&gt;&lt;p&gt;Qt is The Qt Company Ltd. product developed as an open source project. See &lt;a href="https://%3/"&gt;%3&lt;/a&gt; for more information.&lt;/p&gt;</translation>
+        </message>
+        <message>
+            <source>About Qt</source>
+            <translation>Informacje o Qt</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPageSetupWidget</name>
+        <message>
+            <source>Form</source>
+            <translation>Formularz</translation>
+        </message>
+        <message>
+            <source>Paper</source>
+            <translation>Papier</translation>
+        </message>
+        <message>
+            <source>Page size:</source>
+            <translation>Rozmiar strony:</translation>
+        </message>
+        <message>
+            <source>Width:</source>
+            <translation>Szeroko&#347;&#263;:</translation>
+        </message>
+        <message>
+            <source>Height:</source>
+            <translation>Wysoko&#347;&#263;:</translation>
+        </message>
+        <message>
+            <source>Paper source:</source>
+            <translation>&#377;r&#243;d&#322;o papieru:</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Po&#322;o&#380;enie</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Portret</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Pejza&#380;</translation>
+        </message>
+        <message>
+            <source>Reverse landscape</source>
+            <translation>Odwr&#243;cony pejza&#380;</translation>
+        </message>
+        <message>
+            <source>Reverse portrait</source>
+            <translation>Odwr&#243;cony portret</translation>
+        </message>
+        <message>
+            <source>Margins</source>
+            <translation>Marginesy</translation>
+        </message>
+        <message>
+            <source>top margin</source>
+            <translation>G&#243;rny margines</translation>
+        </message>
+        <message>
+            <source>left margin</source>
+            <translation>Lewy margines</translation>
+        </message>
+        <message>
+            <source>right margin</source>
+            <translation>Prawy margines</translation>
+        </message>
+        <message>
+            <source>bottom margin</source>
+            <translation>Dolny margines</translation>
+        </message>
+        <message>
+            <source>Millimeters (mm)</source>
+            <translation>Milimetry (mm)</translation>
+        </message>
+        <message>
+            <source>Inches (in)</source>
+            <translation>Cale (in)</translation>
+        </message>
+        <message>
+            <source>Points (pt)</source>
+            <translation>Punkty (pt)</translation>
+        </message>
+        <message>
+            <source>Pica (P&#824;)</source>
+            <translation>Pica (P&#824;)</translation>
+        </message>
+        <message>
+            <source>Didot (DD)</source>
+            <translation>Didot (DD)</translation>
+        </message>
+        <message>
+            <source>Cicero (CC)</source>
+            <translation>Cycero (CC)</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>W&#322;asny</translation>
+        </message>
+        <message>
+            <source>mm</source>
+            <translation>mm</translation>
+        </message>
+        <message>
+            <source>pt</source>
+            <translation>pt</translation>
+        </message>
+        <message>
+            <source>in</source>
+            <translation>in</translation>
+        </message>
+        <message>
+            <source>P&#824;</source>
+            <translation>P&#824;</translation>
+        </message>
+        <message>
+            <source>DD</source>
+            <translation>DD</translation>
+        </message>
+        <message>
+            <source>CC</source>
+            <translation>CC</translation>
+        </message>
+        <message>
+            <source>Page Layout</source>
+            <translation>Rozmieszczenie stron</translation>
+        </message>
+        <message>
+            <source>Page order:</source>
+            <translation>Kolejno&#347;&#263; stron:</translation>
+        </message>
+        <message>
+            <source>Pages per sheet:</source>
+            <translation>Ilo&#347;&#263; stron na kartce:</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPageSize</name>
+        <message>
+            <source>Custom (%1mm x %2mm)</source>
+            <translation>W&#322;asny (%1mm x %2mm)</translation>
+        </message>
+        <message>
+            <source>Custom (%1pt x %2pt)</source>
+            <translation>W&#322;asny (%1pt x %2pt)</translation>
+        </message>
+        <message>
+            <source>Custom (%1in x %2in)</source>
+            <translation>W&#322;asny (%1in x %2in)</translation>
+        </message>
+        <message>
+            <source>Custom (%1pc x %2pc)</source>
+            <translation>W&#322;asny (%1pc x %2pc)</translation>
+        </message>
+        <message>
+            <source>Custom (%1DD x %2DD)</source>
+            <translation>W&#322;asny (%1DD x %2DD)</translation>
+        </message>
+        <message>
+            <source>Custom (%1CC x %2CC)</source>
+            <translation>W&#322;asny (%1CC x %2CC)</translation>
+        </message>
+        <message>
+            <source>%1 x %2 in</source>
+            <translation>%1 x %2 in</translation>
+        </message>
+        <message>
+            <source>A0</source>
+            <translation>A0</translation>
+        </message>
+        <message>
+            <source>A1</source>
+            <translation>A1</translation>
+        </message>
+        <message>
+            <source>A2</source>
+            <translation>A2</translation>
+        </message>
+        <message>
+            <source>A3</source>
+            <translation>A3</translation>
+        </message>
+        <message>
+            <source>A4</source>
+            <translation>A4</translation>
+        </message>
+        <message>
+            <source>A5</source>
+            <translation>A5</translation>
+        </message>
+        <message>
+            <source>A6</source>
+            <translation>A6</translation>
+        </message>
+        <message>
+            <source>A7</source>
+            <translation>A7</translation>
+        </message>
+        <message>
+            <source>A8</source>
+            <translation>A8</translation>
+        </message>
+        <message>
+            <source>A9</source>
+            <translation>A9</translation>
+        </message>
+        <message>
+            <source>A10</source>
+            <translation>A10</translation>
+        </message>
+        <message>
+            <source>B0</source>
+            <translation>B0</translation>
+        </message>
+        <message>
+            <source>B1</source>
+            <translation>B1</translation>
+        </message>
+        <message>
+            <source>B2</source>
+            <translation>B2</translation>
+        </message>
+        <message>
+            <source>B3</source>
+            <translation>B3</translation>
+        </message>
+        <message>
+            <source>B4</source>
+            <translation>B4</translation>
+        </message>
+        <message>
+            <source>B5</source>
+            <translation>B5</translation>
+        </message>
+        <message>
+            <source>B6</source>
+            <translation>B6</translation>
+        </message>
+        <message>
+            <source>B7</source>
+            <translation>B7</translation>
+        </message>
+        <message>
+            <source>B8</source>
+            <translation>B8</translation>
+        </message>
+        <message>
+            <source>B9</source>
+            <translation>B9</translation>
+        </message>
+        <message>
+            <source>B10</source>
+            <translation>B10</translation>
+        </message>
+        <message>
+            <source>Executive (7.5 x 10 in)</source>
+            <translation>Executive (7.5 x 10 in)</translation>
+        </message>
+        <message>
+            <source>Executive (7.25 x 10.5 in)</source>
+            <translation>Executive (7.25 x 10.5 in)</translation>
+        </message>
+        <message>
+            <source>Folio (8.27 x 13 in)</source>
+            <translation>Folio (8.27 x 13 in)</translation>
+        </message>
+        <message>
+            <source>Legal</source>
+            <translation>Legal</translation>
+        </message>
+        <message>
+            <source>Letter / ANSI A</source>
+            <translation>Letter / ANSI A</translation>
+        </message>
+        <message>
+            <source>Tabloid / ANSI B</source>
+            <translation>Tabloid / ANSI B</translation>
+        </message>
+        <message>
+            <source>Ledger / ANSI B</source>
+            <translation>Ledger / ANSI B</translation>
+        </message>
+        <message>
+            <source>Custom</source>
+            <translation>W&#322;asny</translation>
+        </message>
+        <message>
+            <source>A3 Extra</source>
+            <translation>A3 Extra</translation>
+        </message>
+        <message>
+            <source>A4 Extra</source>
+            <translation>A4 Extra</translation>
+        </message>
+        <message>
+            <source>A4 Plus</source>
+            <translation>A4 Plus</translation>
+        </message>
+        <message>
+            <source>A4 Small</source>
+            <translation>A4 Small</translation>
+        </message>
+        <message>
+            <source>A5 Extra</source>
+            <translation>A5 Extra</translation>
+        </message>
+        <message>
+            <source>B5 Extra</source>
+            <translation>B5 Extra</translation>
+        </message>
+        <message>
+            <source>JIS B0</source>
+            <translation>JIS B0</translation>
+        </message>
+        <message>
+            <source>JIS B1</source>
+            <translation>JIS B1</translation>
+        </message>
+        <message>
+            <source>JIS B2</source>
+            <translation>JIS B2</translation>
+        </message>
+        <message>
+            <source>JIS B3</source>
+            <translation>JIS B3</translation>
+        </message>
+        <message>
+            <source>JIS B4</source>
+            <translation>JIS B4</translation>
+        </message>
+        <message>
+            <source>JIS B5</source>
+            <translation>JIS B5</translation>
+        </message>
+        <message>
+            <source>JIS B6</source>
+            <translation>JIS B6</translation>
+        </message>
+        <message>
+            <source>JIS B7</source>
+            <translation>JIS B7</translation>
+        </message>
+        <message>
+            <source>JIS B8</source>
+            <translation>JIS B8</translation>
+        </message>
+        <message>
+            <source>JIS B9</source>
+            <translation>JIS B9</translation>
+        </message>
+        <message>
+            <source>JIS B10</source>
+            <translation>JIS B10</translation>
+        </message>
+        <message>
+            <source>ANSI C</source>
+            <translation>ANSI C</translation>
+        </message>
+        <message>
+            <source>ANSI D</source>
+            <translation>ANSI D</translation>
+        </message>
+        <message>
+            <source>ANSI E</source>
+            <translation>ANSI E</translation>
+        </message>
+        <message>
+            <source>Legal Extra</source>
+            <translation>Legal Extra</translation>
+        </message>
+        <message>
+            <source>Letter Extra</source>
+            <translation>Letter Extra</translation>
+        </message>
+        <message>
+            <source>Letter Plus</source>
+            <translation>Letter Plus</translation>
+        </message>
+        <message>
+            <source>Letter Small</source>
+            <translation>Letter Small</translation>
+        </message>
+        <message>
+            <source>Tabloid Extra</source>
+            <translation>Tabloid Extra</translation>
+        </message>
+        <message>
+            <source>Architect A</source>
+            <translation>Architect A</translation>
+        </message>
+        <message>
+            <source>Architect B</source>
+            <translation>Architect B</translation>
+        </message>
+        <message>
+            <source>Architect C</source>
+            <translation>Architect C</translation>
+        </message>
+        <message>
+            <source>Architect D</source>
+            <translation>Architect D</translation>
+        </message>
+        <message>
+            <source>Architect E</source>
+            <translation>Architect E</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>Note</translation>
+        </message>
+        <message>
+            <source>Quarto</source>
+            <translation>Quarto</translation>
+        </message>
+        <message>
+            <source>Statement</source>
+            <translation>Statement</translation>
+        </message>
+        <message>
+            <source>Super A</source>
+            <translation>Super A</translation>
+        </message>
+        <message>
+            <source>Super B</source>
+            <translation>Super B</translation>
+        </message>
+        <message>
+            <source>Postcard</source>
+            <translation>Postcard</translation>
+        </message>
+        <message>
+            <source>Double Postcard</source>
+            <translation>Double Postcard</translation>
+        </message>
+        <message>
+            <source>PRC 16K</source>
+            <translation>PRC 16K</translation>
+        </message>
+        <message>
+            <source>PRC 32K</source>
+            <translation>PRC 32K</translation>
+        </message>
+        <message>
+            <source>PRC 32K Big</source>
+            <translation>PRC 32K Big</translation>
+        </message>
+        <message>
+            <source>Fan-fold US (14.875 x 11 in)</source>
+            <translation>Fan-fold US (14.875 x 11 in)</translation>
+        </message>
+        <message>
+            <source>Fan-fold German (8.5 x 12 in)</source>
+            <translation>Fan-fold German (8.5 x 12 in)</translation>
+        </message>
+        <message>
+            <source>Fan-fold German Legal (8.5 x 13 in)</source>
+            <translation>Fan-fold German Legal (8.5 x 13 in)</translation>
+        </message>
+        <message>
+            <source>Envelope B4</source>
+            <translation>Envelope B4</translation>
+        </message>
+        <message>
+            <source>Envelope B5</source>
+            <translation>Envelope B5</translation>
+        </message>
+        <message>
+            <source>Envelope B6</source>
+            <translation>Envelope B6</translation>
+        </message>
+        <message>
+            <source>Envelope C0</source>
+            <translation>Envelope C0</translation>
+        </message>
+        <message>
+            <source>Envelope C1</source>
+            <translation>Envelope C1</translation>
+        </message>
+        <message>
+            <source>Envelope C2</source>
+            <translation>Envelope C2</translation>
+        </message>
+        <message>
+            <source>Envelope C3</source>
+            <translation>Envelope C3</translation>
+        </message>
+        <message>
+            <source>Envelope C4</source>
+            <translation>Envelope C4</translation>
+        </message>
+        <message>
+            <source>Envelope C5</source>
+            <translation>Envelope C5</translation>
+        </message>
+        <message>
+            <source>Envelope C6</source>
+            <translation>Envelope C6</translation>
+        </message>
+        <message>
+            <source>Envelope C65</source>
+            <translation>Envelope C65</translation>
+        </message>
+        <message>
+            <source>Envelope C7</source>
+            <translation>Envelope C7</translation>
+        </message>
+        <message>
+            <source>Envelope DL</source>
+            <translation>Envelope DL</translation>
+        </message>
+        <message>
+            <source>Envelope US 9</source>
+            <translation>Envelope US 9</translation>
+        </message>
+        <message>
+            <source>Envelope US 10</source>
+            <translation>Envelope US 10</translation>
+        </message>
+        <message>
+            <source>Envelope US 11</source>
+            <translation>Envelope US 11</translation>
+        </message>
+        <message>
+            <source>Envelope US 12</source>
+            <translation>Envelope US 12</translation>
+        </message>
+        <message>
+            <source>Envelope US 14</source>
+            <translation>Envelope US 14</translation>
+        </message>
+        <message>
+            <source>Envelope Monarch</source>
+            <translation>Envelope Monarch</translation>
+        </message>
+        <message>
+            <source>Envelope Personal</source>
+            <translation>Envelope Personal</translation>
+        </message>
+        <message>
+            <source>Envelope Chou 3</source>
+            <translation>Envelope Chou 3</translation>
+        </message>
+        <message>
+            <source>Envelope Chou 4</source>
+            <translation>Envelope Chou 4</translation>
+        </message>
+        <message>
+            <source>Envelope Invite</source>
+            <translation>Envelope Invite</translation>
+        </message>
+        <message>
+            <source>Envelope Italian</source>
+            <translation>Envelope Italian</translation>
+        </message>
+        <message>
+            <source>Envelope Kaku 2</source>
+            <translation>Envelope Kaku 2</translation>
+        </message>
+        <message>
+            <source>Envelope Kaku 3</source>
+            <translation>Envelope Kaku 3</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 1</source>
+            <translation>Envelope PRC 1</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 2</source>
+            <translation>Envelope PRC 2</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 3</source>
+            <translation>Envelope PRC 3</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 4</source>
+            <translation>Envelope PRC 4</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 5</source>
+            <translation>Envelope PRC 5</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 6</source>
+            <translation>Envelope PRC 6</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 7</source>
+            <translation>Envelope PRC 7</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 8</source>
+            <translation>Envelope PRC 8</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 9</source>
+            <translation>Envelope PRC 9</translation>
+        </message>
+        <message>
+            <source>Envelope PRC 10</source>
+            <translation>Envelope PRC 10</translation>
+        </message>
+        <message>
+            <source>Envelope You 4</source>
+            <translation>Envelope You 4</translation>
+        </message>
+    </context>
+    <context>
         <name>QPlatformTheme</name>
         <message>
             <source>OK</source>
@@ -280,6 +1255,1523 @@ Czy na pewno chcesz go usun&#261;&#263;?</translation>
         <message>
             <source>Restore Defaults</source>
             <translation>Przywr&#243;&#263; domy&#347;lne</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Drukowanie</translation>
+        </message>
+        <message>
+            <source>Left to Right, Top to Bottom</source>
+            <translation>Od lewej do prawej, z g&#243;ry do do&#322;u</translation>
+        </message>
+        <message>
+            <source>Left to Right, Bottom to Top</source>
+            <translation>Od lewej do prawej, z do&#322;u do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Right to Left, Bottom to Top</source>
+            <translation>Od prawej do lewej, z do&#322;u do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Right to Left, Top to Bottom</source>
+            <translation>Od prawej do lewej, z g&#243;ry do do&#322;u</translation>
+        </message>
+        <message>
+            <source>Bottom to Top, Left to Right</source>
+            <translation>Z do&#322;u do g&#243;ry, od lewej do prawej</translation>
+        </message>
+        <message>
+            <source>Bottom to Top, Right to Left</source>
+            <translation>Z do&#322;u do g&#243;ry, od prawej do lewej</translation>
+        </message>
+        <message>
+            <source>Top to Bottom, Left to Right</source>
+            <translation>Z g&#243;ry do do&#322;u, od lewej do prawej</translation>
+        </message>
+        <message>
+            <source>Top to Bottom, Right to Left</source>
+            <translation>Z g&#243;ry do do&#322;u, od prawej do lewej</translation>
+        </message>
+        <message>
+            <source>1 (1x1)</source>
+            <translation>1 (1x1)</translation>
+        </message>
+        <message>
+            <source>2 (2x1)</source>
+            <translation>2 (2x1)</translation>
+        </message>
+        <message>
+            <source>4 (2x2)</source>
+            <translation>4 (2x2)</translation>
+        </message>
+        <message>
+            <source>6 (2x3)</source>
+            <translation>6 (2x3)</translation>
+        </message>
+        <message>
+            <source>9 (3x3)</source>
+            <translation>9 (3x3)</translation>
+        </message>
+        <message>
+            <source>16 (4x4)</source>
+            <translation>16 (4x4)</translation>
+        </message>
+        <message>
+            <source>All Pages</source>
+            <translation>Wszystkie strony</translation>
+        </message>
+        <message>
+            <source>Odd Pages</source>
+            <translation>Nieparzyste strony</translation>
+        </message>
+        <message>
+            <source>Even Pages</source>
+            <translation>Parzyste strony</translation>
+        </message>
+        <message>
+            <source>&amp;Options &gt;&gt;</source>
+            <translation>&amp;Opcje &gt;&gt;</translation>
+        </message>
+        <message>
+            <source>&amp;Print</source>
+            <translation>Wy&amp;drukuj</translation>
+        </message>
+        <message>
+            <source>&amp;Options &lt;&lt;</source>
+            <translation>&amp;Opcje &lt;&lt;</translation>
+        </message>
+        <message>
+            <source>Invalid Pages Definition</source>
+            <translation>Invalid Pages Definition</translation>
+        </message>
+        <message>
+            <source>%1 does not follow the correct syntax. Please use ',' to separate ranges and pages, '-' to define ranges and make sure ranges do not intersect with each other.</source>
+            <translation>%1 does not follow the correct syntax. Please use ',' to separate ranges and pages, '-' to define ranges and make sure ranges do not intersect with each other.</translation>
+        </message>
+        <message>
+            <source>Duplex Settings Conflicts</source>
+            <translation>Duplex Settings Conflicts</translation>
+        </message>
+        <message>
+            <source>There are conflicts in duplex settings. Do you want to fix them?</source>
+            <translation>There are conflicts in duplex settings. Do you want to fix them?</translation>
+        </message>
+        <message>
+            <source>Print to File (PDF)</source>
+            <translation>Drukuj do pliku (PDF)</translation>
+        </message>
+        <message>
+            <source>Local file</source>
+            <translation>Plik lokalny</translation>
+        </message>
+        <message>
+            <source>Write PDF file</source>
+            <translation>Zapisz do pliku PDF</translation>
+        </message>
+        <message>
+            <source>Print To File ...</source>
+            <translation>Drukuj do pliku ...</translation>
+        </message>
+        <message>
+            <source>%1 is a directory.
+Please choose a different file name.</source>
+            <translation>%1 jest katalogiem.
+Wybierz inn&#261; nazw&#281; pliku.</translation>
+        </message>
+        <message>
+            <source>File %1 is not writable.
+Please choose a different file name.</source>
+            <translation>Plik %1 jest plikiem tylko do odczytu.
+Wybierz inn&#261; nazw&#281; pliku.</translation>
+        </message>
+        <message>
+            <source>%1 already exists.
+Do you want to overwrite it?</source>
+            <translation>%1 ju&#380; istnieje.
+Czy chcesz go zast&#261;pi&#263;?</translation>
+        </message>
+        <message>
+            <source>Options 'Pages Per Sheet' and 'Page Set' cannot be used together.
+Please turn one of those options off.</source>
+            <translation>Opcje "Ilo&#347;&#263; stron na kartce" i "Zestaw stron" nie mog&#261; by&#263; u&#380;ywane jednocze&#347;nie.
+Wy&#322;&#261;cz jedn&#261; z tych opcji.</translation>
+        </message>
+        <message>
+            <source>The 'From' value cannot be greater than the 'To' value.</source>
+            <translation>Warto&#347;&#263; "od" nie mo&#380;e by&#263; wi&#281;ksza od warto&#347;ci "do".</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPrintPropertiesDialog</name>
+        <message>
+            <source>Printer Properties</source>
+            <translation>W&#322;a&#347;ciwo&#347;ci drukarki</translation>
+        </message>
+        <message>
+            <source>Job Options</source>
+            <translation>Opcje zadania</translation>
+        </message>
+        <message>
+            <source>Page Setup Conflicts</source>
+            <translation>Page Setup Conflicts</translation>
+        </message>
+        <message>
+            <source>There are conflicts in page setup options. Do you want to fix them?</source>
+            <translation>There are conflicts in page setup options. Do you want to fix them?</translation>
+        </message>
+        <message>
+            <source>Advanced Option Conflicts</source>
+            <translation>Advanced Option Conflicts</translation>
+        </message>
+        <message>
+            <source>There are conflicts in some advanced options. Do you want to fix them?</source>
+            <translation>There are conflicts in some advanced options. Do you want to fix them?</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPrintPropertiesWidget</name>
+        <message>
+            <source>Form</source>
+            <translation>Formularz</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Strona</translation>
+        </message>
+        <message>
+            <source>Advanced</source>
+            <translation>Advanced</translation>
+        </message>
+        <message>
+            <source>There are conflicts in some options. Please fix them.</source>
+            <translation>There are conflicts in some options. Please fix them.</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPrintSettingsOutput</name>
+        <message>
+            <source>Form</source>
+            <translation>Formularz</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopie</translation>
+        </message>
+        <message>
+            <source>Print range</source>
+            <translation>Zakres wydruku</translation>
+        </message>
+        <message>
+            <source>Print all</source>
+            <translation>Drukuj wszystko</translation>
+        </message>
+        <message>
+            <source>Pages from</source>
+            <translation>Strony od</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>do</translation>
+        </message>
+        <message>
+            <source>Current Page</source>
+            <translation>Bie&#380;&#261;ca strona</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Wybrane strony</translation>
+        </message>
+        <message>
+            <source>Output Settings</source>
+            <translation>Ustawienia wyj&#347;ciowe</translation>
+        </message>
+        <message>
+            <source>Copies:</source>
+            <translation>Liczba kopii:</translation>
+        </message>
+        <message>
+            <source>Collate</source>
+            <translation>Parami</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>Odwr&#243;&#263;</translation>
+        </message>
+        <message>
+            <source>Options</source>
+            <translation>Opcje</translation>
+        </message>
+        <message>
+            <source>Color Mode</source>
+            <translation>Tryb koloru</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Kolor</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>Skala szaro&#347;ci</translation>
+        </message>
+        <message>
+            <source>Page Set:</source>
+            <translation>Zestaw stron:</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pages</translation>
+        </message>
+        <message>
+            <source>Specify pages or ranges separated by commas. Ranges are specified by two numbers separated by a hyphen. E.g: 3,5-7,9 prints pages 3, 5, 6, 7 and 9.</source>
+            <translation>Specify pages or ranges separated by commas. Ranges are specified by two numbers separated by a hyphen. E.g: 3,5-7,9 prints pages 3, 5, 6, 7 and 9.</translation>
+        </message>
+        <message>
+            <source>Double Sided Printing</source>
+            <translation>Double Sided Printing</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Off</translation>
+        </message>
+        <message>
+            <source>Long side binding</source>
+            <translation>Long side binding</translation>
+        </message>
+        <message>
+            <source>Short side binding</source>
+            <translation>Short side binding</translation>
+        </message>
+    </context>
+    <context>
+        <name>QPrintWidget</name>
+        <message>
+            <source>Form</source>
+            <translation>Formularz</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Drukarka</translation>
+        </message>
+        <message>
+            <source>&amp;Name:</source>
+            <translation>&amp;Nazwa:</translation>
+        </message>
+        <message>
+            <source>P&amp;roperties</source>
+            <translation>&amp;W&#322;a&#347;ciwo&#347;ci</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>Po&#322;o&#380;enie:</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Podgl&#261;d</translation>
+        </message>
+        <message>
+            <source>Type:</source>
+            <translation>Typ:</translation>
+        </message>
+        <message>
+            <source>Output &amp;file:</source>
+            <translation>&amp;Plik wyj&#347;ciowy:</translation>
+        </message>
+        <message>
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+    </context>
+    <context>
+        <name>QProgressDialog</name>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+    </context>
+    <context>
+        <name>QScrollBar</name>
+        <message>
+            <source>Scroll here</source>
+            <translation>Przewi&#324; tutaj</translation>
+        </message>
+        <message>
+            <source>Left edge</source>
+            <translation>Lewa kraw&#281;d&#378;</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Right edge</source>
+            <translation>Prawa kraw&#281;d&#378;</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>W d&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>Page left</source>
+            <translation>Strona w lewo</translation>
+        </message>
+        <message>
+            <source>Page up</source>
+            <translation>Strona do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Page right</source>
+            <translation>Strona w prawo</translation>
+        </message>
+        <message>
+            <source>Page down</source>
+            <translation>Strona w d&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>Scroll left</source>
+            <translation>Przewi&#324; w lewo</translation>
+        </message>
+        <message>
+            <source>Scroll up</source>
+            <translation>Przewi&#324; do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Scroll right</source>
+            <translation>Przewi&#324; w prawo</translation>
+        </message>
+        <message>
+            <source>Scroll down</source>
+            <translation>Przewi&#324; w d&#243;&#322;</translation>
+        </message>
+    </context>
+    <context>
+        <name>QShortcut</name>
+        <message>
+            <source>Space</source>
+            <translation>Spacja</translation>
+        </message>
+        <message>
+            <source>Esc</source>
+            <translation>Esc</translation>
+        </message>
+        <message>
+            <source>Tab</source>
+            <translation>Tabulator</translation>
+        </message>
+        <message>
+            <source>Backtab</source>
+            <translation>Backtab</translation>
+        </message>
+        <message>
+            <source>Backspace</source>
+            <translation>Backspace</translation>
+        </message>
+        <message>
+            <source>Return</source>
+            <translation>Return</translation>
+        </message>
+        <message>
+            <source>Enter</source>
+            <translation>Enter</translation>
+        </message>
+        <message>
+            <source>Ins</source>
+            <translation>Ins</translation>
+        </message>
+        <message>
+            <source>Del</source>
+            <translation>Del</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pauza</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Wydruk</translation>
+        </message>
+        <message>
+            <source>SysReq</source>
+            <translation>SysReq</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Home</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>End</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Lewo</translation>
+        </message>
+        <message>
+            <source>Up</source>
+            <translation>G&#243;ra</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Prawo</translation>
+        </message>
+        <message>
+            <source>Down</source>
+            <translation>D&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>PgUp</source>
+            <translation>PgUp</translation>
+        </message>
+        <message>
+            <source>PgDown</source>
+            <translation>PgDown</translation>
+        </message>
+        <message>
+            <source>CapsLock</source>
+            <translation>CapsLock</translation>
+        </message>
+        <message>
+            <source>NumLock</source>
+            <translation>NumLock</translation>
+        </message>
+        <message>
+            <source>ScrollLock</source>
+            <translation>ScrollLock</translation>
+        </message>
+        <message>
+            <source>Menu</source>
+            <translation>Menu</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Pomoc</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Back</translation>
+        </message>
+        <message>
+            <source>Forward</source>
+            <translation>Do przodu</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Zatrzymaj</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Od&#347;wie&#380;</translation>
+        </message>
+        <message>
+            <source>Volume Down</source>
+            <translation>Zmniejsz si&#322;&#281; g&#322;osu</translation>
+        </message>
+        <message>
+            <source>Volume Mute</source>
+            <translation>Wycisz g&#322;os</translation>
+        </message>
+        <message>
+            <source>Volume Up</source>
+            <translation>Zwi&#281;ksz si&#322;&#281; g&#322;osu</translation>
+        </message>
+        <message>
+            <source>Bass Boost</source>
+            <translation>Wzmocnienie bas&#243;w</translation>
+        </message>
+        <message>
+            <source>Bass Up</source>
+            <translation>Basy w g&#243;r&#281;</translation>
+        </message>
+        <message>
+            <source>Bass Down</source>
+            <translation>Basy w d&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>Treble Up</source>
+            <translation>Soprany w g&#243;r&#281;</translation>
+        </message>
+        <message>
+            <source>Treble Down</source>
+            <translation>Soprany w d&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>Media Play</source>
+            <translation>Odtwarzaj</translation>
+        </message>
+        <message>
+            <source>Media Stop</source>
+            <translation>Zatrzymaj</translation>
+        </message>
+        <message>
+            <source>Media Previous</source>
+            <translation>Poprzednia &#347;cie&#380;ka</translation>
+        </message>
+        <message>
+            <source>Media Next</source>
+            <translation>Nast&#281;pna &#347;cie&#380;ka</translation>
+        </message>
+        <message>
+            <source>Media Record</source>
+            <translation>Nagrywaj</translation>
+        </message>
+        <message>
+            <source>Media Pause</source>
+            <translation>Media pauza</translation>
+        </message>
+        <message>
+            <source>Toggle Media Play/Pause</source>
+            <translation>Prze&#322;&#261;cz: odtwarzanie / pauza</translation>
+        </message>
+        <message>
+            <source>Home Page</source>
+            <translation>Strona startowa</translation>
+        </message>
+        <message>
+            <source>Favorites</source>
+            <translation>Ulubione</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>Szukaj</translation>
+        </message>
+        <message>
+            <source>Standby</source>
+            <translation>Tryb oczekiwania</translation>
+        </message>
+        <message>
+            <source>Open URL</source>
+            <translation>Otw&#243;rz URL</translation>
+        </message>
+        <message>
+            <source>Launch Mail</source>
+            <translation>Uruchom program pocztowy</translation>
+        </message>
+        <message>
+            <source>Launch Media</source>
+            <translation>Uruchom przegl&#261;dark&#281; medi&#243;w</translation>
+        </message>
+        <message>
+            <source>Launch (0)</source>
+            <translation>Uruchom (0)</translation>
+        </message>
+        <message>
+            <source>Launch (1)</source>
+            <translation>Uruchom (1)</translation>
+        </message>
+        <message>
+            <source>Launch (2)</source>
+            <translation>Uruchom (2)</translation>
+        </message>
+        <message>
+            <source>Launch (3)</source>
+            <translation>Uruchom (3)</translation>
+        </message>
+        <message>
+            <source>Launch (4)</source>
+            <translation>Uruchom (4)</translation>
+        </message>
+        <message>
+            <source>Launch (5)</source>
+            <translation>Uruchom (5)</translation>
+        </message>
+        <message>
+            <source>Launch (6)</source>
+            <translation>Uruchom (6)</translation>
+        </message>
+        <message>
+            <source>Launch (7)</source>
+            <translation>Uruchom (7)</translation>
+        </message>
+        <message>
+            <source>Launch (8)</source>
+            <translation>Uruchom (8)</translation>
+        </message>
+        <message>
+            <source>Launch (9)</source>
+            <translation>Uruchom (9)</translation>
+        </message>
+        <message>
+            <source>Launch (A)</source>
+            <translation>Uruchom (A)</translation>
+        </message>
+        <message>
+            <source>Launch (B)</source>
+            <translation>Uruchom (B)</translation>
+        </message>
+        <message>
+            <source>Launch (C)</source>
+            <translation>Uruchom (C)</translation>
+        </message>
+        <message>
+            <source>Launch (D)</source>
+            <translation>Uruchom (D)</translation>
+        </message>
+        <message>
+            <source>Launch (E)</source>
+            <translation>Uruchom (E)</translation>
+        </message>
+        <message>
+            <source>Launch (F)</source>
+            <translation>Uruchom (F)</translation>
+        </message>
+        <message>
+            <source>Launch (G)</source>
+            <translation>Launch (G)</translation>
+        </message>
+        <message>
+            <source>Launch (H)</source>
+            <translation>Launch (H)</translation>
+        </message>
+        <message>
+            <source>Monitor Brightness Up</source>
+            <translation>Zwi&#281;ksz jasno&#347;&#263; monitora</translation>
+        </message>
+        <message>
+            <source>Monitor Brightness Down</source>
+            <translation>Zmniejsz jasno&#347;&#263; monitora</translation>
+        </message>
+        <message>
+            <source>Keyboard Light On/Off</source>
+            <translation>W&#322;&#261;cz/wy&#322;&#261;cz pod&#347;wietlenie klawiatury</translation>
+        </message>
+        <message>
+            <source>Keyboard Brightness Up</source>
+            <translation>Zwi&#281;ksz jasno&#347;&#263; klawiatury</translation>
+        </message>
+        <message>
+            <source>Keyboard Brightness Down</source>
+            <translation>Zmniejsz jasno&#347;&#263; klawiatury</translation>
+        </message>
+        <message>
+            <source>Power Off</source>
+            <translation>Wy&#322;&#261;cz zasilanie</translation>
+        </message>
+        <message>
+            <source>Wake Up</source>
+            <translation>Przebudzenie</translation>
+        </message>
+        <message>
+            <source>Eject</source>
+            <translation>Wysu&#324;</translation>
+        </message>
+        <message>
+            <source>Screensaver</source>
+            <translation>Wygaszacz ekranu</translation>
+        </message>
+        <message>
+            <source>WWW</source>
+            <translation>WWW</translation>
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation>U&#347;pienie</translation>
+        </message>
+        <message>
+            <source>LightBulb</source>
+            <translation>&#379;ar&#243;wka</translation>
+        </message>
+        <message>
+            <source>Shop</source>
+            <translation>Sklep</translation>
+        </message>
+        <message>
+            <source>History</source>
+            <translation>Historia</translation>
+        </message>
+        <message>
+            <source>Add Favorite</source>
+            <translation>Dodaj do ulubionych</translation>
+        </message>
+        <message>
+            <source>Hot Links</source>
+            <translation>Popularne &#322;&#261;cza</translation>
+        </message>
+        <message>
+            <source>Adjust Brightness</source>
+            <translation>Ustaw jasno&#347;&#263;</translation>
+        </message>
+        <message>
+            <source>Finance</source>
+            <translation>Finanse</translation>
+        </message>
+        <message>
+            <source>Community</source>
+            <translation>Spo&#322;eczno&#347;&#263;</translation>
+        </message>
+        <message>
+            <source>Back Forward</source>
+            <translation>Back Forward</translation>
+        </message>
+        <message>
+            <source>Application Left</source>
+            <translation>Application Left</translation>
+        </message>
+        <message>
+            <source>Application Right</source>
+            <translation>Application Right</translation>
+        </message>
+        <message>
+            <source>Book</source>
+            <translation>Ksi&#261;&#380;ka</translation>
+        </message>
+        <message>
+            <source>CD</source>
+            <translation>CD</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulator</translation>
+        </message>
+        <message>
+            <source>Calendar</source>
+            <translation>Calendar</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Wyczy&#347;&#263;</translation>
+        </message>
+        <message>
+            <source>Clear Grab</source>
+            <translation>Clear Grab</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zamknij</translation>
+        </message>
+        <message>
+            <source>Adjust contrast</source>
+            <translation>Adjust contrast</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Skopiuj</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Wytnij</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>Wy&#347;wietlacz</translation>
+        </message>
+        <message>
+            <source>DOS</source>
+            <translation>DOS</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenty</translation>
+        </message>
+        <message>
+            <source>Spreadsheet</source>
+            <translation>Arkusz kalkulacyjny</translation>
+        </message>
+        <message>
+            <source>Browser</source>
+            <translation>Przegl&#261;darka</translation>
+        </message>
+        <message>
+            <source>Game</source>
+            <translation>Gra</translation>
+        </message>
+        <message>
+            <source>Go</source>
+            <translation>Przejd&#378;</translation>
+        </message>
+        <message>
+            <source>iTouch</source>
+            <translation>iTouch</translation>
+        </message>
+        <message>
+            <source>Logoff</source>
+            <translation>Wyloguj</translation>
+        </message>
+        <message>
+            <source>Market</source>
+            <translation>Rynek</translation>
+        </message>
+        <message>
+            <source>Meeting</source>
+            <translation>Spotkanie</translation>
+        </message>
+        <message>
+            <source>Memo</source>
+            <translation>Memo</translation>
+        </message>
+        <message>
+            <source>Keyboard Menu</source>
+            <translation>Menu klawiatury</translation>
+        </message>
+        <message>
+            <source>Menu PB</source>
+            <translation>Menu PB</translation>
+        </message>
+        <message>
+            <source>My Sites</source>
+            <translation>Moje strony</translation>
+        </message>
+        <message>
+            <source>News</source>
+            <translation>Wiadomo&#347;ci</translation>
+        </message>
+        <message>
+            <source>Home Office</source>
+            <translation>Biuro domowe</translation>
+        </message>
+        <message>
+            <source>Option</source>
+            <translation>Opcje</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Wklej</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation>Telefon</translation>
+        </message>
+        <message>
+            <source>Reply</source>
+            <translation>Odpowiedz</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>Prze&#322;aduj</translation>
+        </message>
+        <message>
+            <source>Rotate Windows</source>
+            <translation>Obr&#243;&#263; okna</translation>
+        </message>
+        <message>
+            <source>Rotation PB</source>
+            <translation>Obr&#243;t PB</translation>
+        </message>
+        <message>
+            <source>Rotation KB</source>
+            <translation>Obr&#243;t KB</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Zachowaj</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>Wy&#347;lij</translation>
+        </message>
+        <message>
+            <source>Spellchecker</source>
+            <translation>Sprawdzanie pisowni</translation>
+        </message>
+        <message>
+            <source>Split Screen</source>
+            <translation>Podziel ekran</translation>
+        </message>
+        <message>
+            <source>Support</source>
+            <translation>Pomoc techniczna</translation>
+        </message>
+        <message>
+            <source>Task Panel</source>
+            <translation>Panel zada&#324;</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>To-do list</source>
+            <translation>To-do list</translation>
+        </message>
+        <message>
+            <source>Tools</source>
+            <translation>Narz&#281;dzia</translation>
+        </message>
+        <message>
+            <source>Travel</source>
+            <translation>Podr&#243;&#380;e</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>Wideo</translation>
+        </message>
+        <message>
+            <source>Word Processor</source>
+            <translation>Procesor tekstu</translation>
+        </message>
+        <message>
+            <source>XFer</source>
+            <translation>XFer</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>Powi&#281;ksz</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>Pomniejsz</translation>
+        </message>
+        <message>
+            <source>Away</source>
+            <translation>Away</translation>
+        </message>
+        <message>
+            <source>Messenger</source>
+            <translation>Komunikator</translation>
+        </message>
+        <message>
+            <source>WebCam</source>
+            <translation>WebCam</translation>
+        </message>
+        <message>
+            <source>Mail Forward</source>
+            <translation>Przekazanie poczty</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Zdj&#281;cia</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzyka</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Bateria</translation>
+        </message>
+        <message>
+            <source>Bluetooth</source>
+            <translation>Bluetooth</translation>
+        </message>
+        <message>
+            <source>Wireless</source>
+            <translation>Bezprzewodowy</translation>
+        </message>
+        <message>
+            <source>Ultra Wide Band</source>
+            <translation>Ultraszerokie pasmo</translation>
+        </message>
+        <message>
+            <source>Audio Repeat</source>
+            <translation>Powtarzanie</translation>
+        </message>
+        <message>
+            <source>Audio Random Play</source>
+            <translation>Odtwarzanie losowe</translation>
+        </message>
+        <message>
+            <source>Subtitle</source>
+            <translation>Napisy</translation>
+        </message>
+        <message>
+            <source>Audio Cycle Track</source>
+            <translation>Audio Cycle Track</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Czas</translation>
+        </message>
+        <message>
+            <source>Keyboard</source>
+            <translation>Keyboard</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>Wybierz</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Widok</translation>
+        </message>
+        <message>
+            <source>Top Menu</source>
+            <translation>Menu g&#322;&#243;wne</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>Wstrzymanie</translation>
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation>Hibernacja</translation>
+        </message>
+        <message>
+            <source>Media Rewind</source>
+            <translation>Przewi&#324; media</translation>
+        </message>
+        <message>
+            <source>Media Fast Forward</source>
+            <translation>Media Fast Forward</translation>
+        </message>
+        <message>
+            <source>Power Down</source>
+            <translation>Wy&#322;&#261;cz zasilanie</translation>
+        </message>
+        <message>
+            <source>Microphone Mute</source>
+            <translation>Wy&#322;&#261;cz mikrofon</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Czerwony</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zielony</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>&#379;&#243;&#322;ty</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Niebieski</translation>
+        </message>
+        <message>
+            <source>Channel Up</source>
+            <translation>Nast&#281;pny kana&#322;</translation>
+        </message>
+        <message>
+            <source>Channel Down</source>
+            <translation>Poprzedni kana&#322;</translation>
+        </message>
+        <message>
+            <source>Guide</source>
+            <translation>Przewodnik</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Informacja</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Ustawienia</translation>
+        </message>
+        <message>
+            <source>Microphone Volume Up</source>
+            <translation>Zwi&#281;ksz czu&#322;o&#347;&#263; mikrofonu</translation>
+        </message>
+        <message>
+            <source>Microphone Volume Down</source>
+            <translation>Zmniejsz czu&#322;o&#347;&#263; mikrofonu</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Nowy</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otw&#243;rz</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Znajd&#378;</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Cofnij</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Przywr&#243;&#263;</translation>
+        </message>
+        <message>
+            <source>Print Screen</source>
+            <translation>Wydrukuj zawarto&#347;&#263; ekranu</translation>
+        </message>
+        <message>
+            <source>Page Up</source>
+            <translation>Strona w d&#243;&#322;</translation>
+        </message>
+        <message>
+            <source>Page Down</source>
+            <translation>Strona do g&#243;ry</translation>
+        </message>
+        <message>
+            <source>Caps Lock</source>
+            <translation>Caps Lock</translation>
+        </message>
+        <message>
+            <source>Num Lock</source>
+            <translation>Num Lock</translation>
+        </message>
+        <message>
+            <source>Number Lock</source>
+            <translation>Number Lock</translation>
+        </message>
+        <message>
+            <source>Scroll Lock</source>
+            <translation>Scroll Lock</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Insert</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Delete</translation>
+        </message>
+        <message>
+            <source>Escape</source>
+            <translation>Escape</translation>
+        </message>
+        <message>
+            <source>System Request</source>
+            <translation>&#379;&#261;danie systemu</translation>
+        </message>
+        <message>
+            <source>Yes</source>
+            <translation>Tak</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nie</translation>
+        </message>
+        <message>
+            <source>Context1</source>
+            <translation>Kontekst1</translation>
+        </message>
+        <message>
+            <source>Context2</source>
+            <translation>Kontekst2</translation>
+        </message>
+        <message>
+            <source>Context3</source>
+            <translation>Kontekst3</translation>
+        </message>
+        <message>
+            <source>Context4</source>
+            <translation>Kontekst4</translation>
+        </message>
+        <message>
+            <source>Call</source>
+            <translation>Zadzwo&#324;</translation>
+        </message>
+        <message>
+            <source>Hangup</source>
+            <translation>Roz&#322;&#261;cz si&#281;</translation>
+        </message>
+        <message>
+            <source>Toggle Call/Hangup</source>
+            <translation>Prze&#322;&#261;cz dzwonienie / roz&#322;&#261;czenie si&#281;</translation>
+        </message>
+        <message>
+            <source>Flip</source>
+            <translation>Odwr&#243;&#263;</translation>
+        </message>
+        <message>
+            <source>Voice Dial</source>
+            <translation>Wybieranie g&#322;osowe</translation>
+        </message>
+        <message>
+            <source>Last Number Redial</source>
+            <translation>Wykr&#281;&#263; ostatni numer</translation>
+        </message>
+        <message>
+            <source>Camera Shutter</source>
+            <translation>Migawka aparatu</translation>
+        </message>
+        <message>
+            <source>Camera Focus</source>
+            <translation>Ostro&#347;&#263; aparatu</translation>
+        </message>
+        <message>
+            <source>Kanji</source>
+            <translation>Kanji</translation>
+        </message>
+        <message>
+            <source>Muhenkan</source>
+            <translation>Muhenkan</translation>
+        </message>
+        <message>
+            <source>Henkan</source>
+            <translation>Henkan</translation>
+        </message>
+        <message>
+            <source>Romaji</source>
+            <translation>Romaji</translation>
+        </message>
+        <message>
+            <source>Hiragana</source>
+            <translation>Hiragana</translation>
+        </message>
+        <message>
+            <source>Katakana</source>
+            <translation>Katakana</translation>
+        </message>
+        <message>
+            <source>Hiragana Katakana</source>
+            <translation>Hiragana Katakana</translation>
+        </message>
+        <message>
+            <source>Zenkaku</source>
+            <translation>Zenkaku</translation>
+        </message>
+        <message>
+            <source>Hankaku</source>
+            <translation>Hankaku</translation>
+        </message>
+        <message>
+            <source>Zenkaku Hankaku</source>
+            <translation>Zenkaku Hankaku</translation>
+        </message>
+        <message>
+            <source>Touroku</source>
+            <translation>Touroku</translation>
+        </message>
+        <message>
+            <source>Massyo</source>
+            <translation>Massyo</translation>
+        </message>
+        <message>
+            <source>Kana Lock</source>
+            <translation>Kana Lock</translation>
+        </message>
+        <message>
+            <source>Kana Shift</source>
+            <translation>Kana Shift</translation>
+        </message>
+        <message>
+            <source>Eisu Shift</source>
+            <translation>Eisu Shift</translation>
+        </message>
+        <message>
+            <source>Eisu toggle</source>
+            <translation>Eisu toggle</translation>
+        </message>
+        <message>
+            <source>Code input</source>
+            <translation>Wprowadzanie kodu</translation>
+        </message>
+        <message>
+            <source>Multiple Candidate</source>
+            <translation>Kandydat wielokrotny</translation>
+        </message>
+        <message>
+            <source>Previous Candidate</source>
+            <translation>Poprzedni kandydat</translation>
+        </message>
+        <message>
+            <source>Hangul</source>
+            <translation>Hangul</translation>
+        </message>
+        <message>
+            <source>Hangul Start</source>
+            <translation>Hangul Start</translation>
+        </message>
+        <message>
+            <source>Hangul End</source>
+            <translation>Hangul End</translation>
+        </message>
+        <message>
+            <source>Hangul Hanja</source>
+            <translation>Hangul Hanja</translation>
+        </message>
+        <message>
+            <source>Hangul Jamo</source>
+            <translation>Hangul Jamo</translation>
+        </message>
+        <message>
+            <source>Hangul Romaja</source>
+            <translation>Hangul Romaja</translation>
+        </message>
+        <message>
+            <source>Hangul Jeonja</source>
+            <translation>Hangul Jeonja</translation>
+        </message>
+        <message>
+            <source>Hangul Banja</source>
+            <translation>Hangul Banja</translation>
+        </message>
+        <message>
+            <source>Hangul PreHanja</source>
+            <translation>Hangul PreHanja</translation>
+        </message>
+        <message>
+            <source>Hangul PostHanja</source>
+            <translation>Hangul PostHanja</translation>
+        </message>
+        <message>
+            <source>Hangul Special</source>
+            <translation>Hangul Special</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Drukarka</translation>
+        </message>
+        <message>
+            <source>Execute</source>
+            <translation>Wykonaj</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Odtw&#243;rz</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Powi&#281;ksz</translation>
+        </message>
+        <message>
+            <source>Exit</source>
+            <translation>Wyj&#347;cie</translation>
+        </message>
+        <message>
+            <source>Touchpad Toggle</source>
+            <translation>Prze&#322;&#261;cz panel dotykowy</translation>
+        </message>
+        <message>
+            <source>Touchpad On</source>
+            <translation>W&#322;&#261;cz panel dotykowy</translation>
+        </message>
+        <message>
+            <source>Touchpad Off</source>
+            <translation>Wy&#322;&#261;cz panel dotykowy</translation>
+        </message>
+        <message>
+            <source>Control</source>
+            <translation>Control</translation>
+        </message>
+        <message>
+            <source>Ctrl</source>
+            <translation>Ctrl</translation>
+        </message>
+        <message>
+            <source>Shift</source>
+            <translation>Shift</translation>
+        </message>
+        <message>
+            <source>Alt</source>
+            <translation>Alt</translation>
+        </message>
+        <message>
+            <source>Meta</source>
+            <translation>Meta</translation>
+        </message>
+        <message>
+            <source>Num</source>
+            <translation>Num</translation>
+        </message>
+        <message>
+            <source>+</source>
+            <translation>+</translation>
+        </message>
+        <message>
+            <source>F%1</source>
+            <translation>F%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QTabBar</name>
+        <message>
+            <source>Scroll Left</source>
+            <translation>Przewi&#324; w lewo</translation>
+        </message>
+        <message>
+            <source>Scroll Right</source>
+            <translation>Przewi&#324; w prawo</translation>
+        </message>
+    </context>
+    <context>
+        <name>QUnicodeControlCharacterMenu</name>
+        <message>
+            <source>LRM Left-to-right mark</source>
+            <translation>LRM znacznik od lewej do prawej</translation>
+        </message>
+        <message>
+            <source>RLM Right-to-left mark</source>
+            <translation>RLM Znacznik od prawej do lewej</translation>
+        </message>
+        <message>
+            <source>ZWJ Zero width joiner</source>
+            <translation>ZWJ &#321;&#261;cznik zerowej d&#322;ugo&#347;ci</translation>
+        </message>
+        <message>
+            <source>ZWNJ Zero width non-joiner</source>
+            <translation>ZWNJ Rozdzielnik zerowej d&#322;ugo&#347;ci</translation>
+        </message>
+        <message>
+            <source>ZWSP Zero width space</source>
+            <translation>ZWSP Przerwa zerowej d&#322;ugo&#347;ci</translation>
+        </message>
+        <message>
+            <source>LRE Start of left-to-right embedding</source>
+            <translation>LRE Pocz&#261;tek osadzania od lewej do prawej</translation>
+        </message>
+        <message>
+            <source>RLE Start of right-to-left embedding</source>
+            <translation>RLE Pocz&#261;tek osadzania od prawej do lewej</translation>
+        </message>
+        <message>
+            <source>LRO Start of left-to-right override</source>
+            <translation>LRO Pocz&#261;tek nadpisania od lewej do prawej</translation>
+        </message>
+        <message>
+            <source>RLO Start of right-to-left override</source>
+            <translation>RLO Pocz&#261;tek nadpisania od prawej do lewej</translation>
+        </message>
+        <message>
+            <source>PDF Pop directional formatting</source>
+            <translation>PDF Formatowanie kierunkowe pop</translation>
+        </message>
+        <message>
+            <source>LRI Left-to-right isolate</source>
+            <translation>LRI Left-to-right isolate</translation>
+        </message>
+        <message>
+            <source>RLI Right-to-left isolate</source>
+            <translation>RLI Right-to-left isolate</translation>
+        </message>
+        <message>
+            <source>FSI First strong isolate</source>
+            <translation>FSI First strong isolate</translation>
+        </message>
+        <message>
+            <source>PDI Pop directional isolate</source>
+            <translation>PDI Pop directional isolate</translation>
+        </message>
+        <message>
+            <source>Insert Unicode control character</source>
+            <translation>Wstaw znak kontroli Unicode</translation>
+        </message>
+    </context>
+    <context>
+        <name>QWidgetTextControl</name>
+        <message>
+            <source>&amp;Undo</source>
+            <translation>&amp;Cofnij</translation>
+        </message>
+        <message>
+            <source>&amp;Redo</source>
+            <translation>&amp;Przywr&#243;&#263;</translation>
+        </message>
+        <message>
+            <source>Cu&amp;t</source>
+            <translation>W&amp;ytnij</translation>
+        </message>
+        <message>
+            <source>&amp;Copy</source>
+            <translation>S&amp;kopiuj</translation>
+        </message>
+        <message>
+            <source>Copy &amp;Link Location</source>
+            <translation>Skopiuj &amp;adres odsy&#322;acza</translation>
+        </message>
+        <message>
+            <source>&amp;Paste</source>
+            <translation>&amp;Wklej</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Usu&#324;</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Zaznacz wszystko</translation>
         </message>
     </context>
 </TS>

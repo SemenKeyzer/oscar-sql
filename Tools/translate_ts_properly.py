@@ -1,106 +1,79 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Proper .ts file translator that works message-by-message with full XML fidelity.
-Preserves multiline strings, format variables, HTML tags, and all structure.
+Draft translations for the untranslated strings of the .ts catalogues, through the
+Anthropic API.
+
+    python Tools/translate_ts_properly.py                 every catalogue
+    python Tools/translate_ts_properly.py Deutsch.de ...  only the ones named
+
+The catalogues and their languages are those of ts_draft.LANGUAGES, which is the one
+list kept up to date; English.en_UK is deliberately not in it.  Which messages need a
+translation, and whether a translation is usable, are decided by ts_draft too
+(untranslated() and problems_with()), so this script and the hand-drafting route of
+ts_draft.py apply the same rules.  A translation that fails a check - a lost %1, a
+changed HTML tag, a different number of line breaks - is reported and left empty.
+
+Translations stay type="unfinished": they are drafts for a translator to review in
+Linguist.  Plural (numerus) messages are skipped, since the number of plural forms
+depends on the language.
 
 The file is parsed with ElementTree to decide what needs translating, but the
 translations are spliced back into the raw file text rather than written out from
 the tree.  ElementTree's writer cannot reproduce a Qt .ts file: it discards the
 <!DOCTYPE TS> declaration and every XML comment, and re-indents the whole
-document in its own style.  Writing through it previously stripped the DOCTYPE
-from all 31 catalogues and would have destroyed the translator attribution
-comment at the top of Ukrainska.uk.ts, and it turned any change, however small,
-into a whole-file diff.  Splicing leaves every other byte exactly as lupdate
+document in its own style.  Splicing leaves every other byte exactly as lupdate
 wrote it.
-"""
-import xml.etree.ElementTree as ET
-from anthropic import Anthropic
-import sys
 
+Catalogues are translated in parallel, one thread each; each thread writes only its
+own file.  Token usage is totalled and printed at the end, with the cost it implies.
+
+Copyright (c) 2026 The OSCAR Team
+"""
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+from anthropic import Anthropic
+
+import ts_draft
 import ts_splice
 
+MODEL = "claude-opus-5-5"
+# Thinking cannot be turned off on Claude Opus 5.5; effort is the only control.
+# "medium" is the model's default, stated here so a later model change keeps it.
+EFFORT = "medium"
+PRICE_IN, PRICE_OUT = 4.00, 20.00      # USD per million tokens, Claude Opus 5.5
+BATCH_SIZE = 20
+WORKERS = 8
 
-def get_all_text(element):
-    """Get text from an element (not including child element text)"""
-    if element.text is None:
-        return ""
-    return element.text
-
-
-def extract_unfinished_messages(ts_file):
-    """Extract all messages with empty translations from the .ts file.
-
-    Returns (messages, total).  Each message records its 'index' -- its position
-    in document order among *all* <message> elements -- which is how the splice
-    step locates it again in the raw text.  'total' is that element count, used
-    to prove the text walk and the parsed tree agree before anything is written.
-    """
-    tree = ET.parse(ts_file)
-    root = tree.getroot()
-
-    all_messages = root.findall('.//message')
-    messages = []
-    for index, message in enumerate(all_messages):
-        # Skip plural forms (numerus="yes") - they need special handling
-        if message.get('numerus') == 'yes':
-            continue
-
-        translation_elem = message.find('translation')
-        source_elem = message.find('source')
-
-        if translation_elem is None or source_elem is None:
-            continue
-
-        source_text = get_all_text(source_elem)
-        if not source_text or not source_text.strip():
-            continue
-
-        # variants="yes" is on <translation>, not <message>
-        is_variant = translation_elem.get('variants') == 'yes'
-
-        if is_variant:
-            # For variant messages, check if any <lengthvariant> has content
-            lengthvariants = translation_elem.findall('lengthvariant')
-            any_translated = any(lv.text and lv.text.strip() for lv in lengthvariants)
-            if any_translated:
-                continue  # Already translated, skip
-
-            msg_data = {
-                'source': source_text,
-                'index': index,
-                'is_variant': True,
-                'num_variants': len(lengthvariants),
-            }
-        else:
-            translation_text = get_all_text(translation_elem)
-            if translation_text.strip():
-                continue  # Already translated, skip
-
-            msg_data = {
-                'source': source_text,
-                'index': index,
-                'is_variant': False,
-            }
-
-        messages.append(msg_data)
-
-    return messages, len(all_messages)
+_usage_lock = threading.Lock()
+_usage = {'input': 0, 'output': 0}
+_print_lock = threading.Lock()
 
 
-def translate_messages_batch(messages_batch, client, target_language="English"):
-    """Translate a batch of messages using Claude"""
-    if not messages_batch:
-        return {}
+def log(lang, text):
+    """Print one line prefixed with the catalogue name, without interleaving threads."""
+    with _print_lock:
+        print(f"[{lang}] {text}", flush=True)
 
-    prompt = f"""Translate the following English strings to {target_language}.
+
+def translate_messages_batch(messages_batch, client, target_language, lang):
+    """Translate a batch of messages; returns {position in batch (1-based): text}."""
+    prompt = f"""Translate the following English user-interface strings of OSCAR, a desktop
+program that shows the data recorded by CPAP machines and oximeters, into {target_language}.
+
+Each string is shown with the name of the part of the program it comes from, in square
+brackets, and sometimes a note for the translator after "NOTE:". Use them to choose the
+right meaning of short or ambiguous strings; do not translate or repeat them.
 
 IMPORTANT RULES:
-- Keep format variables (%1, %2, %3, etc.) exactly as they are
+- Keep format variables (%1, %2, %3, %n, etc.) exactly as they are
 - Keep HTML tags (<b>, </b>, <i>, </i>, etc.) exactly as they are
-- Keep all newlines and whitespace exactly as they are
+- A line break inside a string is shown as \\n; keep the same number of them
 - Preserve any leading or trailing spaces in the source string exactly
-- Device names and abbreviations (CPAP, BiPAP, ResMed, etc.) stay in English
+- Device names, brand names and abbreviations (OSCAR, CPAP, BiPAP, ResMed, SpO2, etc.)
+  stay in English
 - Return ONLY the translations, one per line, numbered to match
 
 Format:
@@ -110,169 +83,136 @@ Format:
 
 Sources to translate:
 """
-
     for i, msg in enumerate(messages_batch, 1):
         display_source = msg['source'].replace('\n', '\\n')
-        prompt += f"\n{i}. {display_source}"
-
+        note = msg['comment'].replace('\n', ' ')
+        prompt += f"\n{i}. [{msg['context']}] {display_source}"
+        if note:
+            prompt += f"    NOTE: {note}"
     prompt += "\n\nProvide translations:"
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-5",
-            max_tokens=8192,
-            # Sonnet 5 runs adaptive thinking unless told otherwise, which put a
-            # ThinkingBlock first in response.content and spent part of the token
-            # budget reasoning about what is a mechanical substitution.
-            thinking={"type": "disabled"},
-            messages=[{"role": "user", "content": prompt}]
+            model=MODEL,
+            max_tokens=16000,
+            output_config={"effort": EFFORT},
+            messages=[{"role": "user", "content": prompt}],
         )
-
-        # response.content is a list of blocks (TextBlock, ThinkingBlock, ...);
-        # take the text ones rather than assuming the first block is text.
-        response_text = "".join(block.text for block in response.content
-                                if block.type == "text")
-
-        if not response_text:
-            # A refusal or an empty turn would otherwise look like a parse failure.
-            detail = getattr(response, 'stop_details', None)
-            print(f"No text in response (stop_reason={response.stop_reason}"
-                  f"{', ' + str(detail) if detail else ''})")
-            return {}
-        if response.stop_reason == "max_tokens":
-            print(f"Response hit max_tokens; batch truncated. ", end="")
-
-        translations = {}
-
-        for line in response_text.strip().split('\n'):
-            line = line.rstrip('\r\n')  # Strip only newline chars; preserve spaces
-            if not line or not line[0].isdigit():
-                continue
-            dot_idx = line.find('.')
-            if dot_idx > 0:
-                try:
-                    num = int(line[:dot_idx])
-                    rest = line[dot_idx + 1:]
-                    # Remove exactly the one separator space after "N. "; preserve the rest
-                    trans = rest[1:] if rest.startswith(' ') else rest
-                    if trans:
-                        translations[num] = trans
-                except ValueError:
-                    pass
-
-        return translations
-
     except Exception as e:
-        print(f"Error translating batch: {e}")
+        log(lang, f"error translating batch: {e}")
         return {}
 
+    with _usage_lock:
+        _usage['input'] += response.usage.input_tokens
+        _usage['output'] += response.usage.output_tokens
 
-# The splice itself lives in ts_splice so that fix_translation_spacing.py, which
-# has the same need and must not depend on the Anthropic SDK, shares one copy.
+    if response.stop_reason == "refusal":
+        # A safety classifier occasionally declines a harmless batch (seen once on a
+        # batch of oximeter-import strings).  Splitting it and asking again for each
+        # half has always gone through.
+        if len(messages_batch) == 1:
+            log(lang, f"refused: {messages_batch[0]['source'][:60]!r}")
+            return {}
+        half = len(messages_batch) // 2
+        log(lang, f"batch of {len(messages_batch)} refused; retrying in halves")
+        first = translate_messages_batch(messages_batch[:half], client, target_language, lang)
+        second = translate_messages_batch(messages_batch[half:], client, target_language, lang)
+        first.update({pos + half: text for pos, text in second.items()})
+        return first
+
+    # response.content holds thinking blocks as well as text; take the text ones.
+    response_text = "".join(block.text for block in response.content
+                            if block.type == "text")
+    if not response_text:
+        detail = getattr(response, 'stop_details', None)
+        log(lang, f"no text in response (stop_reason={response.stop_reason}"
+                  f"{', ' + str(detail) if detail else ''})")
+        return {}
+    if response.stop_reason == "max_tokens":
+        log(lang, "response hit max_tokens; batch truncated")
+
+    translations = {}
+    for line in response_text.strip().split('\n'):
+        line = line.rstrip('\r\n')  # Strip only newline chars; preserve spaces
+        if not line or not line[0].isdigit():
+            continue
+        dot_idx = line.find('.')
+        if dot_idx > 0:
+            try:
+                num = int(line[:dot_idx])
+            except ValueError:
+                continue
+            rest = line[dot_idx + 1:]
+            # Remove exactly the one separator space after "N. "; preserve the rest
+            trans = rest[1:] if rest.startswith(' ') else rest
+            if trans:
+                translations[num] = trans
+    return translations
 
 
-def main():
-    language_map = {
-        'Espaniol.es_MX': 'Spanish (Mexican)',
-        'Espaniol.es': 'Spanish (Spain)',
-        'Nederlands.nl': 'Dutch',
-        'Deutsch.de': 'German',
-        'Francais.fr': 'French',
-        'Italiano.it': 'Italian',
-        'Portugues.pt_BR': 'Portuguese (Brazilian)',
-        'Portugues.pt': 'Portuguese',
-        'Japanese.ja': 'Japanese',
-        'Chinese.zh_CN': 'Chinese (Simplified)',
-        'Chinese.zh_TW': 'Chinese (Traditional)',
-        'Korean.ko': 'Korean',
-        'Russian.ru': 'Russian',
-        'Russkiy.ru': 'Russian',
-        'Turkish.tr': 'Turkish',
-        'Ukrainska.uk': 'Ukrainian',
-        'Arabic.ar': 'Arabic',
-        'Hebrew.he': 'Hebrew',
-        'Greek.el': 'Greek',
-        'Polski.pl': 'Polish',
-        'Czech.cz': 'Czech',
-        'Hungarian.hu': 'Hungarian',
-        'Magyar.hu': 'Hungarian',
-        'Romanian.ro': 'Romanian',
-        'Bulgarian.bg': 'Bulgarian',
-        'Serbian.sr': 'Serbian',
-        'Croatian.hr': 'Croatian',
-        'Swedish.sv': 'Swedish',
-        'Svenska.sv': 'Swedish',
-        'Norwegian.no': 'Norwegian',
-        'Norsk.no': 'Norwegian',
-        'Dansk.da': 'Danish',
-        'Suomi.fi': 'Finnish',
-        'Afrikaans.af': 'Afrikaans',
-        'Filipino.fil': 'Filipino',
-        'Thai.th': 'Thai',
-    }
+def translate_catalogue(lang, client):
+    """Translate every untranslated message of one catalogue and splice the results in.
 
-    if len(sys.argv) > 1:
-        lang = sys.argv[1]
-        ts_file = rf'C:\OSCAR\OSCAR-code\Translations\{lang}.ts'
-        target_language = language_map.get(lang, lang)
-    else:
-        lang = 'Espaniol.es_MX'
-        ts_file = r'C:\OSCAR\OSCAR-code\Translations\Espaniol.es_MX.ts'
-        target_language = 'Spanish (Mexican)'
-
-    client = Anthropic()
-
-    print(f"Loading {lang}.ts...")
-    messages, total_messages = extract_unfinished_messages(ts_file)
-
-    variants = [m for m in messages if m.get('is_variant')]
-    regular = [m for m in messages if not m.get('is_variant')]
-    print(f"Found {len(messages)} messages to translate ({len(regular)} regular, {len(variants)} variants)")
-
+    Returns (translated, rejected, wanted).
+    """
+    target_language = ts_draft.LANGUAGES[lang]
+    ts_file = ts_draft.ts_path(lang)
+    messages, total_messages = ts_draft.untranslated(lang)
     if not messages:
-        print("Nothing to translate.")
-        return
+        log(lang, "nothing to translate")
+        return 0, 0, 0
 
-    batch_size = 20
-    # Collected across every batch, then spliced into the file in one pass at the
-    # end: {document index -> (is_variant, translation)}.
+    # {document index -> (is_variant, translation)}, spliced in one pass at the end.
     resolved = {}
-
-    for batch_start in range(0, len(messages), batch_size):
-        batch = messages[batch_start:batch_start + batch_size]
-        batch_end = batch_start + len(batch)
-
-        print(f"Processing {batch_start + 1}-{batch_end}...", end=" ", flush=True)
-
-        translations = translate_messages_batch(batch, client, target_language)
-
-        if translations:
-            applied = 0
-            for position, msg_data in enumerate(batch, 1):
-                if position in translations:
-                    # The model returns "\n" as two characters, because that is
-                    # how the sources were shown to it in the prompt.
-                    resolved[msg_data['index']] = (
-                        msg_data.get('is_variant', False),
-                        translations[position].replace('\\n', '\n'))
-                    applied += 1
-            print(f"{applied}/{len(batch)}")
-        else:
-            print("Failed")
-
-    print(f"\n{'='*60}")
-    print(f"Total translated: {len(resolved)}/{len(messages)}")
+    rejected = 0
+    for batch_start in range(0, len(messages), BATCH_SIZE):
+        batch = messages[batch_start:batch_start + BATCH_SIZE]
+        translations = translate_messages_batch(batch, client, target_language, lang)
+        for position, msg in enumerate(batch, 1):
+            if position not in translations:
+                continue
+            # The model returns "\n" as two characters, because that is how the
+            # sources were shown to it in the prompt.
+            text = translations[position].replace('\\n', '\n')
+            problems = ts_draft.problems_with(msg['source'], text)
+            if problems:
+                rejected += 1
+                log(lang, f"rejected ({', '.join(problems)}): {msg['source'][:60]!r}")
+                continue
+            resolved[msg['index']] = (msg['is_variant'], text)
+        log(lang, f"{min(batch_start + BATCH_SIZE, len(messages))}/{len(messages)}")
 
     if resolved:
-        print("Writing .ts file...")
         text, newline = ts_splice.read_text(ts_file)
         text, spliced = ts_splice.splice_translations(
             text, resolved, total_messages, newline)
         ts_splice.write_text(ts_file, text)
-        print(f"Done: {ts_file} ({spliced} spliced)")
-    else:
-        print("No translations applied.")
+    log(lang, f"done: {len(resolved)}/{len(messages)} translated, {rejected} rejected")
+    return len(resolved), rejected, len(messages)
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    langs = sys.argv[1:] or list(ts_draft.LANGUAGES)
+    unknown = [lang for lang in langs if lang not in ts_draft.LANGUAGES]
+    if unknown:
+        print("unknown catalogue: %s (known: %s)"
+              % (', '.join(unknown), ', '.join(ts_draft.LANGUAGES)))
+        return 2
+
+    client = Anthropic()
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        results = dict(zip(langs, pool.map(lambda l: translate_catalogue(l, client), langs)))
+
+    print("=" * 60)
+    missing = 0
+    for lang, (done, rejected, wanted) in results.items():
+        print(f"{lang:18} {done:5}/{wanted:<5} rejected {rejected}")
+        missing += wanted - done
+    cost = (_usage['input'] * PRICE_IN + _usage['output'] * PRICE_OUT) / 1e6
+    print(f"tokens: {_usage['input']} in, {_usage['output']} out; about ${cost:.2f}")
+    return 1 if missing else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

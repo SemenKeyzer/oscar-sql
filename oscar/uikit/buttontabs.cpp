@@ -52,6 +52,11 @@ void setButtonTabs(QTabWidget *tabs, bool on)
     // On the tab bar rather than the tab widget: a sheet on the tab widget would cascade
     // into its pages, and the Daily page's own tab bar would turn into buttons too
     tabs->tabBar()->setStyleSheet(on ? buttonTabsStyleSheet(QGuiApplication::palette()) : QString());
+    // A tab bar with a style sheet makes Qt look up style rules on its tab widget, which marks
+    // the tab widget as styled. From then on it keeps its old palette when the parent's changes,
+    // and after a light/dark switch it fills the tab row with the old window colour. An empty
+    // palette makes it take the application's current palette again.
+    tabs->setPalette(QPalette());
 }
 
 } // namespace UiKit
