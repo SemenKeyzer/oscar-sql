@@ -42,10 +42,12 @@
 #include "SleepLib/portablemode.h"
 #include "cprogressbar.h"
 
-#ifdef _MSC_VER
+#ifndef _MSC_VER
+#include <unistd.h>
+#endif
+#if defined(_MSC_VER) && !defined(OSCAR_EXTERNAL_ZLIB)
 #include <QtZlib/zlib.h>
 #else
-#include <unistd.h>
 #include <zlib.h>
 #endif
 

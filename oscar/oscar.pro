@@ -187,7 +187,14 @@ macx  {
     LIBS             += -lhid      # Viatom USB cable (HID)
 
     INCLUDEPATH += $$PWD
-    INCLUDEPATH += $$[QT_INSTALL_PREFIX]/../src/qtbase/src/3rdparty/zlib
+    msvc:!isEmpty(ZLIB_DIR) {
+        INCLUDEPATH += $$ZLIB_DIR/include
+        DEFINES += OSCAR_EXTERNAL_ZLIB
+        isEmpty(ZLIB_LIB): ZLIB_LIB = $$ZLIB_DIR/lib/zlib.lib
+        LIBS += $$ZLIB_LIB
+    } else {
+        INCLUDEPATH += $$[QT_INSTALL_PREFIX]/../src/qtbase/src/3rdparty/zlib
+    }
 
     if (*-msvc*):!equals(TEMPLATE_PREFIX, "vc") {
         LIBS += -ladvapi32
