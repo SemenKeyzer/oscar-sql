@@ -46,7 +46,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "vcpkg failed" }
           $root = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows-static-md"
           Get-ChildItem -Recurse $root -Include *.lib, zlib.h | ForEach-Object { $_.FullName }
-          $lib = Get-ChildItem -Recurse "$root\lib" -Filter 'z*.lib' | Select-Object -First 1
+          $lib = Get-ChildItem -Recurse "$root\lib" -Filter '*z*.lib' | Select-Object -First 1
           if (-not $lib) { throw "zlib library not found under $root" }
           "ZLIB_DIR=$($root -replace '\\','/')" >> $env:GITHUB_ENV
           "ZLIB_LIB=$($lib.FullName -replace '\\','/')" >> $env:GITHUB_ENV
